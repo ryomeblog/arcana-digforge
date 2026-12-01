@@ -8,6 +8,12 @@ Godot 4.7 / GDScript / GL Compatibility レンダラー / Jolt Physics。デス�
 - 調整値はデータ駆動。`data/*.json` は `tools/gen_masters.py` が仕様書の表から生成する（`roles.json` のみ手書き）。生成物を直接編集せず、仕様書を直して `python tools/gen_masters.py` を再実行。
 - 既存作品（にゃんこ大戦争など）の素材・キャラクター・名称・ロゴを流用しない。
 - `.godot/` はエディタ生成物。読み書き禁止。
+- 画面に数値だけを並べない。モグラ・ツルハシ・ゴーレム・敵・鉱石・素材・採掘所背景には画像があり、モグラは個体ごとにモーションを持つ。
+
+## 資材
+- 一覧は `docs/ASSET_LIST.csv`（UTF-8 BOM付き）。資材を追加・作成したら `status` 列と `path` 列を更新する。
+- 画像資材は codex で作成。BGM は music-composer MCP（MIDI → fluidsynth + `C:/tools/soundfonts/FluidR3_GM.sf2` でWAV化）、効果音は game-sfx MCP で作成。
+- 配置先は `assets/images/`（bg, bases, moles, pickaxes, golems, enemies, items, ui, fx）と `assets/audio/`（bgm, sfx）。
 
 ## 構成（DESIGN 3章）
 - `scenes/` main.tscn（左70%戦線・右30%採掘）、battle / rest / mining / ui

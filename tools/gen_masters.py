@@ -92,6 +92,19 @@ def main() -> None:
             "recipe": recipe,
             "speed_multiplier": float(r[3]),
             "probability_bonus": round(int(r[4]) / 100.0, 4),
+            "kind": "tier",
+            "acquisition": r[2],
+            "ore_whitelist": None,
+            "exp_multiplier": 1.0,
+        })
+    # 5.1 特殊ツルハシ
+    for r in find(tables, ["ID", "名称", "入手方法", "等級", "速度倍率", "確率補正（ポイント）", "対応鉱石", "経験値倍率"]):
+        pickaxes.append({
+            "id": r[0], "tier": int(r[3]), "name": r[1], "shop_price": None, "recipe": None,
+            "speed_multiplier": float(r[4]), "probability_bonus": round(int(r[5]) / 100.0, 4),
+            "kind": "special", "acquisition": r[2],
+            "ore_whitelist": None if r[6] == "-" else ids(r[6]),
+            "exp_multiplier": float(r[7]),
         })
 
     golems = []

@@ -37,7 +37,7 @@ func test_master_loads() -> void:
 func test_master_counts() -> void:
 	check(repo.ores.size() == 30, "鉱石30種")
 	check(repo.mines.size() == 20, "採掘所20カ所")
-	check(repo.pickaxes.size() == 10, "ツルハシ10等級")
+	check(repo.pickaxes.size() == 12, "ツルハシ10等級＋特殊2種")
 	check(repo.golems.size() == 50, "ゴーレム50種")
 	check(repo.enemies.size() == 30, "敵30種")
 	check(repo.stages.size() == 10, "戦闘ステージ10種")

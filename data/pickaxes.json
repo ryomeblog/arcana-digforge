@@ -6,7 +6,11 @@
 		"shop_price": 100,
 		"recipe": null,
 		"speed_multiplier": 1.0,
-		"probability_bonus": 0.0
+		"probability_bonus": 0.0,
+		"kind": "tier",
+		"acquisition": "初期・100G",
+		"ore_whitelist": null,
+		"exp_multiplier": 1.0
 	},
 	{
 		"id": "P02",
@@ -15,7 +19,11 @@
 		"shop_price": 500,
 		"recipe": null,
 		"speed_multiplier": 1.2,
-		"probability_bonus": 0.02
+		"probability_bonus": 0.02,
+		"kind": "tier",
+		"acquisition": "500G",
+		"ore_whitelist": null,
+		"exp_multiplier": 1.0
 	},
 	{
 		"id": "P03",
@@ -24,7 +32,11 @@
 		"shop_price": 2000,
 		"recipe": null,
 		"speed_multiplier": 1.4,
-		"probability_bonus": 0.04
+		"probability_bonus": 0.04,
+		"kind": "tier",
+		"acquisition": "2000G",
+		"ore_whitelist": null,
+		"exp_multiplier": 1.0
 	},
 	{
 		"id": "P04",
@@ -33,7 +45,11 @@
 		"shop_price": 8000,
 		"recipe": null,
 		"speed_multiplier": 1.6,
-		"probability_bonus": 0.06
+		"probability_bonus": 0.06,
+		"kind": "tier",
+		"acquisition": "8000G",
+		"ore_whitelist": null,
+		"exp_multiplier": 1.0
 	},
 	{
 		"id": "P05",
@@ -47,7 +63,11 @@
 			"gold": 25000
 		},
 		"speed_multiplier": 1.8,
-		"probability_bonus": 0.08
+		"probability_bonus": 0.08,
+		"kind": "tier",
+		"acquisition": "製作・S4報酬",
+		"ore_whitelist": null,
+		"exp_multiplier": 1.0
 	},
 	{
 		"id": "P06",
@@ -61,7 +81,11 @@
 			"gold": 36000
 		},
 		"speed_multiplier": 2.0,
-		"probability_bonus": 0.1
+		"probability_bonus": 0.1,
+		"kind": "tier",
+		"acquisition": "製作・S5報酬",
+		"ore_whitelist": null,
+		"exp_multiplier": 1.0
 	},
 	{
 		"id": "P07",
@@ -75,7 +99,11 @@
 			"gold": 49000
 		},
 		"speed_multiplier": 2.3,
-		"probability_bonus": 0.12
+		"probability_bonus": 0.12,
+		"kind": "tier",
+		"acquisition": "製作・S6報酬",
+		"ore_whitelist": null,
+		"exp_multiplier": 1.0
 	},
 	{
 		"id": "P08",
@@ -89,7 +117,11 @@
 			"gold": 64000
 		},
 		"speed_multiplier": 2.6,
-		"probability_bonus": 0.14
+		"probability_bonus": 0.14,
+		"kind": "tier",
+		"acquisition": "製作・S7報酬",
+		"ore_whitelist": null,
+		"exp_multiplier": 1.0
 	},
 	{
 		"id": "P09",
@@ -103,7 +135,11 @@
 			"gold": 81000
 		},
 		"speed_multiplier": 3.0,
-		"probability_bonus": 0.16
+		"probability_bonus": 0.16,
+		"kind": "tier",
+		"acquisition": "製作・S8報酬",
+		"ore_whitelist": null,
+		"exp_multiplier": 1.0
 	},
 	{
 		"id": "P10",
@@ -117,6 +153,38 @@
 			"gold": 100000
 		},
 		"speed_multiplier": 3.5,
-		"probability_bonus": 0.2
+		"probability_bonus": 0.2,
+		"kind": "tier",
+		"acquisition": "製作・S9報酬",
+		"ore_whitelist": null,
+		"exp_multiplier": 1.0
+	},
+	{
+		"id": "SP01",
+		"tier": 1,
+		"name": "修行のツルハシ",
+		"shop_price": null,
+		"recipe": null,
+		"speed_multiplier": 1.0,
+		"probability_bonus": 0.0,
+		"kind": "special",
+		"acquisition": "製作",
+		"ore_whitelist": [
+			"O01"
+		],
+		"exp_multiplier": 2.0
+	},
+	{
+		"id": "SP02",
+		"tier": 3,
+		"name": "疾風のツルハシ",
+		"shop_price": null,
+		"recipe": null,
+		"speed_multiplier": 2.0,
+		"probability_bonus": 0.0,
+		"kind": "special",
+		"acquisition": "ドロップ",
+		"ore_whitelist": null,
+		"exp_multiplier": 1.0
 	}
 ]

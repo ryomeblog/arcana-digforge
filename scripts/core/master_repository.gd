@@ -85,6 +85,13 @@ func validate() -> void:
 		var p: float = o["base_probability"]
 		if p <= 0.0 or p > 1.0:
 			errors.append("鉱石確率範囲外: " + o["id"])
+	for p: Dictionary in pickaxes.values():
+		if p["ore_whitelist"] != null:
+			for oid: String in p["ore_whitelist"]:
+				if not ores.has(oid):
+					errors.append("ツルハシ %s: 未定義鉱石 %s" % [p["id"], oid])
+		if float(p["exp_multiplier"]) <= 0.0 or float(p["speed_multiplier"]) <= 0.0:
+			errors.append("ツルハシ %s: 倍率範囲外" % p["id"])
 	for m: Dictionary in mines.values():
 		for oid: String in m["ore_ids"]:
 			if not ores.has(oid):
