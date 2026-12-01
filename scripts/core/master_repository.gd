@@ -6,6 +6,7 @@ extends RefCounted
 const DATA_DIR := "res://data/"
 const FILES: Array[String] = [
 	"ores", "mines", "pickaxes", "golems", "fusion", "enemies", "stages", "loot", "gacha", "roles",
+	"mole_slots", "visuals",
 ]
 
 var ores: Dictionary = {}       # id -> Dictionary
@@ -18,6 +19,10 @@ var loot: Dictionary = {}       # stage id -> Dictionary
 var fusion: Array = []
 var gacha: Dictionary = {}
 var roles: Dictionary = {}
+var mole_slots: Array = []
+var visuals: Dictionary = {}
+var stage_list: Array = []    # index 順
+var golem_list: Array = []    # ID 順
 var errors: Array[String] = []
 
 
@@ -53,6 +58,11 @@ func load_from(dir: String) -> bool:
 	fusion = raw["fusion"]
 	gacha = raw["gacha"]
 	roles = raw["roles"]
+	roles.erase("_note")
+	mole_slots = raw["mole_slots"]
+	visuals = raw["visuals"]
+	stage_list = raw["stages"]
+	golem_list = raw["golems"]
 	validate()
 	return errors.is_empty()
 

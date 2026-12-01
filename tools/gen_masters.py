@@ -159,6 +159,16 @@ def main() -> None:
             slots.append({"rate": slot_rates[i], "pool": pool})
         loot.append({"stage": f"S{sid:02d}", "slots": slots})
 
+    mole_slots = []
+    for r in find(tables, ["体数", "購入条件（目安）", "価格（暫定）"]):
+        m = re.fullmatch(r"(?:転生(\d+)回・)?Lv\.(\d+)", r[1])
+        mole_slots.append({
+            "index": int(r[0]),
+            "req_rebirth": int(m.group(1) or 0) if m else 0,
+            "req_level": int(m.group(2)) if m else 0,
+            "price": int(r[2].replace(",", "").rstrip("G")) if r[2] != "-" else 0,
+        })
+
     gacha = {
         "single_cost": 1000, "ten_cost": 10000,
         "rarity_weights": {"N": 0.50, "R": 0.30, "SR": 0.15, "SSR": 0.05},
@@ -168,7 +178,7 @@ def main() -> None:
     OUT.mkdir(exist_ok=True)
     for name, data in [("ores", ores), ("mines", mines), ("pickaxes", pickaxes), ("golems", golems),
                        ("fusion", fusion), ("enemies", enemies), ("stages", stages), ("loot", loot),
-                       ("gacha", gacha)]:
+                       ("gacha", gacha), ("mole_slots", mole_slots)]:
         (OUT / f"{name}.json").write_text(
             json.dumps(data, ensure_ascii=False, indent="\t") + "\n", encoding="utf-8", newline="\n")
         print(f"data/{name}.json: {len(data)}")

@@ -12,6 +12,7 @@ func _initialize() -> void:
 	var tests: Array[String] = [
 		"test_master_loads", "test_master_counts", "test_all_ores_minable",
 		"test_gacha_rates", "test_golem_acquisition", "test_fusion_acyclic", "test_game_clock",
+		"test_rules_mining", "test_rules_stamina", "test_special_pickaxe", "test_mole_limits", "test_atomic_spend",
 	]
 	for t in tests:
 		var before: int = _failures
@@ -93,3 +94,62 @@ func test_game_clock() -> void:
 	check(c.advance(0.06) == 1, "累積0.11秒で1 tick")
 	check(c.advance(1.0) == 10, "1秒で10 tick")
 	check(c.advance(1000.0) == GameClock.MAX_TICKS_PER_ADVANCE, "長時間停止は上限で打ち切り")
+
+
+func test_rules_mining() -> void:
+	var stone: Dictionary = repo.ores["O01"]
+	check(is_equal_approx(Rules.ore_probability(0.05, 1000, 0.0), 1.0), "Lv1000 は対応鉱石100%")
+	check(not Rules.can_mine(repo.pickaxes["P01"], repo.ores["O04"]), "木のツルハシで銅鉱石は掘れない")
+	check(Rules.can_mine(repo.pickaxes["P02"], repo.ores["O04"]), "銅のツルハシで銅鉱石は掘れる")
+	check(Rules.can_mine(repo.pickaxes["P01"], stone), "木のツルハシで石ころは掘れる")
+
+
+func test_rules_stamina() -> void:
+	check(is_equal_approx(Rules.min_speed_minutes(1, 0), 10.0), "転生0・Lv1で10分")
+	check(is_equal_approx(Rules.min_speed_minutes(1000, 0), 720.0), "転生0・Lv1000で12時間")
+	check(is_equal_approx(Rules.min_speed_minutes(1000, 100), 2880.0), "転生100・Lv1000で48時間")
+	check(Rules.fatigue_multiplier(0.2) == 0.25, "体力20%ちょうどで最低速度")
+
+
+func test_special_pickaxe() -> void:
+	var sp: Dictionary = repo.pickaxes["SP01"]
+	check(Rules.can_mine(sp, repo.ores["O01"]), "修行のツルハシは石ころを掘れる")
+	check(not Rules.can_mine(sp, repo.ores["O02"]), "修行のツルハシは砂岩を掘れない")
+	check(float(sp["exp_multiplier"]) == 2.0, "修行のツルハシは経験値2倍")
+	check(float(repo.pickaxes["SP02"]["speed_multiplier"]) == 2.0, "疾風のツルハシは速度2倍")
+
+
+func test_mole_limits() -> void:
+	var rng := RandomNumberGenerator.new()
+	var eco := Economy.new(repo, rng)
+	var s := GameState.new_game(repo)
+	s.gold = 999999999
+	check(eco.buy_mole(s) != "", "Lv.100 未満では2体目を迎えられない")
+	s.moles[0]["level"] = 100
+	check(eco.buy_mole(s) == "", "Lv.100 で2体目を迎えられる")
+	s.moles[0]["level"] = 1000
+	s.moles[0]["rebirth"] = 50
+	while eco.buy_mole(s) == "":
+		pass
+	check(s.moles.size() == 8, "最大8体")
+	check(s.digging_count() == 4, "同時採掘は4体まで")
+	check(eco.set_digging(s, 7, true) != "", "5体目は穴に入れない")
+	s.moles[0]["rebirth"] = 100
+	check(eco.rebirth(s, 0) != "", "転生101回目は不可")
+
+
+func test_atomic_spend() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 1
+	var s := GameState.new_game(repo)
+	var b := BattleSystem.new(repo, rng)
+	b.start_round(s)
+	s.lineup = ["G01", "G02"]
+	s.ores["O01"] = 6
+	s.ores["O02"] = 2
+	b.step(s, 0.1)
+	check(s.ore("O01") >= 0 and s.ore("O02") >= 0, "同時生成で鉱石が負にならない")
+	check(b.count("g") == 1, "資源不足の種類は生成しない")
+	var eco := Economy.new(repo, rng)
+	s.gold = 500
+	check(eco.gacha(s, 1).is_empty() and s.gold == 500, "G不足のガチャは何も消費しない")

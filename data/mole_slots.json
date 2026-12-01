@@ -1,0 +1,50 @@
+[
+	{
+		"index": 1,
+		"req_rebirth": 0,
+		"req_level": 0,
+		"price": 0
+	},
+	{
+		"index": 2,
+		"req_rebirth": 0,
+		"req_level": 100,
+		"price": 1000
+	},
+	{
+		"index": 3,
+		"req_rebirth": 0,
+		"req_level": 500,
+		"price": 20000
+	},
+	{
+		"index": 4,
+		"req_rebirth": 0,
+		"req_level": 1000,
+		"price": 150000
+	},
+	{
+		"index": 5,
+		"req_rebirth": 1,
+		"req_level": 1000,
+		"price": 1000000
+	},
+	{
+		"index": 6,
+		"req_rebirth": 10,
+		"req_level": 1000,
+		"price": 10000000
+	},
+	{
+		"index": 7,
+		"req_rebirth": 20,
+		"req_level": 1000,
+		"price": 50000000
+	},
+	{
+		"index": 8,
+		"req_rebirth": 50,
+		"req_level": 1000,
+		"price": 500000000
+	}
+]
