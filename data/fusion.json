@@ -1,0 +1,122 @@
+[
+	{
+		"output": "G32",
+		"input_a": "G01",
+		"input_b": "G04",
+		"gold": 3000
+	},
+	{
+		"output": "G33",
+		"input_a": "G03",
+		"input_b": "G09",
+		"gold": 3000
+	},
+	{
+		"output": "G34",
+		"input_a": "G06",
+		"input_b": "G10",
+		"gold": 3000
+	},
+	{
+		"output": "G35",
+		"input_a": "G09",
+		"input_b": "G12",
+		"gold": 3000
+	},
+	{
+		"output": "G36",
+		"input_a": "G05",
+		"input_b": "G16",
+		"gold": 3000
+	},
+	{
+		"output": "G37",
+		"input_a": "G23",
+		"input_b": "G32",
+		"gold": 10000
+	},
+	{
+		"output": "G38",
+		"input_a": "G10",
+		"input_b": "G25",
+		"gold": 10000
+	},
+	{
+		"output": "G39",
+		"input_a": "G26",
+		"input_b": "G36",
+		"gold": 10000
+	},
+	{
+		"output": "G40",
+		"input_a": "G17",
+		"input_b": "G27",
+		"gold": 10000
+	},
+	{
+		"output": "G41",
+		"input_a": "G28",
+		"input_b": "G33",
+		"gold": 10000
+	},
+	{
+		"output": "G42",
+		"input_a": "G28",
+		"input_b": "G41",
+		"gold": 30000
+	},
+	{
+		"output": "G43",
+		"input_a": "G26",
+		"input_b": "G27",
+		"gold": 30000
+	},
+	{
+		"output": "G44",
+		"input_a": "G17",
+		"input_b": "G40",
+		"gold": 30000
+	},
+	{
+		"output": "G45",
+		"input_a": "G39",
+		"input_b": "G41",
+		"gold": 30000
+	},
+	{
+		"output": "G46",
+		"input_a": "G29",
+		"input_b": "G38",
+		"gold": 30000
+	},
+	{
+		"output": "G47",
+		"input_a": "G36",
+		"input_b": "G39",
+		"gold": 30000
+	},
+	{
+		"output": "G48",
+		"input_a": "G18",
+		"input_b": "G38",
+		"gold": 30000
+	},
+	{
+		"output": "G49",
+		"input_a": "G29",
+		"input_b": "G41",
+		"gold": 30000
+	},
+	{
+		"output": "G50",
+		"input_a": "G31",
+		"input_b": "G43",
+		"gold": 30000
+	},
+	{
+		"output": "G20",
+		"input_a": "G49",
+		"input_b": "G30",
+		"gold": 30000
+	}
+]

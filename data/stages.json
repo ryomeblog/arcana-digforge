@@ -1,0 +1,152 @@
+[
+	{
+		"id": "S01",
+		"index": 1,
+		"name": "草原の侵攻",
+		"base_hp": 1000,
+		"enemy_base_hp": 2000,
+		"normal_enemies": [
+			"E01",
+			"E02"
+		],
+		"boss": "E03",
+		"spawn_interval": 11.0,
+		"boss_threshold": 0.5,
+		"gold": 100
+	},
+	{
+		"id": "S02",
+		"index": 2,
+		"name": "ゴブリン街道",
+		"base_hp": 4000,
+		"enemy_base_hp": 8000,
+		"normal_enemies": [
+			"E04",
+			"E05"
+		],
+		"boss": "E06",
+		"spawn_interval": 10.0,
+		"boss_threshold": 0.5,
+		"gold": 400
+	},
+	{
+		"id": "S03",
+		"index": 3,
+		"name": "亡者の墓地",
+		"base_hp": 9000,
+		"enemy_base_hp": 18000,
+		"normal_enemies": [
+			"E07",
+			"E08"
+		],
+		"boss": "E09",
+		"spawn_interval": 9.0,
+		"boss_threshold": 0.5,
+		"gold": 900
+	},
+	{
+		"id": "S04",
+		"index": 4,
+		"name": "溶岩要塞",
+		"base_hp": 16000,
+		"enemy_base_hp": 32000,
+		"normal_enemies": [
+			"E10",
+			"E11"
+		],
+		"boss": "E12",
+		"spawn_interval": 8.0,
+		"boss_threshold": 0.5,
+		"gold": 1600
+	},
+	{
+		"id": "S05",
+		"index": 5,
+		"name": "氷結山脈",
+		"base_hp": 25000,
+		"enemy_base_hp": 50000,
+		"normal_enemies": [
+			"E13",
+			"E14"
+		],
+		"boss": "E15",
+		"spawn_interval": 7.0,
+		"boss_threshold": 0.5,
+		"gold": 2500
+	},
+	{
+		"id": "S06",
+		"index": 6,
+		"name": "暗黒城",
+		"base_hp": 36000,
+		"enemy_base_hp": 72000,
+		"normal_enemies": [
+			"E16",
+			"E17"
+		],
+		"boss": "E18",
+		"spawn_interval": 6.0,
+		"boss_threshold": 0.5,
+		"gold": 3600
+	},
+	{
+		"id": "S07",
+		"index": 7,
+		"name": "古代機械都市",
+		"base_hp": 49000,
+		"enemy_base_hp": 98000,
+		"normal_enemies": [
+			"E19",
+			"E20"
+		],
+		"boss": "E21",
+		"spawn_interval": 5.0,
+		"boss_threshold": 0.5,
+		"gold": 4900
+	},
+	{
+		"id": "S08",
+		"index": 8,
+		"name": "深淵宮殿",
+		"base_hp": 64000,
+		"enemy_base_hp": 128000,
+		"normal_enemies": [
+			"E22",
+			"E23"
+		],
+		"boss": "E24",
+		"spawn_interval": 4.0,
+		"boss_threshold": 0.5,
+		"gold": 6400
+	},
+	{
+		"id": "S09",
+		"index": 9,
+		"name": "虚空神殿",
+		"base_hp": 81000,
+		"enemy_base_hp": 162000,
+		"normal_enemies": [
+			"E25",
+			"E26"
+		],
+		"boss": "E27",
+		"spawn_interval": 4.0,
+		"boss_threshold": 0.5,
+		"gold": 8100
+	},
+	{
+		"id": "S10",
+		"index": 10,
+		"name": "終焉の聖域",
+		"base_hp": 100000,
+		"enemy_base_hp": 200000,
+		"normal_enemies": [
+			"E28",
+			"E29"
+		],
+		"boss": "E30",
+		"spawn_interval": 4.0,
+		"boss_threshold": 0.5,
+		"gold": 10000
+	}
+]

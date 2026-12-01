@@ -1,0 +1,754 @@
+[
+	{
+		"id": "G01",
+		"name": "ストーン",
+		"role": "タンク",
+		"hp": 300,
+		"atk": 15,
+		"cost": {
+			"O01": 5
+		},
+		"cooldown": 5.0,
+		"ability_text": "被ダメージ10%軽減",
+		"ability_id": null,
+		"acquisition": "gacha",
+		"rarity": "N"
+	},
+	{
+		"id": "G02",
+		"name": "コッパー",
+		"role": "戦士",
+		"hp": 180,
+		"atk": 30,
+		"cost": {
+			"O01": 3,
+			"O02": 2
+		},
+		"cooldown": 6.0,
+		"ability_text": "3撃目が1.5倍",
+		"ability_id": null,
+		"acquisition": "gacha",
+		"rarity": "N"
+	},
+	{
+		"id": "G03",
+		"name": "コール",
+		"role": "メイジ",
+		"hp": 100,
+		"atk": 40,
+		"cost": {
+			"O03": 4
+		},
+		"cooldown": 8.0,
+		"ability_text": "小範囲攻撃",
+		"ability_id": null,
+		"acquisition": "gacha",
+		"rarity": "N"
+	},
+	{
+		"id": "G04",
+		"name": "アイアン",
+		"role": "タンク",
+		"hp": 650,
+		"atk": 25,
+		"cost": {
+			"O04": 5
+		},
+		"cooldown": 10.0,
+		"ability_text": "味方の被弾を一部肩代わり",
+		"ability_id": null,
+		"acquisition": "gacha",
+		"rarity": "N"
+	},
+	{
+		"id": "G05",
+		"name": "ティン",
+		"role": "ヒーラー",
+		"hp": 180,
+		"atk": 35,
+		"cost": {
+			"O05": 4
+		},
+		"cooldown": 10.0,
+		"ability_text": "最もHP割合の低い味方を回復",
+		"ability_id": null,
+		"acquisition": "gacha",
+		"rarity": "N"
+	},
+	{
+		"id": "G06",
+		"name": "シルバー",
+		"role": "アサシン",
+		"hp": 220,
+		"atk": 80,
+		"cost": {
+			"O06": 5
+		},
+		"cooldown": 12.0,
+		"ability_text": "初撃2倍",
+		"ability_id": null,
+		"acquisition": "gacha",
+		"rarity": "N"
+	},
+	{
+		"id": "G07",
+		"name": "ゴールド",
+		"role": "支援",
+		"hp": 350,
+		"atk": 45,
+		"cost": {
+			"O07": 5
+		},
+		"cooldown": 14.0,
+		"ability_text": "周囲の攻撃速度10%増",
+		"ability_id": null,
+		"acquisition": "gacha",
+		"rarity": "N"
+	},
+	{
+		"id": "G08",
+		"name": "オブシディアン",
+		"role": "戦士",
+		"hp": 800,
+		"atk": 90,
+		"cost": {
+			"O09": 5
+		},
+		"cooldown": 15.0,
+		"ability_text": "被弾時に反撃",
+		"ability_id": null,
+		"acquisition": "gacha",
+		"rarity": "N"
+	},
+	{
+		"id": "G09",
+		"name": "クリスタル",
+		"role": "メイジ",
+		"hp": 350,
+		"atk": 130,
+		"cost": {
+			"O10": 6
+		},
+		"cooldown": 16.0,
+		"ability_text": "範囲鈍足",
+		"ability_id": null,
+		"acquisition": "gacha",
+		"rarity": "N"
+	},
+	{
+		"id": "G10",
+		"name": "ルビー",
+		"role": "メイジ",
+		"hp": 450,
+		"atk": 180,
+		"cost": {
+			"O11": 6
+		},
+		"cooldown": 18.0,
+		"ability_text": "継続炎ダメージ",
+		"ability_id": null,
+		"acquisition": "gacha",
+		"rarity": "N"
+	},
+	{
+		"id": "G11",
+		"name": "サファイア",
+		"role": "ヒーラー",
+		"hp": 450,
+		"atk": 100,
+		"cost": {
+			"O12": 6
+		},
+		"cooldown": 18.0,
+		"ability_text": "範囲回復",
+		"ability_id": null,
+		"acquisition": "gacha",
+		"rarity": "R"
+	},
+	{
+		"id": "G12",
+		"name": "エメラルド",
+		"role": "支援",
+		"hp": 650,
+		"atk": 80,
+		"cost": {
+			"O13": 6
+		},
+		"cooldown": 20.0,
+		"ability_text": "周囲にバリア付与",
+		"ability_id": null,
+		"acquisition": "gacha",
+		"rarity": "R"
+	},
+	{
+		"id": "G13",
+		"name": "マナ",
+		"role": "メイジ",
+		"hp": 600,
+		"atk": 250,
+		"cost": {
+			"O14": 6
+		},
+		"cooldown": 22.0,
+		"ability_text": "魔法耐性を低下",
+		"ability_id": null,
+		"acquisition": "gacha",
+		"rarity": "R"
+	},
+	{
+		"id": "G14",
+		"name": "ミスリル",
+		"role": "戦士",
+		"hp": 1500,
+		"atk": 260,
+		"cost": {
+			"O15": 6
+		},
+		"cooldown": 24.0,
+		"ability_text": "防御を一部無視",
+		"ability_id": null,
+		"acquisition": "gacha",
+		"rarity": "R"
+	},
+	{
+		"id": "G15",
+		"name": "ハイミスリル",
+		"role": "アサシン",
+		"hp": 900,
+		"atk": 420,
+		"cost": {
+			"O16": 6
+		},
+		"cooldown": 25.0,
+		"ability_text": "高速移動・連撃",
+		"ability_id": null,
+		"acquisition": "gacha",
+		"rarity": "R"
+	},
+	{
+		"id": "G16",
+		"name": "スピリット",
+		"role": "ヒーラー",
+		"hp": 1000,
+		"atk": 220,
+		"cost": {
+			"O17": 6
+		},
+		"cooldown": 28.0,
+		"ability_text": "低HP味方への回復増幅",
+		"ability_id": null,
+		"acquisition": "gacha",
+		"rarity": "R"
+	},
+	{
+		"id": "G17",
+		"name": "アダマン",
+		"role": "タンク",
+		"hp": 5000,
+		"atk": 200,
+		"cost": {
+			"O19": 8
+		},
+		"cooldown": 30.0,
+		"ability_text": "ノックバック耐性",
+		"ability_id": null,
+		"acquisition": "gacha",
+		"rarity": "R"
+	},
+	{
+		"id": "G18",
+		"name": "オリハルコン",
+		"role": "戦士",
+		"hp": 3000,
+		"atk": 650,
+		"cost": {
+			"O20": 8
+		},
+		"cooldown": 35.0,
+		"ability_text": "敵拠点へのダメージ1.5倍",
+		"ability_id": null,
+		"acquisition": "gacha",
+		"rarity": "R"
+	},
+	{
+		"id": "G19",
+		"name": "ヒヒイロ",
+		"role": "メイジ",
+		"hp": 2200,
+		"atk": 850,
+		"cost": {
+			"O21": 8
+		},
+		"cooldown": 40.0,
+		"ability_text": "広範囲攻撃・炎上",
+		"ability_id": null,
+		"acquisition": "gacha",
+		"rarity": "R"
+	},
+	{
+		"id": "G20",
+		"name": "ジェネシス",
+		"role": "万能",
+		"hp": 6000,
+		"atk": 1200,
+		"cost": {
+			"O30": 10,
+			"O29": 5
+		},
+		"cooldown": 60.0,
+		"ability_text": "周囲の味方強化と範囲攻撃",
+		"ability_id": null,
+		"acquisition": "fusion",
+		"rarity": "UR"
+	},
+	{
+		"id": "G21",
+		"name": "クォーツ",
+		"role": "支援",
+		"hp": 370,
+		"atk": 55,
+		"cost": {
+			"O01": 4
+		},
+		"cooldown": 9.0,
+		"ability_text": "攻撃速度低下解除",
+		"ability_id": null,
+		"acquisition": "gacha",
+		"rarity": "R"
+	},
+	{
+		"id": "G22",
+		"name": "ブロンズ",
+		"role": "戦士",
+		"hp": 490,
+		"atk": 80,
+		"cost": {
+			"O02": 4
+		},
+		"cooldown": 10.0,
+		"ability_text": "連続攻撃",
+		"ability_id": null,
+		"acquisition": "gacha",
+		"rarity": "SR"
+	},
+	{
+		"id": "G23",
+		"name": "フロスト",
+		"role": "メイジ",
+		"hp": 610,
+		"atk": 105,
+		"cost": {
+			"O03": 4
+		},
+		"cooldown": 11.0,
+		"ability_text": "凍結",
+		"ability_id": null,
+		"acquisition": "gacha",
+		"rarity": "SR"
+	},
+	{
+		"id": "G24",
+		"name": "サンド",
+		"role": "タンク",
+		"hp": 1460,
+		"atk": 130,
+		"cost": {
+			"O04": 4
+		},
+		"cooldown": 12.0,
+		"ability_text": "回避",
+		"ability_id": null,
+		"acquisition": "gacha",
+		"rarity": "SR"
+	},
+	{
+		"id": "G25",
+		"name": "マグマ",
+		"role": "メイジ",
+		"hp": 850,
+		"atk": 155,
+		"cost": {
+			"O05": 5
+		},
+		"cooldown": 13.0,
+		"ability_text": "溶岩床",
+		"ability_id": null,
+		"acquisition": "gacha",
+		"rarity": "SR"
+	},
+	{
+		"id": "G26",
+		"name": "ムーン",
+		"role": "ヒーラー",
+		"hp": 970,
+		"atk": 180,
+		"cost": {
+			"O06": 5
+		},
+		"cooldown": 14.0,
+		"ability_text": "継続回復",
+		"ability_id": null,
+		"acquisition": "gacha",
+		"rarity": "SR"
+	},
+	{
+		"id": "G27",
+		"name": "サン",
+		"role": "支援",
+		"hp": 1090,
+		"atk": 205,
+		"cost": {
+			"O07": 5
+		},
+		"cooldown": 15.0,
+		"ability_text": "攻撃力強化",
+		"ability_id": null,
+		"acquisition": "gacha",
+		"rarity": "SSR"
+	},
+	{
+		"id": "G28",
+		"name": "スター",
+		"role": "アサシン",
+		"hp": 1210,
+		"atk": 230,
+		"cost": {
+			"O08": 5
+		},
+		"cooldown": 16.0,
+		"ability_text": "後列優先",
+		"ability_id": null,
+		"acquisition": "gacha",
+		"rarity": "SSR"
+	},
+	{
+		"id": "G29",
+		"name": "ヴォイド",
+		"role": "メイジ",
+		"hp": 1330,
+		"atk": 255,
+		"cost": {
+			"O09": 5
+		},
+		"cooldown": 17.0,
+		"ability_text": "引き寄せ",
+		"ability_id": null,
+		"acquisition": "gacha",
+		"rarity": "SSR"
+	},
+	{
+		"id": "G30",
+		"name": "ドラゴン",
+		"role": "戦士",
+		"hp": 1450,
+		"atk": 280,
+		"cost": {
+			"O10": 6
+		},
+		"cooldown": 18.0,
+		"ability_text": "範囲斬撃",
+		"ability_id": null,
+		"acquisition": "gacha",
+		"rarity": "SSR"
+	},
+	{
+		"id": "G31",
+		"name": "セレスティアル",
+		"role": "タンク",
+		"hp": 3140,
+		"atk": 305,
+		"cost": {
+			"O11": 6
+		},
+		"cooldown": 19.0,
+		"ability_text": "初撃無効",
+		"ability_id": null,
+		"acquisition": "gacha",
+		"rarity": "SSR"
+	},
+	{
+		"id": "G32",
+		"name": "スチール",
+		"role": "タンク",
+		"hp": 2660,
+		"atk": 255,
+		"cost": {
+			"O09": 5
+		},
+		"cooldown": 17.0,
+		"ability_text": "防御強化",
+		"ability_id": null,
+		"acquisition": "fusion",
+		"rarity": "SR"
+	},
+	{
+		"id": "G33",
+		"name": "サンダー",
+		"role": "メイジ",
+		"hp": 1570,
+		"atk": 305,
+		"cost": {
+			"O11": 6
+		},
+		"cooldown": 19.0,
+		"ability_text": "連鎖雷撃",
+		"ability_id": null,
+		"acquisition": "fusion",
+		"rarity": "SR"
+	},
+	{
+		"id": "G34",
+		"name": "ブラッド",
+		"role": "戦士",
+		"hp": 1810,
+		"atk": 355,
+		"cost": {
+			"O13": 6
+		},
+		"cooldown": 21.0,
+		"ability_text": "吸血",
+		"ability_id": null,
+		"acquisition": "fusion",
+		"rarity": "SR"
+	},
+	{
+		"id": "G35",
+		"name": "プリズム",
+		"role": "支援",
+		"hp": 2050,
+		"atk": 405,
+		"cost": {
+			"O15": 7
+		},
+		"cooldown": 23.0,
+		"ability_text": "属性耐性付与",
+		"ability_id": null,
+		"acquisition": "fusion",
+		"rarity": "SR"
+	},
+	{
+		"id": "G36",
+		"name": "フォレスト",
+		"role": "ヒーラー",
+		"hp": 2290,
+		"atk": 455,
+		"cost": {
+			"O17": 7
+		},
+		"cooldown": 25.0,
+		"ability_text": "単体大回復",
+		"ability_id": null,
+		"acquisition": "fusion",
+		"rarity": "SR"
+	},
+	{
+		"id": "G37",
+		"name": "グレイシャー",
+		"role": "タンク",
+		"hp": 5060,
+		"atk": 505,
+		"cost": {
+			"O19": 7
+		},
+		"cooldown": 27.0,
+		"ability_text": "被弾時鈍足",
+		"ability_id": null,
+		"acquisition": "fusion",
+		"rarity": "SSR"
+	},
+	{
+		"id": "G38",
+		"name": "フェニックス",
+		"role": "戦士",
+		"hp": 2770,
+		"atk": 555,
+		"cost": {
+			"O21": 8
+		},
+		"cooldown": 29.0,
+		"ability_text": "一度復活",
+		"ability_id": null,
+		"acquisition": "fusion",
+		"rarity": "SSR"
+	},
+	{
+		"id": "G39",
+		"name": "ルナセージ",
+		"role": "ヒーラー",
+		"hp": 3010,
+		"atk": 605,
+		"cost": {
+			"O23": 8
+		},
+		"cooldown": 31.0,
+		"ability_text": "範囲継続回復",
+		"ability_id": null,
+		"acquisition": "fusion",
+		"rarity": "SSR"
+	},
+	{
+		"id": "G40",
+		"name": "ソーラーガード",
+		"role": "タンク",
+		"hp": 6500,
+		"atk": 655,
+		"cost": {
+			"O25": 9
+		},
+		"cooldown": 33.0,
+		"ability_text": "周囲を守る",
+		"ability_id": null,
+		"acquisition": "fusion",
+		"rarity": "SSR"
+	},
+	{
+		"id": "G41",
+		"name": "アストラル",
+		"role": "メイジ",
+		"hp": 3490,
+		"atk": 705,
+		"cost": {
+			"O27": 9
+		},
+		"cooldown": 35.0,
+		"ability_text": "星落とし",
+		"ability_id": null,
+		"acquisition": "fusion",
+		"rarity": "SSR"
+	},
+	{
+		"id": "G42",
+		"name": "エクリプス",
+		"role": "アサシン",
+		"hp": 3730,
+		"atk": 755,
+		"cost": {
+			"O29": 9
+		},
+		"cooldown": 37.0,
+		"ability_text": "防御無視初撃",
+		"ability_id": null,
+		"acquisition": "fusion",
+		"rarity": "UR"
+	},
+	{
+		"id": "G43",
+		"name": "タイタン",
+		"role": "タンク",
+		"hp": 7700,
+		"atk": 780,
+		"cost": {
+			"O30": 10
+		},
+		"cooldown": 38.0,
+		"ability_text": "巨大バリア",
+		"ability_id": null,
+		"acquisition": "fusion",
+		"rarity": "UR"
+	},
+	{
+		"id": "G44",
+		"name": "クロノス",
+		"role": "支援",
+		"hp": 3850,
+		"atk": 780,
+		"cost": {
+			"O30": 10
+		},
+		"cooldown": 38.0,
+		"ability_text": "味方攻撃間隔短縮",
+		"ability_id": null,
+		"acquisition": "fusion",
+		"rarity": "UR"
+	},
+	{
+		"id": "G45",
+		"name": "アビス",
+		"role": "メイジ",
+		"hp": 3850,
+		"atk": 780,
+		"cost": {
+			"O30": 10
+		},
+		"cooldown": 38.0,
+		"ability_text": "範囲弱体化",
+		"ability_id": null,
+		"acquisition": "fusion",
+		"rarity": "UR"
+	},
+	{
+		"id": "G46",
+		"name": "セラフィム",
+		"role": "ヒーラー",
+		"hp": 3850,
+		"atk": 780,
+		"cost": {
+			"O30": 10
+		},
+		"cooldown": 38.0,
+		"ability_text": "一度だけ味方復活",
+		"ability_id": null,
+		"acquisition": "fusion",
+		"rarity": "UR"
+	},
+	{
+		"id": "G47",
+		"name": "ラグナロク",
+		"role": "戦士",
+		"hp": 3850,
+		"atk": 780,
+		"cost": {
+			"O30": 10
+		},
+		"cooldown": 38.0,
+		"ability_text": "拠点特攻",
+		"ability_id": null,
+		"acquisition": "fusion",
+		"rarity": "UR"
+	},
+	{
+		"id": "G48",
+		"name": "ネビュラ",
+		"role": "メイジ",
+		"hp": 3850,
+		"atk": 780,
+		"cost": {
+			"O30": 10
+		},
+		"cooldown": 38.0,
+		"ability_text": "広域鈍足",
+		"ability_id": null,
+		"acquisition": "fusion",
+		"rarity": "UR"
+	},
+	{
+		"id": "G49",
+		"name": "エターナル",
+		"role": "タンク",
+		"hp": 7700,
+		"atk": 780,
+		"cost": {
+			"O30": 10
+		},
+		"cooldown": 38.0,
+		"ability_text": "自己再生",
+		"ability_id": null,
+		"acquisition": "fusion",
+		"rarity": "UR"
+	},
+	{
+		"id": "G50",
+		"name": "オメガ",
+		"role": "万能",
+		"hp": 3850,
+		"atk": 780,
+		"cost": {
+			"O30": 10
+		},
+		"cooldown": 38.0,
+		"ability_text": "範囲攻撃と味方強化",
+		"ability_id": null,
+		"acquisition": "fusion",
+		"rarity": "UR"
+	}
+]

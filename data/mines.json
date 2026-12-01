@@ -1,0 +1,202 @@
+[
+	{
+		"id": "M01",
+		"name": "地表の採石場",
+		"ore_ids": [
+			"O01",
+			"O02",
+			"O03"
+		],
+		"unlock_stage": 0
+	},
+	{
+		"id": "M02",
+		"name": "砂岩の丘",
+		"ore_ids": [
+			"O01",
+			"O02",
+			"O04"
+		],
+		"unlock_stage": 0
+	},
+	{
+		"id": "M03",
+		"name": "銅の坑道",
+		"ore_ids": [
+			"O03",
+			"O04",
+			"O05"
+		],
+		"unlock_stage": 1
+	},
+	{
+		"id": "M04",
+		"name": "鉄の鉱山",
+		"ore_ids": [
+			"O04",
+			"O05",
+			"O06"
+		],
+		"unlock_stage": 1
+	},
+	{
+		"id": "M05",
+		"name": "銀の洞窟",
+		"ore_ids": [
+			"O06",
+			"O07",
+			"O08"
+		],
+		"unlock_stage": 2
+	},
+	{
+		"id": "M06",
+		"name": "黄金鉱脈",
+		"ore_ids": [
+			"O07",
+			"O08",
+			"O09"
+		],
+		"unlock_stage": 2
+	},
+	{
+		"id": "M07",
+		"name": "黒曜の火山",
+		"ore_ids": [
+			"O06",
+			"O09",
+			"O10"
+		],
+		"unlock_stage": 3
+	},
+	{
+		"id": "M08",
+		"name": "水晶洞",
+		"ore_ids": [
+			"O10",
+			"O11",
+			"O12"
+		],
+		"unlock_stage": 3
+	},
+	{
+		"id": "M09",
+		"name": "宝石の峡谷",
+		"ore_ids": [
+			"O11",
+			"O12",
+			"O13"
+		],
+		"unlock_stage": 4
+	},
+	{
+		"id": "M10",
+		"name": "魔晶洞窟",
+		"ore_ids": [
+			"O13",
+			"O14",
+			"O15"
+		],
+		"unlock_stage": 4
+	},
+	{
+		"id": "M11",
+		"name": "ミスリル鉱山",
+		"ore_ids": [
+			"O14",
+			"O15",
+			"O16"
+		],
+		"unlock_stage": 5
+	},
+	{
+		"id": "M12",
+		"name": "精霊の森地下",
+		"ore_ids": [
+			"O15",
+			"O16",
+			"O17"
+		],
+		"unlock_stage": 5
+	},
+	{
+		"id": "M13",
+		"name": "竜骨鉱床",
+		"ore_ids": [
+			"O17",
+			"O18",
+			"O19"
+		],
+		"unlock_stage": 6
+	},
+	{
+		"id": "M14",
+		"name": "古代遺跡地下",
+		"ore_ids": [
+			"O18",
+			"O19",
+			"O20"
+		],
+		"unlock_stage": 6
+	},
+	{
+		"id": "M15",
+		"name": "神火の溶鉱洞",
+		"ore_ids": [
+			"O19",
+			"O20",
+			"O21"
+		],
+		"unlock_stage": 7
+	},
+	{
+		"id": "M16",
+		"name": "星降る鉱山",
+		"ore_ids": [
+			"O21",
+			"O22",
+			"O23"
+		],
+		"unlock_stage": 7
+	},
+	{
+		"id": "M17",
+		"name": "月陽の双洞",
+		"ore_ids": [
+			"O23",
+			"O24",
+			"O25"
+		],
+		"unlock_stage": 8
+	},
+	{
+		"id": "M18",
+		"name": "深淵の裂け目",
+		"ore_ids": [
+			"O25",
+			"O26",
+			"O27"
+		],
+		"unlock_stage": 8
+	},
+	{
+		"id": "M19",
+		"name": "虚空の鉱脈",
+		"ore_ids": [
+			"O27",
+			"O28",
+			"O29"
+		],
+		"unlock_stage": 9
+	},
+	{
+		"id": "M20",
+		"name": "創世の地底",
+		"ore_ids": [
+			"O28",
+			"O29",
+			"O30"
+		],
+		"unlock_stage": 9
+	}
+]

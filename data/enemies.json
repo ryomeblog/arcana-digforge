@@ -1,0 +1,272 @@
+[
+	{
+		"id": "E01",
+		"name": "スライム",
+		"role": "戦士",
+		"hp": 80,
+		"atk": 10,
+		"ability_text": "標準",
+		"ability_id": null
+	},
+	{
+		"id": "E02",
+		"name": "洞窟ネズミ",
+		"role": "速攻",
+		"hp": 60,
+		"atk": 15,
+		"ability_text": "高速",
+		"ability_id": null
+	},
+	{
+		"id": "E03",
+		"name": "キングスライム",
+		"role": "ボス",
+		"hp": 600,
+		"atk": 35,
+		"ability_text": "範囲攻撃",
+		"ability_id": null
+	},
+	{
+		"id": "E04",
+		"name": "ゴブリン",
+		"role": "戦士",
+		"hp": 180,
+		"atk": 25,
+		"ability_text": "標準",
+		"ability_id": null
+	},
+	{
+		"id": "E05",
+		"name": "ゴブリン弓兵",
+		"role": "遠距離",
+		"hp": 100,
+		"atk": 30,
+		"ability_text": "長射程",
+		"ability_id": null
+	},
+	{
+		"id": "E06",
+		"name": "オーク隊長",
+		"role": "ボス",
+		"hp": 1400,
+		"atk": 65,
+		"ability_text": "高HP",
+		"ability_id": null
+	},
+	{
+		"id": "E07",
+		"name": "スケルトン",
+		"role": "戦士",
+		"hp": 350,
+		"atk": 45,
+		"ability_text": "標準",
+		"ability_id": null
+	},
+	{
+		"id": "E08",
+		"name": "ゴースト",
+		"role": "速攻",
+		"hp": 220,
+		"atk": 60,
+		"ability_text": "回避",
+		"ability_id": null
+	},
+	{
+		"id": "E09",
+		"name": "リッチ",
+		"role": "ボス",
+		"hp": 2500,
+		"atk": 120,
+		"ability_text": "範囲魔法",
+		"ability_id": null
+	},
+	{
+		"id": "E10",
+		"name": "火蜥蜴",
+		"role": "戦士",
+		"hp": 650,
+		"atk": 80,
+		"ability_text": "炎上",
+		"ability_id": null
+	},
+	{
+		"id": "E11",
+		"name": "火炎精霊",
+		"role": "遠距離",
+		"hp": 400,
+		"atk": 100,
+		"ability_text": "範囲",
+		"ability_id": null
+	},
+	{
+		"id": "E12",
+		"name": "溶岩巨人",
+		"role": "ボス",
+		"hp": 5000,
+		"atk": 200,
+		"ability_text": "高耐久",
+		"ability_id": null
+	},
+	{
+		"id": "E13",
+		"name": "氷狼",
+		"role": "速攻",
+		"hp": 900,
+		"atk": 140,
+		"ability_text": "鈍足",
+		"ability_id": null
+	},
+	{
+		"id": "E14",
+		"name": "氷魔導士",
+		"role": "遠距離",
+		"hp": 650,
+		"atk": 180,
+		"ability_text": "凍結",
+		"ability_id": null
+	},
+	{
+		"id": "E15",
+		"name": "氷竜",
+		"role": "ボス",
+		"hp": 9000,
+		"atk": 350,
+		"ability_text": "範囲鈍足",
+		"ability_id": null
+	},
+	{
+		"id": "E16",
+		"name": "暗黒騎士",
+		"role": "タンク",
+		"hp": 2200,
+		"atk": 200,
+		"ability_text": "軽減",
+		"ability_id": null
+	},
+	{
+		"id": "E17",
+		"name": "影の刺客",
+		"role": "速攻",
+		"hp": 1200,
+		"atk": 350,
+		"ability_text": "初撃強化",
+		"ability_id": null
+	},
+	{
+		"id": "E18",
+		"name": "死の騎士",
+		"role": "ボス",
+		"hp": 16000,
+		"atk": 500,
+		"ability_text": "反撃",
+		"ability_id": null
+	},
+	{
+		"id": "E19",
+		"name": "機械兵",
+		"role": "戦士",
+		"hp": 3500,
+		"atk": 350,
+		"ability_text": "連撃",
+		"ability_id": null
+	},
+	{
+		"id": "E20",
+		"name": "砲撃機",
+		"role": "遠距離",
+		"hp": 2000,
+		"atk": 500,
+		"ability_text": "長射程",
+		"ability_id": null
+	},
+	{
+		"id": "E21",
+		"name": "古代機神",
+		"role": "ボス",
+		"hp": 28000,
+		"atk": 800,
+		"ability_text": "範囲砲撃",
+		"ability_id": null
+	},
+	{
+		"id": "E22",
+		"name": "堕天兵",
+		"role": "戦士",
+		"hp": 5500,
+		"atk": 600,
+		"ability_text": "防御無視",
+		"ability_id": null
+	},
+	{
+		"id": "E23",
+		"name": "深淵術師",
+		"role": "遠距離",
+		"hp": 3500,
+		"atk": 800,
+		"ability_text": "弱体化",
+		"ability_id": null
+	},
+	{
+		"id": "E24",
+		"name": "深淵王",
+		"role": "ボス",
+		"hp": 45000,
+		"atk": 1200,
+		"ability_text": "範囲弱体化",
+		"ability_id": null
+	},
+	{
+		"id": "E25",
+		"name": "星獣",
+		"role": "タンク",
+		"hp": 9000,
+		"atk": 900,
+		"ability_text": "バリア",
+		"ability_id": null
+	},
+	{
+		"id": "E26",
+		"name": "虚空狩人",
+		"role": "速攻",
+		"hp": 6000,
+		"atk": 1400,
+		"ability_text": "高速連撃",
+		"ability_id": null
+	},
+	{
+		"id": "E27",
+		"name": "虚空竜",
+		"role": "ボス",
+		"hp": 75000,
+		"atk": 2000,
+		"ability_text": "範囲攻撃",
+		"ability_id": null
+	},
+	{
+		"id": "E28",
+		"name": "神殿守護者",
+		"role": "タンク",
+		"hp": 16000,
+		"atk": 1500,
+		"ability_text": "軽減",
+		"ability_id": null
+	},
+	{
+		"id": "E29",
+		"name": "終焉の使徒",
+		"role": "遠距離",
+		"hp": 10000,
+		"atk": 2500,
+		"ability_text": "広範囲",
+		"ability_id": null
+	},
+	{
+		"id": "E30",
+		"name": "終焉神",
+		"role": "ボス",
+		"hp": 150000,
+		"atk": 4000,
+		"ability_text": "広範囲・バリア",
+		"ability_id": null
+	}
+]

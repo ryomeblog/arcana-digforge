@@ -1,0 +1,122 @@
+[
+	{
+		"id": "P01",
+		"tier": 1,
+		"name": "木のツルハシ",
+		"shop_price": 100,
+		"recipe": null,
+		"speed_multiplier": 1.0,
+		"probability_bonus": 0.0
+	},
+	{
+		"id": "P02",
+		"tier": 2,
+		"name": "銅のツルハシ",
+		"shop_price": 500,
+		"recipe": null,
+		"speed_multiplier": 1.2,
+		"probability_bonus": 0.02
+	},
+	{
+		"id": "P03",
+		"tier": 3,
+		"name": "鉄のツルハシ",
+		"shop_price": 2000,
+		"recipe": null,
+		"speed_multiplier": 1.4,
+		"probability_bonus": 0.04
+	},
+	{
+		"id": "P04",
+		"tier": 4,
+		"name": "鋼のツルハシ",
+		"shop_price": 8000,
+		"recipe": null,
+		"speed_multiplier": 1.6,
+		"probability_bonus": 0.06
+	},
+	{
+		"id": "P05",
+		"tier": 5,
+		"name": "魔晶のツルハシ",
+		"shop_price": null,
+		"recipe": {
+			"materials": {
+				"F04": 10
+			},
+			"gold": 25000
+		},
+		"speed_multiplier": 1.8,
+		"probability_bonus": 0.08
+	},
+	{
+		"id": "P06",
+		"tier": 6,
+		"name": "ミスリルのツルハシ",
+		"shop_price": null,
+		"recipe": {
+			"materials": {
+				"F05": 10
+			},
+			"gold": 36000
+		},
+		"speed_multiplier": 2.0,
+		"probability_bonus": 0.1
+	},
+	{
+		"id": "P07",
+		"tier": 7,
+		"name": "アダマンのツルハシ",
+		"shop_price": null,
+		"recipe": {
+			"materials": {
+				"F06": 10
+			},
+			"gold": 49000
+		},
+		"speed_multiplier": 2.3,
+		"probability_bonus": 0.12
+	},
+	{
+		"id": "P08",
+		"tier": 8,
+		"name": "星鉄のツルハシ",
+		"shop_price": null,
+		"recipe": {
+			"materials": {
+				"F07": 10
+			},
+			"gold": 64000
+		},
+		"speed_multiplier": 2.6,
+		"probability_bonus": 0.14
+	},
+	{
+		"id": "P09",
+		"tier": 9,
+		"name": "天界のツルハシ",
+		"shop_price": null,
+		"recipe": {
+			"materials": {
+				"F08": 10
+			},
+			"gold": 81000
+		},
+		"speed_multiplier": 3.0,
+		"probability_bonus": 0.16
+	},
+	{
+		"id": "P10",
+		"tier": 10,
+		"name": "創世のツルハシ",
+		"shop_price": null,
+		"recipe": {
+			"materials": {
+				"F09": 10
+			},
+			"gold": 100000
+		},
+		"speed_multiplier": 3.5,
+		"probability_bonus": 0.2
+	}
+]

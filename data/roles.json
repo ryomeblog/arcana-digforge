@@ -1,0 +1,13 @@
+{
+	"_note": "手書きの暫定既定値（仕様書に数値なし）。移動速度・射程は px/秒・px、攻撃間隔は秒。tools/gen_masters.py の生成対象外。",
+	"タンク": {"move_speed": 20, "range": 30, "attack_interval": 1.5},
+	"戦士": {"move_speed": 30, "range": 30, "attack_interval": 1.5},
+	"メイジ": {"move_speed": 25, "range": 120, "attack_interval": 1.5},
+	"ヒーラー": {"move_speed": 25, "range": 100, "attack_interval": 1.5},
+	"アサシン": {"move_speed": 50, "range": 25, "attack_interval": 1.5},
+	"支援": {"move_speed": 25, "range": 80, "attack_interval": 1.5},
+	"万能": {"move_speed": 30, "range": 90, "attack_interval": 1.5},
+	"速攻": {"move_speed": 50, "range": 25, "attack_interval": 1.5},
+	"遠距離": {"move_speed": 25, "range": 140, "attack_interval": 1.5},
+	"ボス": {"move_speed": 15, "range": 50, "attack_interval": 1.5}
+}
