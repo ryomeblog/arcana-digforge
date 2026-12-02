@@ -530,117 +530,117 @@ enemy_E30_portrait,キャラ/敵,終焉神（立ち絵）,E30,図鑑・編成・
 enemy_E30_fx_cast,エフェクト/攻撃,終焉神 攻撃演出（blast）,E30,"a huge radiant area blast sweeping rightward, holy energy, color accent #ffe7a3",PNG スプライトシート,256x256 x 4フレーム,攻撃フレーム atk2 に同期,codex,assets/images/fx/units/enemy_E30_cast_sheet.png,未着手,,enemy_E30_cast_f1 enemy_E30_cast_f2 enemy_E30_cast_f3 enemy_E30_cast_f4
 enemy_E30_fx_hit,エフェクト/攻撃,終焉神 着弾・被ダメ演出,E30,a large holy explosion engulfing several targets,PNG スプライトシート,256x256 x 4フレーム,対象位置で再生（対象は hurt フレーム）,codex,assets/images/fx/units/enemy_E30_hit_sheet.png,未着手,,enemy_E30_hit_f1 enemy_E30_hit_f2 enemy_E30_hit_f3 enemy_E30_hit_f4
 pick_P01,装備/ツルハシ,木のツルハシ,P01,ショップ・製作所・装備画面のアイコン。モグラの手持ちにも流用,PNG,256x256,,codex,assets/images/pickaxes/P01.png,作成済み,,icon_P01
-pick_P02,装備/ツルハシ,銅のツルハシ,P02,ショップ・製作所・装備画面のアイコン。モグラの手持ちにも流用,PNG,256x256,,codex,assets/images/pickaxes/P02.png,未着手,,icon_P02
-pick_P03,装備/ツルハシ,鉄のツルハシ,P03,ショップ・製作所・装備画面のアイコン。モグラの手持ちにも流用,PNG,256x256,,codex,assets/images/pickaxes/P03.png,未着手,,icon_P03
-pick_P04,装備/ツルハシ,鋼のツルハシ,P04,ショップ・製作所・装備画面のアイコン。モグラの手持ちにも流用,PNG,256x256,,codex,assets/images/pickaxes/P04.png,未着手,,icon_P04
-pick_P05,装備/ツルハシ,魔晶のツルハシ,P05,ショップ・製作所・装備画面のアイコン。モグラの手持ちにも流用,PNG,256x256,,codex,assets/images/pickaxes/P05.png,未着手,,icon_P05
-pick_P06,装備/ツルハシ,ミスリルのツルハシ,P06,ショップ・製作所・装備画面のアイコン。モグラの手持ちにも流用,PNG,256x256,,codex,assets/images/pickaxes/P06.png,未着手,,icon_P06
-pick_P07,装備/ツルハシ,アダマンのツルハシ,P07,ショップ・製作所・装備画面のアイコン。モグラの手持ちにも流用,PNG,256x256,,codex,assets/images/pickaxes/P07.png,未着手,,icon_P07
-pick_P08,装備/ツルハシ,星鉄のツルハシ,P08,ショップ・製作所・装備画面のアイコン。モグラの手持ちにも流用,PNG,256x256,,codex,assets/images/pickaxes/P08.png,未着手,,icon_P08
-pick_P09,装備/ツルハシ,天界のツルハシ,P09,ショップ・製作所・装備画面のアイコン。モグラの手持ちにも流用,PNG,256x256,,codex,assets/images/pickaxes/P09.png,未着手,,icon_P09
-pick_P10,装備/ツルハシ,創世のツルハシ,P10,ショップ・製作所・装備画面のアイコン。モグラの手持ちにも流用,PNG,256x256,,codex,assets/images/pickaxes/P10.png,未着手,,icon_P10
-pick_SP01,装備/ツルハシ,修行のツルハシ,SP01,ショップ・製作所・装備画面のアイコン。モグラの手持ちにも流用,PNG,256x256,,codex,assets/images/pickaxes/SP01.png,未着手,,icon_SP01
+pick_P02,装備/ツルハシ,銅のツルハシ,P02,ショップ・製作所・装備画面のアイコン。モグラの手持ちにも流用,PNG,256x256,,codex,assets/images/pickaxes/P02.png,作成済み,,icon_P02
+pick_P03,装備/ツルハシ,鉄のツルハシ,P03,ショップ・製作所・装備画面のアイコン。モグラの手持ちにも流用,PNG,256x256,,codex,assets/images/pickaxes/P03.png,作成済み,,icon_P03
+pick_P04,装備/ツルハシ,鋼のツルハシ,P04,ショップ・製作所・装備画面のアイコン。モグラの手持ちにも流用,PNG,256x256,,codex,assets/images/pickaxes/P04.png,作成済み,,icon_P04
+pick_P05,装備/ツルハシ,魔晶のツルハシ,P05,ショップ・製作所・装備画面のアイコン。モグラの手持ちにも流用,PNG,256x256,,codex,assets/images/pickaxes/P05.png,作成済み,,icon_P05
+pick_P06,装備/ツルハシ,ミスリルのツルハシ,P06,ショップ・製作所・装備画面のアイコン。モグラの手持ちにも流用,PNG,256x256,,codex,assets/images/pickaxes/P06.png,作成済み,,icon_P06
+pick_P07,装備/ツルハシ,アダマンのツルハシ,P07,ショップ・製作所・装備画面のアイコン。モグラの手持ちにも流用,PNG,256x256,,codex,assets/images/pickaxes/P07.png,作成済み,,icon_P07
+pick_P08,装備/ツルハシ,星鉄のツルハシ,P08,ショップ・製作所・装備画面のアイコン。モグラの手持ちにも流用,PNG,256x256,,codex,assets/images/pickaxes/P08.png,作成済み,,icon_P08
+pick_P09,装備/ツルハシ,天界のツルハシ,P09,ショップ・製作所・装備画面のアイコン。モグラの手持ちにも流用,PNG,256x256,,codex,assets/images/pickaxes/P09.png,作成済み,,icon_P09
+pick_P10,装備/ツルハシ,創世のツルハシ,P10,ショップ・製作所・装備画面のアイコン。モグラの手持ちにも流用,PNG,256x256,,codex,assets/images/pickaxes/P10.png,作成済み,,icon_P10
+pick_SP01,装備/ツルハシ,修行のツルハシ,SP01,ショップ・製作所・装備画面のアイコン。モグラの手持ちにも流用,PNG,256x256,,codex,assets/images/pickaxes/SP01.png,作成済み,,icon_SP01
 pick_SP02,装備/ツルハシ,疾風のツルハシ,SP02,ショップ・製作所・装備画面のアイコン。モグラの手持ちにも流用,PNG,256x256,,codex,assets/images/pickaxes/SP02.png,未着手,,icon_SP02
 ore_O01,アイコン/鉱石,石ころ,O01,必要等級1,PNG,128x128,,codex,assets/images/items/ores/O01.png,作成済み,,icon_O01
-ore_O02,アイコン/鉱石,砂岩,O02,必要等級1,PNG,128x128,,codex,assets/images/items/ores/O02.png,未着手,,icon_O02
-ore_O03,アイコン/鉱石,石炭,O03,必要等級1,PNG,128x128,,codex,assets/images/items/ores/O03.png,未着手,,icon_O03
-ore_O04,アイコン/鉱石,銅鉱石,O04,必要等級2,PNG,128x128,,codex,assets/images/items/ores/O04.png,未着手,,icon_O04
-ore_O05,アイコン/鉱石,錫鉱石,O05,必要等級2,PNG,128x128,,codex,assets/images/items/ores/O05.png,未着手,,icon_O05
-ore_O06,アイコン/鉱石,鉄鉱石,O06,必要等級2,PNG,128x128,,codex,assets/images/items/ores/O06.png,未着手,,icon_O06
-ore_O07,アイコン/鉱石,銀鉱石,O07,必要等級3,PNG,128x128,,codex,assets/images/items/ores/O07.png,未着手,,icon_O07
-ore_O08,アイコン/鉱石,金鉱石,O08,必要等級3,PNG,128x128,,codex,assets/images/items/ores/O08.png,未着手,,icon_O08
-ore_O09,アイコン/鉱石,黒曜石,O09,必要等級3,PNG,128x128,,codex,assets/images/items/ores/O09.png,未着手,,icon_O09
-ore_O10,アイコン/鉱石,水晶,O10,必要等級4,PNG,128x128,,codex,assets/images/items/ores/O10.png,未着手,,icon_O10
-ore_O11,アイコン/鉱石,紅玉,O11,必要等級4,PNG,128x128,,codex,assets/images/items/ores/O11.png,未着手,,icon_O11
-ore_O12,アイコン/鉱石,蒼玉,O12,必要等級4,PNG,128x128,,codex,assets/images/items/ores/O12.png,未着手,,icon_O12
-ore_O13,アイコン/鉱石,翠玉,O13,必要等級5,PNG,128x128,,codex,assets/images/items/ores/O13.png,未着手,,icon_O13
-ore_O14,アイコン/鉱石,魔晶石,O14,必要等級5,PNG,128x128,,codex,assets/images/items/ores/O14.png,未着手,,icon_O14
-ore_O15,アイコン/鉱石,ミスリル,O15,必要等級5,PNG,128x128,,codex,assets/images/items/ores/O15.png,未着手,,icon_O15
-ore_O16,アイコン/鉱石,ハイミスリル,O16,必要等級6,PNG,128x128,,codex,assets/images/items/ores/O16.png,未着手,,icon_O16
-ore_O17,アイコン/鉱石,精霊石,O17,必要等級6,PNG,128x128,,codex,assets/images/items/ores/O17.png,未着手,,icon_O17
-ore_O18,アイコン/鉱石,竜晶石,O18,必要等級6,PNG,128x128,,codex,assets/images/items/ores/O18.png,未着手,,icon_O18
-ore_O19,アイコン/鉱石,アダマンタイト,O19,必要等級7,PNG,128x128,,codex,assets/images/items/ores/O19.png,未着手,,icon_O19
-ore_O20,アイコン/鉱石,オリハルコン,O20,必要等級7,PNG,128x128,,codex,assets/images/items/ores/O20.png,未着手,,icon_O20
-ore_O21,アイコン/鉱石,ヒヒイロカネ,O21,必要等級7,PNG,128x128,,codex,assets/images/items/ores/O21.png,未着手,,icon_O21
-ore_O22,アイコン/鉱石,星鉄,O22,必要等級8,PNG,128x128,,codex,assets/images/items/ores/O22.png,未着手,,icon_O22
-ore_O23,アイコン/鉱石,月光石,O23,必要等級8,PNG,128x128,,codex,assets/images/items/ores/O23.png,未着手,,icon_O23
-ore_O24,アイコン/鉱石,太陽石,O24,必要等級8,PNG,128x128,,codex,assets/images/items/ores/O24.png,未着手,,icon_O24
-ore_O25,アイコン/鉱石,深淵晶,O25,必要等級9,PNG,128x128,,codex,assets/images/items/ores/O25.png,未着手,,icon_O25
-ore_O26,アイコン/鉱石,天界晶,O26,必要等級9,PNG,128x128,,codex,assets/images/items/ores/O26.png,未着手,,icon_O26
-ore_O27,アイコン/鉱石,虚空鉱,O27,必要等級9,PNG,128x128,,codex,assets/images/items/ores/O27.png,未着手,,icon_O27
-ore_O28,アイコン/鉱石,時空晶,O28,必要等級10,PNG,128x128,,codex,assets/images/items/ores/O28.png,未着手,,icon_O28
-ore_O29,アイコン/鉱石,神鋼,O29,必要等級10,PNG,128x128,,codex,assets/images/items/ores/O29.png,未着手,,icon_O29
-ore_O30,アイコン/鉱石,創世晶,O30,必要等級10,PNG,128x128,,codex,assets/images/items/ores/O30.png,未着手,,icon_O30
-mat_F01,アイコン/素材,鍛造片 F01,F01,S1ドロップ,PNG,128x128,,codex,assets/images/items/materials/F01.png,未着手,,icon_F01
-mat_R01,アイコン/素材,転生石 R01,R01,S1ドロップ,PNG,128x128,,codex,assets/images/items/materials/R01.png,未着手,,icon_R01
-mat_F02,アイコン/素材,鍛造片 F02,F02,S2ドロップ,PNG,128x128,,codex,assets/images/items/materials/F02.png,未着手,,icon_F02
-mat_R02,アイコン/素材,転生石 R02,R02,S2ドロップ,PNG,128x128,,codex,assets/images/items/materials/R02.png,未着手,,icon_R02
-mat_F03,アイコン/素材,鍛造片 F03,F03,S3ドロップ,PNG,128x128,,codex,assets/images/items/materials/F03.png,未着手,,icon_F03
-mat_R03,アイコン/素材,転生石 R03,R03,S3ドロップ,PNG,128x128,,codex,assets/images/items/materials/R03.png,未着手,,icon_R03
-mat_F04,アイコン/素材,鍛造片 F04,F04,S4ドロップ,PNG,128x128,,codex,assets/images/items/materials/F04.png,未着手,,icon_F04
-mat_R04,アイコン/素材,転生石 R04,R04,S4ドロップ,PNG,128x128,,codex,assets/images/items/materials/R04.png,未着手,,icon_R04
-mat_F05,アイコン/素材,鍛造片 F05,F05,S5ドロップ,PNG,128x128,,codex,assets/images/items/materials/F05.png,未着手,,icon_F05
-mat_R05,アイコン/素材,転生石 R05,R05,S5ドロップ,PNG,128x128,,codex,assets/images/items/materials/R05.png,未着手,,icon_R05
-mat_F06,アイコン/素材,鍛造片 F06,F06,S6ドロップ,PNG,128x128,,codex,assets/images/items/materials/F06.png,未着手,,icon_F06
-mat_R06,アイコン/素材,転生石 R06,R06,S6ドロップ,PNG,128x128,,codex,assets/images/items/materials/R06.png,未着手,,icon_R06
-mat_F07,アイコン/素材,鍛造片 F07,F07,S7ドロップ,PNG,128x128,,codex,assets/images/items/materials/F07.png,未着手,,icon_F07
-mat_R07,アイコン/素材,転生石 R07,R07,S7ドロップ,PNG,128x128,,codex,assets/images/items/materials/R07.png,未着手,,icon_R07
-mat_F08,アイコン/素材,鍛造片 F08,F08,S8ドロップ,PNG,128x128,,codex,assets/images/items/materials/F08.png,未着手,,icon_F08
-mat_R08,アイコン/素材,転生石 R08,R08,S8ドロップ,PNG,128x128,,codex,assets/images/items/materials/R08.png,未着手,,icon_R08
-mat_F09,アイコン/素材,鍛造片 F09,F09,S9ドロップ,PNG,128x128,,codex,assets/images/items/materials/F09.png,未着手,,icon_F09
-mat_R09,アイコン/素材,転生石 R09,R09,S9ドロップ,PNG,128x128,,codex,assets/images/items/materials/R09.png,未着手,,icon_R09
-mat_F10,アイコン/素材,鍛造片 F10,F10,S10ドロップ,PNG,128x128,,codex,assets/images/items/materials/F10.png,未着手,,icon_F10
-mat_R10,アイコン/素材,転生石 R10,R10,S10ドロップ,PNG,128x128,,codex,assets/images/items/materials/R10.png,未着手,,icon_R10
-mat_C01,アイコン/素材,ストーンのコア C01,C01,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C01.png,未着手,,icon_C01
-mat_C02,アイコン/素材,コッパーのコア C02,C02,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C02.png,未着手,,icon_C02
-mat_C03,アイコン/素材,コールのコア C03,C03,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C03.png,未着手,,icon_C03
-mat_C04,アイコン/素材,アイアンのコア C04,C04,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C04.png,未着手,,icon_C04
-mat_C05,アイコン/素材,ティンのコア C05,C05,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C05.png,未着手,,icon_C05
-mat_C06,アイコン/素材,シルバーのコア C06,C06,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C06.png,未着手,,icon_C06
-mat_C07,アイコン/素材,ゴールドのコア C07,C07,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C07.png,未着手,,icon_C07
-mat_C08,アイコン/素材,オブシディアンのコア C08,C08,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C08.png,未着手,,icon_C08
-mat_C09,アイコン/素材,クリスタルのコア C09,C09,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C09.png,未着手,,icon_C09
-mat_C10,アイコン/素材,ルビーのコア C10,C10,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C10.png,未着手,,icon_C10
-mat_C11,アイコン/素材,サファイアのコア C11,C11,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C11.png,未着手,,icon_C11
-mat_C12,アイコン/素材,エメラルドのコア C12,C12,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C12.png,未着手,,icon_C12
-mat_C13,アイコン/素材,マナのコア C13,C13,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C13.png,未着手,,icon_C13
-mat_C14,アイコン/素材,ミスリルのコア C14,C14,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C14.png,未着手,,icon_C14
-mat_C15,アイコン/素材,ハイミスリルのコア C15,C15,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C15.png,未着手,,icon_C15
-mat_C16,アイコン/素材,スピリットのコア C16,C16,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C16.png,未着手,,icon_C16
-mat_C17,アイコン/素材,アダマンのコア C17,C17,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C17.png,未着手,,icon_C17
-mat_C18,アイコン/素材,オリハルコンのコア C18,C18,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C18.png,未着手,,icon_C18
-mat_C19,アイコン/素材,ヒヒイロのコア C19,C19,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C19.png,未着手,,icon_C19
-mat_C20,アイコン/素材,ジェネシスのコア C20,C20,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C20.png,未着手,,icon_C20
-mat_C21,アイコン/素材,クォーツのコア C21,C21,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C21.png,未着手,,icon_C21
-mat_C22,アイコン/素材,ブロンズのコア C22,C22,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C22.png,未着手,,icon_C22
-mat_C23,アイコン/素材,フロストのコア C23,C23,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C23.png,未着手,,icon_C23
-mat_C24,アイコン/素材,サンドのコア C24,C24,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C24.png,未着手,,icon_C24
-mat_C25,アイコン/素材,マグマのコア C25,C25,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C25.png,未着手,,icon_C25
-mat_C26,アイコン/素材,ムーンのコア C26,C26,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C26.png,未着手,,icon_C26
-mat_C27,アイコン/素材,サンのコア C27,C27,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C27.png,未着手,,icon_C27
+ore_O02,アイコン/鉱石,砂岩,O02,必要等級1,PNG,128x128,,codex,assets/images/items/ores/O02.png,作成済み,,icon_O02
+ore_O03,アイコン/鉱石,石炭,O03,必要等級1,PNG,128x128,,codex,assets/images/items/ores/O03.png,作成済み,,icon_O03
+ore_O04,アイコン/鉱石,銅鉱石,O04,必要等級2,PNG,128x128,,codex,assets/images/items/ores/O04.png,作成済み,,icon_O04
+ore_O05,アイコン/鉱石,錫鉱石,O05,必要等級2,PNG,128x128,,codex,assets/images/items/ores/O05.png,作成済み,,icon_O05
+ore_O06,アイコン/鉱石,鉄鉱石,O06,必要等級2,PNG,128x128,,codex,assets/images/items/ores/O06.png,作成済み,,icon_O06
+ore_O07,アイコン/鉱石,銀鉱石,O07,必要等級3,PNG,128x128,,codex,assets/images/items/ores/O07.png,作成済み,,icon_O07
+ore_O08,アイコン/鉱石,金鉱石,O08,必要等級3,PNG,128x128,,codex,assets/images/items/ores/O08.png,作成済み,,icon_O08
+ore_O09,アイコン/鉱石,黒曜石,O09,必要等級3,PNG,128x128,,codex,assets/images/items/ores/O09.png,作成済み,,icon_O09
+ore_O10,アイコン/鉱石,水晶,O10,必要等級4,PNG,128x128,,codex,assets/images/items/ores/O10.png,作成済み,,icon_O10
+ore_O11,アイコン/鉱石,紅玉,O11,必要等級4,PNG,128x128,,codex,assets/images/items/ores/O11.png,作成済み,,icon_O11
+ore_O12,アイコン/鉱石,蒼玉,O12,必要等級4,PNG,128x128,,codex,assets/images/items/ores/O12.png,作成済み,,icon_O12
+ore_O13,アイコン/鉱石,翠玉,O13,必要等級5,PNG,128x128,,codex,assets/images/items/ores/O13.png,作成済み,,icon_O13
+ore_O14,アイコン/鉱石,魔晶石,O14,必要等級5,PNG,128x128,,codex,assets/images/items/ores/O14.png,作成済み,,icon_O14
+ore_O15,アイコン/鉱石,ミスリル,O15,必要等級5,PNG,128x128,,codex,assets/images/items/ores/O15.png,作成済み,,icon_O15
+ore_O16,アイコン/鉱石,ハイミスリル,O16,必要等級6,PNG,128x128,,codex,assets/images/items/ores/O16.png,作成済み,,icon_O16
+ore_O17,アイコン/鉱石,精霊石,O17,必要等級6,PNG,128x128,,codex,assets/images/items/ores/O17.png,作成済み,,icon_O17
+ore_O18,アイコン/鉱石,竜晶石,O18,必要等級6,PNG,128x128,,codex,assets/images/items/ores/O18.png,作成済み,,icon_O18
+ore_O19,アイコン/鉱石,アダマンタイト,O19,必要等級7,PNG,128x128,,codex,assets/images/items/ores/O19.png,作成済み,,icon_O19
+ore_O20,アイコン/鉱石,オリハルコン,O20,必要等級7,PNG,128x128,,codex,assets/images/items/ores/O20.png,作成済み,,icon_O20
+ore_O21,アイコン/鉱石,ヒヒイロカネ,O21,必要等級7,PNG,128x128,,codex,assets/images/items/ores/O21.png,作成済み,,icon_O21
+ore_O22,アイコン/鉱石,星鉄,O22,必要等級8,PNG,128x128,,codex,assets/images/items/ores/O22.png,作成済み,,icon_O22
+ore_O23,アイコン/鉱石,月光石,O23,必要等級8,PNG,128x128,,codex,assets/images/items/ores/O23.png,作成済み,,icon_O23
+ore_O24,アイコン/鉱石,太陽石,O24,必要等級8,PNG,128x128,,codex,assets/images/items/ores/O24.png,作成済み,,icon_O24
+ore_O25,アイコン/鉱石,深淵晶,O25,必要等級9,PNG,128x128,,codex,assets/images/items/ores/O25.png,作成済み,,icon_O25
+ore_O26,アイコン/鉱石,天界晶,O26,必要等級9,PNG,128x128,,codex,assets/images/items/ores/O26.png,作成済み,,icon_O26
+ore_O27,アイコン/鉱石,虚空鉱,O27,必要等級9,PNG,128x128,,codex,assets/images/items/ores/O27.png,作成済み,,icon_O27
+ore_O28,アイコン/鉱石,時空晶,O28,必要等級10,PNG,128x128,,codex,assets/images/items/ores/O28.png,作成済み,,icon_O28
+ore_O29,アイコン/鉱石,神鋼,O29,必要等級10,PNG,128x128,,codex,assets/images/items/ores/O29.png,作成済み,,icon_O29
+ore_O30,アイコン/鉱石,創世晶,O30,必要等級10,PNG,128x128,,codex,assets/images/items/ores/O30.png,作成済み,,icon_O30
+mat_F01,アイコン/素材,鍛造片 F01,F01,S1ドロップ,PNG,128x128,,codex,assets/images/items/materials/F01.png,作成済み,,icon_F01
+mat_R01,アイコン/素材,転生石 R01,R01,S1ドロップ,PNG,128x128,,codex,assets/images/items/materials/R01.png,作成済み,,icon_R01
+mat_F02,アイコン/素材,鍛造片 F02,F02,S2ドロップ,PNG,128x128,,codex,assets/images/items/materials/F02.png,作成済み,,icon_F02
+mat_R02,アイコン/素材,転生石 R02,R02,S2ドロップ,PNG,128x128,,codex,assets/images/items/materials/R02.png,作成済み,,icon_R02
+mat_F03,アイコン/素材,鍛造片 F03,F03,S3ドロップ,PNG,128x128,,codex,assets/images/items/materials/F03.png,作成済み,,icon_F03
+mat_R03,アイコン/素材,転生石 R03,R03,S3ドロップ,PNG,128x128,,codex,assets/images/items/materials/R03.png,作成済み,,icon_R03
+mat_F04,アイコン/素材,鍛造片 F04,F04,S4ドロップ,PNG,128x128,,codex,assets/images/items/materials/F04.png,作成済み,,icon_F04
+mat_R04,アイコン/素材,転生石 R04,R04,S4ドロップ,PNG,128x128,,codex,assets/images/items/materials/R04.png,作成済み,,icon_R04
+mat_F05,アイコン/素材,鍛造片 F05,F05,S5ドロップ,PNG,128x128,,codex,assets/images/items/materials/F05.png,作成済み,,icon_F05
+mat_R05,アイコン/素材,転生石 R05,R05,S5ドロップ,PNG,128x128,,codex,assets/images/items/materials/R05.png,作成済み,,icon_R05
+mat_F06,アイコン/素材,鍛造片 F06,F06,S6ドロップ,PNG,128x128,,codex,assets/images/items/materials/F06.png,作成済み,,icon_F06
+mat_R06,アイコン/素材,転生石 R06,R06,S6ドロップ,PNG,128x128,,codex,assets/images/items/materials/R06.png,作成済み,,icon_R06
+mat_F07,アイコン/素材,鍛造片 F07,F07,S7ドロップ,PNG,128x128,,codex,assets/images/items/materials/F07.png,作成済み,,icon_F07
+mat_R07,アイコン/素材,転生石 R07,R07,S7ドロップ,PNG,128x128,,codex,assets/images/items/materials/R07.png,作成済み,,icon_R07
+mat_F08,アイコン/素材,鍛造片 F08,F08,S8ドロップ,PNG,128x128,,codex,assets/images/items/materials/F08.png,作成済み,,icon_F08
+mat_R08,アイコン/素材,転生石 R08,R08,S8ドロップ,PNG,128x128,,codex,assets/images/items/materials/R08.png,作成済み,,icon_R08
+mat_F09,アイコン/素材,鍛造片 F09,F09,S9ドロップ,PNG,128x128,,codex,assets/images/items/materials/F09.png,作成済み,,icon_F09
+mat_R09,アイコン/素材,転生石 R09,R09,S9ドロップ,PNG,128x128,,codex,assets/images/items/materials/R09.png,作成済み,,icon_R09
+mat_F10,アイコン/素材,鍛造片 F10,F10,S10ドロップ,PNG,128x128,,codex,assets/images/items/materials/F10.png,作成済み,,icon_F10
+mat_R10,アイコン/素材,転生石 R10,R10,S10ドロップ,PNG,128x128,,codex,assets/images/items/materials/R10.png,作成済み,,icon_R10
+mat_C01,アイコン/素材,ストーンのコア C01,C01,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C01.png,作成済み,,icon_C01
+mat_C02,アイコン/素材,コッパーのコア C02,C02,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C02.png,作成済み,,icon_C02
+mat_C03,アイコン/素材,コールのコア C03,C03,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C03.png,作成済み,,icon_C03
+mat_C04,アイコン/素材,アイアンのコア C04,C04,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C04.png,作成済み,,icon_C04
+mat_C05,アイコン/素材,ティンのコア C05,C05,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C05.png,作成済み,,icon_C05
+mat_C06,アイコン/素材,シルバーのコア C06,C06,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C06.png,作成済み,,icon_C06
+mat_C07,アイコン/素材,ゴールドのコア C07,C07,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C07.png,作成済み,,icon_C07
+mat_C08,アイコン/素材,オブシディアンのコア C08,C08,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C08.png,作成済み,,icon_C08
+mat_C09,アイコン/素材,クリスタルのコア C09,C09,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C09.png,作成済み,,icon_C09
+mat_C10,アイコン/素材,ルビーのコア C10,C10,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C10.png,作成済み,,icon_C10
+mat_C11,アイコン/素材,サファイアのコア C11,C11,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C11.png,作成済み,,icon_C11
+mat_C12,アイコン/素材,エメラルドのコア C12,C12,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C12.png,作成済み,,icon_C12
+mat_C13,アイコン/素材,マナのコア C13,C13,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C13.png,作成済み,,icon_C13
+mat_C14,アイコン/素材,ミスリルのコア C14,C14,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C14.png,作成済み,,icon_C14
+mat_C15,アイコン/素材,ハイミスリルのコア C15,C15,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C15.png,作成済み,,icon_C15
+mat_C16,アイコン/素材,スピリットのコア C16,C16,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C16.png,作成済み,,icon_C16
+mat_C17,アイコン/素材,アダマンのコア C17,C17,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C17.png,作成済み,,icon_C17
+mat_C18,アイコン/素材,オリハルコンのコア C18,C18,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C18.png,作成済み,,icon_C18
+mat_C19,アイコン/素材,ヒヒイロのコア C19,C19,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C19.png,作成済み,,icon_C19
+mat_C20,アイコン/素材,ジェネシスのコア C20,C20,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C20.png,作成済み,,icon_C20
+mat_C21,アイコン/素材,クォーツのコア C21,C21,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C21.png,作成済み,,icon_C21
+mat_C22,アイコン/素材,ブロンズのコア C22,C22,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C22.png,作成済み,,icon_C22
+mat_C23,アイコン/素材,フロストのコア C23,C23,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C23.png,作成済み,,icon_C23
+mat_C24,アイコン/素材,サンドのコア C24,C24,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C24.png,作成済み,,icon_C24
+mat_C25,アイコン/素材,マグマのコア C25,C25,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C25.png,作成済み,,icon_C25
+mat_C26,アイコン/素材,ムーンのコア C26,C26,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C26.png,作成済み,,icon_C26
+mat_C27,アイコン/素材,サンのコア C27,C27,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C27.png,作成済み,,icon_C27
 mat_C28,アイコン/素材,スターのコア C28,C28,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C28.png,未着手,,icon_C28
-mat_C29,アイコン/素材,ヴォイドのコア C29,C29,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C29.png,未着手,,icon_C29
-mat_C30,アイコン/素材,ドラゴンのコア C30,C30,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C30.png,未着手,,icon_C30
-mat_C31,アイコン/素材,セレスティアルのコア C31,C31,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C31.png,未着手,,icon_C31
-mat_C32,アイコン/素材,スチールのコア C32,C32,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C32.png,未着手,,icon_C32
-mat_C33,アイコン/素材,サンダーのコア C33,C33,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C33.png,未着手,,icon_C33
-mat_C34,アイコン/素材,ブラッドのコア C34,C34,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C34.png,未着手,,icon_C34
-mat_C35,アイコン/素材,プリズムのコア C35,C35,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C35.png,未着手,,icon_C35
-mat_C36,アイコン/素材,フォレストのコア C36,C36,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C36.png,未着手,,icon_C36
-mat_C37,アイコン/素材,グレイシャーのコア C37,C37,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C37.png,未着手,,icon_C37
-mat_C38,アイコン/素材,フェニックスのコア C38,C38,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C38.png,未着手,,icon_C38
-mat_C39,アイコン/素材,ルナセージのコア C39,C39,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C39.png,未着手,,icon_C39
-mat_C40,アイコン/素材,ソーラーガードのコア C40,C40,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C40.png,未着手,,icon_C40
-mat_C41,アイコン/素材,アストラルのコア C41,C41,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C41.png,未着手,,icon_C41
-mat_C42,アイコン/素材,エクリプスのコア C42,C42,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C42.png,未着手,,icon_C42
-mat_C43,アイコン/素材,タイタンのコア C43,C43,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C43.png,未着手,,icon_C43
-mat_C44,アイコン/素材,クロノスのコア C44,C44,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C44.png,未着手,,icon_C44
-mat_C45,アイコン/素材,アビスのコア C45,C45,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C45.png,未着手,,icon_C45
-mat_C46,アイコン/素材,セラフィムのコア C46,C46,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C46.png,未着手,,icon_C46
-mat_C47,アイコン/素材,ラグナロクのコア C47,C47,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C47.png,未着手,,icon_C47
-mat_C48,アイコン/素材,ネビュラのコア C48,C48,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C48.png,未着手,,icon_C48
-mat_C49,アイコン/素材,エターナルのコア C49,C49,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C49.png,未着手,,icon_C49
-mat_C50,アイコン/素材,オメガのコア C50,C50,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C50.png,未着手,,icon_C50
+mat_C29,アイコン/素材,ヴォイドのコア C29,C29,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C29.png,作成済み,,icon_C29
+mat_C30,アイコン/素材,ドラゴンのコア C30,C30,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C30.png,作成済み,,icon_C30
+mat_C31,アイコン/素材,セレスティアルのコア C31,C31,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C31.png,作成済み,,icon_C31
+mat_C32,アイコン/素材,スチールのコア C32,C32,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C32.png,作成済み,,icon_C32
+mat_C33,アイコン/素材,サンダーのコア C33,C33,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C33.png,作成済み,,icon_C33
+mat_C34,アイコン/素材,ブラッドのコア C34,C34,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C34.png,作成済み,,icon_C34
+mat_C35,アイコン/素材,プリズムのコア C35,C35,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C35.png,作成済み,,icon_C35
+mat_C36,アイコン/素材,フォレストのコア C36,C36,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C36.png,作成済み,,icon_C36
+mat_C37,アイコン/素材,グレイシャーのコア C37,C37,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C37.png,作成済み,,icon_C37
+mat_C38,アイコン/素材,フェニックスのコア C38,C38,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C38.png,作成済み,,icon_C38
+mat_C39,アイコン/素材,ルナセージのコア C39,C39,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C39.png,作成済み,,icon_C39
+mat_C40,アイコン/素材,ソーラーガードのコア C40,C40,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C40.png,作成済み,,icon_C40
+mat_C41,アイコン/素材,アストラルのコア C41,C41,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C41.png,作成済み,,icon_C41
+mat_C42,アイコン/素材,エクリプスのコア C42,C42,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C42.png,作成済み,,icon_C42
+mat_C43,アイコン/素材,タイタンのコア C43,C43,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C43.png,作成済み,,icon_C43
+mat_C44,アイコン/素材,クロノスのコア C44,C44,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C44.png,作成済み,,icon_C44
+mat_C45,アイコン/素材,アビスのコア C45,C45,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C45.png,作成済み,,icon_C45
+mat_C46,アイコン/素材,セラフィムのコア C46,C46,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C46.png,作成済み,,icon_C46
+mat_C47,アイコン/素材,ラグナロクのコア C47,C47,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C47.png,作成済み,,icon_C47
+mat_C48,アイコン/素材,ネビュラのコア C48,C48,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C48.png,作成済み,,icon_C48
+mat_C49,アイコン/素材,エターナルのコア C49,C49,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C49.png,作成済み,,icon_C49
+mat_C50,アイコン/素材,オメガのコア C50,C50,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C50.png,作成済み,,icon_C50
 icon_gold,アイコン/UI,gold,,"a shiny gold coin with a pickaxe emblem embossed, no letters",PNG,128x128,,codex,assets/images/ui/icons/gold.png,未着手,,icon_gold
 icon_gem_ct,アイコン/UI,gem_ct,,a small stopwatch made of brass (cooldown icon),PNG,128x128,,codex,assets/images/ui/icons/gem_ct.png,未着手,,icon_gem_ct
 icon_hp,アイコン/UI,hp,,a red heart-shaped crystal (HP icon),PNG,128x128,,codex,assets/images/ui/icons/hp.png,未着手,,icon_hp
