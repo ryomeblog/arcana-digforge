@@ -1,0 +1,323 @@
+class_name BattleView
+extends Control
+## 戦線の描画（左 70%）。BattleSystem の状態を読むだけで、変更はしない。
+## 左端に敵陣、右端に自陣（SPEC 13章）。ゴーレムは右から左へ、敵は左から右へ進む。
+## 現在のモーションは立ち絵を使った仮の動き（歩行の上下動・攻撃の踏み込み・被弾の白フラッシュ）。
+## カットアウトのスプライトシートが揃ったら UnitSprite 側を差し替える（TASKS 2-x）。
+
+const GROUND := 44.0            ## ユニットの足元（下端からの距離、カンプ値）
+const BG_BOTTOM := 14.0         ## 背景画像の下端（下端からの距離、カンプ値）
+const ENEMY_BASE_H := 168.0
+const HOME_BASE_H := 176.0
+const SIZE_H := {"small": 66.0, "medium": 84.0, "large": 104.0, "huge": 124.0}
+
+var far: TextureRect
+var near: TextureRect
+var enemy_base: TextureRect
+var home_base: TextureRect
+var units_layer: Control
+var fx_layer: Control
+var enemy_bar: Control
+var home_bar: Control
+var enemy_text: Label
+var home_text: Label
+var center_pill: Label
+var slots_row: HBoxContainer
+var banner: Control
+var _sprites: Dictionary = {}    # uid -> UnitSprite
+var _stage_id := ""
+var _scroll := 0.0
+var _shake := {"e": 0.0, "h": 0.0}
+
+
+func _ready() -> void:
+	clip_contents = true
+	mouse_filter = Control.MOUSE_FILTER_PASS
+	far = _layer()
+	near = _layer()
+	enemy_base = _base_rect()
+	home_base = _base_rect()
+	home_base.texture = UIKit.tex("res://assets/images/bases/home_normal.png")
+	units_layer = Control.new()
+	units_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(units_layer)
+	fx_layer = Control.new()
+	fx_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(fx_layer)
+	_build_hud()
+	resized.connect(_layout)
+	Game.stepped.connect(func(_n: int) -> void: _sync())
+	Game.battle_event.connect(_on_event)
+	Game.state_changed.connect(_refresh_slots)
+	_apply_stage()
+	_refresh_slots()
+	_layout()
+
+
+func _layer() -> TextureRect:
+	var t := TextureRect.new()
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.stretch_mode = TextureRect.STRETCH_SCALE
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(t)
+	return t
+
+
+func _base_rect() -> TextureRect:
+	var t := TextureRect.new()
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT
+	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(t)
+	return t
+
+
+func _build_hud() -> void:
+	var mk := func(title: String, c_top: Color, c_bottom: Color) -> Array:
+		var box := VBoxContainer.new()
+		box.add_theme_constant_override("separation", 3)
+		var row := HBoxContainer.new()
+		row.add_child(UIKit.label(title, 13))
+		var sp := Control.new()
+		sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(sp)
+		var val := UIKit.label("", 13)
+		row.add_child(val)
+		box.add_child(row)
+		var b := UIKit.bar(200, 8, 1.0, c_top, c_bottom)
+		box.add_child(b)
+		var st := UIKit.pill(Color(0, 0, 0, 0.72), 10)
+		st.content_margin_left = 10
+		st.content_margin_right = 10
+		st.content_margin_top = 6
+		st.content_margin_bottom = 6
+		var p := UIKit.panel(box, st)
+		p.custom_minimum_size = Vector2(220, 0)
+		add_child(p)
+		return [p, b, val]
+	var e: Array = mk.call("敵陣", Color("#ff9a8a"), Color("#c8453a"))
+	var h: Array = mk.call("自陣", Color("#c8f09a"), Color("#6fae45"))
+	e[0].position = Vector2(10, 8)
+	enemy_bar = e[1]
+	enemy_text = e[2]
+	home_bar = h[1]
+	home_text = h[2]
+	h[0].name = "HomePanel"
+	center_pill = UIKit.label("", 13)
+	var cp := UIKit.panel(center_pill, UIKit.pill())
+	cp.name = "CenterPill"
+	add_child(cp)
+	slots_row = HBoxContainer.new()
+	slots_row.add_theme_constant_override("separation", 6)
+	add_child(slots_row)
+
+
+func _layout() -> void:
+	var w := size.x
+	var h := size.y
+	var img_h := w * 540.0 / 1920.0
+	for l: TextureRect in [far, near]:
+		l.size = Vector2(w + 80.0, img_h)
+		l.position = Vector2(-_scroll if l == far else 0.0, h - BG_BOTTOM - img_h)
+	near.size.x = w
+	enemy_base.size = Vector2(ENEMY_BASE_H * 512.0 / 768.0, ENEMY_BASE_H)
+	enemy_base.position = Vector2(4, h - 34 - ENEMY_BASE_H)
+	home_base.size = Vector2(HOME_BASE_H * 512.0 / 768.0, HOME_BASE_H)
+	home_base.position = Vector2(w - 2 - home_base.size.x, h - 30 - HOME_BASE_H)
+	var hp: Control = get_node("HomePanel")
+	hp.position = Vector2(w - 10 - hp.size.x, 8)
+	var cp: Control = get_node("CenterPill")
+	cp.position = Vector2((w - cp.size.x) * 0.5, 8)
+	slots_row.position = Vector2((w - slots_row.size.x) * 0.5, h - 6 - 58)
+
+
+func lane_to_px(x: float) -> float:
+	## 拠点の前面（敵 70 / 自陣 930）が拠点画像の縁に来るように写す
+	var left := 150.0
+	var right := size.x - 160.0
+	return left + (x - BattleSystem.ENEMY_FRONT) / (BattleSystem.HOME_FRONT - BattleSystem.ENEMY_FRONT) * (right - left)
+
+
+func _apply_stage() -> void:
+	var st: Dictionary = Game.battle.stage(Game.state)
+	if st["id"] == _stage_id:
+		return
+	_stage_id = st["id"]
+	far.texture = UIKit.tex("res://assets/images/bg/stage/%s_far.png" % _stage_id)
+	near.texture = UIKit.tex("res://assets/images/bg/stage/%s_near.png" % _stage_id)
+	enemy_base.texture = UIKit.tex("res://assets/images/bases/enemy_%s_normal.png" % _stage_id)
+
+
+func _process(delta: float) -> void:
+	_scroll = fmod(_scroll + delta * 4.0, 80.0)  # 遠景をゆっくり流す
+	far.position.x = -_scroll
+	for k in ["e", "h"]:
+		_shake[k] = maxf(0.0, float(_shake[k]) - delta * 3.0)
+	enemy_base.position.x = 4 + sin(Time.get_ticks_msec() * 0.06) * 3.0 * float(_shake["e"])
+	home_base.position.x = size.x - 2 - home_base.size.x + sin(Time.get_ticks_msec() * 0.06) * 3.0 * float(_shake["h"])
+	var b := Game.battle
+	UIKit.set_bar(enemy_bar, b.enemy_hp / b.enemy_max)
+	UIKit.set_bar(home_bar, b.home_hp / b.home_max)
+	enemy_text.text = "%s / %s" % [UIKit.fmt(int(ceil(b.enemy_hp))), UIKit.fmt(int(b.enemy_max))]
+	home_text.text = "%s / %s" % [UIKit.fmt(int(ceil(b.home_hp))), UIKit.fmt(int(b.home_max))]
+	var st: Dictionary = b.stage(Game.state)
+	var status := "ボス出現中" if b.boss_spawned else "進軍中"
+	if b.result == "win":
+		status = "クリア"
+	elif b.result == "lose":
+		status = "敗北"
+	center_pill.text = "周回 %d ｜ %s" % [b.round_id, status]
+	_tick_slots()
+
+
+func _sync() -> void:
+	_apply_stage()
+	var alive := {}
+	for u: Dictionary in Game.battle.units:
+		var uid := int(u["uid"])
+		alive[uid] = true
+		var sp: UnitSprite = _sprites.get(uid)
+		if sp == null:
+			sp = _make_sprite(u)
+			_sprites[uid] = sp
+		sp.target_x = lane_to_px(float(u["x"]))
+		sp.update_from(u)
+	for uid: int in _sprites.keys():
+		if not alive.has(uid):
+			var sp: UnitSprite = _sprites[uid]
+			_sprites.erase(uid)
+			sp.die()
+	for f: Dictionary in Game.battle.floats:
+		_float_text(lane_to_px(float(f["x"])), String(f["text"]), String(f["kind"]))
+		if f["kind"] == "base":
+			_shake["e" if float(f["x"]) < 500.0 else "h"] = 1.0
+	Game.battle.floats.clear()
+
+
+func _make_sprite(u: Dictionary) -> UnitSprite:
+	var g: bool = u["side"] == "g"
+	var tex: Texture2D = Game.golem_texture(u["id"]) if g else Game.enemy_texture(u["id"])
+	var h := 72.0
+	if g:
+		h = float(SIZE_H.get(Game.golem_size(u["id"]), 84.0))
+	elif u["boss"]:
+		h = 118.0
+	var sp := UnitSprite.new()
+	sp.setup(tex, h, g, size.y - GROUND)
+	sp.position = Vector2(lane_to_px(float(u["x"])), size.y - GROUND)
+	sp.target_x = sp.position.x
+	units_layer.add_child(sp)
+	if g:
+		_gate_flash()
+	return sp
+
+
+func _gate_flash() -> void:
+	## 出撃ゲートの光（ゲート画像の生成後に開閉アニメへ差し替え）
+	var glow := ColorRect.new()
+	glow.color = Color(1.0, 0.7, 0.3, 0.0)
+	glow.size = Vector2(60, 90)
+	glow.position = Vector2(home_base.position.x + 10, size.y - GROUND - 86)
+	glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	fx_layer.add_child(glow)
+	var tw := create_tween()
+	tw.tween_property(glow, "color:a", 0.45, 0.12)
+	tw.tween_property(glow, "color:a", 0.0, 0.35)
+	tw.tween_callback(glow.queue_free)
+
+
+func _float_text(px: float, text: String, kind: String) -> void:
+	var col := Color.WHITE
+	var fs := 22
+	if kind == "heal":
+		col = UIKit.GREEN
+	elif kind == "base":
+		col = UIKit.GOLD
+		fs = 26
+	var l := UIKit.outlined(UIKit.label(text, fs, col, 900), Color.BLACK, 6)
+	l.position = Vector2(px - 20 + randf_range(-8, 8), size.y - GROUND - 120 + randf_range(-10, 10))
+	fx_layer.add_child(l)
+	l.pivot_offset = Vector2(20, 14)
+	l.scale = Vector2(1.4, 1.4)
+	var tw := create_tween().set_parallel()
+	tw.tween_property(l, "scale", Vector2.ONE, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(l, "position:y", l.position.y - 26, 0.8).set_ease(Tween.EASE_OUT)
+	tw.tween_property(l, "modulate:a", 0.0, 0.3).set_delay(0.55)
+	tw.chain().tween_callback(l.queue_free)
+
+
+func _on_event(e: Dictionary) -> void:
+	match String(e["type"]):
+		"round_start":
+			for uid: int in _sprites.keys():
+				_sprites[uid].queue_free()
+			_sprites.clear()
+			if banner:
+				banner.queue_free()
+				banner = null
+			_apply_stage()
+		"boss":
+			_show_banner("WARNING", "ボス出現！", Color("#ff6a5a"))
+		"result":
+			if e["win"]:
+				var sub := "+%sG" % UIKit.fmt(int(e["gold"]))
+				for d: String in e["drops"]:
+					sub += "　" + Game.item_name(d)
+				_show_banner("勝利！", sub, UIKit.GOLD)
+			else:
+				_show_banner("敗北…", "3秒後に再挑戦", Color("#b8b8b8"))
+
+
+func _show_banner(title: String, sub: String, col: Color) -> void:
+	if banner:
+		banner.queue_free()
+	banner = Control.new()
+	banner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	banner.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(banner)
+	var dim := ColorRect.new()
+	dim.color = Color(0.04, 0.03, 0.02, 0.45)
+	dim.set_anchors_preset(Control.PRESET_FULL_RECT)
+	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	banner.add_child(dim)
+	var box := VBoxContainer.new()
+	box.alignment = BoxContainer.ALIGNMENT_CENTER
+	box.set_anchors_preset(Control.PRESET_FULL_RECT)
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	banner.add_child(box)
+	var t := UIKit.outlined(UIKit.label(title, 44, col, 900), Color("#3a1a06"), 10)
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(t)
+	var s := UIKit.outlined(UIKit.label(sub, 16, UIKit.CREAM, 900), Color.BLACK, 6)
+	s.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	box.add_child(s)
+	t.pivot_offset = Vector2(size.x * 0.5, 30)
+	t.scale = Vector2(1.8, 1.8)
+	t.modulate.a = 0.0
+	var tw := create_tween().set_parallel()
+	tw.tween_property(t, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(t, "modulate:a", 1.0, 0.15)
+	if title == "WARNING":
+		tw.chain().tween_interval(1.4)
+		tw.chain().tween_property(banner, "modulate:a", 0.0, 0.4)
+		tw.chain().tween_callback(func() -> void:
+			if banner:
+				banner.queue_free()
+				banner = null)
+
+
+# ---------------- 生成スロット（選択中のゴーレムのみ） ----------------
+
+func _refresh_slots() -> void:
+	for c in slots_row.get_children():
+		c.queue_free()
+	for gid: String in Game.state.lineup:
+		slots_row.add_child(SlotCard.make(gid))
+	await get_tree().process_frame
+	_layout()
+
+
+func _tick_slots() -> void:
+	for c in slots_row.get_children():
+		if c is SlotCard:
+			c.tick()

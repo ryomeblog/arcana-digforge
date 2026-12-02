@@ -1,0 +1,208 @@
+extends Control
+## 常駐メイン画面（docs/design/Main.dc.html）。画面下端に横長で常駐する。
+## 上から ヘッダー 40px ／ 戦線（左70%）＋採掘断面（右30%） ／ 下部メニュー 58px。設計上の高さは 340px。
+
+const DESIGN_H := 340.0
+const NAV := [
+	["モグラ", "mole", "mole"], ["採掘所", "mine", "mine"], ["編成", "team", "team"], ["アイテム", "items", "items"],
+	["ショップ", "shop", "shop"], ["製作所", "forge", "forge"], ["ガチャ", "gacha", "gacha"], ["合成", "fusion", "fusion"],
+	["図鑑", "dex", "dex"], ["設定", "settings", "settings"],
+]
+
+var gold_label: Label
+var stage_btn: GameButton
+var battle: BattleView
+var mining: MiningView
+
+
+func _ready() -> void:
+	_place_window()
+	var bgc := ColorRect.new()
+	bgc.color = Color("#21170f")
+	bgc.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(bgc)
+	var col := VBoxContainer.new()
+	col.set_anchors_preset(Control.PRESET_FULL_RECT)
+	col.add_theme_constant_override("separation", 0)
+	add_child(col)
+	col.add_child(_header())
+	var body := HBoxContainer.new()
+	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	body.add_theme_constant_override("separation", 0)
+	col.add_child(body)
+	battle = BattleView.new()
+	battle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	battle.size_flags_stretch_ratio = 7.0
+	body.add_child(battle)
+	var sep := ColorRect.new()
+	sep.color = UIKit.DARK
+	sep.custom_minimum_size = Vector2(4, 0)
+	body.add_child(sep)
+	mining = MiningView.new()
+	mining.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	mining.size_flags_stretch_ratio = 3.0
+	body.add_child(mining)
+	col.add_child(_nav())
+	var top_line := ColorRect.new()
+	top_line.color = UIKit.GOLD_DARK
+	top_line.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	top_line.custom_minimum_size = Vector2(0, 3)
+	top_line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(top_line)
+	Game.state_changed.connect(_refresh)
+	_refresh()
+	_shot_mode()
+
+
+func _place_window() -> void:
+	## 利用可能な画面領域（タスクバーを除く）の下端に、画面幅いっぱいで置く
+	var w := get_window()
+	var scr := DisplayServer.window_get_current_screen()
+	var area := DisplayServer.screen_get_usable_rect(scr)
+	var h := int(Game.state.settings.get("height", DESIGN_H))
+	if h < 240:
+		h = int(DESIGN_H)
+	w.borderless = true
+	w.always_on_top = bool(Game.state.settings.get("always_on_top", true))
+	w.size = Vector2i(area.size.x, h)
+	w.position = Vector2i(area.position.x, area.position.y + area.size.y - h)
+	w.content_scale_size = Vector2i(int(round(area.size.x * DESIGN_H / h)), int(DESIGN_H))
+	w.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
+	w.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP_HEIGHT
+
+
+func _header() -> Control:
+	var bar := GradBox.new()
+	bar.top_color = Color("#4a3524")
+	bar.bottom_color = Color("#2c1f14")
+	bar.border_width = 0.0
+	bar.radius = 0.0
+	bar.custom_minimum_size = Vector2(0, 40)
+	bar.mouse_filter = Control.MOUSE_FILTER_PASS
+	var row := HBoxContainer.new()
+	row.set_anchors_preset(Control.PRESET_FULL_RECT)
+	row.offset_left = 14
+	row.offset_right = -14
+	row.add_theme_constant_override("separation", 12)
+	row.alignment = BoxContainer.ALIGNMENT_BEGIN
+	bar.add_child(row)
+	var title := UIKit.label("ARCANA DIGFORGE", 17, UIKit.GOLD, 900)
+	title.add_theme_color_override("font_shadow_color", Color.BLACK)
+	title.add_theme_constant_override("shadow_offset_y", 2)
+	title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(title)
+	stage_btn = GameButton.make("", {"top": Color("#5a4230"), "bottom": Color("#3a2a1c"), "border": UIKit.GOLD_DARK, "radius": 15.0, "lip": 0.0, "font_size": 13})
+	stage_btn.custom_minimum_size = Vector2(0, 30)
+	stage_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	stage_btn.pressed.connect(func() -> void: MenuHost.open("stage"))
+	row.add_child(stage_btn)
+	var sp := Control.new()
+	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sp.mouse_filter = Control.MOUSE_FILTER_PASS
+	row.add_child(sp)
+	var g := HBoxContainer.new()
+	g.add_theme_constant_override("separation", 6)
+	var coin := TextureRect.new()
+	coin.texture = UIKit.tex("res://assets/images/ui/coin.png")
+	coin.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	coin.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	coin.custom_minimum_size = Vector2(22, 22)
+	g.add_child(coin)
+	gold_label = UIKit.label("0", 15, UIKit.GOLD, 900)
+	g.add_child(gold_label)
+	var gs := UIKit.pill(Color(0, 0, 0, 0.55), 14)
+	gs.content_margin_left = 4
+	gs.border_color = Color.BLACK
+	gs.set_border_width_all(1)
+	var gp := UIKit.panel(g, gs)
+	gp.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(gp)
+	var mini := GameButton.make("ー", UIKit.BTN_BROWN.merged({"radius": 8.0, "font_size": 12, "weight": 900}))
+	mini.custom_minimum_size = Vector2(32, 28)
+	mini.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	mini.tooltip_text = "最小化（最小化中もゲームは進みます）"
+	mini.pressed.connect(func() -> void: get_window().mode = Window.MODE_MINIMIZED)
+	row.add_child(mini)
+	var close := GameButton.make("✕", UIKit.BTN_RED.merged({"radius": 8.0, "font_size": 13, "weight": 900}))
+	close.custom_minimum_size = Vector2(32, 28)
+	close.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	close.tooltip_text = "保存して終了"
+	close.pressed.connect(Game.quit_game)
+	row.add_child(close)
+	# ヘッダーのドラッグでウィンドウを左右に動かせるようにはしない（下端常駐が基本）
+	return bar
+
+
+func _nav() -> Control:
+	var bar := GradBox.new()
+	bar.top_color = Color("#2a1d13")
+	bar.bottom_color = Color("#150e08")
+	bar.border_color = Color("#4a3826")
+	bar.border_width = 0.0
+	bar.radius = 0.0
+	bar.custom_minimum_size = Vector2(0, 58)
+	var line := ColorRect.new()
+	line.color = Color("#4a3826")
+	line.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	line.custom_minimum_size = Vector2(0, 2)
+	bar.add_child(line)
+	var row := HBoxContainer.new()
+	row.set_anchors_preset(Control.PRESET_FULL_RECT)
+	row.offset_left = 12
+	row.offset_right = -12
+	row.add_theme_constant_override("separation", 8)
+	bar.add_child(row)
+	for n: Array in NAV:
+		var icon: Texture2D = UIKit.tex("res://assets/images/ui/nav/%s.png" % n[1])
+		var b := GameButton.make(n[0], {"top": Color("#5a4430"), "bottom": Color("#2f2318"), "border": Color("#6a5034"), "font_size": 13}, icon, 30.0)
+		b.custom_minimum_size = Vector2(0, 44)
+		b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		b.name = "Nav_" + n[2]
+		var key: String = n[2]
+		b.pressed.connect(func() -> void: MenuHost.open(key))
+		row.add_child(b)
+	return bar
+
+
+func _refresh() -> void:
+	gold_label.text = UIKit.fmt(Game.state.gold)
+	var st: Dictionary = Game.battle.stage(Game.state)
+	var pending := Game.battle.pending_stage
+	var txt := "S%d %s" % [int(st["index"]), String(st["name"])]
+	if pending >= 0 and pending != Game.state.stage_index:
+		txt += " → S%d（次の周回から）" % (pending + 1)
+	stage_btn.label.text = txt
+
+
+func _process(_delta: float) -> void:
+	gold_label.text = UIKit.fmt(Game.state.gold)
+
+
+func _shot_mode() -> void:
+	## `-- --shot=<dir>` で数秒進めて画面を保存して終了（確認用、CLAUDE.md）
+	var shot := ""
+	var menu := ""
+	var wait := 6.0
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--shot="):
+			shot = a.substr(7)
+		elif a.begins_with("--wait="):
+			wait = float(a.substr(7))
+		elif a.begins_with("--menu="):
+			menu = a.substr(7)
+		elif a.begins_with("--speed="):
+			Game.state.settings["speed"] = int(a.substr(8))
+	if shot == "":
+		return
+	await get_tree().create_timer(wait).timeout
+	DirAccess.make_dir_recursive_absolute(shot)
+	get_viewport().get_texture().get_image().save_png(shot.path_join("main.png"))
+	if menu != "":
+		for key in menu.split(","):
+			MenuHost.open(key)
+			await get_tree().create_timer(1.0).timeout
+			if MenuHost._win:
+				MenuHost._win.get_texture().get_image().save_png(shot.path_join("menu_%s.png" % key))
+			MenuHost.close()
+			await get_tree().process_frame
+	get_tree().quit()

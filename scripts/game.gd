@@ -1,0 +1,179 @@
+extends Node
+## autoload「Game」：マスター・状態・各システムを持ち、固定ステップで進める（DESIGN 2・5章）。
+## UI はここのシグナルを受けて表示し、変更は command_* 経由でのみ行う。
+
+signal stepped(ticks: int)                 ## 固定ステップを進めた後（描画側の更新合図）
+signal battle_event(e: Dictionary)         ## round_start / result など
+signal ore_gained(mole: int, ore: String)  ## 採掘成功
+signal mole_level_up(mole: int, level: int)
+signal state_changed                       ## 在庫・設定・編成などが変わった
+
+const AUTOSAVE_SEC := 30.0
+
+var repo: MasterRepository
+var state: GameState
+var rng := RandomNumberGenerator.new()
+var clock := GameClock.new()
+var mining: MiningSystem
+var battle: BattleSystem
+var eco: Economy
+var paused := false
+var no_save := false   ## `-- --fresh`：新規データで起動し保存しない（画面確認用）
+var designs: Dictionary = {}  ## data/golem_designs.json（見た目の大きさ・技名など）
+var _save_timer := 0.0
+
+
+func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS  # 最小化中も進行する
+	repo = MasterRepository.load_default()
+	if not repo.errors.is_empty():
+		push_error("マスター検証エラー: %s" % [repo.errors])
+	rng.randomize()
+	_load_designs()
+	no_save = OS.get_cmdline_user_args().has("--fresh")
+	state = null if no_save else SaveService.load_state(repo)
+	if state == null:
+		state = GameState.new_game(repo)
+	mining = MiningSystem.new(repo, rng)
+	battle = BattleSystem.new(repo, rng)
+	eco = Economy.new(repo, rng)
+	battle.start_round(state)
+	_flush_events()
+	get_tree().auto_accept_quit = false
+
+
+func _process(delta: float) -> void:
+	if paused:
+		return
+	var n := clock.advance(delta * float(state.settings.get("speed", 1)))
+	for i in n:
+		mining.step(state, GameClock.STEP)
+		battle.step(state, GameClock.STEP)
+		_flush_events()
+	if n > 0:
+		stepped.emit(n)
+	_save_timer += delta
+	if _save_timer >= AUTOSAVE_SEC:
+		save_now()
+
+
+func _flush_events() -> void:
+	for g: Dictionary in mining.gains:
+		ore_gained.emit(int(g["mole"]), String(g["ore"]))
+	mining.gains.clear()
+	for l: Dictionary in mining.level_ups:
+		mole_level_up.emit(int(l["mole"]), int(l["level"]))
+	mining.level_ups.clear()
+	var had_result := false
+	for e: Dictionary in battle.events:
+		battle_event.emit(e)
+		if e["type"] == "result":
+			had_result = true
+	battle.events.clear()
+	if had_result:
+		save_now()  # 報酬確定直後に保存（DESIGN 8章）
+		state_changed.emit()
+
+
+func save_now() -> void:
+	_save_timer = 0.0
+	if no_save:
+		return
+	if not SaveService.save(state):
+		push_warning("セーブに失敗しました")
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		quit_game()
+
+
+func quit_game() -> void:
+	save_now()
+	get_tree().quit()
+
+
+# ---------------- コマンド（UI からの変更はここだけ） ----------------
+
+func command(result: String) -> String:
+	## Economy の各操作は失敗理由（空文字なら成功）を返す。成功時は保存と通知。
+	if result == "":
+		save_now()
+		state_changed.emit()
+	return result
+
+
+func set_mine(mid: String) -> String:
+	return command(eco.set_mine(state, mid))
+
+
+func lineup_toggle(gid: String) -> String:
+	return command(eco.lineup_toggle(state, gid))
+
+
+func select_stage(index: int) -> void:
+	battle.pending_stage = index  # 戦闘間の変更は次周回から（SPEC 13章）
+	state_changed.emit()
+
+
+# ---------------- 表示用の参照 ----------------
+
+func golem_texture(gid: String) -> Texture2D:
+	return _tex("res://assets/images/golems/%s_portrait.png" % gid)
+
+
+func enemy_texture(eid: String) -> Texture2D:
+	return _tex("res://assets/images/enemies/%s_portrait.png" % eid)
+
+
+func mole_texture(look: int) -> Texture2D:
+	return _tex("res://assets/images/moles/mole%d_portrait.png" % (look + 1))
+
+
+func ore_texture(oid: String) -> Texture2D:
+	return _tex("res://assets/images/items/ores/%s.png" % oid)
+
+
+func golem_size(gid: String) -> String:
+	return String(designs.get(gid, {}).get("size", "medium"))
+
+
+func item_name(id: String) -> String:
+	if repo.pickaxes.has(id):
+		return String(repo.pickaxes[id]["name"])
+	if repo.ores.has(id):
+		return String(repo.ores[id]["name"])
+	if id.begins_with("C") and repo.golems.has("G" + id.substr(1)):
+		return "%sのコア" % repo.golems["G" + id.substr(1)]["name"]
+	var idx := int(id.substr(1)) - 1
+	if idx >= 0 and idx < repo.stage_list.size():
+		var sn := String(repo.stage_list[idx]["name"])
+		if id.begins_with("F"):
+			return "%sの鍛造片" % sn
+		if id.begins_with("R"):
+			return "%sの転生石" % sn
+	return id
+
+
+func _load_designs() -> void:
+	var f := FileAccess.get_file_as_string("res://data/golem_designs.json")
+	var arr: Variant = JSON.parse_string(f)
+	if arr is Array:
+		for d: Dictionary in arr:
+			designs[d["id"]] = d
+
+
+func mole_name(look: int) -> String:
+	var v: Array = repo.visuals.get("moles", [])
+	return String(v[look]["name"]) if look < v.size() else "モグラ"
+
+
+var _cache: Dictionary = {}
+
+
+func _tex(path: String) -> Texture2D:
+	if _cache.has(path):
+		return _cache[path]
+	var t: Texture2D = load(path) if ResourceLoader.exists(path) else null
+	_cache[path] = t
+	return t

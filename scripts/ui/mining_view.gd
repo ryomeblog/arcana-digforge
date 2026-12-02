@@ -1,0 +1,247 @@
+class_name MiningView
+extends Control
+## 採掘断面（右 30%）。採掘所ごとの背景、4つの穴で採掘中のモグラ、鉱石の獲得演出。
+## ゴンタ（mole1）は 30 フレームのカットアウト採掘アニメ（_work/rig/mole1_v2 → assets）を再生。
+## ほかのモグラは部位分けリグが揃うまで、立ち絵にツルハシを振る仮の動き（溜め→振り下ろし→反動）を付ける。
+
+const DIG_SHEET := "res://assets/images/moles/mole1_dig_sheet.png"
+const DIG_FRAMES := 30
+const HOLE_X := [0.135, 0.382, 0.629, 0.877]  ## 背景画像（1152×720）の坑道の中心
+const FLOOR_Y := 0.885                         ## 坑道の床の高さ（画像の上からの割合）
+
+var bg: TextureRect
+var mine_btn: GameButton
+var ore_row: HBoxContainer
+var holes: Array = []       # [{root, sprite, name, bar, mole_index}]
+var fx: Control
+var _mine_id := ""
+var _sheet: Texture2D
+
+
+func _ready() -> void:
+	clip_contents = true
+	_sheet = UIKit.tex(DIG_SHEET)
+	bg = TextureRect.new()
+	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(bg)
+	var top := HBoxContainer.new()
+	top.position = Vector2(10, 8)
+	top.add_theme_constant_override("separation", 6)
+	add_child(top)
+	mine_btn = GameButton.make("", {"top": Color(0, 0, 0, 0.78), "bottom": Color(0, 0, 0, 0.78), "border": UIKit.GOLD_DARK, "radius": 13.0, "lip": 0.0, "font_size": 12})
+	mine_btn.custom_minimum_size = Vector2(0, 26)
+	mine_btn.border_width = 1.0
+	mine_btn.pressed.connect(func() -> void: MenuHost.open("mine"))
+	top.add_child(mine_btn)
+	ore_row = HBoxContainer.new()
+	ore_row.add_theme_constant_override("separation", 4)
+	top.add_child(ore_row)
+	var layer := Control.new()
+	layer.name = "Holes"
+	layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(layer)
+	for i in Rules.DIG_SPOTS:
+		holes.append(_make_hole(layer))
+	fx = Control.new()
+	fx.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(fx)
+	resized.connect(_layout)
+	Game.ore_gained.connect(_on_ore)
+	Game.mole_level_up.connect(_on_level)
+	Game.state_changed.connect(_refresh)
+	_refresh()
+	_layout()
+
+
+func _make_hole(parent: Control) -> Dictionary:
+	var stage := Control.new()
+	stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(stage)
+	var spr := Sprite2D.new()
+	stage.add_child(spr)
+	var name_l := UIKit.outlined(UIKit.label("", 11), Color(0, 0, 0, 0.9), 4)
+	name_l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	name_l.size = Vector2(120, 16)
+	stage.add_child(name_l)
+	var bar := UIKit.bar(84, 6, 1.0, Color("#c8f09a"), Color("#6fae45"))
+	stage.add_child(bar)
+	return {"stage": stage, "sprite": spr, "name": name_l, "bar": bar, "mole": -1, "t": randf()}
+
+
+func _layout() -> void:
+	## 背景は幅いっぱい・下端合わせ（上側の地層を切る）。穴は背景の4つの坑道の中心に置く
+	var bw := size.x
+	var bh := bw * 720.0 / 1152.0
+	if bh < size.y:
+		bh = size.y
+		bw = bh * 1152.0 / 720.0
+	bg.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	bg.stretch_mode = TextureRect.STRETCH_SCALE
+	bg.size = Vector2(bw, bh)
+	bg.position = Vector2((size.x - bw) * 0.5, size.y - bh)
+	var floor_y := bg.position.y + bh * FLOOR_Y
+	for k in holes.size():
+		var h: Dictionary = holes[k]
+		var cx: float = bg.position.x + bw * HOLE_X[k]
+		var st: Control = h["stage"]
+		st.position = Vector2(cx, floor_y)
+		h["sprite"].position = Vector2(0, 4)
+		h["name"].position = Vector2(-60, 6)
+		h["bar"].position = Vector2(-42, 24)
+	fx.size = size
+
+
+func _refresh() -> void:
+	var s := Game.state
+	if s.mine_id != _mine_id:
+		_mine_id = s.mine_id
+		bg.texture = UIKit.tex("res://assets/images/bg/mine/%s.png" % _mine_id)
+	var m: Dictionary = Game.repo.mines[s.mine_id]
+	mine_btn.label.text = String(m["name"])
+	for c in ore_row.get_children():
+		c.queue_free()
+	for oid: String in m["ore_ids"]:
+		ore_row.add_child(_ore_chip(oid))
+	var digging: Array = []
+	for i in s.moles.size():
+		if s.moles[i]["digging"]:
+			digging.append(i)
+	for k in holes.size():
+		var h: Dictionary = holes[k]
+		h["mole"] = digging[k] if k < digging.size() else -1
+		var spr: Sprite2D = h["sprite"]
+		if h["mole"] < 0:
+			spr.visible = false
+			h["name"].text = ""
+			h["bar"].visible = false
+			continue
+		var mo: Dictionary = s.moles[h["mole"]]
+		spr.visible = true
+		h["bar"].visible = true
+		var look := int(mo["look"])
+		if look == 0 and _sheet:
+			spr.texture = _sheet
+			spr.hframes = DIG_FRAMES
+			spr.vframes = 1
+			# 足元（mole1_dig.json の ground）を原点に合わせる
+			spr.scale = Vector2.ONE * 0.5
+			spr.offset = Vector2(128.0 - 109.67, 128.0 - 202.17)
+			spr.centered = true
+		else:
+			spr.texture = Game.mole_texture(look)
+			spr.hframes = 1
+			var th := float(spr.texture.get_height()) if spr.texture else 512.0
+			spr.scale = Vector2.ONE * (92.0 / th)
+			spr.offset = Vector2(0, -th * 0.5)
+		h["is_sheet"] = look == 0 and _sheet != null
+
+
+func _ore_chip(oid: String) -> Control:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 2)
+	var t: Texture2D = Game.ore_texture(oid)
+	if t:
+		var tr := TextureRect.new()
+		tr.texture = t
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		tr.custom_minimum_size = Vector2(22, 22)
+		row.add_child(tr)
+	var l := UIKit.label("", 12)
+	l.name = "N"
+	l.set_meta("oid", oid)
+	l.set_meta("name", "" if t else String(Game.repo.ores[oid]["name"]) + " ")
+	row.add_child(l)
+	var st := UIKit.pill(Color(0, 0, 0, 0.7), 12)
+	st.content_margin_left = 2 if t else 10
+	st.content_margin_right = 10
+	st.content_margin_top = 1
+	st.content_margin_bottom = 1
+	var p := UIKit.panel(row, st)
+	p.custom_minimum_size = Vector2(0, 24)
+	return p
+
+
+func _process(delta: float) -> void:
+	var s := Game.state
+	for c in ore_row.get_children():
+		var l: Label = c.get_child(0).get_node_or_null("N")
+		if l:
+			l.text = "%s%s" % [l.get_meta("name"), UIKit.fmt(s.ore(String(l.get_meta("oid"))))]
+	for h: Dictionary in holes:
+		var i := int(h["mole"])
+		if i < 0 or i >= s.moles.size():
+			continue
+		var mo: Dictionary = s.moles[i]
+		var hmax := Rules.stamina_max(int(mo["level"]), int(mo["rebirth"]))
+		var ratio := float(mo["stamina"]) / hmax
+		UIKit.set_bar(h["bar"], ratio)
+		h["name"].text = "%s Lv.%d" % [Game.mole_name(int(mo["look"])), int(mo["level"])]
+		# 1回の採掘（30f = 1秒）を実効速度に合わせて回す。疲れると遅くなる
+		var speed := Game.mining.effective_speed(s, mo)
+		var rate := clampf(speed / 0.25, 0.35, 2.0)
+		h["t"] = fmod(float(h["t"]) + delta * rate, 1.0)
+		var spr: Sprite2D = h["sprite"]
+		if h.get("is_sheet", false):
+			spr.frame = int(float(h["t"]) * DIG_FRAMES) % DIG_FRAMES
+			spr.rotation = 0.0
+		else:
+			_fake_swing(spr, float(h["t"]))
+
+
+func _fake_swing(spr: Sprite2D, t: float) -> void:
+	## 立ち絵しかないモグラの仮の振り：溜め（後傾）→振り下ろし（前傾＋沈み）→反動
+	var rot := 0.0
+	var dy := 0.0
+	if t < 0.45:
+		rot = -0.10 * (t / 0.45)
+	elif t < 0.55:
+		var q := (t - 0.45) / 0.1
+		rot = lerpf(-0.10, 0.14, q)
+		dy = q * 4.0
+	else:
+		var q2 := (t - 0.55) / 0.45
+		rot = lerpf(0.14, 0.0, q2)
+		dy = (1.0 - q2) * 4.0
+	spr.rotation = rot
+	spr.position.y = 4.0 + dy
+
+
+func _on_ore(mole: int, oid: String) -> void:
+	for h: Dictionary in holes:
+		if int(h["mole"]) != mole:
+			continue
+		var stage: Control = h["stage"]
+		var p := stage.global_position - global_position + Vector2(0, -70)
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 2)
+		var t: Texture2D = Game.ore_texture(oid)
+		if t:
+			var tr := TextureRect.new()
+			tr.texture = t
+			tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			tr.custom_minimum_size = Vector2(26, 26)
+			row.add_child(tr)
+		row.add_child(UIKit.outlined(UIKit.label("+1" if t else "+1 " + String(Game.repo.ores[oid]["name"]), 13, UIKit.GOLD, 900), Color.BLACK, 4))
+		row.position = p + Vector2(-20 + randf_range(-6, 6), 0)
+		fx.add_child(row)
+		var tw := row.create_tween().set_parallel()
+		tw.tween_property(row, "position:y", p.y - 36, 0.9).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUART)
+		tw.tween_property(row, "modulate:a", 0.0, 0.3).set_delay(0.6)
+		tw.chain().tween_callback(row.queue_free)
+		return
+
+
+func _on_level(mole: int, level: int) -> void:
+	for h: Dictionary in holes:
+		if int(h["mole"]) == mole:
+			var stage: Control = h["stage"]
+			var l := UIKit.outlined(UIKit.label("Lv.%d!" % level, 15, Color("#9fe0ff"), 900), Color("#0a2a40"), 5)
+			l.position = stage.global_position - global_position + Vector2(-28, -110)
+			fx.add_child(l)
+			var tw := l.create_tween().set_parallel()
+			tw.tween_property(l, "position:y", l.position.y - 24, 1.2)
+			tw.tween_property(l, "modulate:a", 0.0, 0.4).set_delay(0.8)
+			tw.chain().tween_callback(l.queue_free)
