@@ -293,6 +293,32 @@ for k, d, size in UI:
 app = job("app_icon", f"App icon: the mole miner Gonta's face with yellow helmet in front of a glowing gem, rounded square composition, vivid, no text. {SQ}.")
 asset("app_icon", "UI", "アプリアイコン", "", "ウィンドウ・タスクバー用", "PNG/ICO", "256x256", "", "codex", "assets/images/ui/app_icon.png", "", [app])
 
+# ---------------- メニュー画面の舞台（店内背景・店主） ----------------
+# ショップ・製作所・合成・図鑑は「部屋」として見せる。左に店主の立ち絵、奥に室内背景。
+ROOMS = [
+    ("shop", "ショップ",
+     "a cozy underground general store carved into rock: wooden shelves of pickaxes, lanterns, ore sacks and potion jars, a hanging price-tag garland (no text), warm lantern light, a wooden counter at the bottom",
+     "a plump elderly mole merchant with round spectacles, a green apron with many pockets, a tiny abacus and a coin pouch, cheerful welcoming smile"),
+    ("forge", "製作所",
+     "the inside of a dwarven forge workshop: a roaring furnace on the left, an anvil, racks of hammers and tongs, glowing ingots cooling, sparks and embers drifting, warm orange light",
+     "a muscular mole blacksmith with a leather apron, thick gloves, welding goggles pushed up on the helmet, a big forging hammer over the shoulder, confident grin"),
+    ("fusion", "合成",
+     "a mystic underground fusion chamber: a large round stone altar with a glowing violet magic circle on the floor, floating runes, crystal pillars, cool purple and teal light",
+     "a mole sage in a deep violet hooded robe with star embroidery, holding a crystal-topped staff, a small floating rune beside it, calm mysterious smile"),
+    ("dex", "図鑑",
+     "a grand underground archive library: tall bookshelves, scroll racks, golem sketches pinned on boards (no readable text), a reading desk with a candle, soft warm light",
+     "a small scholarly mole librarian with big round glasses, a scarf, carrying a thick leather-bound book and a quill, curious bright eyes"),
+]
+for k, label, room, npc in ROOMS:
+    bgj = job(f"room_{k}_bg", f"Background, no transparency: {room}. Leave the left third slightly darker and uncluttered (a character stands there) and the center/right calm for UI panels. No characters, no text. {LAND}.")
+    asset(f"room_{k}_bg", "背景/メニュー", f"{label} 室内背景", k.upper(), room, "PNG", "1152x720", "灯りの揺らぎ・火の粉（エンジン側）", "codex",
+          f"assets/images/bg/room/{k}.png", "", [bgj])
+    npc_base = job(f"npc_{k}_base", f"Character: {npc}. Upper body to knees, three-quarter view facing right (toward the UI). Same mole species and art style as the miner moles. {TRANS} {SQ}.")
+    srcs = [npc_base] + [job(f"npc_{k}_{e}", f"Use the attached reference image. The EXACT SAME character (same design, outfit, colors, scale, position), {d}. {TRANS} {SQ}.", ref=npc_base)
+                         for e, d in [("happy", "eyes closed with a big happy smile, one hand raised (thank-you pose)"), ("talk", "mouth open mid-sentence, gesturing toward the right")]]
+    asset(f"npc_{k}", "キャラ/店主", f"{label}の店主", k.upper(), npc, "PNG x3", "1024x1024 x3（通常・喜び・会話）", "呼吸・まばたき（カットアウト）", "codex",
+          f"assets/images/npc/{k}_{{base,happy,talk}}.png", "", srcs)
+
 # ---------------- ガチャ演出 ----------------
 gacha_backdrop = job("gacha_backdrop", f"Full-bleed backdrop inside a cozy fantasy forge arcade, dark teal alcove and distant amber forge lamps, centered negative space for the capsule machine and card reveal. No machine, characters or text. {LAND}.")
 asset("gacha_backdrop", "UI/ガチャ", "ガチャ背景", "", "筐体とカード演出の共通背景", "PNG", "1152x720", "", "codex", "assets/images/ui/gacha/backdrop.png", "", [gacha_backdrop])

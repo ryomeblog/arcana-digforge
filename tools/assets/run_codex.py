@@ -33,7 +33,7 @@ FIRST_JOBS = (
     "nav_mine", "nav_team", "nav_stage", "nav_settings", "ui_frame_window", "ui_slot_frame",
     "fx_dig_dust_f1", "fx_spawn_f1", "golem_G01_cast_f1", "golem_G01_hit_f1",
 )
-lock = threading.Lock()
+lock = threading.RLock()  # log() は lock 保持中にも呼ばれるため再入可能に
 
 
 def log(msg: str) -> None:
@@ -77,6 +77,9 @@ def _limit_wait(log_path: Path) -> float:
     """ログに利用上限のメッセージがあれば、解除時刻までの待ち秒数を返す（なければ 0）。"""
     import datetime
     text = log_path.read_text(encoding="utf-8", errors="replace")[-4000:]
+    m = re.findall(r'resets_in_seconds\W*(\d+)', text)  # 画像生成側の上限（HTTP 429）
+    if m:
+        return float(int(m[-1]) + 60)
     if "usage limit" not in text:
         return 0.0
     m = re.findall(r"try again at (\d{1,2}):(\d{2})\s*(AM|PM)", text)

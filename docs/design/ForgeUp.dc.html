@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>製作所（強化）</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#ffd45c}a:hover{color:#fff0b8}
+</style>
+</helmet>
+<div style="width: 1160px; height: 640px; box-sizing: border-box; display: flex; flex-direction: column; border-radius: 18px; border: 3px solid #c9a24a; background: linear-gradient(#33251a, #1f160e); box-shadow: inset 0 0 0 2px #5a4020, 0 20px 50px rgba(0,0,0,0.6); font-family: 'M PLUS Rounded 1c', sans-serif; color: #f7ecd2; overflow: hidden">
+<div style="height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 14px; background: linear-gradient(#4a3524, #2c1f14); border-bottom: 2px solid #120c07; box-sizing: border-box">
+<div style="padding: 4px 22px; border-radius: 10px; border: 2px solid #7d5c25; background: linear-gradient(#ffe7a3, #d9a843); color: #3a2405; font-weight: 900; font-size: 19px; box-shadow: 0 3px 0 #5a3f14">製作所</div>
+<div style="display: flex; gap: 4px; margin-left: 8px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button style="height: 34px; padding: 0 20px; border-radius: 999px; border: 2px solid {{t.border}}; background: {{t.bg}}; color: {{t.color}}; font: 900 14px 'M PLUS Rounded 1c', sans-serif">{{t.label}}</button>
+</sc-for>
+</div>
+<div style="flex: 1"></div>
+<div style="display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px 0 4px; border-radius: 999px; background: rgba(0,0,0,0.6); border: 2px solid #5a4430; font-weight: 900; font-size: 16px"><img src="{{img.coin}}" alt="" style="width: 28px">128,450</div>
+<button aria-label="閉じる" style="width: 38px; height: 36px; border-radius: 50%; border: 2px solid #5a1a14; border-bottom-width: 4px; background: linear-gradient(#ff8a7a, #c8453a)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div style="flex: 1; display: flex; gap: 12px; padding: 12px; min-height: 0">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 14px; background: rgba(10,7,4,0.75); box-shadow: inset 0 2px 10px #000">
+<div style="font-weight: 900; font-size: 12px; color: #e2bb62; letter-spacing: 0.06em">強化するツルハシを選ぶ</div>
+<div style="flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{picks}}" as="p" hint-placeholder-count="8">
+<button style="position: relative; padding: 0; border-radius: 12px; border: {{p.border}}; background: linear-gradient(#4a3826, #2b2016); color: #f7ecd2; font-family: 'M PLUS Rounded 1c', sans-serif; box-sizing: border-box; overflow: hidden">
+<div style="position: absolute; left: 8px; top: 8px; padding: 0 8px; border-radius: 6px; background: rgba(0,0,0,0.6); font-weight: 900; font-size: 13px; color: #ffd45c">+{{p.up}}</div>
+<img src="{{p.icon}}" alt="" style="position: absolute; left: 50%; top: 18px; width: 100px; transform: translateX(-50%) rotate(-12deg)">
+<div style="position: absolute; left: 0; right: 0; bottom: 8px; display: flex; flex-direction: column; align-items: center; gap: 3px">
+<div style="font-weight: 900; font-size: 13px">{{p.name}}</div>
+<div style="display: flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px 0 2px; border-radius: 11px; background: {{p.tagBg}}; font-weight: 800; font-size: 11px"><img src="{{p.mole}}" alt="" style="width: 22px; opacity: {{p.moleOp}}">{{p.owner}}</div>
+</div>
+</button>
+</sc-for>
+</div>
+</div>
+<div style="width: 400px; position: relative; border-radius: 14px; overflow: hidden; background: #120c07 url('{{img.room}}') center / cover; box-shadow: inset 0 2px 10px #000">
+<div style="position: absolute; inset: 0; background: linear-gradient(rgba(10,7,4,0.35), rgba(10,7,4,0.88) 55%)"></div>
+<div style="position: absolute; left: 0; right: 0; top: 10px; height: 190px">
+<div style="position: absolute; left: 50%; top: 50%; width: 220px; height: 220px; margin: -110px 0 0 -110px; border-radius: 50%; background: radial-gradient(rgba(255,170,80,0.55), transparent 68%)"></div>
+<img src="{{img.sel}}" alt="鉄のツルハシ" style="position: absolute; left: 50%; top: 0; width: 180px; transform: translateX(-50%) rotate(-14deg); filter: drop-shadow(0 0 12px rgba(255,180,90,0.8))">
+<img src="{{img.npc}}" alt="鍛冶師ガンテツ" style="position: absolute; right: -40px; top: 10px; width: 170px">
+</div>
+<div style="position: absolute; left: 16px; right: 16px; top: 196px; bottom: 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; align-items: center; justify-content: center; gap: 14px">
+<span style="font-weight: 900; font-size: 18px">鉄のツルハシ</span>
+<span style="font-weight: 900; font-size: 26px; color: #bfae8c">+12</span>
+<svg width="30" height="20" viewBox="0 0 30 20" aria-hidden="true"><path d="M2 10h22M17 3l7 7-7 7" fill="none" stroke="#ffd45c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span style="font-weight: 900; font-size: 34px; color: #ffd45c; text-shadow: 0 0 12px rgba(255,212,92,0.7), 0 2px 0 #6e4a10">+13</span>
+</div>
+<div style="display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 8px; background: rgba(255,255,255,0.06); font-size: 13px">
+<span style="flex: 1; color: #bfae8c; font-weight: 800">採掘速度</span><span style="font-weight: 800; color: #bfae8c">×2.00</span>
+<svg width="14" height="12" viewBox="0 0 14 12" aria-hidden="true"><path d="M1 6h9M7 2l4 4-4 4" fill="none" stroke="#8fe07a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span style="font-weight: 900; color: #8fe07a; font-size: 15px">×2.05</span>
+</div>
+<div style="padding: 6px 12px; border-radius: 8px; background: rgba(255,255,255,0.06)">
+<div style="display: flex; font-weight: 800; font-size: 12px"><span style="flex: 1; color: #bfae8c">強化の上限</span><span>13 / 100</span></div>
+<div style="height: 8px; margin-top: 5px; border-radius: 4px; background: #000; overflow: hidden"><div style="width: 13%; height: 100%; background: linear-gradient(#ffe08a, #e0a23a)"></div></div>
+</div>
+<div style="display: flex; gap: 8px">
+<sc-for list="{{mats}}" as="m" hint-placeholder-count="2">
+<div style="flex: 1; display: flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 10px; border: 2px solid #4f9a3b; background: rgba(10,7,4,0.85)">
+<img src="{{m.icon}}" alt="" style="width: 40px">
+<div><div style="font-weight: 800; font-size: 10px; color: #bfae8c">{{m.name}}</div><div style="font-weight: 900; font-size: 14px"><span style="color: #8fe07a">{{m.have}}</span> / {{m.need}}</div></div>
+</div>
+</sc-for>
+</div>
+<div style="flex: 1"></div>
+<div style="display: flex; gap: 8px">
+<button style="flex: 1; height: 54px; border-radius: 14px; border: 2px solid #6e3a10; border-bottom-width: 5px; background: linear-gradient(#ffc06a, #e0702a); color: #fff; font: 900 20px 'M PLUS Rounded 1c', sans-serif; text-shadow: 0 2px 0 #6e3a10; box-shadow: 0 0 18px rgba(255,150,60,0.45)">強化</button>
+<button style="width: 130px; height: 54px; border-radius: 14px; border: 2px solid #7d5c25; border-bottom-width: 5px; background: linear-gradient(#ffe7a3, #d9a843); color: #3a2405; font: 900 15px 'M PLUS Rounded 1c', sans-serif; line-height: 1.15">まとめて<br>+10まで</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1160,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const IMG = { coin: '/_blob/f4e87026b14ee7dc2c4cc60e127b7019', room: '@@room_forge_bg@@', npc: '@@npc_forge_happy@@', P01: '/_blob/c455d71437e3268367d981a47d4e7995', P02: '@@icon_P02@@', P03: '@@icon_P03@@', P04: '@@icon_P04@@', P05: '@@icon_P05@@', SP02: '@@icon_SP02@@', F01: '@@icon_F01@@' };
+    const M = { gonta: '/_blob/3f39c3d183eac94a59b43b2ff72b542d', momo: '/_blob/3250d18ba5069dba8b34b503aa1ed15a', tetsu: '/_blob/4d5ebbde52f85be8a41b858c14fdf6b8', hana: '/_blob/7300b81bc195b8fea6ec09970e7f2395', jin: '/_blob/c447ea79b6fee9fe263f0b11587c8a9a' };
+    const sel = '3px solid #ffd45c; box-shadow: 0 0 14px rgba(255,212,92,0.5)';
+    const n = '2px solid #5a4430';
+    const on = 'rgba(79,154,59,0.55)', off = 'rgba(0,0,0,0.5)';
+    const p = (icon, name, up, owner, mole, s) => ({ icon, name, up, owner: owner || '未装備', mole: mole || M.gonta, moleOp: owner ? 1 : 0, tagBg: owner ? on : off, border: s ? sel : n });
+    return {
+      img: { coin: IMG.coin, room: IMG.room, npc: IMG.npc, sel: IMG.P03 },
+      tabs: [
+        { label: '製作', border: '#5a4430', bg: '#2b2016', color: '#bfae8c' },
+        { label: '強化', border: '#6e4a10', bg: 'linear-gradient(#ffe08a, #e0a23a)', color: '#3a2405' },
+        { label: '合成', border: '#5a4430', bg: '#2b2016', color: '#bfae8c' }
+      ],
+      picks: [
+        p(IMG.P03, '鉄のツルハシ', 12, 'ゴンタ', M.gonta, true),
+        p(IMG.P04, '鋼のツルハシ', 4, 'モモ', M.momo),
+        p(IMG.P02, '銅のツルハシ', 8, 'テツ', M.tetsu),
+        p(IMG.P05, '魔晶のツルハシ', 0, 'ハナ', M.hana),
+        p(IMG.P02, '銅のツルハシ', 2, 'ジン', M.jin),
+        p(IMG.SP02, '疾風のツルハシ', 1),
+        p(IMG.P01, '木のツルハシ', 5),
+        p(IMG.P01, '木のツルハシ', 0)
+      ],
+      mats: [
+        { icon: IMG.F01, name: '草原の鍛造片', have: '37', need: '2' },
+        { icon: IMG.coin, name: 'ゴールド', have: '128,450', need: '3,900' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

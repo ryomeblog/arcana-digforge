@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>製作所（合成）</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#ffd45c}a:hover{color:#fff0b8}
+</style>
+</helmet>
+<div style="width: 1160px; height: 640px; box-sizing: border-box; display: flex; flex-direction: column; border-radius: 18px; border: 3px solid #c9a24a; background: linear-gradient(#33251a, #1f160e); box-shadow: inset 0 0 0 2px #5a4020, 0 20px 50px rgba(0,0,0,0.6); font-family: 'M PLUS Rounded 1c', sans-serif; color: #f7ecd2; overflow: hidden">
+<div style="height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 14px; background: linear-gradient(#4a3524, #2c1f14); border-bottom: 2px solid #120c07; box-sizing: border-box">
+<div style="padding: 4px 22px; border-radius: 10px; border: 2px solid #7d5c25; background: linear-gradient(#ffe7a3, #d9a843); color: #3a2405; font-weight: 900; font-size: 19px; box-shadow: 0 3px 0 #5a3f14">製作所</div>
+<div style="display: flex; gap: 4px; margin-left: 8px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button style="height: 34px; padding: 0 20px; border-radius: 999px; border: 2px solid {{t.border}}; background: {{t.bg}}; color: {{t.color}}; font: 900 14px 'M PLUS Rounded 1c', sans-serif">{{t.label}}</button>
+</sc-for>
+</div>
+<div style="flex: 1"></div>
+<div style="display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px 0 4px; border-radius: 999px; background: rgba(0,0,0,0.6); border: 2px solid #5a4430; font-weight: 900; font-size: 16px"><img src="{{img.coin}}" alt="" style="width: 28px">128,450</div>
+<button aria-label="閉じる" style="width: 38px; height: 36px; border-radius: 50%; border: 2px solid #5a1a14; border-bottom-width: 4px; background: linear-gradient(#ff8a7a, #c8453a)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div style="flex: 1; display: flex; gap: 12px; padding: 12px; min-height: 0">
+<div style="width: 330px; display: flex; flex-direction: column; gap: 6px; padding: 10px; border-radius: 14px; background: rgba(10,7,4,0.75); box-shadow: inset 0 2px 10px #000; box-sizing: border-box; min-height: 0">
+<div style="display: flex; gap: 4px">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="4">
+<button style="height: 28px; padding: 0 12px; border-radius: 999px; border: 2px solid {{c.border}}; background: {{c.bg}}; color: {{c.color}}; font: 900 12px 'M PLUS Rounded 1c', sans-serif">{{c.label}}</button>
+</sc-for>
+</div>
+<sc-for list="{{recipes}}" as="r" hint-placeholder-count="7">
+<button style="flex: 1; display: flex; align-items: center; gap: 8px; padding: 0 8px 0 4px; border-radius: 12px; border: {{r.border}}; background: {{r.bg}}; color: #f7ecd2; font-family: 'M PLUS Rounded 1c', sans-serif; box-sizing: border-box; text-align: left; overflow: hidden">
+<div style="width: 56px; height: 56px; flex: none; border-radius: 10px; overflow: hidden; background: {{r.rbg}}"><img src="{{r.img}}" alt="" style="width: 56px; filter: {{r.filter}}"></div>
+<div style="flex: 1; min-width: 0">
+<div style="display: flex; align-items: center; gap: 6px"><span style="padding: 0 6px; border-radius: 5px; background: {{r.rc}}; color: #1a1206; font-weight: 900; font-size: 10px">{{r.rar}}</span><span style="font-weight: 900; font-size: 14px">{{r.name}}</span></div>
+<div style="font-weight: 800; font-size: 10px; color: #bfae8c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.formula}}</div>
+</div>
+<div style="padding: 1px 8px; border-radius: 999px; background: {{r.stBg}}; color: {{r.stColor}}; font-weight: 900; font-size: 10px; white-space: nowrap">{{r.status}}</div>
+</button>
+</sc-for>
+</div>
+<div style="flex: 1; position: relative; border-radius: 14px; overflow: hidden; background: #0c0a14 url('{{img.room}}') center / cover; box-shadow: inset 0 2px 10px #000">
+<div style="position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 55%, transparent 25%, rgba(8,6,14,0.75) 80%)"></div>
+<svg style="position: absolute; left: 50%; top: 318px; transform: translate(-50%, -50%)" width="560" height="200" viewBox="-280 -100 560 200" aria-hidden="true">
+<g fill="none" stroke-linecap="round">
+<ellipse rx="250" ry="78" stroke="rgba(190,140,255,0.85)" stroke-width="3"/>
+<ellipse rx="226" ry="70" stroke="rgba(190,140,255,0.5)" stroke-width="1.5" stroke-dasharray="6 8"/>
+<ellipse rx="150" ry="46" stroke="rgba(120,230,255,0.75)" stroke-width="2.5"/>
+<path d="M0 -78L68 40L-68 40Z M0 78L68 -40L-68 -40Z" stroke="rgba(190,140,255,0.55)" stroke-width="1.5" transform="scale(1.6 0.95)"/>
+</g>
+<g fill="rgba(220,190,255,0.9)"><circle cx="-250" cy="0" r="5"/><circle cx="250" cy="0" r="5"/><circle cx="0" cy="-78" r="5"/><circle cx="0" cy="78" r="5"/></g>
+</svg>
+<div style="position: absolute; left: 50%; top: 16px; width: 210px; height: 260px; margin-left: -105px; border-radius: 16px; padding: 3px; background: linear-gradient(135deg, #ff8ad0, #ffe08a, #7af0ff, #b28aff); box-shadow: 0 0 30px rgba(200,150,255,0.7)">
+<div style="position: relative; width: 100%; height: 100%; border-radius: 13px; overflow: hidden; background: radial-gradient(ellipse at 50% 40%, rgba(255,240,255,0.45), transparent 60%), linear-gradient(#3a2a5a, #120c22)">
+<img src="{{img.result}}" alt="セラフィム" style="position: absolute; left: 50%; top: 6px; width: 220px; transform: translateX(-50%)">
+<div style="position: absolute; left: 8px; top: 8px; padding: 0 8px; border-radius: 6px; background: linear-gradient(90deg, #ff8ad0, #ffe08a, #7af0ff); color: #1a1206; font-weight: 900; font-size: 13px">UR</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 18px 0 8px; text-align: center; background: linear-gradient(transparent, rgba(10,6,20,0.9) 50%)"><div style="font-weight: 900; font-size: 19px">セラフィム</div><div style="font-weight: 800; font-size: 11px; color: #d8c8ff">熾天使のアイドル ｜ ヒーラー</div></div>
+</div>
+</div>
+<sc-for list="{{mats}}" as="m" hint-placeholder-count="2">
+<div style="position: absolute; left: {{m.x}}; top: 240px; width: 150px; height: 168px; border-radius: 14px; border: 2px solid {{m.border}}; background: {{m.bg}}; overflow: hidden; box-shadow: 0 0 16px rgba(190,140,255,0.4)">
+<img src="{{m.img}}" alt="" style="position: absolute; left: 50%; top: 0; width: 150px; transform: translateX(-50%)">
+<div style="position: absolute; left: 6px; top: 6px; padding: 0 6px; border-radius: 5px; background: {{m.rc}}; color: #1a1206; font-weight: 900; font-size: 10px">{{m.rar}}</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 14px 0 6px; text-align: center; background: linear-gradient(transparent, rgba(0,0,0,0.85) 45%)"><div style="font-weight: 900; font-size: 14px">{{m.name}}</div><div style="font-weight: 800; font-size: 11px">所持 {{m.have}} <span style="color: #ff9a8a">→ {{m.after}}</span></div></div>
+</div>
+</sc-for>
+<svg style="position: absolute; left: 50%; top: 300px; transform: translateX(-50%)" width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="rgba(20,10,40,0.85)" stroke="#d8c8ff" stroke-width="2"/><path d="M20 11v18M11 20h18" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>
+<div style="position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; align-items: center; gap: 10px">
+<img src="{{img.npc}}" alt="賢者ルーナ" style="width: 96px; margin: -30px 0 -14px -8px">
+<div style="flex: 1; padding: 8px 12px; border-radius: 12px; background: #f7ecd2; color: #3a2405; font-weight: 800; font-size: 12px; line-height: 1.5">虚無と再生、相反する二つの力が交わるとき……熾天使が舞い降りるわ。</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px">
+<div style="display: flex; align-items: center; gap: 4px; font-weight: 900; font-size: 14px"><img src="{{img.coin}}" alt="" style="width: 22px">30,000</div>
+<button style="width: 190px; height: 54px; border-radius: 14px; border: 2px solid #3a1f6e; border-bottom-width: 5px; background: linear-gradient(#d4a8ff, #7a4ad8); color: #fff; font: 900 20px 'M PLUS Rounded 1c', sans-serif; text-shadow: 0 2px 0 #3a1f6e; box-shadow: 0 0 22px rgba(190,140,255,0.6)">合成する</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1160,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const GM = {G01: '/_blob/ff0ca53b0556f6ef24ed7f06a960669b', G02: '/_blob/7d61de8126b20aab1e2fc0230e5d2001', G03: '/_blob/62dbbb08e59e1eac52c84d8b95055f0a', G04: '/_blob/84218f52cc297ed8155549f3b602bef1', G05: '/_blob/b404677f5b73784d488f505be16b782d', G06: '/_blob/bc0bd2e57e3b72b8854cbe1ec89940d4', G07: '/_blob/8e9d4a8b996ca716f14995189b18676e', G08: '/_blob/9851b04ad18cde813796835e4228257e', G09: '/_blob/89f27e63f52dd4fac9b9ab930da4f347', G10: '/_blob/8b89f3a5855e74da4e7ba8b982639b37', G11: '/_blob/e0f12f263f937e1c0785fd0a3aa3cd1e', G12: '/_blob/e69d1ccda6fd18a23da9e8afb3b81a7f', G13: '/_blob/a04b982fab14939b5583d65f752a6810', G14: '/_blob/ee396e30a0f8191bf40f210ba66dcc0e', G15: '/_blob/90fd1b470de024a066c5a77b2803cb1b', G16: '/_blob/e3d48eff02dced1a11a2b98b97bc7e31', G17: '/_blob/2b58b4810c7cf341d2038f1742de7356', G18: '/_blob/fc54dc1628b65649ecd8ae583a86d0fd', G19: '/_blob/95cd3f0c953f62f70d0251bf54264c25', G20: '/_blob/97cfbbf5a4ab0a2063267be8bb588428', G21: '/_blob/1734554f269e6711f844a34d56a85ee8', G22: '/_blob/4763a57e2e4e2ae27dd9cc42c3d60c0f', G23: '/_blob/fa1d35c98de8443dadb68f5f92a5b055', G24: '/_blob/532f20c8000fb683c3bb71bd0212e248', G25: '/_blob/f98f9552a35f65f79df70a3dfb165a81', G26: '/_blob/5f2ca8f31162fef4c344971c0efa9816', G27: '/_blob/2e8a1edc5426f6db5cb20de68f9a36ab', G28: '/_blob/9e0b37b3bb9f5c0d2a83ebdbec0c2e7c', G29: '/_blob/d2e864285c4749afeea0aedcd60a1de6', G30: '/_blob/c3fd37384418034692412fa15da6261e', G31: '/_blob/f89e347993351617b1df7b6c91ebe061', G32: '/_blob/ed9814845be8b32da2b8c2c7583e9bde', G33: '/_blob/f970c456e6be2064f2fd053a23388a53', G34: '/_blob/05aa53fb366d4e9026532995b4b3315d', G35: '/_blob/63c9e2ba2a1f04c26f3c230127700bbd', G36: '/_blob/a114b851444439b5dc5e692b8c4a34d1', G37: '/_blob/414c6e516a6447eb9be91a3e30b1aead', G38: '/_blob/d56af42e517389ad410b3b6bd48319be', G39: '/_blob/b77a780edc3544e8d58011dba0f2efae', G40: '/_blob/ff47340a794f6b50740b8cb43f169fc6', G41: '/_blob/a1b8ecf781f7eaaf51197073f4d7e26a', G42: '/_blob/581384aa5ef84a538609d1747d742f6e', G43: '/_blob/c53470fca98e04547c0e7c904f05dcd0', G44: '/_blob/d19e202cf44f917da963f2b45efdc161', G45: '/_blob/822fad621a671221e0cdb2b65255487b', G46: '/_blob/8881eeb50bd17798a119267154ed60a2', G47: '/_blob/d3257816057b8b318bc32d6f1a46e868', G48: '/_blob/64f71ff9721d34bf8afbf102ce47f676', G49: '/_blob/5da482b9b516d41e4ae3dfdd0e332cb3', G50: '/_blob/f02b5aeca1d06da2c1f94101ba248b6d'};
+    const G = (id) => GM[id];
+    const IMG = { coin: '/_blob/f4e87026b14ee7dc2c4cc60e127b7019', room: '@@room_fusion_bg@@', npc: '@@npc_fusion_talk@@' };
+    const RC = { SR: '#c79aff', SSR: '#ffd45c', UR: 'linear-gradient(90deg, #ff8ad0, #ffe08a, #7af0ff)' };
+    const RBG = { SR: 'linear-gradient(rgba(150,90,220,0.55), #2b2016)', SSR: 'linear-gradient(rgba(224,162,58,0.6), #2b2016)', UR: 'linear-gradient(135deg, rgba(255,138,208,0.55), rgba(122,240,255,0.45), #2b2016)' };
+    const n = '2px solid #5a4430';
+    const sel = '3px solid #c79aff; box-shadow: 0 0 14px rgba(199,154,255,0.6)';
+    const st = { ok: ['作れる', 'linear-gradient(#a8f08a, #4f9a3b)', '#fff'], lack: ['素材不足', '#2b2016', '#ff9a8a'], unk: ['？', '#2b2016', '#8c7b5e'] };
+    const r = (id, name, rar, formula, s, known, selected) => ({
+      img: G(id), name: known ? name : '？？？', rar, rc: RC[rar], rbg: RBG[rar], formula, filter: known ? 'none' : 'brightness(0) opacity(0.6)',
+      status: st[s][0], stBg: st[s][1], stColor: st[s][2], bg: 'linear-gradient(#4a3826, #2b2016)', border: selected ? sel : n
+    });
+    return {
+      img: { coin: IMG.coin, room: IMG.room, npc: IMG.npc, result: G('G46') },
+      tabs: [
+        { label: '製作', border: '#5a4430', bg: '#2b2016', color: '#bfae8c' },
+        { label: '強化', border: '#5a4430', bg: '#2b2016', color: '#bfae8c' },
+        { label: '合成', border: '#6e4a10', bg: 'linear-gradient(#ffe08a, #e0a23a)', color: '#3a2405' }
+      ],
+      chips: ['すべて', 'SR', 'SSR', 'UR'].map((label, i) => ({ label, border: i === 3 ? '#6e4a10' : '#5a4430', bg: i === 3 ? 'linear-gradient(#ffe08a, #e0a23a)' : '#2b2016', color: i === 3 ? '#3a2405' : '#bfae8c' })),
+      recipes: [
+        r('G46', 'セラフィム', 'UR', 'ヴォイド ＋ フェニックス ｜ 30,000G', 'ok', true, true),
+        r('G42', 'エクリプス', 'UR', 'スター ＋ アストラル ｜ 30,000G', 'lack', true),
+        r('G43', 'タイタン', 'UR', 'ムーン ＋ サン ｜ 30,000G', 'ok', true),
+        r('G44', 'クロノス', 'UR', 'アダマン ＋ ソーラーガード ｜ 30,000G', 'lack', true),
+        r('G45', 'アビス', 'UR', 'ルナセージ ＋ アストラル ｜ 30,000G', 'unk', false),
+        r('G47', 'ラグナロク', 'UR', 'フォレスト ＋ ルナセージ ｜ 30,000G', 'unk', false),
+        r('G48', 'ネビュラ', 'UR', 'オリハルコン ＋ フェニックス ｜ 30,000G', 'unk', false)
+      ],
+      mats: [
+        { x: '40px', img: G('G29'), name: 'ヴォイド', rar: 'SSR', rc: RC.SSR, bg: RBG.SSR, have: 2, after: 1, border: '#e0a23a' },
+        { x: 'calc(100% - 190px)', img: G('G38'), name: 'フェニックス', rar: 'SSR', rc: RC.SSR, bg: RBG.SSR, have: 1, after: 0, border: '#e0a23a' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

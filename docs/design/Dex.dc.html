@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>図鑑</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#ffd45c}a:hover{color:#fff0b8}
+</style>
+</helmet>
+<div style="width: 1160px; height: 640px; box-sizing: border-box; display: flex; flex-direction: column; border-radius: 18px; border: 3px solid #c9a24a; background: linear-gradient(#33251a, #1f160e); box-shadow: inset 0 0 0 2px #5a4020, 0 20px 50px rgba(0,0,0,0.6); font-family: 'M PLUS Rounded 1c', sans-serif; color: #f7ecd2; overflow: hidden">
+<div style="height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 14px; background: linear-gradient(#4a3524, #2c1f14); border-bottom: 2px solid #120c07; box-sizing: border-box">
+<div style="padding: 4px 22px; border-radius: 10px; border: 2px solid #7d5c25; background: linear-gradient(#ffe7a3, #d9a843); color: #3a2405; font-weight: 900; font-size: 19px; box-shadow: 0 3px 0 #5a3f14">図鑑</div>
+<div style="display: flex; gap: 4px; margin-left: 8px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button style="height: 34px; padding: 0 20px; border-radius: 999px; border: 2px solid {{t.border}}; background: {{t.bg}}; color: {{t.color}}; font: 900 14px 'M PLUS Rounded 1c', sans-serif">{{t.label}}</button>
+</sc-for>
+</div>
+<div style="flex: 1"></div>
+<div style="display: flex; align-items: center; gap: 8px; padding: 4px 14px; border-radius: 999px; background: rgba(0,0,0,0.55); font-weight: 900; font-size: 14px">入手 <span style="color: #ffd45c; font-size: 17px">{{got}}</span> / 50
+<div style="width: 120px; height: 8px; border-radius: 4px; background: #000; overflow: hidden"><div style="width: {{gotW}}; height: 100%; background: linear-gradient(#ffe08a, #e0a23a)"></div></div></div>
+<button aria-label="閉じる" style="width: 38px; height: 36px; border-radius: 50%; border: 2px solid #5a1a14; border-bottom-width: 4px; background: linear-gradient(#ff8a7a, #c8453a)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div style="flex: 1; display: flex; gap: 12px; padding: 12px; min-height: 0">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 14px; background: rgba(10,7,4,0.75); box-shadow: inset 0 2px 10px #000; min-height: 0">
+<div style="display: flex; gap: 6px">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="6">
+<button style="height: 28px; padding: 0 12px; border-radius: 999px; border: 2px solid {{c.border}}; background: {{c.bg}}; color: {{c.color}}; font: 900 12px 'M PLUS Rounded 1c', sans-serif">{{c.label}}</button>
+</sc-for>
+</div>
+<div style="flex: 1; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); grid-template-rows: repeat(5, minmax(0, 1fr)); gap: 6px">
+<sc-for list="{{cells}}" as="g" hint-placeholder-count="50">
+<button aria-label="{{g.label}}" style="position: relative; padding: 0; border-radius: 9px; border: {{g.border}}; background: {{g.bg}}; overflow: hidden; box-sizing: border-box">
+<img src="{{g.img}}" alt="" style="position: absolute; left: 50%; top: 0; width: 100%; transform: translateX(-50%); filter: {{g.filter}}">
+<div style="position: absolute; left: 3px; top: 2px; font-weight: 900; font-size: 9px; color: rgba(255,255,255,0.75); text-shadow: 0 1px 0 #000; font-family: 'M PLUS Rounded 1c', sans-serif">{{g.no}}</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: {{g.rc}}"></div>
+</button>
+</sc-for>
+</div>
+</div>
+<div style="width: 360px; display: flex; flex-direction: column; gap: 7px; padding: 12px; border-radius: 14px; background: rgba(10,7,4,0.75); box-shadow: inset 0 2px 10px #000; box-sizing: border-box">
+<div style="position: relative; height: 210px; border-radius: 12px; padding: 3px; background: linear-gradient(135deg, #ff8ad0, #ffe08a, #7af0ff, #b28aff)">
+<div style="position: relative; width: 100%; height: 100%; border-radius: 10px; overflow: hidden; background: #120c22 url('{{img.room}}') center / cover">
+<div style="position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(255,240,255,0.35), rgba(18,12,34,0.6) 70%)"></div>
+<img src="{{img.sel}}" alt="セラフィム" style="position: absolute; left: 50%; top: -4px; width: 220px; transform: translateX(-50%)">
+<div style="position: absolute; left: 8px; top: 8px; padding: 0 8px; border-radius: 6px; background: linear-gradient(90deg, #ff8ad0, #ffe08a, #7af0ff); color: #1a1206; font-weight: 900; font-size: 13px">UR</div>
+<div style="position: absolute; right: 8px; top: 8px; padding: 0 8px; border-radius: 6px; background: rgba(0,0,0,0.6); font-weight: 900; font-size: 11px">No.46 ｜ 所持 1 ｜ Lv.12</div>
+<button style="position: absolute; right: 8px; bottom: 8px; display: flex; align-items: center; gap: 4px; height: 28px; padding: 0 12px; border-radius: 999px; border: 2px solid #fff; background: rgba(20,10,40,0.7); color: #fff; font: 900 11px 'M PLUS Rounded 1c', sans-serif"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z" fill="#fff"/></svg>モーション 7 ｜ 技 6</button>
+</div>
+</div>
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-weight: 900; font-size: 21px">セラフィム</span><span style="font-weight: 800; font-size: 12px; color: #d8c8ff">熾天使のアイドル ｜ ヒーラー</span></div>
+<div style="font-weight: 700; font-size: 11px; line-height: 1.5; color: #e8dcc0">天界晶から生まれた熾天使のアイドル。六枚の光の翼で天上のステージを舞い、歌声で仲間を癒やす。</div>
+<sc-for list="{{stats}}" as="s" hint-placeholder-count="2">
+<div style="display: grid; grid-template-columns: 40px 1fr 56px; gap: 8px; align-items: center; font-size: 12px">
+<span style="color: #bfae8c; font-weight: 800">{{s.k}}</span>
+<div style="height: 9px; border-radius: 5px; background: #000; overflow: hidden"><div style="width: {{s.w}}; height: 100%; background: {{s.c}}"></div></div>
+<span style="text-align: right; font-weight: 900">{{s.v}}</span>
+</div>
+</sc-for>
+<div style="display: flex; gap: 6px">
+<div style="flex: 1; display: flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 10px; background: rgba(255,255,255,0.06)"><img src="{{img.ore}}" alt="" style="width: 32px"><div><div style="font-weight: 800; font-size: 10px; color: #bfae8c">生成</div><div style="font-weight: 900; font-size: 12px">創世晶 ×10 ｜ 38秒</div></div></div>
+</div>
+<div style="padding: 6px 10px; border-radius: 10px; background: rgba(255,255,255,0.06); border: 1px solid rgba(216,200,255,0.4)"><div style="font-weight: 800; font-size: 10px; color: #d8c8ff">固有技 ｜ 天上のアリア</div><div style="font-weight: 900; font-size: 12px">倒れた味方を一度だけ光の柱で呼び戻す</div></div>
+<div style="display: flex; align-items: center; gap: 6px; padding: 4px 8px; border-radius: 10px; background: rgba(255,255,255,0.06)">
+<span style="font-weight: 800; font-size: 10px; color: #bfae8c; width: 28px">入手</span>
+<img src="{{img.a}}" alt="" style="width: 34px; border-radius: 6px; background: rgba(224,162,58,0.4)"><span style="font-weight: 900; font-size: 11px">ヴォイド</span>
+<span style="font-weight: 900; color: #d8c8ff">＋</span>
+<img src="{{img.b}}" alt="" style="width: 34px; border-radius: 6px; background: rgba(224,162,58,0.4)"><span style="font-weight: 900; font-size: 11px">フェニックス</span>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1160,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const GM = {G01: '/_blob/ff0ca53b0556f6ef24ed7f06a960669b', G02: '/_blob/7d61de8126b20aab1e2fc0230e5d2001', G03: '/_blob/62dbbb08e59e1eac52c84d8b95055f0a', G04: '/_blob/84218f52cc297ed8155549f3b602bef1', G05: '/_blob/b404677f5b73784d488f505be16b782d', G06: '/_blob/bc0bd2e57e3b72b8854cbe1ec89940d4', G07: '/_blob/8e9d4a8b996ca716f14995189b18676e', G08: '/_blob/9851b04ad18cde813796835e4228257e', G09: '/_blob/89f27e63f52dd4fac9b9ab930da4f347', G10: '/_blob/8b89f3a5855e74da4e7ba8b982639b37', G11: '/_blob/e0f12f263f937e1c0785fd0a3aa3cd1e', G12: '/_blob/e69d1ccda6fd18a23da9e8afb3b81a7f', G13: '/_blob/a04b982fab14939b5583d65f752a6810', G14: '/_blob/ee396e30a0f8191bf40f210ba66dcc0e', G15: '/_blob/90fd1b470de024a066c5a77b2803cb1b', G16: '/_blob/e3d48eff02dced1a11a2b98b97bc7e31', G17: '/_blob/2b58b4810c7cf341d2038f1742de7356', G18: '/_blob/fc54dc1628b65649ecd8ae583a86d0fd', G19: '/_blob/95cd3f0c953f62f70d0251bf54264c25', G20: '/_blob/97cfbbf5a4ab0a2063267be8bb588428', G21: '/_blob/1734554f269e6711f844a34d56a85ee8', G22: '/_blob/4763a57e2e4e2ae27dd9cc42c3d60c0f', G23: '/_blob/fa1d35c98de8443dadb68f5f92a5b055', G24: '/_blob/532f20c8000fb683c3bb71bd0212e248', G25: '/_blob/f98f9552a35f65f79df70a3dfb165a81', G26: '/_blob/5f2ca8f31162fef4c344971c0efa9816', G27: '/_blob/2e8a1edc5426f6db5cb20de68f9a36ab', G28: '/_blob/9e0b37b3bb9f5c0d2a83ebdbec0c2e7c', G29: '/_blob/d2e864285c4749afeea0aedcd60a1de6', G30: '/_blob/c3fd37384418034692412fa15da6261e', G31: '/_blob/f89e347993351617b1df7b6c91ebe061', G32: '/_blob/ed9814845be8b32da2b8c2c7583e9bde', G33: '/_blob/f970c456e6be2064f2fd053a23388a53', G34: '/_blob/05aa53fb366d4e9026532995b4b3315d', G35: '/_blob/63c9e2ba2a1f04c26f3c230127700bbd', G36: '/_blob/a114b851444439b5dc5e692b8c4a34d1', G37: '/_blob/414c6e516a6447eb9be91a3e30b1aead', G38: '/_blob/d56af42e517389ad410b3b6bd48319be', G39: '/_blob/b77a780edc3544e8d58011dba0f2efae', G40: '/_blob/ff47340a794f6b50740b8cb43f169fc6', G41: '/_blob/a1b8ecf781f7eaaf51197073f4d7e26a', G42: '/_blob/581384aa5ef84a538609d1747d742f6e', G43: '/_blob/c53470fca98e04547c0e7c904f05dcd0', G44: '/_blob/d19e202cf44f917da963f2b45efdc161', G45: '/_blob/822fad621a671221e0cdb2b65255487b', G46: '/_blob/8881eeb50bd17798a119267154ed60a2', G47: '/_blob/d3257816057b8b318bc32d6f1a46e868', G48: '/_blob/64f71ff9721d34bf8afbf102ce47f676', G49: '/_blob/5da482b9b516d41e4ae3dfdd0e332cb3', G50: '/_blob/f02b5aeca1d06da2c1f94101ba248b6d'};
+    const G = (n) => GM['G' + String(n).padStart(2, '0')];
+    const IMG = { room: '@@room_dex_bg@@', ore: '@@icon_O30@@' };
+    const rar = (n) => n <= 10 ? 'N' : n <= 19 || n === 21 ? 'R' : [20, 42, 43, 44, 45, 46, 47, 48, 49, 50].includes(n) ? 'UR' : [27, 28, 29, 30, 31, 37, 38, 39, 40, 41].includes(n) ? 'SSR' : 'SR';
+    const RC = { N: '#b8b8b8', R: '#5aa0f0', SR: '#c79aff', SSR: '#ffd45c', UR: 'linear-gradient(90deg, #ff8ad0, #ffe08a, #7af0ff)' };
+    const RBG = { N: 'linear-gradient(rgba(140,140,140,0.35), #2b2016 70%)', R: 'linear-gradient(rgba(58,127,208,0.45), #2b2016 70%)', SR: 'linear-gradient(rgba(150,90,220,0.45), #2b2016 70%)', SSR: 'linear-gradient(rgba(224,162,58,0.5), #2b2016 70%)', UR: 'linear-gradient(135deg, rgba(255,138,208,0.45), rgba(122,240,255,0.35), #2b2016 75%)' };
+    const got = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 18, 21, 22, 23, 25, 26, 27, 29, 30, 32, 33, 36, 38, 43, 46]);
+    const cells = Array.from({ length: 50 }, (_, i) => {
+      const n = i + 1, r = rar(n), has = got.has(n);
+      return {
+        no: n, img: G(n), label: has ? 'No.' + n : '未入手', rc: has ? RC[r] : '#3a2b1d',
+        bg: has ? RBG[r] : 'linear-gradient(#241a12, #140e09)',
+        filter: has ? 'none' : 'brightness(0) opacity(0.45)',
+        border: n === 46 ? '3px solid #ffd45c; box-shadow: 0 0 12px rgba(255,212,92,0.6)' : '1px solid #5a4430'
+      };
+    });
+    const chip = (label, on) => ({ label, border: on ? '#6e4a10' : '#5a4430', bg: on ? 'linear-gradient(#ffe08a, #e0a23a)' : '#2b2016', color: on ? '#3a2405' : '#bfae8c' });
+    return {
+      got: got.size, gotW: (got.size * 2) + '%', cells,
+      img: { room: IMG.room, ore: IMG.ore, sel: G(46), a: G(29), b: G(38) },
+      tabs: [chip('ゴーレム', true), chip('敵', false), chip('ガチャ排出率', false)],
+      chips: ['すべて', 'N', 'R', 'SR', 'SSR', 'UR'].map((l, i) => chip(l, i === 0)),
+      stats: [
+        { k: 'HP', w: '50%', v: '3,850', c: 'linear-gradient(#c8f09a, #6fae45)' },
+        { k: '攻撃', w: '65%', v: '780', c: 'linear-gradient(#ff9a8a, #c8453a)' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

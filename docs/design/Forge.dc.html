@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>製作所</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#ffd45c}a:hover{color:#fff0b8}
+</style>
+</helmet>
+<div style="width: 1160px; height: 640px; box-sizing: border-box; display: flex; flex-direction: column; border-radius: 18px; border: 3px solid #c9a24a; background: linear-gradient(#33251a, #1f160e); box-shadow: inset 0 0 0 2px #5a4020, 0 20px 50px rgba(0,0,0,0.6); font-family: 'M PLUS Rounded 1c', sans-serif; color: #f7ecd2; overflow: hidden">
+<div style="height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 14px; background: linear-gradient(#4a3524, #2c1f14); border-bottom: 2px solid #120c07; box-sizing: border-box">
+<div style="padding: 4px 22px; border-radius: 10px; border: 2px solid #7d5c25; background: linear-gradient(#ffe7a3, #d9a843); color: #3a2405; font-weight: 900; font-size: 19px; box-shadow: 0 3px 0 #5a3f14">製作所</div>
+<div style="display: flex; gap: 4px; margin-left: 8px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button style="height: 34px; padding: 0 20px; border-radius: 999px; border: 2px solid {{t.border}}; background: {{t.bg}}; color: {{t.color}}; font: 900 14px 'M PLUS Rounded 1c', sans-serif">{{t.label}}</button>
+</sc-for>
+</div>
+<div style="flex: 1"></div>
+<div style="display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px 0 4px; border-radius: 999px; background: rgba(0,0,0,0.6); border: 2px solid #5a4430; font-weight: 900; font-size: 16px"><img src="{{img.coin}}" alt="" style="width: 28px">128,450</div>
+<button aria-label="閉じる" style="width: 38px; height: 36px; border-radius: 50%; border: 2px solid #5a1a14; border-bottom-width: 4px; background: linear-gradient(#ff8a7a, #c8453a)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div style="flex: 1; display: flex; gap: 12px; padding: 12px; min-height: 0">
+<div style="width: 300px; display: flex; flex-direction: column; gap: 6px; padding: 10px; border-radius: 14px; background: rgba(10,7,4,0.75); box-shadow: inset 0 2px 10px #000; box-sizing: border-box">
+<div style="font-weight: 900; font-size: 12px; color: #e2bb62; letter-spacing: 0.06em; padding: 2px 4px">レシピ</div>
+<sc-for list="{{recipes}}" as="r" hint-placeholder-count="7">
+<button style="position: relative; flex: 1; display: flex; align-items: center; gap: 10px; padding: 0 10px 0 6px; border-radius: 12px; border: {{r.border}}; background: {{r.bg}}; color: #f7ecd2; font-family: 'M PLUS Rounded 1c', sans-serif; box-sizing: border-box; text-align: left">
+<div style="width: 54px; height: 54px; flex: none; border-radius: 10px; background: radial-gradient(rgba(255,190,110,0.3), transparent 70%); display: grid; place-items: center"><img src="{{r.icon}}" alt="" style="width: 50px; transform: rotate(-12deg); filter: {{r.filter}}"></div>
+<div style="flex: 1; min-width: 0">
+<div style="font-weight: 900; font-size: 14px">{{r.name}}</div>
+<div style="font-weight: 800; font-size: 10px; color: {{r.subColor}}">{{r.sub}}</div>
+</div>
+<sc-if value="{{r.ready}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 1px 8px; border-radius: 999px; background: linear-gradient(#a8f08a, #4f9a3b); color: #fff; font-weight: 900; font-size: 10px; box-shadow: 0 2px 0 #24451b">作れる</div>
+</sc-if>
+<sc-if value="{{r.locked}}" hint-placeholder-val="{{ false }}">
+<svg width="18" height="20" viewBox="0 0 24 28" fill="#8c7b5e" aria-hidden="true"><rect x="3" y="12" width="18" height="14" rx="3"/><path d="M7 12V8a5 5 0 0 1 10 0v4" fill="none" stroke="#8c7b5e" stroke-width="3"/></svg>
+</sc-if>
+</button>
+</sc-for>
+</div>
+<div style="flex: 1; position: relative; border-radius: 14px; overflow: hidden; background: #120c07 url('{{img.room}}') center / cover; box-shadow: inset 0 2px 10px #000">
+<div style="position: absolute; inset: 0; background: radial-gradient(ellipse at 62% 46%, transparent 20%, rgba(10,7,4,0.7) 75%)"></div>
+<img src="{{img.npc}}" alt="鍛冶師ガンテツ" style="position: absolute; left: -26px; bottom: 0; width: 290px">
+<div style="position: absolute; left: 18px; top: 14px; width: 220px; padding: 10px 12px; border-radius: 12px; background: #f7ecd2; color: #3a2405; font-weight: 800; font-size: 13px; line-height: 1.5; box-shadow: 0 3px 0 rgba(0,0,0,0.4)">溶岩要塞の鍛造片がそろってるな。魔晶のツルハシ、打ってやろうか！</div>
+<div style="position: absolute; left: 70px; bottom: 10px; padding: 2px 16px; border-radius: 8px; border: 2px solid #7d5c25; background: linear-gradient(#ffe7a3, #d9a843); color: #3a2405; font-weight: 900; font-size: 13px">鍛冶師 ガンテツ</div>
+<div style="position: absolute; left: 290px; right: 16px; top: 14px; bottom: 14px; display: flex; flex-direction: column; align-items: center; gap: 8px">
+<div style="position: relative; width: 100%; height: 210px">
+<div style="position: absolute; left: 50%; top: 50%; width: 230px; height: 230px; margin: -115px 0 0 -115px; border-radius: 50%; background: radial-gradient(rgba(150,110,255,0.55), rgba(255,170,90,0.2) 45%, transparent 70%)"></div>
+<svg style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%)" width="300" height="300" viewBox="-150 -150 300 300" aria-hidden="true"><g stroke="rgba(255,220,160,0.55)" stroke-width="2" stroke-linecap="round"><path d="M0 -70V-120"/><path d="M0 -70V-120" transform="rotate(45)"/><path d="M0 -70V-120" transform="rotate(90)"/><path d="M0 -70V-120" transform="rotate(135)"/><path d="M0 -70V-120" transform="rotate(180)"/><path d="M0 -70V-120" transform="rotate(225)"/><path d="M0 -70V-120" transform="rotate(270)"/><path d="M0 -70V-120" transform="rotate(315)"/></g><g fill="#ffd27a"><circle cx="-92" cy="-40" r="3"/><circle cx="84" cy="-66" r="2.5"/><circle cx="104" cy="22" r="3"/><circle cx="-70" cy="58" r="2"/><circle cx="40" cy="96" r="2.5"/></g></svg>
+<img src="{{img.result}}" alt="魔晶のツルハシ" style="position: absolute; left: 50%; top: 4px; width: 200px; transform: translateX(-50%) rotate(-14deg); filter: drop-shadow(0 0 16px rgba(170,130,255,0.8))">
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px; padding: 4px 18px; border-radius: 12px; background: rgba(10,7,4,0.8)"><span style="font-weight: 900; font-size: 22px">魔晶のツルハシ</span><span style="font-weight: 800; font-size: 13px; color: #e2bb62">等級5 ｜ 速度 ×1.8 ｜ 補正 +8</span></div>
+<div style="display: flex; gap: 8px">
+<sc-for list="{{mats}}" as="m" hint-placeholder-count="2">
+<div style="width: 170px; display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 12px; border: 2px solid {{m.border}}; background: rgba(10,7,4,0.85); box-sizing: border-box">
+<img src="{{m.icon}}" alt="" style="width: 46px">
+<div style="flex: 1"><div style="font-weight: 800; font-size: 11px; color: #bfae8c">{{m.name}}</div><div style="font-weight: 900; font-size: 15px"><span style="color: {{m.color}}">{{m.have}}</span> / {{m.need}}</div></div>
+</div>
+</sc-for>
+</div>
+<div style="flex: 1"></div>
+<button style="width: 300px; height: 58px; display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 16px; border: 2px solid #6e3a10; border-bottom-width: 6px; background: linear-gradient(#ffc06a, #e0702a); color: #fff; font: 900 22px 'M PLUS Rounded 1c', sans-serif; text-shadow: 0 2px 0 #6e3a10; box-shadow: 0 0 22px rgba(255,150,60,0.55)"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l9-9" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="10" y="3" width="11" height="7" rx="1.5" transform="rotate(45 15.5 6.5)" fill="#fff"/></svg>鍛える</button>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1160,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const IMG = { coin: '/_blob/f4e87026b14ee7dc2c4cc60e127b7019', room: '@@room_forge_bg@@', npc: '@@npc_forge_base@@', P05: '@@icon_P05@@', P06: '@@icon_P06@@', P07: '@@icon_P07@@', P08: '@@icon_P08@@', P09: '@@icon_P09@@', P10: '@@icon_P10@@', SP01: '@@icon_SP01@@', F04: '@@icon_F04@@' };
+    const n = '2px solid #5a4430';
+    const sel = '3px solid #ffd45c; box-shadow: 0 0 14px rgba(255,212,92,0.5)';
+    const card = 'linear-gradient(#4a3826, #2b2016)';
+    const dark = 'linear-gradient(#2a2016, #140e09)';
+    const stage = ['溶岩要塞', '氷結山脈', '暗黒城', '古代機械都市', '深淵宮殿', '虚空神殿'];
+    const names = ['魔晶', 'ミスリル', 'アダマン', '星鉄', '天界', '創世'];
+    const have = [14, 3, 0, 0, 0, 0];
+    const recipes = names.map((nm, i) => {
+      const g = i + 5, ready = have[i] >= 10, locked = have[i] === 0;
+      return {
+        icon: IMG['P' + String(g).padStart(2, '0')], name: nm + 'のツルハシ',
+        sub: locked ? stage[i] + 'で鍛造片を手に入れよう' : stage[i] + 'の鍛造片 ' + have[i] + '/10 ＋ ' + (1000 * g * g).toLocaleString() + 'G',
+        subColor: ready ? '#8fe07a' : locked ? '#8c7b5e' : '#bfae8c', ready, locked,
+        filter: locked ? 'brightness(0) opacity(0.5)' : 'none',
+        bg: locked ? dark : card, border: i === 0 ? sel : n
+      };
+    });
+    recipes.push({ icon: IMG.SP01, name: '修行のツルハシ', sub: '石ころ専用・経験値2倍（レシピ未定）', subColor: '#9fe0ff', ready: false, locked: true, filter: 'brightness(0) opacity(0.5)', bg: dark, border: n });
+    return {
+      img: { coin: IMG.coin, room: IMG.room, npc: IMG.npc, result: IMG.P05 },
+      tabs: [
+        { label: '製作', border: '#6e4a10', bg: 'linear-gradient(#ffe08a, #e0a23a)', color: '#3a2405' },
+        { label: '強化', border: '#5a4430', bg: '#2b2016', color: '#bfae8c' },
+        { label: '合成', border: '#5a4430', bg: '#2b2016', color: '#bfae8c' }
+      ],
+      recipes,
+      mats: [
+        { icon: IMG.F04, name: '溶岩要塞の鍛造片', have: '14', need: '10', color: '#8fe07a', border: '#4f9a3b' },
+        { icon: IMG.coin, name: 'ゴールド', have: '128,450', need: '25,000', color: '#8fe07a', border: '#4f9a3b' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

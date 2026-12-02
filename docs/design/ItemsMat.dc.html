@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>アイテム（素材）</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#ffd45c}a:hover{color:#fff0b8}
+</style>
+</helmet>
+<div style="width: 1160px; height: 640px; box-sizing: border-box; display: flex; flex-direction: column; border-radius: 18px; border: 3px solid #c9a24a; background: linear-gradient(#33251a, #1f160e); box-shadow: inset 0 0 0 2px #5a4020, 0 20px 50px rgba(0,0,0,0.6); font-family: 'M PLUS Rounded 1c', sans-serif; color: #f7ecd2; overflow: hidden">
+<div style="height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 14px; background: linear-gradient(#4a3524, #2c1f14); border-bottom: 2px solid #120c07; box-sizing: border-box">
+<div style="padding: 4px 22px; border-radius: 10px; border: 2px solid #7d5c25; background: linear-gradient(#ffe7a3, #d9a843); color: #3a2405; font-weight: 900; font-size: 19px; box-shadow: 0 3px 0 #5a3f14">アイテム</div>
+<div style="flex: 1"></div>
+<button aria-label="閉じる" style="width: 38px; height: 36px; border-radius: 50%; border: 2px solid #5a1a14; border-bottom-width: 4px; background: linear-gradient(#ff8a7a, #c8453a)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div style="display: flex; gap: 4px; padding: 8px 14px 0">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button style="height: 36px; padding: 0 22px; border-radius: 12px 12px 0 0; border: 2px solid {{t.border}}; border-bottom: none; background: {{t.bg}}; color: {{t.color}}; font: 900 14px 'M PLUS Rounded 1c', sans-serif">{{t.label}}</button>
+</sc-for>
+</div>
+<div style="flex: 1; display: flex; gap: 12px; padding: 0 12px 12px; min-height: 0">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 10px 12px; border-radius: 0 14px 14px 14px; background: rgba(10,7,4,0.75); box-shadow: inset 0 2px 10px #000; min-height: 0">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="3">
+<div style="display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 12px; color: #e2bb62; letter-spacing: 0.06em">{{g.title}}<span style="font-weight: 700; color: #8c7b5e; letter-spacing: 0">{{g.note}}</span></div>
+<div style="display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px">
+<sc-for list="{{g.items}}" as="it" hint-placeholder-count="10">
+<button aria-label="{{it.name}}" style="position: relative; height: 56px; padding: 0; border-radius: 9px; border: {{it.border}}; background: {{it.bg}}; box-sizing: border-box; overflow: hidden; color: #f7ecd2; font-family: 'M PLUS Rounded 1c', sans-serif">
+<img src="{{it.icon}}" alt="" style="position: absolute; left: 50%; top: 2px; height: 42px; transform: translateX(-50%); filter: {{it.filter}}">
+<div style="position: absolute; right: 3px; bottom: 1px; font-weight: 900; font-size: 11px; text-shadow: 0 1px 2px #000, 0 0 3px #000">{{it.n}}</div>
+</button>
+</sc-for>
+</div>
+</sc-for>
+</div>
+<div style="width: 300px; display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 14px; background: rgba(10,7,4,0.75); box-shadow: inset 0 2px 10px #000; box-sizing: border-box">
+<div style="height: 150px; border-radius: 12px; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 45%, {{sel.glow}}, transparent 65%), linear-gradient(#3a2b1d, #120c07)"><img src="{{sel.icon}}" alt="" style="height: 130px; filter: drop-shadow(0 0 10px {{sel.glow}})"></div>
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-weight: 900; font-size: 20px">{{sel.name}}</span><span style="font-weight: 900; font-size: 15px; color: #ffd45c">×{{sel.n}}</span></div>
+<div style="font-weight: 700; font-size: 12px; line-height: 1.6; color: #e8dcc0">{{sel.desc}}</div>
+<sc-for list="{{sel.rows}}" as="r" hint-placeholder-count="2">
+<div style="padding: 6px 10px; border-radius: 10px; background: rgba(255,255,255,0.06)"><div style="font-weight: 800; font-size: 10px; color: #bfae8c">{{r.k}}</div><div style="font-weight: 900; font-size: 12px; line-height: 1.5">{{r.v}}</div></div>
+</sc-for>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1160,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const DATA = {"groups": [{"title": "鍛造片", "note": "ツルハシの製作・強化", "items": [{"icon": "@@icon_F01@@", "name": "草原の鍛造片", "n": "37", "border": "3px solid #ffd45c; box-shadow: 0 0 10px rgba(255,212,92,0.6)", "bg": "radial-gradient(rgba(255,255,255,0.12), #2b2016 75%)", "filter": "none"}, {"icon": "@@icon_F02@@", "name": "ゴブリン街道の鍛造片", "n": "12", "border": "1px solid #5a4430", "bg": "radial-gradient(rgba(255,255,255,0.12), #2b2016 75%)", "filter": "none"}, {"icon": "@@icon_F03@@", "name": "亡者の墓地の鍛造片", "n": "4", "border": "1px solid #5a4430", "bg": "radial-gradient(rgba(255,255,255,0.12), #2b2016 75%)", "filter": "none"}, {"icon": "@@icon_F04@@", "name": "溶岩要塞の鍛造片", "n": "", "border": "1px solid #5a4430", "bg": "linear-gradient(#241a12, #140e09)", "filter": "brightness(0) opacity(0.45)"}, {"icon": "@@icon_F05@@", "name": "氷結山脈の鍛造片", "n": "", "border": "1px solid #5a4430", "bg": "linear-gradient(#241a12, #140e09)", "filter": "brightness(0) opacity(0.45)"}, {"icon": "@@icon_F06@@", "name": "暗黒城の鍛造片", "n": "", "border": "1px solid #5a4430", "bg": "linear-gradient(#241a12, #140e09)", "filter": "brightness(0) opacity(0.45)"}, {"icon": "@@icon_F07@@", "name": "古代機械都市の鍛造片", "n": "", "border": "1px solid #5a4430", "bg": "linear-gradient(#241a12, #140e09)", "filter": "brightness(0) opacity(0.45)"}, {"icon": "@@icon_F08@@", "name": "深淵宮殿の鍛造片", "n": "", "border": "1px solid #5a4430", "bg": "linear-gradient(#241a12, #140e09)", "filter": "brightness(0) opacity(0.45)"}, {"icon": "@@icon_F09@@", "name": "虚空神殿の鍛造片", "n": "", "border": "1px solid #5a4430", "bg": "linear-gradient(#241a12, #140e09)", "filter": "brightness(0) opacity(0.45)"}, {"icon": "@@icon_F10@@", "name": "終焉の聖域の鍛造片", "n": "", "border": "1px solid #5a4430", "bg": "linear-gradient(#241a12, #140e09)", "filter": "brightness(0) opacity(0.45)"}]}, {"title": "転生石", "note": "モグラの転生", "items": [{"icon": "@@icon_R01@@", "name": "草原の転生石", "n": "23", "border": "1px solid #5a4430", "bg": "radial-gradient(rgba(255,255,255,0.12), #2b2016 75%)", "filter": "none"}, {"icon": "@@icon_R02@@", "name": "ゴブリン街道の転生石", "n": "3", "border": "1px solid #5a4430", "bg": "radial-gradient(rgba(255,255,255,0.12), #2b2016 75%)", "filter": "none"}, {"icon": "@@icon_R03@@", "name": "亡者の墓地の転生石", "n": "", "border": "1px solid #5a4430", "bg": "linear-gradient(#241a12, #140e09)", "filter": "brightness(0) opacity(0.45)"}, {"icon": "@@icon_R04@@", "name": "溶岩要塞の転生石", "n": "", "border": "1px solid #5a4430", "bg": "linear-gradient(#241a12, #140e09)", "filter": "brightness(0) opacity(0.45)"}, {"icon": "@@icon_R05@@", "name": "氷結山脈の転生石", "n": "", "border": "1px solid #5a4430", "bg": "linear-gradient(#241a12, #140e09)", "filter": "brightness(0) opacity(0.45)"}, {"icon": "@@icon_R06@@", "name": "暗黒城の転生石", "n": "", "border": "1px solid #5a4430", "bg": "linear-gradient(#241a12, #140e09)", "filter": "brightness(0) opacity(0.45)"}, {"icon": "@@icon_R07@@", "name": "古代機械都市の転生石", "n": "", "border": "1px solid #5a4430", "bg": "linear-gradient(#241a12, #140e09)", "filter": "brightness(0) opacity(0.45)"}, {"icon": "@@icon_R08@@", "name": "深淵宮殿の転生石", "n": "", "border": "1px solid #5a4430", "bg": "linear-gradient(#241a12, #140e09)", "filter": "brightness(0) opacity(0.45)"}, {"icon": "@@icon_R09@@", "name": "虚空神殿の転生石", "n": "", "border": "1px solid #5a4430", "bg": "linear-gradient(#241a12, #140e09)", "filter": "brightness(0) opacity(0.45)"}, {"icon": "@@icon_R10@@", "name": "終焉の聖域の転生石", "n": "", "border": "1px solid #5a4430", "bg": "linear-gradient(#241a12, #140e09)", "filter": "brightness(0) opacity(0.45)"}]}, {"title": "コア", "note": "ゴーレムの育成（各ゴーレム専用）", "items": [{"icon": "@@icon_C01@@", "name": "ストーンのコア", "n": "3", "border": "1px solid #5a4430", "bg": "radial-gradient(rgba(255,255,255,0.12), #2b2016 75%)", "filter": "none"}, {"icon": "@@icon_C02@@", "name": "コッパーのコア", "n": "4", "border": "1px solid #5a4430", "bg": "radial-gradient(rgba(255,255,255,0.12), #2b2016 75%)", "filter": "none"}, {"icon": "@@icon_C03@@", "name": "コールのコア", "n": "1", "border": "1px solid #5a4430", "bg": "radial-gradient(rgba(255,255,255,0.12), #2b2016 75%)", "filter": "none"}, {"icon": "@@icon_C04@@", "name": "アイアンのコア", "n": "5", "border": "1px solid #5a4430", "bg": "radial-gradient(rgba(255,255,255,0.12), #2b2016 75%)", "filter": "none"}, {"icon": "@@icon_C05@@", "name": "ティンのコア", "n": "2", "border": "1px solid #5a4430", "bg": "radial-gradient(rgba(255,255,255,0.12), #2b2016 75%)", "filter": "none"}, {"icon": "@@icon_C06@@", "name": "シルバーのコア", "n": "1", "border": "1px solid #5a4430", "bg": "radial-gradient(rgba(255,255,255,0.12), #2b2016 75%)", "filter": "none"}, {"icon": "@@icon_C07@@", "name": "ゴールドのコア", "n": "", "border": "1px solid #5a4430", "bg": "linear-gradient(#241a12, #140e09)", "filter": "brightness(0) opacity(0.45)"}, {"icon": "@@icon_C08@@", "name": "オブシディアンのコア", "n": "2", "border": "1px solid #5a4430", "bg": "radial-gradient(rgba(255,255,255,0.12), #2b2016 75%)", "filter": "none"}, {"icon": "@@icon_C09@@", "name": "クリスタルのコア", "n": "1", "border": "1px solid #5a4430", "bg": "radial-gradient(rgba(255,255,255,0.12), #2b2016 75%)", "filter": "none"}, {"icon": "@@icon_C10@@", "name": "ルビーのコア", "n": "", "border": "1px solid #5a4430", "bg": "linear-gradient(#241a12, #140e09)", "filter": "brightness(0) opacity(0.45)"}, {"icon": "@@icon_C11@@", "name": "サファイアのコア", "n": "", "border": "1px solid #5a4430", "bg": "linear-gradient(#241a12, #140e09)", "filter": "brightness(0) opacity(0.45)"}, {"icon": "@@icon_C12@@", "name": "エメラルドのコア", "n": "", "border": "1px solid #5a4430", "bg": "linear-gradient(#241a12, #140e09)", "filter": "brightness(0) opacity(0.45)"}, {"icon": "@@icon_C13@@", "name": "マナのコア", "n": "", "border": "1px solid #5a4430", "bg": "linear-gradient(#241a12, #140e09)", "filter": "brightness(0) opacity(0.45)"}, {"icon": "@@icon_C14@@", "name": "ミスリルのコア", "n": "", "border": "1px solid #5a4430", "bg": "linear-gradient(#241a12, #140e09)", "filter": "brightness(0) opacity(0.45)"}, {"icon": "@@icon_C15@@", "name": "ハイミスリルのコア", "n": "", "border": "1px solid #5a4430", "bg": "linear-gradient(#241a12, #140e09)", "filter": "brightness(0) opacity(0.45)"}, {"icon": "@@icon_C16@@", "name": "スピリットのコア", "n": "", "border": "1px solid #5a4430", "bg": "linear-gradient(#241a12, #140e09)", "filter": "brightness(0) opacity(0.45)"}, {"icon": "@@icon_C17@@", "name": "アダマンのコア", "n": "", "border": "1px solid #5a4430", "bg": "linear-gradient(#241a12, #140e09)", "filter": "brightness(0) opacity(0.45)"}, {"icon": "@@icon_C18@@", "name": "オリハルコンのコア", "n": "", "border": "1px solid #5a4430", "bg": "linear-gradient(#241a12, #140e09)", "filter": "brightness(0) opacity(0.45)"}, {"icon": "@@icon_C19@@", "name": "ヒヒイロのコア", "n": "", "border": "1px solid #5a4430", "bg": "linear-gradient(#241a12, #140e09)", "filter": "brightness(0) opacity(0.45)"}, {"icon": "@@icon_C20@@", "name": "ジェネシスのコア", "n": "", "border": "1px solid #5a4430", "bg": "linear-gradient(#241a12, #140e09)", "filter": "brightness(0) opacity(0.45)"}]}], "sel": {"icon": "@@icon_F01@@", "name": "草原の鍛造片", "n": "37", "glow": "rgba(160,230,120,0.5)", "desc": "草原の侵攻で手に入る、鍛えられた金属片。製作所でツルハシを強化するのに使う。", "rows": [{"k": "手に入る場所", "v": "S1 草原の侵攻（クリア報酬 70%・3%）"}, {"k": "使い道", "v": "等級1〜4のツルハシの強化（+1ごとに ceil(強化値/10) 個）"}]}};
+    const chip = (label, on) => ({ label, border: on ? '#6e4a10' : '#5a4430', bg: on ? 'linear-gradient(#ffe08a, #e0a23a)' : '#3a2b1d', color: on ? '#3a2405' : '#bfae8c' });
+    return Object.assign({ tabs: [chip('ツルハシ 8', false), chip('鉱石 12', false), chip('素材 13', true)] }, DATA);
+  }
+}
+</script>
+</body>
+</html>

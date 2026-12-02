@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>モグラの配置</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#ffd45c}a:hover{color:#fff0b8}
+</style>
+</helmet>
+<div style="width: 1160px; height: 640px; box-sizing: border-box; display: flex; flex-direction: column; border-radius: 18px; border: 3px solid #c9a24a; background: linear-gradient(#33251a, #1f160e); box-shadow: inset 0 0 0 2px #5a4020, 0 20px 50px rgba(0,0,0,0.6); font-family: 'M PLUS Rounded 1c', sans-serif; color: #f7ecd2; overflow: hidden">
+<div style="height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 14px; background: linear-gradient(#4a3524, #2c1f14); border-bottom: 2px solid #120c07; box-sizing: border-box">
+<div style="padding: 4px 22px; border-radius: 10px; border: 2px solid #7d5c25; background: linear-gradient(#ffe7a3, #d9a843); color: #3a2405; font-weight: 900; font-size: 19px; box-shadow: 0 3px 0 #5a3f14">モグラの配置</div>
+<div style="font-weight: 700; font-size: 13px; color: #bfae8c">モグラをタップ → 入れ替えたい場所をタップ。穴にいない子は休んで体力を回復します</div>
+<div style="flex: 1"></div>
+<button style="height: 34px; padding: 0 16px; border-radius: 999px; border: 2px solid #2f5d8a; border-bottom-width: 4px; background: linear-gradient(#9fe0ff, #3a8fd0); color: #fff; font: 900 13px 'M PLUS Rounded 1c', sans-serif; text-shadow: 0 1px 0 #1d4a70">おまかせ（体力の多い順）</button>
+<button aria-label="閉じる" style="width: 38px; height: 36px; border-radius: 50%; border: 2px solid #5a1a14; border-bottom-width: 4px; background: linear-gradient(#ff8a7a, #c8453a)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 12px; min-height: 0">
+<div style="position: relative; height: 300px; border-radius: 14px; overflow: hidden; background: #120c07 url('/_blob/fd77c2ea86db6459e56f0ba9ec3cb9a4') center 70% / cover; box-shadow: inset 0 2px 10px #000">
+<div style="position: absolute; inset: 0; background: linear-gradient(rgba(10,7,4,0.15), rgba(10,7,4,0.55))"></div>
+<div style="position: absolute; left: 12px; top: 10px; display: flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px; background: rgba(0,0,0,0.72); font-weight: 900; font-size: 13px">採掘中 <span style="color: #ffd45c">4</span> / 4 ｜ 地表の採石場</div>
+<div style="position: absolute; left: 12px; right: 12px; bottom: 10px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{holes}}" as="h" hint-placeholder-count="4">
+<button style="position: relative; height: 236px; padding: 0; border-radius: 14px; border: {{h.border}}; background: radial-gradient(ellipse at 50% 88%, rgba(0,0,0,0.75), rgba(0,0,0,0.25) 60%, transparent 75%); color: #f7ecd2; font-family: 'M PLUS Rounded 1c', sans-serif; box-sizing: border-box">
+<div style="position: absolute; left: 8px; top: 6px; font-weight: 900; font-size: 12px; color: #e2bb62">穴 {{h.no}}</div>
+<img src="{{h.img}}" alt="{{h.name}}" style="position: absolute; left: 50%; bottom: 62px; width: 150px; transform: translateX(-50%)">
+<div style="position: absolute; left: 10px; right: 10px; bottom: 8px; padding: 4px 8px; border-radius: 10px; background: rgba(10,7,4,0.85)">
+<div style="display: flex; justify-content: space-between; font-weight: 900; font-size: 13px"><span>{{h.name}}</span><span style="color: #bfae8c; font-size: 11px">Lv.{{h.lv}} ｜ {{h.speed}}</span></div>
+<div style="height: 7px; margin-top: 4px; border-radius: 4px; background: #000; overflow: hidden"><div style="width: {{h.hp}}; height: 100%; background: {{h.hpc}}"></div></div>
+<div style="font-weight: 800; font-size: 10px; color: {{h.noteColor}}; margin-top: 2px">{{h.note}}</div>
+</div>
+</button>
+</sc-for>
+</div>
+</div>
+<div style="flex: 1; position: relative; border-radius: 14px; overflow: hidden; background: #120c07 url('/_blob/24415613b222541ceae78d37b0a2d79a') center 60% / cover; box-shadow: inset 0 2px 10px #000; min-height: 0">
+<div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,7,4,0.75), rgba(10,7,4,0.35) 40%, rgba(10,7,4,0.55))"></div>
+<img src="/_blob/df071fdcf4f1da752b8bf53d171f0796" alt="休憩小屋" style="position: absolute; left: 6px; bottom: -14px; height: 210px">
+<div style="position: absolute; left: 14px; top: 10px; padding: 4px 12px; border-radius: 999px; background: rgba(0,0,0,0.72); font-weight: 900; font-size: 13px">お休み中 <span style="color: #9fe0ff">1</span> ｜ 自然回復 毎秒 1/600</div>
+<div style="position: absolute; left: 190px; right: 12px; top: 12px; bottom: 12px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{bench}}" as="b" hint-placeholder-count="4">
+<button style="position: relative; padding: 0; border-radius: 14px; border: {{b.border}}; background: {{b.bg}}; color: #f7ecd2; font-family: 'M PLUS Rounded 1c', sans-serif; box-sizing: border-box; overflow: hidden">
+<img src="{{b.img}}" alt="{{b.name}}" style="position: absolute; left: 12px; bottom: 6px; width: 104px; filter: {{b.filter}}">
+<div style="position: absolute; left: 118px; right: 10px; top: 14px; text-align: left">
+<div style="font-weight: 900; font-size: 15px">{{b.name}}</div>
+<div style="font-weight: 800; font-size: 11px; color: {{b.subColor}}; line-height: 1.4">{{b.sub}}</div>
+<sc-if value="{{b.has}}" hint-placeholder-val="{{ true }}">
+<div style="height: 7px; margin-top: 6px; border-radius: 4px; background: #000; overflow: hidden"><div style="width: {{b.hp}}; height: 100%; background: linear-gradient(90deg, #7fd0ff, #c8f0ff)"></div></div>
+<div style="font-weight: 800; font-size: 10px; color: #9fe0ff; margin-top: 3px">{{b.eta}}</div>
+</sc-if>
+</div>
+<sc-if value="{{b.locked}}" hint-placeholder-val="{{ false }}">
+<svg style="position: absolute; left: 48px; top: 30px" width="30" height="34" viewBox="0 0 24 28" fill="#ffd45c" stroke="#5a3f14" stroke-width="1.5" aria-hidden="true"><rect x="3" y="12" width="18" height="14" rx="3"/><path d="M7 12V8a5 5 0 0 1 10 0v4" fill="none" stroke="#ffd45c" stroke-width="3"/></svg>
+</sc-if>
+</button>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1160,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const M = { gonta: '3f39c3d183eac94a59b43b2ff72b542d', momo: '3250d18ba5069dba8b34b503aa1ed15a', tetsu: '4d5ebbde52f85be8a41b858c14fdf6b8', hana: '7300b81bc195b8fea6ec09970e7f2395', jin: 'c447ea79b6fee9fe263f0b11587c8a9a', kohaku: 'bb4e046146b115ec281dff5d308e338c', kuro: '4c8a6c64593666eb98078ebc1c6b0c6a', sora: 'cf13202cf09211d8aa2290136826a92c' };
+    const b = (k) => '/_blob/' + M[k];
+    const n = '2px solid rgba(255,255,255,0.12)';
+    const sel = '3px solid #ffd45c; box-shadow: 0 0 16px rgba(255,212,92,0.6)';
+    const green = 'linear-gradient(90deg, #c8f09a, #6fae45)', amber = 'linear-gradient(90deg, #ffe08a, #e0a23a)', red = 'linear-gradient(90deg, #ff9a8a, #c8453a)';
+    const h = (no, k, name, lv, speed, hp, hpc, note, noteColor, s) => ({ no, img: b(k), name, lv, speed, hp, hpc, note, noteColor, border: s ? sel : n });
+    return {
+      holes: [
+        h(1, 'gonta', 'ゴンタ', 120, '0.66回/秒', '62%', green, '体力 62% ｜ あと約4時間', '#bfae8c'),
+        h(2, 'momo', 'モモ', 85, '0.46回/秒', '35%', red, 'つかれ気味：採掘が遅くなっています', '#ff9a8a', true),
+        h(3, 'tetsu', 'テツ', 64, '0.39回/秒', '88%', green, '体力 88% ｜ あと約6時間', '#bfae8c'),
+        h(4, 'hana', 'ハナ', 12, '0.37回/秒', '97%', green, '体力 97% ｜ あと約9分', '#bfae8c')
+      ],
+      bench: [
+        { img: b('jin'), name: 'ジン', sub: 'Lv.3 ｜ 休憩中', subColor: '#9fe0ff', has: true, hp: '40%', eta: '満タンまで 約6分', locked: false, filter: 'none', bg: 'rgba(10,7,4,0.7)', border: '2px dashed #ffd45c' },
+        { img: b('kohaku'), name: 'コハク', sub: '転生10回・Lv.1000', subColor: '#8c7b5e', has: false, locked: true, filter: 'brightness(0) opacity(0.5)', bg: 'rgba(10,7,4,0.6)', border: n },
+        { img: b('kuro'), name: 'クロ', sub: '転生20回・Lv.1000', subColor: '#8c7b5e', has: false, locked: true, filter: 'brightness(0) opacity(0.5)', bg: 'rgba(10,7,4,0.6)', border: n },
+        { img: b('sora'), name: 'ソラ', sub: '転生50回・Lv.1000', subColor: '#8c7b5e', has: false, locked: true, filter: 'brightness(0) opacity(0.5)', bg: 'rgba(10,7,4,0.6)', border: n }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

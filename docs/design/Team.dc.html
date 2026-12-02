@@ -46,7 +46,7 @@ a{color:#ffd45c}a:hover{color:#fff0b8}
 </div>
 </div>
 <div style="width: 300px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px; border-radius: 14px; background: rgba(10,7,4,0.75); box-shadow: inset 0 2px 10px #000; box-sizing: border-box">
-<div style="width: 100%; height: 190px; border-radius: 12px; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 35%, rgba(255,231,163,0.25), transparent 65%), linear-gradient(#3a2b1d, #120c07)"><img src="/_blob/4150c887b7cfe90b0a23185f1108d4b5" alt="アイアン" style="height: 176px"></div>
+<div style="width: 100%; height: 190px; border-radius: 12px; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 35%, rgba(255,231,163,0.25), transparent 65%), linear-gradient(#3a2b1d, #120c07)"><img src="/_blob/84218f52cc297ed8155549f3b602bef1" alt="アイアン" style="height: 176px"></div>
 <div style="display: flex; align-items: center; gap: 8px"><span style="font-weight: 900; font-size: 20px">アイアン</span><span style="padding: 0 8px; border-radius: 6px; background: #b8b8b8; color: #1a1206; font-weight: 900; font-size: 12px">N</span></div>
 <div style="font-weight: 700; font-size: 12px; color: #bfae8c">タンク ｜ Lv.8 ｜ 出撃 2番目</div>
 <sc-for list="{{stats}}" as="s" hint-placeholder-count="3">
@@ -56,7 +56,7 @@ a{color:#ffd45c}a:hover{color:#fff0b8}
 <span style="text-align: right; font-weight: 900">{{s.v}}</span>
 </div>
 </sc-for>
-<div style="padding: 4px 12px; border-radius: 999px; background: rgba(0,0,0,0.55); font-weight: 800; font-size: 12px">生成：鉄鉱石 ×5 ／ 再生成 10秒</div>
+<div style="padding: 4px 12px; border-radius: 999px; background: rgba(0,0,0,0.55); font-weight: 800; font-size: 12px">生成：銅鉱石 ×5 ／ 再生成 10秒</div>
 <div style="padding: 4px 12px; border-radius: 999px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25); font-weight: 800; font-size: 12px">味方の被弾を一部肩代わり</div>
 </div>
 </div>
@@ -67,15 +67,15 @@ class Component extends DCLogic {
   renderVals() {
     const R = { N: 'linear-gradient(rgba(140,140,140,0.35), #2b2016 60%)', R: 'linear-gradient(rgba(58,127,208,0.45), #2b2016 60%)', SR: 'linear-gradient(rgba(150,90,220,0.45), #2b2016 60%)', SSR: 'linear-gradient(rgba(224,162,58,0.5), #2b2016 60%)', UR: 'linear-gradient(135deg, rgba(255,138,208,0.45), rgba(122,240,255,0.35), #2b2016 65%)' };
     const list = [
-      ['8d9b0ede97651e647134b49529e301a8', 'ストーン', 'N', 'タンク', 1], ['4150c887b7cfe90b0a23185f1108d4b5', 'アイアン', 'N', 'タンク', 2],
-      ['ac6768eb71f28ec9f08f161ecaf3ffea', 'コッパー', 'N', '戦士', 3], ['eddd1da0236e93652d9ff9bd46547b92', 'コール', 'N', 'メイジ', 4],
-      ['6a74bf130a71de4e372635906be13da9', 'ティン', 'N', 'ヒーラー', 5], ['650a842372558b4a164bf964ca72f397', 'シルバー', 'N', 'アサシン', 0],
-      ['a78d7f7cb1de530a7dfdfea322a34d5f', 'ゴールド', 'N', '支援', 0], ['ade1c35cf8fc6ba4d89ffb4cf9e58f28', 'オブシディアン', 'N', '戦士', 0],
-      ['7d23acea13da770000557a8762ada9e7', 'クリスタル', 'N', 'メイジ', 0], ['013ec9014ee5b03c703b6b2d64a4da0a', 'ルビー', 'N', 'メイジ', 0],
-      ['3037ca08fde55afb860270414e4eac74', 'サファイア', 'R', 'ヒーラー', 0], ['00eaea31c35a27d85ecc2a889177ef24', 'エメラルド', 'R', '支援', 0],
-      ['28c9b89160a5aa17b6e5e5981d8f15a9', 'マナ', 'R', 'メイジ', 0], ['1ec3d852e4eac9affce1c7fd2b751f07', 'ミスリル', 'R', '戦士', 0],
-      ['9ffd601cc7a091d8aeb8e6b7bfa540b4', 'アダマン', 'R', 'タンク', 0], ['fca12930b13473cd3b2524453b30a00f', 'サン', 'SSR', '支援', 0],
-      ['816cd7ed6115ee18ff51f12a01b00505', 'ドラゴン', 'SSR', '戦士', 0], ['ddb474d043d5486ed6309f18f45ff728', 'フェニックス', 'SSR', '戦士', 0]
+      ['ff0ca53b0556f6ef24ed7f06a960669b', 'ストーン', 'N', 'タンク', 1], ['84218f52cc297ed8155549f3b602bef1', 'アイアン', 'N', 'タンク', 2],
+      ['7d61de8126b20aab1e2fc0230e5d2001', 'コッパー', 'N', '戦士', 3], ['62dbbb08e59e1eac52c84d8b95055f0a', 'コール', 'N', 'メイジ', 4],
+      ['b404677f5b73784d488f505be16b782d', 'ティン', 'N', 'ヒーラー', 5], ['bc0bd2e57e3b72b8854cbe1ec89940d4', 'シルバー', 'N', 'アサシン', 0],
+      ['8e9d4a8b996ca716f14995189b18676e', 'ゴールド', 'N', '支援', 0], ['9851b04ad18cde813796835e4228257e', 'オブシディアン', 'N', '戦士', 0],
+      ['89f27e63f52dd4fac9b9ab930da4f347', 'クリスタル', 'N', 'メイジ', 0], ['8b89f3a5855e74da4e7ba8b982639b37', 'ルビー', 'N', 'メイジ', 0],
+      ['e0f12f263f937e1c0785fd0a3aa3cd1e', 'サファイア', 'R', 'ヒーラー', 0], ['e69d1ccda6fd18a23da9e8afb3b81a7f', 'エメラルド', 'R', '支援', 0],
+      ['a04b982fab14939b5583d65f752a6810', 'マナ', 'R', 'メイジ', 0], ['ee396e30a0f8191bf40f210ba66dcc0e', 'ミスリル', 'R', '戦士', 0],
+      ['2b58b4810c7cf341d2038f1742de7356', 'アダマン', 'R', 'タンク', 0], ['2e8a1edc5426f6db5cb20de68f9a36ab', 'サン', 'SSR', '支援', 0],
+      ['c3fd37384418034692412fa15da6261e', 'ドラゴン', 'SSR', '戦士', 0], ['d56af42e517389ad410b3b6bd48319be', 'フェニックス', 'SSR', '戦士', 0]
     ];
     const golems = list.map(([id, name, r, role, order]) => ({
       img: '/_blob/' + id, name, sub: r + ' ｜ ' + role, on: order > 0, order,

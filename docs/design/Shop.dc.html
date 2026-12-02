@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ショップ</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#ffd45c}a:hover{color:#fff0b8}
+</style>
+</helmet>
+<div style="width: 1160px; height: 640px; box-sizing: border-box; display: flex; flex-direction: column; border-radius: 18px; border: 3px solid #c9a24a; background: linear-gradient(#33251a, #1f160e); box-shadow: inset 0 0 0 2px #5a4020, 0 20px 50px rgba(0,0,0,0.6); font-family: 'M PLUS Rounded 1c', sans-serif; color: #f7ecd2; overflow: hidden">
+<div style="height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 14px; background: linear-gradient(#4a3524, #2c1f14); border-bottom: 2px solid #120c07; box-sizing: border-box">
+<div style="padding: 4px 22px; border-radius: 10px; border: 2px solid #7d5c25; background: linear-gradient(#ffe7a3, #d9a843); color: #3a2405; font-weight: 900; font-size: 19px; box-shadow: 0 3px 0 #5a3f14">ショップ</div>
+<div style="display: flex; gap: 4px; margin-left: 8px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="2">
+<button style="height: 34px; padding: 0 20px; border-radius: 999px; border: 2px solid {{t.border}}; background: {{t.bg}}; color: {{t.color}}; font: 900 14px 'M PLUS Rounded 1c', sans-serif">{{t.label}}</button>
+</sc-for>
+</div>
+<div style="flex: 1"></div>
+<div style="display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px 0 4px; border-radius: 999px; background: rgba(0,0,0,0.6); border: 2px solid #5a4430; font-weight: 900; font-size: 16px"><img src="{{img.coin}}" alt="" style="width: 28px">128,450</div>
+<button aria-label="閉じる" style="width: 38px; height: 36px; border-radius: 50%; border: 2px solid #5a1a14; border-bottom-width: 4px; background: linear-gradient(#ff8a7a, #c8453a)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div style="flex: 1; display: flex; gap: 12px; padding: 12px; min-height: 0">
+<div style="width: 250px; position: relative; border-radius: 14px; overflow: hidden; background: #120c07 url('{{img.room}}') center / cover; box-shadow: inset 0 2px 10px #000">
+<div style="position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgba(10,7,4,0.85))"></div>
+<img src="{{img.npc}}" alt="道具屋ポポじい" style="position: absolute; left: 50%; bottom: 34px; width: 250px; transform: translateX(-50%)">
+<div style="position: absolute; left: 12px; right: 12px; top: 12px; padding: 10px 12px; border-radius: 12px; background: #f7ecd2; color: #3a2405; font-weight: 800; font-size: 13px; line-height: 1.5; box-shadow: 0 3px 0 rgba(0,0,0,0.4)">いらっしゃい！ 銅のツルハシなら銅鉱石・錫鉱石・鉄鉱石まで掘れるようになるぞい。</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 8px; display: flex; justify-content: center"><div style="padding: 2px 16px; border-radius: 8px; border: 2px solid #7d5c25; background: linear-gradient(#ffe7a3, #d9a843); color: #3a2405; font-weight: 900; font-size: 13px">道具屋 ポポじい</div></div>
+</div>
+<div style="flex: 1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 12px; border-radius: 14px; background: rgba(10,7,4,0.75); box-shadow: inset 0 2px 10px #000">
+<sc-for list="{{items}}" as="p" hint-placeholder-count="6">
+<button style="position: relative; padding: 0; border-radius: 12px; border: {{p.border}}; background: {{p.bg}}; color: #f7ecd2; font-family: 'M PLUS Rounded 1c', sans-serif; box-sizing: border-box; overflow: hidden">
+<div style="position: absolute; left: 50%; top: 34px; width: 120px; height: 46px; margin-left: -60px; border-radius: 50%; background: radial-gradient(rgba(255,231,163,0.35), transparent 70%)"></div>
+<img src="{{p.icon}}" alt="" style="position: absolute; left: 50%; top: 10px; width: 104px; transform: translateX(-50%) rotate(-12deg); filter: {{p.filter}}">
+<div style="position: absolute; left: 8px; top: 8px; display: flex; gap: 2px"><sc-for list="{{p.pips}}" as="d" hint-placeholder-count="2"><span style="width: 8px; height: 8px; border-radius: 2px; transform: rotate(45deg); background: {{d.c}}; box-shadow: 0 0 0 1px #120c07"></span></sc-for></div>
+<sc-if value="{{p.owned}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; right: 0; top: 8px; padding: 1px 10px; border-radius: 8px 0 0 8px; background: linear-gradient(#a8f08a, #4f9a3b); font-weight: 900; font-size: 11px; color: #fff; box-shadow: 0 2px 0 #24451b">{{p.ownedText}}</div>
+</sc-if>
+<div style="position: absolute; left: 0; right: 0; top: 116px; text-align: center">
+<div style="font-weight: 900; font-size: 15px">{{p.name}}</div>
+<div style="font-weight: 800; font-size: 11px; color: #bfae8c">{{p.sub}}</div>
+</div>
+<div style="position: absolute; left: 10px; right: 10px; bottom: 10px; height: 34px; display: flex; align-items: center; justify-content: center; gap: 4px; border-radius: 10px; border: 2px solid {{p.btnBorder}}; border-bottom-width: 4px; background: {{p.btnBg}}; color: {{p.btnColor}}; font-weight: 900; font-size: 15px; box-sizing: border-box">
+<sc-if value="{{p.coin}}" hint-placeholder-val="{{ true }}"><img src="{{img.coin}}" alt="" style="width: 22px"></sc-if>{{p.price}}
+</div>
+</button>
+</sc-for>
+</div>
+<div style="width: 290px; display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 14px; background: rgba(10,7,4,0.75); box-shadow: inset 0 2px 10px #000; box-sizing: border-box">
+<div style="position: relative; height: 150px; border-radius: 12px; overflow: hidden; background: radial-gradient(ellipse at 50% 40%, rgba(255,190,110,0.45), transparent 62%), linear-gradient(#4a3524, #120c07)">
+<svg style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%)" width="260" height="260" viewBox="-130 -130 260 260" aria-hidden="true"><g fill="rgba(255,220,150,0.12)"><path d="M0 0L-14 -130L14 -130Z"/><path d="M0 0L-14 -130L14 -130Z" transform="rotate(30)"/><path d="M0 0L-14 -130L14 -130Z" transform="rotate(60)"/><path d="M0 0L-14 -130L14 -130Z" transform="rotate(90)"/><path d="M0 0L-14 -130L14 -130Z" transform="rotate(120)"/><path d="M0 0L-14 -130L14 -130Z" transform="rotate(150)"/><path d="M0 0L-14 -130L14 -130Z" transform="rotate(180)"/><path d="M0 0L-14 -130L14 -130Z" transform="rotate(210)"/><path d="M0 0L-14 -130L14 -130Z" transform="rotate(240)"/><path d="M0 0L-14 -130L14 -130Z" transform="rotate(270)"/><path d="M0 0L-14 -130L14 -130Z" transform="rotate(300)"/><path d="M0 0L-14 -130L14 -130Z" transform="rotate(330)"/></g></svg>
+<img src="{{img.sel}}" alt="銅のツルハシ" style="position: absolute; left: 50%; top: 8px; width: 134px; transform: translateX(-50%) rotate(-12deg)">
+</div>
+<div style="display: flex; align-items: baseline; gap: 8px"><span style="font-weight: 900; font-size: 20px">銅のツルハシ</span><span style="font-weight: 800; font-size: 12px; color: #e2bb62">等級2</span></div>
+<sc-for list="{{compare}}" as="c" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 10px; border-radius: 8px; background: rgba(255,255,255,0.05); font-size: 13px">
+<span style="flex: 1; color: #bfae8c; font-weight: 800">{{c.k}}</span>
+<span style="font-weight: 800; color: #bfae8c">{{c.a}}</span>
+<svg width="14" height="12" viewBox="0 0 14 12" aria-hidden="true"><path d="M1 6h9M7 2l4 4-4 4" fill="none" stroke="#8fe07a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<span style="font-weight: 900; color: #8fe07a; font-size: 15px">{{c.b}}</span>
+</div>
+</sc-for>
+<div style="font-weight: 900; font-size: 12px; color: #e2bb62; letter-spacing: 0.06em; margin-top: 2px">新しく掘れる鉱石</div>
+<div style="display: flex; gap: 6px">
+<sc-for list="{{ores}}" as="o" hint-placeholder-count="3">
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 10px; background: rgba(255,255,255,0.05)"><img src="{{o.icon}}" alt="" style="width: 44px"><span style="font-weight: 800; font-size: 11px">{{o.name}}</span></div>
+</sc-for>
+</div>
+<div style="flex: 1"></div>
+<div style="font-weight: 700; font-size: 11px; color: #bfae8c; text-align: center">買ったツルハシは「アイテム」からモグラに装備できます</div>
+<button style="height: 54px; display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: 14px; border: 2px solid #2f5d1f; border-bottom-width: 5px; background: linear-gradient(#a8f08a, #4f9a3b); color: #fff; font: 900 20px 'M PLUS Rounded 1c', sans-serif; text-shadow: 0 2px 0 #24451b; box-shadow: 0 0 18px rgba(143,224,122,0.4)">購入<img src="{{img.coin}}" alt="" style="width: 26px; margin-left: 8px">500</button>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1160,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const IMG = { coin: '/_blob/f4e87026b14ee7dc2c4cc60e127b7019', room: '@@room_shop_bg@@', npc: '@@npc_shop_base@@', P01: '/_blob/c455d71437e3268367d981a47d4e7995', P02: '@@icon_P02@@', P03: '@@icon_P03@@', P04: '@@icon_P04@@', P05: '@@icon_P05@@', SP02: '@@icon_SP02@@', O04: '@@icon_O04@@', O05: '@@icon_O05@@', O06: '@@icon_O06@@' };
+    const pip = (n, max) => Array.from({ length: max }, (_, i) => ({ c: i < n ? '#ffd45c' : '#3a2b1d' }));
+    const gold = { border: '#7d5c25', bg: 'linear-gradient(#ffe7a3, #d9a843)', color: '#3a2405' };
+    const poor = { border: '#5a4430', bg: '#2b2016', color: '#ff8a7a' };
+    const gray = { border: '#5a4430', bg: '#2b2016', color: '#bfae8c' };
+    const card = 'linear-gradient(#4a3826, #2b2016)';
+    const n = '2px solid #5a4430';
+    const sel = '3px solid #ffd45c; box-shadow: 0 0 14px rgba(255,212,92,0.5)';
+    const it = (icon, name, sub, grade, price, st, extra) => Object.assign({ icon, name, sub, pips: pip(grade, 4), price, coin: true, owned: false, ownedText: '', border: n, bg: card, filter: 'none', btnBorder: st.border, btnBg: st.bg, btnColor: st.color }, extra || {});
+    return {
+      img: { coin: IMG.coin, room: IMG.room, npc: IMG.npc, sel: IMG.P02 },
+      tabs: [
+        { label: 'ツルハシ', border: '#6e4a10', bg: 'linear-gradient(#ffe08a, #e0a23a)', color: '#3a2405' },
+        { label: 'モグラ', border: '#5a4430', bg: '#2b2016', color: '#bfae8c' }
+      ],
+      items: [
+        it(IMG.P01, '木のツルハシ', '速度 ×1.0', 1, '100', gold, { owned: true, ownedText: '所持 5' }),
+        it(IMG.P02, '銅のツルハシ', '速度 ×1.2 ｜ 補正 +2', 2, '500', gold, { border: sel }),
+        it(IMG.P03, '鉄のツルハシ', '速度 ×1.4 ｜ 補正 +4', 3, '2,000', gold),
+        it(IMG.P04, '鋼のツルハシ', '速度 ×1.6 ｜ 補正 +6', 4, '8,000', gold),
+        it(IMG.P05, '魔晶のツルハシ', '製作所で鍛える', 4, '製作所へ', gray, { coin: false, filter: 'brightness(0.55) saturate(0.6)', bg: 'linear-gradient(#2f2418, #1a130c)' }),
+        it(IMG.SP02, '疾風のツルハシ', '戦闘のドロップ品', 3, 'ドロップ限定', gray, { coin: false, filter: 'brightness(0.55) saturate(0.6)', bg: 'linear-gradient(#2f2418, #1a130c)' })
+      ],
+      compare: [
+        { k: '採掘速度', a: '×1.0', b: '×1.2' },
+        { k: '確率補正', a: '+0', b: '+2' }
+      ],
+      ores: [
+        { icon: IMG.O04, name: '銅鉱石' }, { icon: IMG.O05, name: '錫鉱石' }, { icon: IMG.O06, name: '鉄鉱石' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

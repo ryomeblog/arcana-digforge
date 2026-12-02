@@ -41,11 +41,11 @@ S1 草原の侵攻
 <img src="/_blob/72dd09f2a02dc4901ad732600cb41338" alt="スライム" style="position: absolute; left: 236px; bottom: 44px; width: 70px">
 <img src="/_blob/6e311af8015806b5f554b23c6abe6ab0" alt="洞窟ネズミ" style="position: absolute; left: 330px; bottom: 44px; width: 74px">
 <img src="/_blob/7bf93708961ce4c0c9500d7ba17b4f9a" alt="キングスライム" style="position: absolute; left: 150px; bottom: 40px; width: 118px">
-<img src="/_blob/8d9b0ede97651e647134b49529e301a8" alt="ストーン" style="position: absolute; left: 404px; bottom: 44px; width: 84px">
-<img src="/_blob/ac6768eb71f28ec9f08f161ecaf3ffea" alt="コッパー" style="position: absolute; left: 520px; bottom: 44px; width: 82px">
-<img src="/_blob/eddd1da0236e93652d9ff9bd46547b92" alt="コール" style="position: absolute; left: 650px; bottom: 44px; width: 80px">
-<img src="/_blob/4150c887b7cfe90b0a23185f1108d4b5" alt="アイアン" style="position: absolute; left: 880px; bottom: 44px; width: 86px">
-<img src="/_blob/6a74bf130a71de4e372635906be13da9" alt="ティン" style="position: absolute; left: 1040px; bottom: 44px; width: 76px">
+<img src="/_blob/ff0ca53b0556f6ef24ed7f06a960669b" alt="ストーン" style="position: absolute; left: 404px; bottom: 44px; width: 84px">
+<img src="/_blob/7d61de8126b20aab1e2fc0230e5d2001" alt="コッパー" style="position: absolute; left: 520px; bottom: 44px; width: 82px">
+<img src="/_blob/62dbbb08e59e1eac52c84d8b95055f0a" alt="コール" style="position: absolute; left: 650px; bottom: 44px; width: 80px">
+<img src="/_blob/84218f52cc297ed8155549f3b602bef1" alt="アイアン" style="position: absolute; left: 880px; bottom: 44px; width: 86px">
+<img src="/_blob/b404677f5b73784d488f505be16b782d" alt="ティン" style="position: absolute; left: 1040px; bottom: 44px; width: 76px">
 
 <div style="position: absolute; left: 300px; top: 96px; font: 900 22px 'M PLUS Rounded 1c', sans-serif; color: #fff; text-shadow: 0 2px 0 #000, 0 0 6px #000">-15</div>
 <div style="position: absolute; left: 248px; top: 70px; font: 900 26px 'M PLUS Rounded 1c', sans-serif; color: #ffd45c; text-shadow: 0 2px 0 #000, 0 0 6px #000">-40</div>
@@ -100,11 +100,11 @@ S1 草原の侵攻
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":340}}'>
 class Component extends DCLogic {
   renderVals() {
-    const G = { G01: '/_blob/8d9b0ede97651e647134b49529e301a8', G02: '/_blob/ac6768eb71f28ec9f08f161ecaf3ffea', G03: '/_blob/eddd1da0236e93652d9ff9bd46547b92', G04: '/_blob/4150c887b7cfe90b0a23185f1108d4b5', G05: '/_blob/6a74bf130a71de4e372635906be13da9' };
+    const G = { G01: '/_blob/ff0ca53b0556f6ef24ed7f06a960669b', G02: '/_blob/7d61de8126b20aab1e2fc0230e5d2001', G03: '/_blob/62dbbb08e59e1eac52c84d8b95055f0a', G04: '/_blob/84218f52cc297ed8155549f3b602bef1', G05: '/_blob/b404677f5b73784d488f505be16b782d' };
     return {
       slots: [
         { name: 'ストーン', img: G.G01, cost: '石ころ5', ct: '100%', border: '#ffd45c', costColor: '#f7ecd2' },
-        { name: 'アイアン', img: G.G04, cost: '鉄鉱石5', ct: '40%', border: '#6a5034', costColor: '#f7ecd2' },
+        { name: 'アイアン', img: G.G04, cost: '銅鉱石5', ct: '40%', border: '#6a5034', costColor: '#f7ecd2' },
         { name: 'コッパー', img: G.G02, cost: '石3 砂2', ct: '100%', border: '#ffd45c', costColor: '#f7ecd2' },
         { name: 'コール', img: G.G03, cost: '石炭4', ct: '70%', border: '#6a5034', costColor: '#f7ecd2' },
         { name: 'ティン', img: G.G05, cost: '錫鉱石4', ct: '100%', border: '#6a5034', costColor: '#ff8f7f' }
@@ -120,12 +120,12 @@ class Component extends DCLogic {
         { label: '採掘所', href: 'Mine.dc.html', icon: 'M3 20l6-11 4 6 3-4 5 9z' },
         { label: '編成', href: 'Team.dc.html', icon: 'M4 18v-6h4v6M10 18V8h4v10M16 18v-6h4v6' },
         { label: 'アイテム', href: 'Items.dc.html', icon: 'M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2' },
-        { label: 'ショップ', href: '#', icon: 'M4 9h16l-2-5H6zM5 9v11h14V9M10 20v-6h4v6' },
-        { label: '製作所', href: '#', icon: 'M4 11h12l4-3M8 11l2 5h4l2-5M7 20h10' },
+        { label: 'ショップ', href: 'Shop.dc.html', icon: 'M4 9h16l-2-5H6zM5 9v11h14V9M10 20v-6h4v6' },
+        { label: '製作所', href: 'Forge.dc.html', icon: 'M4 11h12l4-3M8 11l2 5h4l2-5M7 20h10' },
         { label: 'ガチャ', href: 'Gacha.dc.html', icon: 'M12 3a6 6 0 1 1 0 12 6 6 0 0 1 0-12zM6 9h12M8 21h8l-1-6H9z' },
-        { label: '合成', href: '#', icon: 'M8 12a4 4 0 1 1 0 .1M16 12a4 4 0 1 1 0 .1M12 8v8' },
-        { label: '図鑑', href: '#', icon: 'M4 5h7v15H4zM13 5h7v15h-7z' },
-        { label: '設定', href: '#', icon: 'M12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM12 2v3M12 19v3M2 12h3M19 12h3' }
+        { label: '合成', href: 'Fusion.dc.html', icon: 'M8 12a4 4 0 1 1 0 .1M16 12a4 4 0 1 1 0 .1M12 8v8' },
+        { label: '図鑑', href: 'Dex.dc.html', icon: 'M4 5h7v15H4zM13 5h7v15h-7z' },
+        { label: '設定', href: 'Settings.dc.html', icon: 'M12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM12 2v3M12 19v3M2 12h3M19 12h3' }
       ]
     };
   }

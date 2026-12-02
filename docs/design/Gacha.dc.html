@@ -46,7 +46,7 @@ a{color:#ffd45c}a:hover{color:#fff0b8}
 <div style="position: absolute; left: 14px; top: 12px; padding: 3px 14px; border-radius: 8px; background: linear-gradient(#ffe7a3, #d9a843); color: #3a2405; font-weight: 900; z-index: 1">4 キャラ登場</div>
 <div style="position: absolute; inset: 0; background: repeating-conic-gradient(from 0deg at 50% 45%, rgba(255,255,255,0.22) 0deg 5deg, transparent 5deg 15deg)"></div>
 <div style="position: absolute; right: 14px; top: 12px; padding: 2px 10px; border-radius: 6px; background: #e0453a; color: #fff; font-weight: 900; font-size: 14px">NEW</div>
-<img src="/_blob/fca12930b13473cd3b2524453b30a00f" alt="サン" style="position: absolute; left: 50%; top: 52px; width: 340px; transform: translateX(-50%); filter: drop-shadow(0 0 24px rgba(255,240,180,0.9))">
+<img src="/_blob/2e8a1edc5426f6db5cb20de68f9a36ab" alt="サン" style="position: absolute; left: 50%; top: 52px; width: 340px; transform: translateX(-50%); filter: drop-shadow(0 0 24px rgba(255,240,180,0.9))">
 <div style="position: absolute; left: 0; right: 0; bottom: 18px; display: flex; flex-direction: column; align-items: center; gap: 4px">
 <div style="color: #fff6b0; font-size: 26px; letter-spacing: 4px; text-shadow: 0 2px 0 #5a3010">★★★★</div>
 <div style="padding: 4px 30px; border-radius: 10px; background: linear-gradient(#ffe7a3, #d9a843); border: 2px solid #7d5c25; color: #3a2405; font-weight: 900; font-size: 24px">サン</div>
@@ -76,7 +76,7 @@ a{color:#ffd45c}a:hover{color:#fff0b8}
 class Component extends DCLogic {
   renderVals() {
     const C = { N: ['#b8b8b8', 'rgba(140,140,140,0.35)', 'none'], R: ['#5aa9f0', 'rgba(58,127,208,0.45)', 'none'], SR: ['#b07ef0', 'rgba(150,90,220,0.5)', '0 0 12px rgba(176,126,240,0.7)'], SSR: ['#f2c23c', 'rgba(224,162,58,0.6)', '0 0 16px rgba(242,194,60,0.9)'] };
-    const list = [['fca12930b13473cd3b2524453b30a00f', 'サン', 'SSR'], ['013ec9014ee5b03c703b6b2d64a4da0a', 'ルビー', 'N'], ['3037ca08fde55afb860270414e4eac74', 'サファイア', 'R'], ['650a842372558b4a164bf964ca72f397', 'シルバー', 'N'], ['28c9b89160a5aa17b6e5e5981d8f15a9', 'マナ', 'R'], ['a78d7f7cb1de530a7dfdfea322a34d5f', 'ゴールド', 'N'], ['9ffd601cc7a091d8aeb8e6b7bfa540b4', 'アダマン', 'R'], ['7d23acea13da770000557a8762ada9e7', 'クリスタル', 'N'], ['ade1c35cf8fc6ba4d89ffb4cf9e58f28', 'オブシディアン', 'N']];
+    const list = [['2e8a1edc5426f6db5cb20de68f9a36ab', 'サン', 'SSR'], ['8b89f3a5855e74da4e7ba8b982639b37', 'ルビー', 'N'], ['e0f12f263f937e1c0785fd0a3aa3cd1e', 'サファイア', 'R'], ['bc0bd2e57e3b72b8854cbe1ec89940d4', 'シルバー', 'N'], ['a04b982fab14939b5583d65f752a6810', 'マナ', 'R'], ['8e9d4a8b996ca716f14995189b18676e', 'ゴールド', 'N'], ['2b58b4810c7cf341d2038f1742de7356', 'アダマン', 'R'], ['89f27e63f52dd4fac9b9ab930da4f347', 'クリスタル', 'N'], ['9851b04ad18cde813796835e4228257e', 'オブシディアン', 'N']];
     return { results: list.map(([id, name, r]) => ({ img: '/_blob/' + id, name, r, c: C[r][0], tint: C[r][1], glow: C[r][2] })) };
   }
 }

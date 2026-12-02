@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>常駐メイン画面（休憩ステージ）</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#ffd45c}a:hover{color:#fff0b8}
+</style>
+</helmet>
+<div style="width: 1920px; height: 340px; box-sizing: border-box; display: flex; flex-direction: column; background: #21170f; font-family: 'M PLUS Rounded 1c', sans-serif; color: #f7ecd2; border-top: 3px solid #c9a24a; overflow: hidden">
+
+<div style="height: 40px; display: flex; align-items: center; gap: 12px; padding: 0 14px; background: linear-gradient(#4a3524, #2c1f14); border-bottom: 2px solid #120c07; box-sizing: border-box">
+<div style="font-weight: 900; font-size: 17px; letter-spacing: 0.04em; color: #ffd45c; text-shadow: 0 2px 0 #000">ARCANA DIGFORGE</div>
+<button style="display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 14px; border-radius: 15px; border: 2px solid #c9a24a; background: linear-gradient(#5a4230, #3a2a1c); color: #f7ecd2; font: 800 13px 'M PLUS Rounded 1c', sans-serif">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ff8a7a" stroke-width="2.5" aria-hidden="true"><path d="M5 21V4h12l-3 4 3 4H5"/></svg>
+休憩所
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#c9a24a" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+</button>
+<div style="flex: 1"></div>
+<div style="display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 14px 0 6px; border-radius: 14px; background: rgba(0,0,0,0.55); border: 1px solid #000; font-weight: 900; font-size: 15px; color: #ffd45c">
+<span style="width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff6b0, #f2c23c 45%, #a8700c); box-shadow: inset 0 -2px 0 #7a5208"></span>128,500</div>
+<button aria-label="最小化" style="width: 32px; height: 28px; border-radius: 8px; border: 2px solid #221810; border-bottom-width: 4px; background: linear-gradient(#7a5c3c, #4a3826)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f7ecd2" stroke-width="3" aria-hidden="true"><path d="M5 18h14"/></svg></button>
+<button aria-label="閉じる" style="width: 32px; height: 28px; border-radius: 8px; border: 2px solid #5a1a14; border-bottom-width: 4px; background: linear-gradient(#ff8a7a, #c8453a)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+
+<div style="flex: 1; display: flex; min-height: 0">
+<div style="position: relative; width: 1344px; height: 100%; overflow: hidden; border-right: 4px solid #120c07">
+<img src="/_blob/24415613b222541ceae78d37b0a2d79a" alt="" style="position: absolute; left: 0; top: -150px; width: 1344px; height: 378px; object-fit: cover">
+<div style="position: absolute; inset: 0; background: linear-gradient(rgba(255,214,150,0.12), transparent 50%)"></div>
+<img src="/_blob/df071fdcf4f1da752b8bf53d171f0796" alt="モグラの休憩所" style="position: absolute; left: 8px; bottom: 30px; height: 176px">
+<img src="/_blob/c555dfefb57716d3b76f2bff6f7b090e" alt="自陣（鍛造炉）" style="position: absolute; right: 2px; bottom: 30px; height: 176px">
+
+<div style="position: absolute; left: 150px; bottom: 40px; width: 88px; display: flex; flex-direction: column; align-items: center">
+<div style="font: 900 18px 'M PLUS Rounded 1c', sans-serif; color: #8fe07a; text-shadow: 0 2px 0 #000, 0 0 6px #000; margin-bottom: 2px">+5%</div>
+<div style="width: 70px; height: 6px; border-radius: 3px; background: rgba(0,0,0,0.75); overflow: hidden"><div style="width: 54%; height: 100%; background: linear-gradient(90deg, #7fd0ff, #c8f0ff)"></div></div>
+<img src="/_blob/7300b81bc195b8fea6ec09970e7f2395" alt="ハナ" style="width: 84px; transform: scaleX(-1)">
+</div>
+<div style="position: absolute; left: 236px; bottom: 40px; width: 88px; display: flex; flex-direction: column; align-items: center">
+<div style="width: 70px; height: 6px; border-radius: 3px; background: rgba(0,0,0,0.75); overflow: hidden; margin-top: 24px"><div style="width: 31%; height: 100%; background: linear-gradient(90deg, #7fd0ff, #c8f0ff)"></div></div>
+<img src="/_blob/c447ea79b6fee9fe263f0b11587c8a9a" alt="ジン" style="width: 84px; transform: scaleX(-1)">
+</div>
+<svg style="position: absolute; left: 212px; bottom: 74px" width="34" height="44" viewBox="0 0 34 44" aria-hidden="true"><path d="M10 20c-3-4 3-6 0-10M17 18c-3-4 3-6 0-10M24 20c-3-4 3-6 0-10" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="2" stroke-linecap="round"/><path d="M5 24h24l-3 14H8z" fill="#f7ecd2" stroke="#6e4a10" stroke-width="2"/><path d="M29 27c5 0 5 7 0 7" fill="none" stroke="#6e4a10" stroke-width="2"/></svg>
+
+<img src="/_blob/052a8ac1661681f186d751c797622297" alt="お茶を運ぶゴーレム" style="position: absolute; left: 470px; bottom: 40px; width: 96px">
+<img src="/_blob/052a8ac1661681f186d751c797622297" alt="お茶を運ぶゴーレム" style="position: absolute; left: 820px; bottom: 40px; width: 96px">
+<div style="position: absolute; left: 456px; bottom: 140px; padding: 2px 10px; border-radius: 999px; background: rgba(0,0,0,0.72); font-weight: 800; font-size: 11px; white-space: nowrap">ハナへ差し入れ ｜ あと2秒</div>
+
+<div style="position: absolute; left: 10px; top: 8px; display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 10px; background: rgba(0,0,0,0.72); border: 1px solid #000">
+<span style="font-weight: 900; font-size: 13px; color: #9fe0ff">休憩中 2体</span>
+<span style="font-weight: 800; font-size: 12px; color: #bfae8c">自然回復 満タンまで約6分</span>
+</div>
+<div style="position: absolute; left: 50%; top: 8px; transform: translateX(-50%); padding: 4px 16px; border-radius: 999px; background: rgba(0,0,0,0.72); font-weight: 800; font-size: 13px; white-space: nowrap">モグラの休憩所 ｜ 敵は出ません</div>
+<button style="position: absolute; right: 10px; top: 8px; height: 30px; padding: 0 14px; border-radius: 15px; border: 2px solid #2f5d8a; border-bottom-width: 4px; background: linear-gradient(#9fe0ff, #3a8fd0); color: #fff; font: 900 12px 'M PLUS Rounded 1c', sans-serif; text-shadow: 0 1px 0 #1d4a70">休憩させるモグラ</button>
+<div style="position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); display: flex; gap: 6px">
+<sc-for list="{{slots}}" as="s" hint-placeholder-count="5">
+<div style="position: relative; width: 66px; height: 58px; border-radius: 10px; border: 2px solid {{s.border}}; border-bottom-width: 4px; background: linear-gradient(#4a3826, #241a12); box-sizing: border-box; overflow: hidden">
+<img src="{{s.img}}" alt="{{s.name}}" style="position: absolute; left: 2px; top: 2px; width: 40px">
+<div style="position: absolute; right: 4px; top: 3px; font: 800 10px 'M PLUS Rounded 1c', sans-serif; text-align: right; color: {{s.costColor}}">{{s.cost}}</div>
+<div style="position: absolute; left: 0; bottom: 0; height: 4px; width: {{s.ct}}; background: linear-gradient(90deg, #7fd0ff, #c8f0ff)"></div>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="position: relative; flex: 1; overflow: hidden">
+<img src="/_blob/fd77c2ea86db6459e56f0ba9ec3cb9a4" alt="地表の採石場" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; left: 10px; top: 8px; display: flex; gap: 6px; align-items: center">
+<button style="height: 26px; padding: 0 12px; border-radius: 13px; border: 1px solid #c9a24a; background: rgba(0,0,0,0.75); color: #f7ecd2; font: 800 12px 'M PLUS Rounded 1c', sans-serif">地表の採石場</button>
+<div style="display: flex; align-items: center; gap: 4px; height: 24px; padding: 0 10px 0 2px; border-radius: 12px; background: rgba(0,0,0,0.7); font-weight: 800; font-size: 12px"><img src="/_blob/d681f0e81cb7cbafdf1527c035cd6fee" alt="" style="width: 22px">石ころ 342</div>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 8px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
+<sc-for list="{{moles}}" as="m" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; align-items: center">
+<img src="{{m.img}}" alt="{{m.name}}" style="width: 92px; margin-bottom: -4px; opacity: {{m.op}}">
+<div style="font: 800 11px 'M PLUS Rounded 1c', sans-serif; text-shadow: 0 1px 2px #000">{{m.label}}</div>
+<div style="width: 92px; height: 6px; border-radius: 3px; background: rgba(0,0,0,0.75); overflow: hidden; margin-top: 2px"><div style="width: {{m.hp}}; height: 100%; background: linear-gradient(#c8f09a, #6fae45)"></div></div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+
+<nav style="height: 58px; display: flex; gap: 8px; align-items: center; padding: 0 12px; background: linear-gradient(#2a1d13, #150e08); border-top: 2px solid #4a3826; box-sizing: border-box">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="10">
+<a href="{{n.href}}" style="display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px; border-radius: 12px; border: 2px solid #6a5034; border-bottom-width: 4px; background: linear-gradient(#5a4430, #2f2318); color: #f7ecd2; text-decoration: none; font: 800 13px 'M PLUS Rounded 1c', sans-serif; box-sizing: border-box">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffd45c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"/></svg>{{n.label}}</a>
+</sc-for>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":340}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const G = { G01: '/_blob/ff0ca53b0556f6ef24ed7f06a960669b', G02: '/_blob/7d61de8126b20aab1e2fc0230e5d2001', G03: '/_blob/62dbbb08e59e1eac52c84d8b95055f0a', G04: '/_blob/84218f52cc297ed8155549f3b602bef1', G05: '/_blob/b404677f5b73784d488f505be16b782d' };
+    return {
+      slots: [
+        { name: 'ストーン', img: G.G01, cost: '石ころ5', ct: '100%', border: '#ffd45c', costColor: '#f7ecd2' },
+        { name: 'アイアン', img: G.G04, cost: '銅鉱石5', ct: '40%', border: '#6a5034', costColor: '#f7ecd2' },
+        { name: 'コッパー', img: G.G02, cost: '石3 砂2', ct: '100%', border: '#ffd45c', costColor: '#f7ecd2' },
+        { name: 'コール', img: G.G03, cost: '石炭4', ct: '70%', border: '#6a5034', costColor: '#f7ecd2' },
+        { name: 'ティン', img: G.G05, cost: '錫鉱石4', ct: '100%', border: '#6a5034', costColor: '#ff8f7f' }
+      ],
+      moles: [
+        { op: 1, label: 'ゴンタ Lv.120', name: 'ゴンタ', lv: 120, hp: '62%', img: '/_blob/3f39c3d183eac94a59b43b2ff72b542d' },
+        { op: 1, label: 'モモ Lv.85', name: 'モモ', lv: 85, hp: '35%', img: '/_blob/3250d18ba5069dba8b34b503aa1ed15a' },
+        { op: 1, label: 'テツ Lv.64', name: 'テツ', lv: 64, hp: '88%', img: '/_blob/4d5ebbde52f85be8a41b858c14fdf6b8' },
+        { op: 0, label: '空き（ハナは休憩中）', name: 'ハナ', lv: 12, hp: '0%', img: '/_blob/7300b81bc195b8fea6ec09970e7f2395' }
+      ],
+      nav: [
+        { label: 'モグラ', href: 'Mole.dc.html', icon: 'M6 13a6 6 0 0 1 12 0v3H6zM4 16h16M12 7V4' },
+        { label: '採掘所', href: 'Mine.dc.html', icon: 'M3 20l6-11 4 6 3-4 5 9z' },
+        { label: '編成', href: 'Team.dc.html', icon: 'M4 18v-6h4v6M10 18V8h4v10M16 18v-6h4v6' },
+        { label: 'アイテム', href: 'Items.dc.html', icon: 'M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2' },
+        { label: 'ショップ', href: 'Shop.dc.html', icon: 'M4 9h16l-2-5H6zM5 9v11h14V9M10 20v-6h4v6' },
+        { label: '製作所', href: 'Forge.dc.html', icon: 'M4 11h12l4-3M8 11l2 5h4l2-5M7 20h10' },
+        { label: 'ガチャ', href: 'Gacha.dc.html', icon: 'M12 3a6 6 0 1 1 0 12 6 6 0 0 1 0-12zM6 9h12M8 21h8l-1-6H9z' },
+        { label: '合成', href: 'Fusion.dc.html', icon: 'M8 12a4 4 0 1 1 0 .1M16 12a4 4 0 1 1 0 .1M12 8v8' },
+        { label: '図鑑', href: 'Dex.dc.html', icon: 'M4 5h7v15H4zM13 5h7v15h-7z' },
+        { label: '設定', href: 'Settings.dc.html', icon: 'M12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM12 2v3M12 19v3M2 12h3M19 12h3' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

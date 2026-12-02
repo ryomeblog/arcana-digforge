@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>図鑑（ガチャ排出率）</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#ffd45c}a:hover{color:#fff0b8}
+</style>
+</helmet>
+<div style="width: 1160px; height: 640px; box-sizing: border-box; display: flex; flex-direction: column; border-radius: 18px; border: 3px solid #c9a24a; background: linear-gradient(#33251a, #1f160e); box-shadow: inset 0 0 0 2px #5a4020, 0 20px 50px rgba(0,0,0,0.6); font-family: 'M PLUS Rounded 1c', sans-serif; color: #f7ecd2; overflow: hidden">
+<div style="height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 14px; background: linear-gradient(#4a3524, #2c1f14); border-bottom: 2px solid #120c07; box-sizing: border-box">
+<div style="padding: 4px 22px; border-radius: 10px; border: 2px solid #7d5c25; background: linear-gradient(#ffe7a3, #d9a843); color: #3a2405; font-weight: 900; font-size: 19px; box-shadow: 0 3px 0 #5a3f14">図鑑</div>
+<div style="display: flex; gap: 4px; margin-left: 8px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="3">
+<button style="height: 34px; padding: 0 20px; border-radius: 999px; border: 2px solid {{t.border}}; background: {{t.bg}}; color: {{t.color}}; font: 900 14px 'M PLUS Rounded 1c', sans-serif">{{t.label}}</button>
+</sc-for>
+</div>
+<div style="flex: 1"></div>
+<button aria-label="閉じる" style="width: 38px; height: 36px; border-radius: 50%; border: 2px solid #5a1a14; border-bottom-width: 4px; background: linear-gradient(#ff8a7a, #c8453a)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div style="flex: 1; display: flex; gap: 12px; padding: 12px; min-height: 0">
+<div style="width: 270px; position: relative; display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 14px; background: rgba(10,7,4,0.75); box-shadow: inset 0 2px 10px #000; box-sizing: border-box; overflow: hidden">
+<div style="font-weight: 900; font-size: 12px; color: #e2bb62; letter-spacing: 0.06em">レア度ごとの排出率</div>
+<sc-for list="{{rates}}" as="r" hint-placeholder-count="4">
+<div style="display: grid; grid-template-columns: 44px 1fr 44px; gap: 8px; align-items: center">
+<span style="padding: 1px 0; border-radius: 6px; background: {{r.rc}}; color: #1a1206; font-weight: 900; font-size: 12px; text-align: center">{{r.rar}}</span>
+<div style="height: 12px; border-radius: 6px; background: #000; overflow: hidden"><div style="width: {{r.w}}; height: 100%; background: {{r.rc}}"></div></div>
+<span style="text-align: right; font-weight: 900; font-size: 15px">{{r.p}}</span>
+</div>
+</sc-for>
+<div style="font-weight: 700; font-size: 11px; color: #bfae8c; line-height: 1.5">同じレア度の中では、どのゴーレムも同じ確率で出ます。UR は合成でのみ手に入ります。</div>
+<div style="display: flex; gap: 6px; margin-top: 2px">
+<div style="flex: 1; padding: 6px 0; border-radius: 10px; background: rgba(255,255,255,0.06); text-align: center"><div style="font-weight: 800; font-size: 10px; color: #bfae8c">1回</div><div style="display: flex; align-items: center; justify-content: center; gap: 3px; font-weight: 900; font-size: 14px"><img src="{{img.coin}}" alt="" style="width: 18px">1,000</div></div>
+<div style="flex: 1; padding: 6px 0; border-radius: 10px; background: rgba(255,255,255,0.06); text-align: center"><div style="font-weight: 800; font-size: 10px; color: #bfae8c">10回</div><div style="display: flex; align-items: center; justify-content: center; gap: 3px; font-weight: 900; font-size: 14px"><img src="{{img.coin}}" alt="" style="width: 18px">10,000</div></div>
+</div>
+<img src="{{img.npc}}" alt="司書ミミ" style="position: absolute; left: 50%; bottom: -24px; width: 230px; transform: translateX(-50%)">
+</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-radius: 14px; background: rgba(10,7,4,0.75); box-shadow: inset 0 2px 10px #000; min-height: 0">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 4px; flex: {{g.flex}}; min-height: 0">
+<div style="display: flex; align-items: center; gap: 8px"><span style="padding: 0 8px; border-radius: 6px; background: {{g.rc}}; color: #1a1206; font-weight: 900; font-size: 12px">{{g.rar}}</span><span style="font-weight: 800; font-size: 11px; color: #bfae8c">{{g.note}}</span></div>
+<div style="flex: 1; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; min-height: 0">
+<sc-for list="{{g.units}}" as="u" hint-placeholder-count="10">
+<div style="position: relative; border-radius: 9px; border: 1px solid #5a4430; background: {{g.bg}}; overflow: hidden">
+<img src="{{u.img}}" alt="{{u.name}}" style="position: absolute; left: 50%; top: 0; width: 100%; transform: translateX(-50%); filter: {{u.filter}}">
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 6px 0 2px; text-align: center; background: linear-gradient(transparent, rgba(0,0,0,0.85) 45%); font-weight: 900; font-size: 9px">{{u.name}}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1160,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const GM = {G01: '/_blob/ff0ca53b0556f6ef24ed7f06a960669b', G02: '/_blob/7d61de8126b20aab1e2fc0230e5d2001', G03: '/_blob/62dbbb08e59e1eac52c84d8b95055f0a', G04: '/_blob/84218f52cc297ed8155549f3b602bef1', G05: '/_blob/b404677f5b73784d488f505be16b782d', G06: '/_blob/bc0bd2e57e3b72b8854cbe1ec89940d4', G07: '/_blob/8e9d4a8b996ca716f14995189b18676e', G08: '/_blob/9851b04ad18cde813796835e4228257e', G09: '/_blob/89f27e63f52dd4fac9b9ab930da4f347', G10: '/_blob/8b89f3a5855e74da4e7ba8b982639b37', G11: '/_blob/e0f12f263f937e1c0785fd0a3aa3cd1e', G12: '/_blob/e69d1ccda6fd18a23da9e8afb3b81a7f', G13: '/_blob/a04b982fab14939b5583d65f752a6810', G14: '/_blob/ee396e30a0f8191bf40f210ba66dcc0e', G15: '/_blob/90fd1b470de024a066c5a77b2803cb1b', G16: '/_blob/e3d48eff02dced1a11a2b98b97bc7e31', G17: '/_blob/2b58b4810c7cf341d2038f1742de7356', G18: '/_blob/fc54dc1628b65649ecd8ae583a86d0fd', G19: '/_blob/95cd3f0c953f62f70d0251bf54264c25', G20: '/_blob/97cfbbf5a4ab0a2063267be8bb588428', G21: '/_blob/1734554f269e6711f844a34d56a85ee8', G22: '/_blob/4763a57e2e4e2ae27dd9cc42c3d60c0f', G23: '/_blob/fa1d35c98de8443dadb68f5f92a5b055', G24: '/_blob/532f20c8000fb683c3bb71bd0212e248', G25: '/_blob/f98f9552a35f65f79df70a3dfb165a81', G26: '/_blob/5f2ca8f31162fef4c344971c0efa9816', G27: '/_blob/2e8a1edc5426f6db5cb20de68f9a36ab', G28: '/_blob/9e0b37b3bb9f5c0d2a83ebdbec0c2e7c', G29: '/_blob/d2e864285c4749afeea0aedcd60a1de6', G30: '/_blob/c3fd37384418034692412fa15da6261e', G31: '/_blob/f89e347993351617b1df7b6c91ebe061', G32: '/_blob/ed9814845be8b32da2b8c2c7583e9bde', G33: '/_blob/f970c456e6be2064f2fd053a23388a53', G34: '/_blob/05aa53fb366d4e9026532995b4b3315d', G35: '/_blob/63c9e2ba2a1f04c26f3c230127700bbd', G36: '/_blob/a114b851444439b5dc5e692b8c4a34d1', G37: '/_blob/414c6e516a6447eb9be91a3e30b1aead', G38: '/_blob/d56af42e517389ad410b3b6bd48319be', G39: '/_blob/b77a780edc3544e8d58011dba0f2efae', G40: '/_blob/ff47340a794f6b50740b8cb43f169fc6', G41: '/_blob/a1b8ecf781f7eaaf51197073f4d7e26a', G42: '/_blob/581384aa5ef84a538609d1747d742f6e', G43: '/_blob/c53470fca98e04547c0e7c904f05dcd0', G44: '/_blob/d19e202cf44f917da963f2b45efdc161', G45: '/_blob/822fad621a671221e0cdb2b65255487b', G46: '/_blob/8881eeb50bd17798a119267154ed60a2', G47: '/_blob/d3257816057b8b318bc32d6f1a46e868', G48: '/_blob/64f71ff9721d34bf8afbf102ce47f676', G49: '/_blob/5da482b9b516d41e4ae3dfdd0e332cb3', G50: '/_blob/f02b5aeca1d06da2c1f94101ba248b6d'};
+    const G = (id) => GM[id];
+    const IMG = { coin: '/_blob/f4e87026b14ee7dc2c4cc60e127b7019', npc: '@@npc_dex_talk@@' };
+    const RC = { N: '#b8b8b8', R: '#5aa0f0', SR: '#c79aff', SSR: '#ffd45c' };
+    const RBG = { N: 'linear-gradient(rgba(140,140,140,0.35), #2b2016 70%)', R: 'linear-gradient(rgba(58,127,208,0.45), #2b2016 70%)', SR: 'linear-gradient(rgba(150,90,220,0.45), #2b2016 70%)', SSR: 'linear-gradient(rgba(224,162,58,0.5), #2b2016 70%)' };
+    const pool = {
+      N: [['G01', 'ストーン'], ['G02', 'コッパー'], ['G03', 'コール'], ['G04', 'アイアン'], ['G05', 'ティン'], ['G06', 'シルバー'], ['G07', 'ゴールド'], ['G08', 'オブシディアン'], ['G09', 'クリスタル'], ['G10', 'ルビー']],
+      R: [['G11', 'サファイア'], ['G12', 'エメラルド'], ['G13', 'マナ'], ['G14', 'ミスリル'], ['G15', 'ハイミスリル'], ['G16', 'スピリット'], ['G17', 'アダマン'], ['G18', 'オリハルコン'], ['G19', 'ヒヒイロ'], ['G21', 'クォーツ']],
+      SR: [['G22', 'ブロンズ'], ['G23', 'フロスト'], ['G24', 'サンド'], ['G25', 'マグマ'], ['G26', 'ムーン']],
+      SSR: [['G27', 'サン'], ['G28', 'スター'], ['G29', 'ヴォイド'], ['G30', 'ドラゴン'], ['G31', 'セレスティアル']]
+    };
+    const got = new Set(['G01', 'G02', 'G03', 'G04', 'G05', 'G06', 'G07', 'G08', 'G09', 'G10', 'G11', 'G12', 'G13', 'G14', 'G16', 'G17', 'G18', 'G21', 'G22', 'G23', 'G25', 'G26', 'G27', 'G29', 'G30']);
+    const pct = { N: 50, R: 30, SR: 15, SSR: 5 };
+    const groups = Object.keys(pool).map((rar) => ({
+      rar, rc: RC[rar], bg: RBG[rar], flex: 1,
+      note: '合計 ' + pct[rar] + '% ｜ 1体あたり ' + (pct[rar] / pool[rar].length) + '%',
+      units: pool[rar].map(([id, name]) => ({ img: G(id), name: got.has(id) ? name : '？？？', filter: got.has(id) ? 'none' : 'brightness(0) opacity(0.5)' }))
+    }));
+    const chip = (label, on) => ({ label, border: on ? '#6e4a10' : '#5a4430', bg: on ? 'linear-gradient(#ffe08a, #e0a23a)' : '#2b2016', color: on ? '#3a2405' : '#bfae8c' });
+    return {
+      img: IMG,
+      tabs: [chip('ゴーレム', false), chip('敵', false), chip('ガチャ排出率', true)],
+      rates: ['N', 'R', 'SR', 'SSR'].map((rar) => ({ rar, rc: RC[rar], p: pct[rar] + '%', w: pct[rar] * 2 + '%' })),
+      groups
+    };
+  }
+}
+</script>
+</body>
+</html>
