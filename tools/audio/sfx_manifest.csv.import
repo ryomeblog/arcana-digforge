@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://bta2neu0ym4c2"
+
+[deps]
+
+files=["res://tools/audio/sfx_manifest.用途.translation", "res://tools/audio/sfx_manifest.path.translation"]
+
+source_file="res://tools/audio/sfx_manifest.csv"
+dest_files=["res://tools/audio/sfx_manifest.用途.translation", "res://tools/audio/sfx_manifest.path.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

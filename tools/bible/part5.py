@@ -1,0 +1,333 @@
+# -*- coding: utf-8 -*-
+from common import *
+from part4 import DRAGON
+
+G = []
+
+# ---------------------------------------------------------------- G20
+G.append(dict(
+	id="G20", archetype="dragon", size="huge",
+	palette=["#ffffff", "#f2e6ff", "#ffd76a", "#7af0ff", "#ff9ad5"],
+	concept_ja="創世晶から生まれた原初の竜帝。永劫の大亀（エターナル）の不滅と晶竜（ドラゴン）の炎が一つになって目覚めた、世界の始まりを司る白銀の竜。咆哮で仲間に創世の加護を与え、上空から七色の創世の炎を吹き下ろして戦場を薙ぎ払う（周囲の味方強化と範囲攻撃）。",
+	appearance_en="A colossal, regal dragon emperor with pearlescent white scales shimmering with a prismatic rainbow sheen, enormous multi-layered wings with translucent genesis-crystal membranes refracting rainbow light, a crown of branching crystal horns like an imperial diadem, golden ornaments on its brow and chest, a flowing celestial mane of white light, a radiant rainbow crystal core in its chest, wise and fierce golden eyes, a long tail ending in a crystal fan. Divine, overwhelming and beautiful. Pearl white, pale lilac shading, gold, cyan and pink rainbow accents.",
+	attack=A("breath", "area", "sky", "広範囲（約160px）。上空から前方一帯",
+		"空へ舞い上がり、胸の創世晶を光らせて七色の炎を上空から地上へ吹き下ろす。虹色の炎の奔流が地面に当たって左右へ燃え広がり、着弾点で光の爆発。炎が引いた後には光の結晶がしばらく残って輝く。",
+		"takeoff 30f→ 0〜30f 胸の核と喉が虹色に輝く溜め（翼を大きく広げる）／32f 奔流発射／48f 地面着弾（ロジック48f）／48〜64f 炎が燃え広がる／65〜72f 口を閉じる"),
+	skills=[S("emperor_blessing", "buff_emperor_roar", "出撃時と以後15秒ごと（周囲の味方強化）", "buff", "allies", "self",
+		"翼を広げて咆哮すると、虹色の光輪が3重に広がり、範囲内の味方に白金の加護（小さな竜鱗模様の光）がまとう。",
+		"24f 咆哮、28/36/44f 光輪、44f 付与")],
+	parts=parts(DRAGON, ["crown_horns", "mane_1", "mane_2", "chest_core", "tail_fan", "wing_front_membrane_crystal", "wing_back_membrane_crystal"]),
+	motions=[
+		M("idle", 36, "Stands proudly on the ground, wings half-spread, the celestial mane flows, the chest core pulses with rainbow light, slow regal blink.", loop=True),
+		M("walk", 36, "Slow imperial stride, each step heavy and deliberate, wings lifting slightly with each step, mane trailing.", loop=True),
+		M("takeoff", 30, "Spreads its colossal wings and rises with two mighty beats, rainbow dust blown outward."),
+		M("fly", 24, "Hovering with slow powerful wing beats, light refracting through the crystal membranes.", loop=True),
+		M("attack_genesis_breath", 72, "In the air: arches its neck back as the core and throat glow rainbow (0-30), unleashes a torrent of prismatic flame diagonally down at the battlefield (32-64) hitting the ground at 48, closes its mouth exhaling light (65-72).", hit=48),
+		M("buff_emperor_roar", 60, "Spreads wings to full width (0-20), roars to the sky at 24 releasing three rainbow rings, holds the pose as blessings settle on allies (44-60)."),
+		M("land", 24, "Descends gracefully and lands, wings folding."),
+		M("hurt", 16, "Flinches with a growl, scales flash white."),
+		M("death", 60, "Lets out a long final roar, wraps its wings around itself, crystallizes into a giant genesis crystal, then shatters into rainbow light that rises like aurora."),
+		M("spawn", 72, "UR entrance: a giant glowing crystal cocoon appears on the lane (0-20), cracks spread with rainbow light (20-40), wings burst out shattering it (40-56), the dragon emperor roars (56-72)."),
+	],
+	effects=[
+		E("genesis_breath_charge", 30, "charge", "front", "self", "attack_genesis_breath@0", "Rainbow light gathering into a dragon's chest core and throat, prismatic sparks spiraling inward."),
+		E("genesis_breath_torrent_sky", 32, "main", "sky", "sky_above_target", "attack_genesis_breath@32", "Massive torrent of prismatic rainbow-white flame pouring diagonally from the sky down to the ground, crystal sparkles within.", loop=True),
+		E("genesis_ground_flames", 36, "linger", "ground", "ground_target", "attack_genesis_breath@48", "Rainbow-tinted white flames spreading left and right across a wide strip of ground (about 160px), flickering.", loop=True),
+		E("genesis_breath_impact", 28, "impact", "front", "ground_target", "attack_genesis_breath@48", "Huge burst of white-gold light with prismatic shock rings and crystal debris."),
+		E("genesis_light_crystals", 40, "linger", "ground", "ground_target", "attack_genesis_breath@64", "Small glowing rainbow crystals left on the ground sparkling and fading."),
+		E("emperor_roar_rings", 24, "main", "front", "self", "buff_emperor_roar@28,buff_emperor_roar@36,buff_emperor_roar@44", "Rainbow ring shockwave expanding from a dragon's mouth and body."),
+		E("ally_genesis_blessing", 24, "linger", "front", "target", "buff_emperor_roar@44", "White-gold aura with faint scale-like patterns of light around an ally.", loop=True),
+		E("spawn_genesis_cocoon", 56, "main", "front", "self", "spawn@0", "Giant crystal cocoon glowing, rainbow cracks spreading, then bursting into crystal shards."),
+		E("spawn_light_shockwave", 20, "impact", "ground", "self", "spawn@56", "Bright white-rainbow shockwave ring spreading along the ground."),
+	],
+	sfx=["breath_fire", "magic_cast_holy", "magic_hit_holy", "buff_cast", "boss_appear", "unit_hit_02", "unit_die", "NEW:竜帝の咆哮（重厚・残響）"],
+))
+
+# ---------------------------------------------------------------- G42
+G.append(dict(
+	id="G42", archetype="swordsman", size="medium",
+	palette=["#4b2a6a", "#11101a", "#ffcc4a", "#d6c8ff"],
+	concept_ja="日蝕の瞬間に深淵晶から生まれた伝説の剣聖。黒い太陽を思わせる鞘から放つ居合の初撃は光そのものを断ち、どんな防御も無視して斬り裂く（防御無視初撃）。スター（流星）とアストラル（星）の系譜を継ぐ。",
+	appearance_en="A legendary swordsman, a young man with a cool, stoic face, chibi proportions, long black hair tied high with a golden ring, one eye glowing gold while the other is hidden behind his bangs, a long black-and-violet coat with gold eclipse-ring embroidery flowing at the hem, light armor plates of deep purple abyss crystal on the shoulders and forearms, a long single-edged sword sheathed in a black scabbard whose guard is a golden eclipse corona ring. Overwhelming quiet presence. Deep violet, near-black, gold and pale lilac.",
+	attack=A("melee", "single", "weapon", "初撃は約80px先まで瞬間移動して斬る／通常は密着",
+		"初撃：鞘に手をかけて静止すると背後の空に黒い日輪（日蝕）が現れ周囲が暗くなる。一瞬で姿が消え、金の一閃が敵を貫いて敵の背後に現れる。敵の防御の光殻が割れる演出（防御無視）。通常：紫の横一閃。",
+		"eclipse_iai: 0〜30f 居合の構え・日蝕出現と周囲暗転／34f 消える／40f 一閃命中（ロジック40f）／41〜60f 敵の背後で納刀、暗転解除。通常 slash: 14f 命中"),
+	parts=parts(HUMANOID, ["katana_blade", "scabbard", "eclipse_guard", "coat_tail_1", "coat_tail_2", "coat_tail_3", "hair_tail", "eye_glow"]),
+	motions=[
+		M("idle", 24, "Stands still with a hand resting on the sheathed hilt, coat hem and hair tail flutter, gold eye glints.", loop=True),
+		M("walk", 24, "Calm, unhurried walk, coat flowing, never breaking posture.", loop=True),
+		M("attack_eclipse_iai", 60, "Lowers into an iai stance gripping the hilt as a black eclipse ring appears in the sky behind him and the area dims (0-30), vanishes at 34, a single golden flash cuts through the target at 40, he reappears behind it and slowly resheathes the sword (41-60) as the light returns.", hit=40),
+		M("attack_slash", 30, "Quick horizontal violet draw-slash hitting at 14, resheathes.", hit=14),
+		M("hurt", 12, "Barely moves, coat whips, eye narrows."),
+		M("death", 40, "Plants the sheathed sword and kneels, closes his eyes, and fades into an eclipse shadow that dissolves."),
+		M("spawn", 48, "An eclipse ring appears high in the sky (0-16), he falls through it as a dark streak (16-32) and lands silently in iai stance (32-48)."),
+	],
+	effects=[
+		E("eclipse_ring_charge", 30, "charge", "sky", "self", "attack_eclipse_iai@0", "A black sun disk with a blazing golden corona ring appearing in the sky behind a swordsman."),
+		E("eclipse_darkness_vignette", 40, "main", "back", "self", "attack_eclipse_iai@8", "Soft violet-black darkness spreading over the local area like an eclipse, then lifting (overlay, semi-transparent)."),
+		E("afterimage_vanish", 8, "main", "front", "self", "attack_eclipse_iai@34", "Figure breaking into violet-black afterimage slices and vanishing."),
+		E("iai_flash_line", 12, "main", "front", "target", "attack_eclipse_iai@40", "One perfectly straight, thin golden line of light slicing horizontally across the target and far beyond, with a bright flare."),
+		E("defense_ignore_shatter", 18, "impact", "front", "target", "attack_eclipse_iai@42", "A translucent protective shell around the target cracking along the cut line and shattering into gold-edged shards."),
+		E("violet_slash_arc", 10, "impact", "front", "weapon", "attack_slash@14", "Thin violet crescent slash with gold glints."),
+		E("spawn_eclipse_fall", 30, "main", "sky", "self", "spawn@0", "Eclipse ring in the sky with a dark streak falling straight down from it."),
+	],
+	sfx=["attack_slash_03", "magic_cast_void", "magic_hit_void", "unit_hit_03", "unit_die", "boss_appear", "NEW:抜刀「チャキ」→無音の溜め→一閃"],
+))
+
+# ---------------------------------------------------------------- G43
+G.append(dict(
+	id="G43", archetype="golem_titan", size="huge",
+	palette=["#d6dde6", "#7d8aa0", "#6fd0ff", "#e8c56a"],
+	concept_ja="神鋼で鍛えられた神話の巨神ゴーレム。ゴーレムという種族の到達点であり、月と太陽（ムーン×サン）の加護で動く。両腕の神鋼の大盾を打ち合わせると、戦場を覆う巨大な半球バリアが展開され全軍を守る（巨大バリア）。",
+	appearance_en="A colossal titan golem of polished divine steel, silver-white with blue-grey shading, its body built like ancient temple architecture: pillar-like legs with fluted columns, a chest shaped like a temple pediment, glowing azure abstract rune lines along the seams, giant twin shields mounted on its forearms, a stern helm-like head with a single bright azure visor eye, gold trims on the shoulders and crown. Mythic and immovable. Divine silver, slate blue-grey, azure glow and gold.",
+	attack=A("melee", "single", "weapon", "近距離（約40px）",
+		"片腕の大盾を振り上げ、神鋼の重みで敵へ叩きつける。地面に衝撃の波紋が走る。",
+		"0〜20f 盾を振り上げる／34f 命中（ロジック34f）・地面の衝撃輪／35〜54f 盾を戻す"),
+	skills=[S("titan_aegis", "giant_barrier_deploy", "出撃時と以後20秒ごと（巨大バリア）", "buff", "allies", "ground",
+		"両腕の盾を胸の前で打ち合わせ、地面に叩きつける。足元から巨大な半透明の半球バリアが立ち上がり、自軍の広い範囲（半径約160px）を覆う。被弾時は表面に波紋、時間切れや破壊時は光の破片になって割れる。",
+		"giant_barrier_deploy 24f 盾を打ち合わせ、40f 地面へ、44〜60f ドームが立ち上がる、60f 付与")],
+	parts=parts(CHUNKY, ["shield_front_forearm", "shield_back_forearm", "temple_chest", "pillar_leg_front", "pillar_leg_back", "visor_eye", "gold_crown"]),
+	motions=[
+		M("idle", 36, "Almost motionless like a temple: rune lines pulse with azure light, the visor eye brightens and dims, small dust falls from its shoulders.", loop=True),
+		M("walk", 36, "Extremely slow, earth-shaking steps with screen tremor, pillar legs grinding, rune lines flaring at each footfall (frames 10 and 28).", loop=True),
+		M("attack_titan_slam", 54, "Raises one shield arm high (0-20), slams it down at 34 sending a shock ripple through the ground, lifts it back (35-54).", hit=34),
+		M("giant_barrier_deploy", 72, "Brings both shields together in front of the chest with a clang at 24, raises them and drives them into the ground at 40, a giant dome rises from the earth (44-60), stands guard (60-72)."),
+		M("hurt", 16, "A slight shudder, rune lines flicker, dust falls."),
+		M("death", 60, "Rune lines go dark one by one, the titan kneels, and its body crumbles like ancient temple ruins, pillars toppling in sequence, leaving rubble and dust."),
+		M("spawn", 60, "Stone pillars and steel blocks fall from the sky and stack into the titan's form (0-44), rune lines ignite, visor eye opens (44-60)."),
+	],
+	effects=[
+		E("titan_slam_shockwave", 24, "impact", "ground", "target", "attack_titan_slam@34", "Heavy circular shockwave ripple across the ground with debris and azure sparks."),
+		E("giant_barrier_dome", 48, "linger", "front", "self", "giant_barrier_deploy@44", "Huge translucent azure hemisphere dome covering a wide area, faint hexagon and temple-ornament patterns drifting across its surface.", loop=True),
+		E("barrier_hit_ripple", 12, "impact", "front", "target", "on_barrier_hit@0", "Ripple rings spreading across a curved translucent barrier surface at a point."),
+		E("barrier_shatter", 24, "impact", "front", "self", "on_barrier_end@0", "Large dome cracking into many glowing azure panels that fall and fade."),
+		E("footstep_quake", 16, "linger", "ground", "self", "walk@10,walk@28", "Ground crack lines and dust bursting from under a giant foot."),
+		E("spawn_pillar_assembly", 44, "main", "front", "self", "spawn@0", "Stone pillars and steel blocks dropping from the sky with motion trails and stacking with dust bursts."),
+	],
+	sfx=["attack_bash_03", "magic_cast_earth", "magic_hit_earth", "buff_cast", "unit_hit_02", "unit_die", "boss_appear", "NEW:巨大バリアの低いうなり（ループ）"],
+))
+
+# ---------------------------------------------------------------- G44
+G.append(dict(
+	id="G44", archetype="beauty_maid", size="medium",
+	palette=["#7af0ff", "#1d1f2b", "#d8b25a", "#ffffff"],
+	concept_ja="時空晶の歯車から生まれた、時を司るメイド。懐中時計の竜頭を回すと背後に巨大な時計盤が浮かび、仲間の「時」が早まって攻撃の間隔が短くなる（味方攻撃間隔短縮）。攻撃は時計の針を刃にして投げ放つ。アダマンの不動の時間とソーラーガードの日輪（日時計）を受け継ぐ。",
+	appearance_en="An elegant clockwork maid girl, chibi proportions about 2.5 heads tall, short silver-white bob hair with a hairpin shaped like clock hands, cyan eyes with a faint clock-face pattern in the irises, a modest black and cyan classic maid dress with a long skirt and high collar, brass gear embroidery on the hem, a white apron, white gloves, a large antique golden pocket watch on a chain held in one hand, a halo of small floating brass gears behind her, and slim blades shaped like clock hands held between her fingers. Calm, precise and mysterious." + BEAUTY_SUFFIX,
+	attack=A("projectile", "single", "projectile", "中距離（約80px）",
+		"指の間に時計の長針・短針の形の刃を3本出し、スカートを翻さずに一回転して投げ放つ。刃は時計回りに回転しながら敵に刺さり、カチリと時を刻む音と共に光る。",
+		"0〜14f 針刃を指に構える／24f 投擲・命中（ロジック24f、3本はほぼ同時）／25〜40f 懐中時計を確認する仕草"),
+	skills=[S("time_acceleration", "buff_time_accel", "出撃時と以後15秒ごと（味方攻撃間隔短縮）", "buff", "allies", "sky",
+		"懐中時計の竜頭を回すと、背後に巨大な時計盤が浮かび針が高速で回る。範囲内の味方の足元にシアンの時計輪が現れて速く回転し続ける。",
+		"20f 竜頭を回す、24〜44f 時計盤、40f 付与")],
+	parts=parts(GIRL, ["pocket_watch", "watch_chain", "gear_halo", "clockhand_blades", "hairpin"]),
+	motions=[
+		M("idle", 24, "Checks the pocket watch, the gear halo turns steadily, the second hand ticks; she closes the watch with a click at frame 20.", loop=True),
+		M("walk", 24, "Precise, perfectly timed steps, gear halo turning with each step.", loop=True),
+		M("attack_clockhand_throw", 40, "Produces three clock-hand blades between her fingers (0-14), turns and throws them at 24, glances at her pocket watch (25-40).", hit=24),
+		M("buff_time_accel", 60, "Raises the pocket watch and turns its crown (0-20), a giant clock face appears behind her and its hands spin rapidly (24-44), she snaps the watch shut at 40 and curtsies (44-60)."),
+		M("hurt", 12, "The gear halo jitters and skips a tick, she steadies herself."),
+		M("death", 40, "Time freezes around her (she stops mid-motion, colors desaturate), then her figure crumbles into small gears and glittering sand that falls like an hourglass."),
+		M("spawn", 48, "A giant clock face appears on the lane, its hands spin to twelve (0-30), and she steps out from its center with a curtsy (30-48)."),
+	],
+	effects=[
+		E("clockhand_blade_projectile", 10, "main", "front", "projectile", "attack_clockhand_throw@24", "Three golden clock-hand shaped blades spinning clockwise as they fly, cyan light trails.", loop=True),
+		E("clockhand_hit", 14, "impact", "front", "target", "attack_clockhand_throw@24", "Clock hands sticking into the target with a small cyan clock-dial flash."),
+		E("giant_clock_face", 36, "main", "back", "self", "buff_time_accel@24", "Large translucent ornate clock face (Roman-numeral-free, use simple tick marks) appearing behind a figure with hands spinning rapidly."),
+		E("time_accel_aura", 24, "linger", "ground", "target", "buff_time_accel@40", "Cyan clock-dial ring with tick marks rotating quickly at an ally's feet.", loop=True),
+		E("gear_particles", 24, "linger", "front", "self", "idle@0", "Small brass gears floating and turning around a figure.", loop=True),
+		E("spawn_clock_gate", 30, "main", "front", "self", "spawn@0", "Clock face hands spinning to the top and the dial opening like a door."),
+	],
+	sfx=["buff_cast", "attack_arrow_01", "magic_cast_star", "unit_hit_01", "unit_die", "golem_spawn_02", "NEW:秒針のチクタクが加速する音", "NEW:懐中時計を閉じる「カチリ」"],
+))
+
+# ---------------------------------------------------------------- G45
+G.append(dict(
+	id="G45", archetype="demon", size="large",
+	palette=["#4b2a6a", "#1a0f26", "#d14cff", "#e8c56a"],
+	concept_ja="深淵晶の底に君臨する魔王。ルナセージの月の癒やしとアストラルの星の理を反転させて生まれた。王笏を掲げると敵陣の地面に深淵の門が開き、黒紫の瘴気と影の鎖が範囲内の敵すべてにからみついて力を奪う（範囲弱体化）。",
+	appearance_en="An imposing demon lord, tall and regal yet chibi-scaled, dark violet skin, great curling ram-like horns crowned with jagged abyss crystals, glowing magenta eyes and a confident fanged smile, a black-and-violet royal mantle with a high collar of living shadow, ornate dark armor set with abyss crystals and gold filigree, large bat-like wings with tattered edges, holding a long scepter topped with a swirling abyss crystal orb. Majestic villain charisma, cool not grotesque. Deep violet, near-black purple, magenta glow and dark gold.",
+	attack=A("aoe", "area", "ground", "広範囲（着弾点の幅約150px）",
+		"王笏を高く掲げて闇を溜め、振り下ろすと敵陣の地面に紫の魔法陣＝深淵の門が開く。門から黒紫の瘴気と影の触手が噴き上がって敵を打ち、範囲内の敵に影の鎖がからみつき、黒いオーラでうなだれた状態（弱体化）が続く。",
+		"0〜28f 王笏を掲げて闇を溜める（翼が開く）／36f 振り下ろし・門出現／44f 瘴気噴出（ロジック44f）／44〜56f 影の鎖がからむ／57〜66f 高笑いのポーズ"),
+	parts=parts(HUMANOID, ["horn_front", "horn_back", "mantle_1", "mantle_2", "mantle_3", "wing_front_upper", "wing_front_lower", "wing_back_upper", "wing_back_lower", "scepter", "scepter_orb", "mouth"]),
+	motions=[
+		M("idle", 30, "Stands regally, mantle sways like smoke, scepter orb swirls, wings fold and stretch slightly, a slow smug blink.", loop=True),
+		M("walk", 30, "Slow stately hover-walk, mantle trailing, each step leaving a wisp of shadow.", loop=True),
+		M("attack_abyss_gate", 66, "Raises the scepter high, darkness gathering into the orb while wings spread (0-28), brings it down at 36 opening an abyss gate under the enemies, miasma erupts at 44, shadow chains bind them (44-56), throws his head back in a triumphant laugh (57-66).", hit=44),
+		M("hurt", 14, "Mantle bursts into shadow wisps, he scowls, wings flare."),
+		M("death", 48, "Laughs defiantly, then his body dissolves into abyss smoke that is sucked down into a shrinking portal on the ground."),
+		M("spawn", 60, "A violet abyss portal opens on the ground (0-16), the demon lord rises from it (16-44), spreads his wings and raises the scepter (44-60)."),
+	],
+	effects=[
+		E("scepter_dark_charge", 28, "charge", "front", "weapon", "attack_abyss_gate@0", "Swirling black and magenta energy spiraling into a crystal orb on a scepter."),
+		E("abyss_gate_portal", 36, "main", "ground", "ground_target", "attack_abyss_gate@36", "Large violet magic circle on the ground (abstract runes, no letters) opening into a dark swirling abyss.", loop=True),
+		E("miasma_tendrils", 24, "impact", "front", "ground_target", "attack_abyss_gate@44", "Black-violet miasma and shadow tendrils erupting upward from the ground portal."),
+		E("weaken_debuff_chains", 24, "linger", "front", "target", "attack_abyss_gate@48", "Translucent violet shadow chains wrapped around an enemy with a dark drooping aura.", loop=True),
+		E("spawn_abyss_portal", 44, "main", "ground", "self", "spawn@0", "Abyss portal opening on the ground with violet light pillars, then closing."),
+	],
+	sfx=["magic_cast_void", "magic_hit_void", "boss_appear", "unit_hit_03", "unit_die", "NEW:魔王の低い高笑い"],
+))
+
+# ---------------------------------------------------------------- G46
+G.append(dict(
+	id="G46", archetype="beauty_idol", size="medium",
+	palette=["#fff3b0", "#ffffff", "#ffc8e8", "#e8c56a"],
+	concept_ja="天界晶から生まれた熾天使のアイドル。ヴォイド（虚無）とフェニックス（再生）の力を受け継ぎ、六枚の光の翼で天上のステージを舞う。歌声で仲間を癒やし、倒れた仲間を一度だけ天上の歌で光の中から呼び戻す（一度だけ味方復活）。",
+	appearance_en="A divine seraph idol girl, chibi proportions about 2.5 heads tall, long flowing platinum-gold hair, a halo made of small floating crystal stars, gentle golden eyes, six wings of white light-feathers with pale gold crystal tips (two large, four smaller), a white and gold idol dress with layered sheer knee-length skirts over leggings, ribbons, gold boots, holding a staff-shaped microphone topped with a small winged crystal. Holy, radiant and kind." + BEAUTY_SUFFIX,
+	attack=A("heal", "allies", "sky", "中距離（約100px）。通常は味方1体、範囲に羽根の雨",
+		"通常：天上の旋律を歌い、光の音符が味方に降りて傷を癒やす（羽根の雨が周囲にも舞う）。復活：倒れた味方の位置に天から光の柱が降り、六枚の翼を全開にして歌い上げると光の中から仲間が再構成されて戻ってくる（戦闘中1回）。",
+		"heal_hymn: 0〜18f 歌い出し／28f 回復（ロジック28f）／29〜45f。resurrection_aria: 0〜30f 翼を全開／36f 光の柱／64f 復活（ロジック64f）／65〜90f 余韻"),
+	skills=[S("seraphic_resurrection", "resurrection_aria", "味方が倒れたとき、戦闘中1回（一度だけ味方復活）", "heal", "ally", "sky",
+		"天から光の柱が倒れた味方の場所へ降り、地面に天使の輪が広がる。光の粒が集まって味方の姿が戻り、白金に輝きながら立ち上がる。",
+		"36f 光の柱、48f 輪、64f 復活")],
+	parts=parts(GIRL, ["star_halo", "wing_large_front", "wing_large_back", "wing_mid_front", "wing_mid_back", "wing_small_front", "wing_small_back", "winged_mic_staff", "ribbons"]),
+	motions=[
+		M("hover_idle", 24, "Floats a little above the ground, six wings flutter in a staggered rhythm, the star halo rotates, ribbons drift; gentle smile.", loop=True),
+		M("fly", 24, "Glides forward on light wing beats, skirts and ribbons flowing, feathers trailing.", loop=True),
+		M("heal_hymn", 45, "Sings with the staff-mic held up (0-18), a light note descends onto an ally at 28 with feathers raining, she spins gently (29-45).", hit=28),
+		M("resurrection_aria", 90, "Spreads all six wings fully and rises higher (0-30), sings a soaring note calling a pillar of light down onto the fallen ally (36), the halo ring spreads (48), the ally re-forms in the light (64), she lowers with a relieved smile (65-90).", hit=64),
+		M("hurt", 12, "Wings flinch inward, halo stars scatter briefly, she recovers with a brave smile."),
+		M("death", 45, "Folds her wings around herself and ascends slowly in a column of light, leaving falling feathers."),
+		M("spawn", 60, "A choir of light opens in the sky (0-20), she descends with all six wings spread (20-48) and strikes an idol pose (48-60)."),
+	],
+	effects=[
+		E("hymn_note_heal", 16, "main", "sky", "sky_above_target", "heal_hymn@22", "Glowing white-gold note-shaped light (no letters) descending onto an ally and bursting softly."),
+		E("heal_feather_rain", 24, "linger", "front", "sky_above_target", "heal_hymn@28", "White feathers with gold tips drifting down over allies, sparkling.", loop=True),
+		E("resurrection_light_pillar", 40, "main", "sky", "sky_above_target", "resurrection_aria@36", "Tall pillar of brilliant white-gold light descending from the sky to the ground, feathers spiraling inside."),
+		E("revive_halo_ring", 24, "main", "ground", "ground_target", "resurrection_aria@48", "Golden angel halo ring spreading on the ground at the base of a light pillar."),
+		E("revived_ally_glow", 30, "impact", "front", "target", "resurrection_aria@64", "Light particles gathering into a silhouette that solidifies, with a radiant white-gold outline glow."),
+		E("spawn_heaven_light", 40, "main", "sky", "self", "spawn@0", "Clouds parting with heavenly rays streaming down."),
+	],
+	sfx=["heal_cast", "magic_cast_holy", "magic_hit_holy", "rebirth", "unit_hit_01", "unit_die", "NEW:天上の合唱（短いコーラス）"],
+))
+
+# ---------------------------------------------------------------- G47
+G.append(dict(
+	id="G47", archetype="demon", size="large",
+	palette=["#ff5a2c", "#1f1212", "#ffb347", "#6a3a7a"],
+	concept_ja="世界の終わりの黄昏を告げる魔将。フォレストとルナセージの生命と月を焼き尽くして生まれた。ヒヒイロカネの炎で鍛えた巨大な黄昏の大剣を担ぎ、敵拠点にたどり着くと空を黄昏色に染め、炎の大剣を城壁へ振り下ろして叩き割る（拠点特攻）。",
+	appearance_en="A towering armored demon general, chibi-scaled but massive, black and crimson heavy armor with flowing magma lines, a horned helm topped with a crown of scarlet flames, glowing ember eyes in the dark visor, a tattered dusk-orange and purple cloak, carrying over his shoulder a colossal greatsword of scarlet hihiirokane metal with a molten glowing edge. Apocalyptic and overwhelming, heroic-villain cool. Scarlet flame, near-black, amber and twilight purple.",
+	attack=A("melee", "single", "weapon", "近距離（約45px）。敵拠点には専用技",
+		"通常：大剣を肩から振り下ろし、炎の弧で斬る。敵拠点が射程内：跳び上がると戦場の空が黄昏色に染まり、大剣が巨大な炎の刃となって伸び、拠点へ縦一文字に叩きつけて爆炎と瓦礫を巻き上げる。",
+		"twilight_cleave: 0〜18f 振りかぶり／28f 命中（ロジック28f）／29〜48f。ragnarok_siege: 0〜24f 剣を掲げ空が黄昏に／30〜44f 跳躍、刃が伸びる／60f 拠点命中（ロジック60f）／61〜84f 着地・残り火"),
+	skills=[S("ragnarok_siege", "attack_ragnarok_siege", "攻撃対象が敵拠点のとき（拠点特攻）", "melee", "single", "sky",
+		"黄昏の空→炎の大剣の伸長→拠点への縦一閃→爆炎と瓦礫→燃える残骸、の段階演出。",
+		"60f 命中")],
+	parts=parts(HUMANOID, ["greatsword", "greatsword_flame_edge", "helm_flame_crown", "cloak_1", "cloak_2", "cloak_3", "pauldron_front", "pauldron_back"]),
+	motions=[
+		M("idle", 30, "Greatsword resting on his shoulder, flames on the crown flicker, cloak billows, magma lines pulse.", loop=True),
+		M("walk", 30, "Heavy, unstoppable march, each step leaving embers, cloak dragging.", loop=True),
+		M("attack_twilight_cleave", 48, "Swings the greatsword up from his shoulder (0-18), cleaves down in a flaming arc hitting at 28, the blade bites the ground, lifts it back (29-48).", hit=28),
+		M("attack_ragnarok_siege", 84, "Against the enemy fortress: raises the greatsword to the sky as the sky turns to twilight (0-24), leaps high while the blade extends into a giant sword of flame (30-44), brings it down vertically onto the fortress at 60, lands amid explosions and burning debris (61-84).", hit=60),
+		M("hurt", 14, "Grunts, armor sparks, flames on the crown flare."),
+		M("death", 48, "Drives the greatsword into the ground and kneels against it, flames die down, and he burns out into ash carried away on the wind."),
+		M("spawn", 60, "A crack of twilight splits the sky (0-20), he plummets down and lands sword-first, creating a burning crater (20-44), rises and shoulders the sword (44-60)."),
+	],
+	effects=[
+		E("cleave_flame_arc", 14, "main", "front", "weapon", "attack_twilight_cleave@24", "Huge downward arc of scarlet flame following a greatsword."),
+		E("cleave_ground_burst", 18, "impact", "ground", "target", "attack_twilight_cleave@28", "Flame and rock burst from where the blade hits the ground."),
+		E("dusk_sky_overlay", 60, "main", "sky", "sky_above_target", "attack_ragnarok_siege@0", "Twilight sky overlay: orange-to-purple gradient sweeping over the battlefield with dark drifting clouds (semi-transparent)."),
+		E("ragnarok_flame_blade", 30, "main", "front", "weapon", "attack_ragnarok_siege@30", "Greatsword extending into an enormous blade of scarlet fire towering into the sky."),
+		E("siege_impact_explosion", 30, "impact", "front", "target", "attack_ragnarok_siege@60", "Massive vertical explosion of fire against a fortress wall with stone debris flying and a burning shock ring."),
+		E("burning_debris_linger", 40, "linger", "ground", "target", "attack_ragnarok_siege@62", "Burning rubble and embers smoldering on the ground.", loop=True),
+		E("spawn_landing_crater", 24, "impact", "ground", "self", "spawn@32", "Burning crater with flame ring and rocks blasting outward."),
+	],
+	sfx=["attack_slash_03", "base_hit", "breath_fire", "magic_hit_fire", "boss_appear", "unit_hit_02", "unit_die", "NEW:大剣の炎「ゴオォ」"],
+))
+
+# ---------------------------------------------------------------- G48
+G.append(dict(
+	id="G48", archetype="dragon", size="huge",
+	palette=["#a35cff", "#2a1650", "#ff9ad5", "#7af0ff"],
+	concept_ja="魔晶石の奥に眠る星雲から生まれた宙竜。オリハルコンの重さとフェニックスの翼を受け継ぎ、星雲の霧をまとった長い体で戦場の空を泳ぐ。上空から星屑の霧を広域に吹き下ろし、敵を星の重みで鈍らせる（広域鈍足）。",
+	appearance_en="An elegant serpentine cosmic dragon with a long flowing body, translucent violet-purple skin containing swirling nebula clouds and tiny twinkling stars, wispy fin-like wings made of nebula gas, branching horns of violet mana crystal, long whiskers of light, gentle glowing cyan eyes, a soft pink and cyan glow along its belly. Dreamlike and vast. Violet, deep space purple, pink and cyan.",
+	attack=A("breath", "area", "sky", "最広範囲（約180px）。上空から敵陣一帯",
+		"空で体をくねらせて星雲を吸い込み、上空から敵陣一帯へきらめく星屑の霧を吹き下ろす。霧は地面に積もるように広がって星の重みの領域になり、範囲内の敵は星屑をまとって動きが重くなる。",
+		"0〜26f 体をくねらせ星雲を吸い込む／30f 吹き下ろし開始／42f 地面到達（ロジック42f）／42〜60f 霧が広がる／61〜66f 体勢を戻す"),
+	parts=["head", "jaw", "eye_blink", "horn_front", "horn_back", "whisker_1", "whisker_2",
+		"body_seg_1", "body_seg_2", "body_seg_3", "body_seg_4", "body_seg_5", "body_seg_6", "body_seg_7", "tail_tip",
+		"fin_wing_front", "fin_wing_back", "claw_front", "claw_back", "nebula_inner_layer"],
+	motions=[
+		M("fly_idle", 30, "Floats in the air, the long body undulating in a slow wave from head to tail, nebula inside drifting, whiskers flowing.", loop=True),
+		M("fly", 30, "Swims forward through the air in a smooth sine motion, fin-wings rippling.", loop=True),
+		M("attack_nebula_mist", 66, "Coils its body and draws in nebula light (0-26), opens its jaws and exhales a glittering stardust mist down onto the battlefield (30-60) reaching the ground at 42, uncoils (61-66).", hit=42),
+		M("hurt", 14, "Body ripples sharply, nebula inside flashes, a low echoing cry."),
+		M("death", 48, "The body loosens and dissolves from tail to head into a drifting nebula cloud that disperses into stars."),
+		M("spawn", 60, "A swirling nebula portal opens in the sky (0-20), the dragon emerges head first, its long body pouring out (20-48), and it circles once (48-60)."),
+	],
+	effects=[
+		E("nebula_inhale", 26, "charge", "front", "self", "attack_nebula_mist@0", "Swirling nebula clouds and stars being drawn into a dragon's mouth."),
+		E("nebula_mist_breath", 30, "main", "sky", "sky_above_target", "attack_nebula_mist@30", "Wide cone of glittering violet-pink stardust mist pouring diagonally down from the sky across a very wide area.", loop=True),
+		E("stardust_fog_field", 48, "linger", "ground", "ground_target", "attack_nebula_mist@42", "Low violet fog filled with twinkling stars spreading across a very wide strip of ground (about 180px), slowly churning.", loop=True),
+		E("slowed_stardust_debuff", 24, "linger", "front", "target", "attack_nebula_mist@44", "Heavy glittering stardust clinging to an enemy and dripping down, with a faint downward pull effect.", loop=True),
+		E("nebula_body_particles", 24, "linger", "back", "self", "fly_idle@0", "Tiny stars and wisps of nebula trailing off the dragon's body.", loop=True),
+		E("spawn_nebula_portal", 40, "main", "sky", "self", "spawn@0", "Swirling nebula vortex opening in the sky with stars spiraling."),
+	],
+	sfx=["magic_cast_star", "magic_hit_star", "breath_ice", "unit_hit_03", "unit_die", "boss_appear", "NEW:宙竜の残響する鳴き声"],
+))
+
+# ---------------------------------------------------------------- G49
+G.append(dict(
+	id="G49", archetype="beast", size="huge",
+	palette=["#ffffff", "#c8d6e0", "#8a7a68", "#9aa6ff"],
+	concept_ja="創世晶の山を背負う永劫の大亀。ヴォイドの虚無とアストラルの星を宿し、甲羅の上の創世晶の樹がたえず新しい結晶を芽吹かせて自らの傷を塞ぎ続ける（自己再生）。攻撃は前脚の踏みつけによる地鳴り。",
+	appearance_en="A colossal ancient world-turtle, its shell a small mountain of white genesis-crystal clusters with a radiant little crystal tree growing on the summit, a stone-grey wise face with long white eyebrows and a calm gaze, the underside of its body dark and speckled with stars like a night sky, thick pillar-like legs with stone plates, a short tail. Ancient, serene and indestructible. Pearl white crystal, pale blue-grey, warm stone brown and periwinkle star accents.",
+	attack=A("melee", "single", "weapon", "近距離（約45px）",
+		"前脚を高く持ち上げ、ゆっくりと踏み下ろす。地面が波打ち、命中した敵が跳ね上がる。",
+		"0〜24f 前脚を持ち上げる／34f 踏みつけ命中（ロジック34f）・地鳴り／35〜54f 脚を戻す"),
+	skills=[S("eternal_regrowth", "regen_bloom", "常時（一定間隔で自己再生、演出は回復量が大きいときに再生）", "heal", "self", "self",
+		"甲羅の上の結晶樹が輝き、甲羅のひびに新しい創世晶が芽吹いて塞がる。体から白い光の粒が立ちのぼる。",
+		"20f 結晶樹が輝く、28〜40f 結晶が芽吹く")],
+	parts=parts(QUAD, ["shell", "shell_crystal_cluster_1", "shell_crystal_cluster_2", "crystal_tree", "eyebrow_front", "eyebrow_back"]),
+	motions=[
+		M("idle", 36, "Slow deep breathing, the crystal tree on its shell sways and sparkles, eyebrows drift, a slow sage-like blink.", loop=True),
+		M("walk", 36, "Extremely slow walk, each leg lifted deliberately, the ground trembling slightly at each step.", loop=True),
+		M("attack_eternal_stomp", 54, "Lifts a front leg high (0-24), stomps down at 34 sending a wave through the ground, lowers back calmly (35-54).", hit=34),
+		M("regen_bloom", 48, "The crystal tree glows (20), new crystals sprout over cracks on the shell (28-40), the turtle closes its eyes peacefully."),
+		M("hurt", 16, "Pulls its head in slightly, shell crystals ring, then peeks out."),
+		M("death", 60, "Withdraws fully into its shell, the shell petrifies into a quiet crystal hill and the tree's light fades softly."),
+		M("spawn", 60, "The ground bulges up like a hill rising (0-36), revealing the shell, then the head emerges and opens its eyes (36-60)."),
+	],
+	effects=[
+		E("stomp_quake", 24, "impact", "ground", "target", "attack_eternal_stomp@34", "Ground wave rippling outward with rocks hopping and a dust ring."),
+		E("regen_crystal_bloom", 24, "main", "front", "self", "regen_bloom@28", "White crystals sprouting and growing over cracks on a shell, with sparkles."),
+		E("regen_heal_motes", 24, "linger", "front", "self", "regen_bloom@30", "Soft white light motes rising from a body.", loop=True),
+		E("crystal_tree_glow", 20, "charge", "front", "self", "regen_bloom@20", "Small crystal tree pulsing with rainbow-white light."),
+		E("spawn_hill_rise", 40, "main", "ground", "self", "spawn@0", "Ground swelling upward with cracks and falling soil."),
+	],
+	sfx=["magic_hit_earth", "heal_cast", "attack_bash_03", "unit_hit_02", "unit_die", "boss_appear", "NEW:大亀の低いうなり"],
+))
+
+# ---------------------------------------------------------------- G50
+G.append(dict(
+	id="G50", archetype="machine", size="large",
+	palette=["#ffffff", "#ffd76a", "#7af0ff", "#2a2f3a", "#ff9ad5"],
+	concept_ja="創世晶を動力炉にした終極の機神。セレスティアルの聖盾とタイタンの神鋼を受け継ぐ「最後の兵器」。光の翼片を展開してオメガ砲の極光で敵陣を薙ぎ払い、同時に仲間に過駆動の加護を与える（範囲攻撃と味方強化）。",
+	appearance_en="A sleek, majestic machine god (humanoid mecha, not a human face: a smooth white visor with a single prismatic eye line), white and gold divine armor plates with elegant curves, a glowing genesis-crystal reactor in its chest shifting through rainbow colors, six floating blade-like wing fins arranged in a halo behind its back, a long beam lance-cannon held in one hand, thin cyan light lines along its joints. Final, divine, and cool. Pure white, gold, cyan, dark gunmetal joints and rainbow reactor glow.",
+	attack=A("beam", "line", "weapon", "長射程（約140px）の直線＋着弾帯の範囲",
+		"六枚の翼片が背後で円環に並んで回転し、ランス砲の先に極光が収束。発射された太い極光ビームが前方一直線に伸び、地面に沿って連続爆発を起こしながら敵をまとめて撃ち抜く。",
+		"0〜32f 翼片が円環を組み充填／36f 発射／48f 命中（ロジック48f）／48〜60f ビームが地面をなぞり連続爆発／61〜72f 放熱して翼片が戻る"),
+	skills=[S("overdrive_field", "buff_overdrive", "出撃時と以後15秒ごと（味方強化）", "buff", "allies", "self",
+		"胸の炉が虹色に輝き、足元から六角形の光のグリッドが広がる。範囲内の味方に白金とシアンの電光オーラがまとう。",
+		"20f 炉の輝き、28f グリッド、36f 付与")],
+	parts=parts(HUMANOID, ["visor", "reactor_core", "lance_cannon", "wing_fin_1", "wing_fin_2", "wing_fin_3", "wing_fin_4", "wing_fin_5", "wing_fin_6"]),
+	motions=[
+		M("hover_idle", 24, "Hovers just above the ground, the six wing fins orbit slowly behind it, the reactor shifts color, visor line pulses.", loop=True),
+		M("hover_move", 24, "Glides forward with a slight forward lean, fins trailing in formation, light lines flowing along the joints.", loop=True),
+		M("attack_omega_cannon", 72, "Fins arrange into a rotating ring behind it while light gathers at the lance tip (0-32), fires a massive aurora beam at 36 that hits at 48 and sweeps along the ground (48-60), vents heat from its shoulders as the fins return (61-72).", hit=48),
+		M("buff_overdrive", 54, "Opens its arms as the reactor flares rainbow (0-20), a hexagonal light grid spreads under allies at 28, overdrive aura applied at 36, returns to stance (37-54)."),
+		M("hurt", 14, "Fins scatter out of formation and snap back, sparks from a joint, visor flickers."),
+		M("death", 54, "Systems shut down: the visor line fades, fins drop one by one to the ground, the reactor dims, and the machine god kneels motionless."),
+		M("spawn", 60, "Descends from the sky inside a column of light (0-30), fins unfold one by one (30-48), the visor eye lights up (48-60)."),
+	],
+	effects=[
+		E("fin_ring_charge", 32, "charge", "back", "self", "attack_omega_cannon@0", "Six white-gold blade fins forming a rotating ring with cyan energy converging into the center."),
+		E("omega_beam", 30, "main", "front", "weapon", "attack_omega_cannon@36", "Thick straight beam of aurora light (white core, cyan, pink and gold layers) extending far forward horizontally.", loop=True),
+		E("beam_sweep_explosions", 24, "impact", "ground", "ground_target", "attack_omega_cannon@48", "Chain of light explosions bursting along the ground in a line."),
+		E("overdrive_grid", 24, "main", "ground", "self", "buff_overdrive@28", "Hexagonal grid of light spreading across the ground."),
+		E("overdrive_aura", 24, "linger", "front", "target", "buff_overdrive@36", "White-gold and cyan electric aura flickering around an ally.", loop=True),
+		E("heat_vent", 16, "linger", "back", "self", "attack_omega_cannon@61", "Shimmering heat haze and white steam venting from shoulder plates."),
+		E("spawn_descend_column", 30, "main", "sky", "self", "spawn@0", "Column of white-gold light from the sky with a machine silhouette descending."),
+	],
+	sfx=["magic_cast_lightning", "magic_hit_holy", "buff_cast", "boss_appear", "unit_hit_02", "unit_die", "NEW:極光ビーム充填音", "NEW:極光ビーム発射（太い持続音）"],
+))

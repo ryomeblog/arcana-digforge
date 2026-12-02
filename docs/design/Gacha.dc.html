@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ガチャ演出の流れ</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#ffd45c}a:hover{color:#fff0b8}
+</style>
+</helmet>
+<div style="width: 2400px; height: 640px; box-sizing: border-box; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; padding: 16px; background: #120c07; font-family: 'M PLUS Rounded 1c', sans-serif; color: #f7ecd2">
+
+<div style="position: relative; border-radius: 18px; border: 3px solid #c9a24a; overflow: hidden; background: radial-gradient(ellipse at 50% 40%, #4a3524, #1f160e 70%)">
+<div style="position: absolute; left: 14px; top: 12px; padding: 3px 14px; border-radius: 8px; background: linear-gradient(#ffe7a3, #d9a843); color: #3a2405; font-weight: 900">1 ガチャ画面</div>
+<img src="/_blob/3be0814731ac6279c0bf24b272855a50" alt="ガチャ筐体" style="position: absolute; left: 50%; top: 56px; width: 290px; transform: translateX(-50%)">
+<div style="position: absolute; left: 16px; right: 16px; bottom: 96px; display: flex; height: 14px; border-radius: 7px; overflow: hidden; border: 2px solid #000">
+<div style="width: 50%; background: #b8b8b8"></div><div style="width: 30%; background: #5aa9f0"></div><div style="width: 15%; background: #b07ef0"></div><div style="width: 5%; background: #f2c23c"></div>
+</div>
+<div style="position: absolute; left: 16px; right: 16px; bottom: 18px; display: flex; gap: 10px">
+<button style="flex: 1; height: 60px; border-radius: 14px; border: 2px solid #6e4a10; border-bottom-width: 6px; background: linear-gradient(#ffe08a, #e0a23a); color: #3a2405; font: 900 17px 'M PLUS Rounded 1c', sans-serif">1回<br><span style="font-size: 13px">1,000G</span></button>
+<button style="flex: 1; height: 60px; border-radius: 14px; border: 2px solid #5a1a14; border-bottom-width: 6px; background: linear-gradient(#ff8a7a, #c8453a); color: #fff; font: 900 17px 'M PLUS Rounded 1c', sans-serif; text-shadow: 0 2px 0 rgba(0,0,0,0.4)">10連<br><span style="font-size: 13px">10,000G</span></button>
+</div>
+</div>
+
+<div style="position: relative; border-radius: 18px; border: 3px solid #c9a24a; overflow: hidden; background: radial-gradient(ellipse at 50% 60%, #6a4a20, #1f160e 70%)">
+<div style="position: absolute; left: 14px; top: 12px; padding: 3px 14px; border-radius: 8px; background: linear-gradient(#ffe7a3, #d9a843); color: #3a2405; font-weight: 900">2 クランク→カプセル落下</div>
+<div style="position: absolute; inset: 0; background: repeating-conic-gradient(from 0deg at 50% 62%, rgba(255,240,180,0.16) 0deg 6deg, transparent 6deg 18deg)"></div>
+<div style="position: absolute; left: 50%; top: 58%; width: 150px; height: 150px; transform: translate(-50%, -50%) rotate(-12deg); border-radius: 50%; background: linear-gradient(#ffe08a 0 48%, #8a5a10 48% 52%, #fff6d0 52%); box-shadow: 0 0 40px 12px rgba(255,212,92,0.7), inset -12px -10px 0 rgba(0,0,0,0.15)"></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 26px; text-align: center; font-weight: 800; font-size: 14px; color: #ffe7a3">カプセルがカタカタ揺れる（期待）<br>色でレア度を予告：金＝SSR以上</div>
+</div>
+
+<div style="position: relative; border-radius: 18px; border: 3px solid #c9a24a; overflow: hidden; background: radial-gradient(circle at 50% 55%, #fff 0, #ffe7a3 12%, #ff8ad0 30%, #7af0ff 48%, #2a1450 78%)">
+<div style="position: absolute; left: 14px; top: 12px; padding: 3px 14px; border-radius: 8px; background: linear-gradient(#ffe7a3, #d9a843); color: #3a2405; font-weight: 900; z-index: 1">3 虹の開封（最高レア確定）</div>
+<div style="position: absolute; inset: -40px; background: repeating-conic-gradient(from 8deg at 50% 55%, rgba(255,255,255,0.55) 0deg 4deg, transparent 4deg 14deg)"></div>
+<div style="position: absolute; left: 50%; top: 55%; width: 210px; height: 210px; transform: translate(-50%, -50%); border-radius: 50%; background: radial-gradient(#fff, rgba(255,255,255,0.0) 70%)"></div>
+<div style="position: absolute; left: 0; right: 0; bottom: 26px; text-align: center; font-weight: 900; font-size: 15px; color: #fff; text-shadow: 0 2px 4px #2a1450">光の筋・集中線・紙吹雪・きらめき<br>＋ jingle_gacha_rare</div>
+</div>
+
+<div style="position: relative; border-radius: 18px; border: 3px solid #f2c23c; overflow: hidden; background: radial-gradient(ellipse at 50% 45%, #fff3b0, #e0a23a 30%, #5a3010 75%); box-shadow: inset 0 0 40px rgba(255,212,92,0.6)">
+<div style="position: absolute; left: 14px; top: 12px; padding: 3px 14px; border-radius: 8px; background: linear-gradient(#ffe7a3, #d9a843); color: #3a2405; font-weight: 900; z-index: 1">4 キャラ登場</div>
+<div style="position: absolute; inset: 0; background: repeating-conic-gradient(from 0deg at 50% 45%, rgba(255,255,255,0.22) 0deg 5deg, transparent 5deg 15deg)"></div>
+<div style="position: absolute; right: 14px; top: 12px; padding: 2px 10px; border-radius: 6px; background: #e0453a; color: #fff; font-weight: 900; font-size: 14px">NEW</div>
+<img src="/_blob/fca12930b13473cd3b2524453b30a00f" alt="サン" style="position: absolute; left: 50%; top: 52px; width: 340px; transform: translateX(-50%); filter: drop-shadow(0 0 24px rgba(255,240,180,0.9))">
+<div style="position: absolute; left: 0; right: 0; bottom: 18px; display: flex; flex-direction: column; align-items: center; gap: 4px">
+<div style="color: #fff6b0; font-size: 26px; letter-spacing: 4px; text-shadow: 0 2px 0 #5a3010">★★★★</div>
+<div style="padding: 4px 30px; border-radius: 10px; background: linear-gradient(#ffe7a3, #d9a843); border: 2px solid #7d5c25; color: #3a2405; font-weight: 900; font-size: 24px">サン</div>
+<div style="font-weight: 800; font-size: 13px; color: #fff; text-shadow: 0 1px 2px #000">SSR ｜ 支援 ｜ 攻撃力強化</div>
+</div>
+</div>
+
+<div style="position: relative; border-radius: 18px; border: 3px solid #c9a24a; overflow: hidden; background: linear-gradient(#33251a, #1f160e)">
+<div style="position: absolute; left: 14px; top: 12px; padding: 3px 14px; border-radius: 8px; background: linear-gradient(#ffe7a3, #d9a843); color: #3a2405; font-weight: 900">5 10連の結果</div>
+<div style="position: absolute; left: 14px; right: 14px; top: 56px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{results}}" as="r" hint-placeholder-count="9">
+<div style="position: relative; height: 136px; border-radius: 12px; border: 2px solid {{r.c}}; background: linear-gradient({{r.tint}}, #2b2016 65%); overflow: hidden; box-shadow: {{r.glow}}">
+<img src="{{r.img}}" alt="" style="position: absolute; left: 50%; top: 4px; width: 96px; transform: translateX(-50%)">
+<div style="position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font-weight: 900; font-size: 11px">{{r.name}}</div>
+<div style="position: absolute; left: 5px; top: 5px; padding: 0 6px; border-radius: 5px; background: {{r.c}}; color: #1a1206; font-weight: 900; font-size: 10px">{{r.r}}</div>
+</div>
+</sc-for>
+</div>
+<div style="position: absolute; left: 14px; right: 14px; bottom: 14px; display: flex; gap: 8px">
+<button style="flex: 1; height: 44px; border-radius: 12px; border: 2px solid #221810; border-bottom-width: 5px; background: linear-gradient(#7a5c3c, #4a3826); color: #fff; font: 900 14px 'M PLUS Rounded 1c', sans-serif">戻る</button>
+<button style="flex: 1; height: 44px; border-radius: 12px; border: 2px solid #5a1a14; border-bottom-width: 5px; background: linear-gradient(#ff8a7a, #c8453a); color: #fff; font: 900 14px 'M PLUS Rounded 1c', sans-serif">もう一度10連</button>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":2400,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const C = { N: ['#b8b8b8', 'rgba(140,140,140,0.35)', 'none'], R: ['#5aa9f0', 'rgba(58,127,208,0.45)', 'none'], SR: ['#b07ef0', 'rgba(150,90,220,0.5)', '0 0 12px rgba(176,126,240,0.7)'], SSR: ['#f2c23c', 'rgba(224,162,58,0.6)', '0 0 16px rgba(242,194,60,0.9)'] };
+    const list = [['fca12930b13473cd3b2524453b30a00f', 'サン', 'SSR'], ['013ec9014ee5b03c703b6b2d64a4da0a', 'ルビー', 'N'], ['3037ca08fde55afb860270414e4eac74', 'サファイア', 'R'], ['650a842372558b4a164bf964ca72f397', 'シルバー', 'N'], ['28c9b89160a5aa17b6e5e5981d8f15a9', 'マナ', 'R'], ['a78d7f7cb1de530a7dfdfea322a34d5f', 'ゴールド', 'N'], ['9ffd601cc7a091d8aeb8e6b7bfa540b4', 'アダマン', 'R'], ['7d23acea13da770000557a8762ada9e7', 'クリスタル', 'N'], ['ade1c35cf8fc6ba4d89ffb4cf9e58f28', 'オブシディアン', 'N']];
+    return { results: list.map(([id, name, r]) => ({ img: '/_blob/' + id, name, r, c: C[r][0], tint: C[r][1], glow: C[r][2] })) };
+  }
+}
+</script>
+</body>
+</html>

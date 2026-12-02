@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>編成</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#ffd45c}a:hover{color:#fff0b8}
+</style>
+</helmet>
+<div style="width: 1160px; height: 640px; box-sizing: border-box; display: flex; flex-direction: column; border-radius: 18px; border: 3px solid #c9a24a; background: linear-gradient(#33251a, #1f160e); box-shadow: inset 0 0 0 2px #5a4020, 0 20px 50px rgba(0,0,0,0.6); font-family: 'M PLUS Rounded 1c', sans-serif; color: #f7ecd2; overflow: hidden">
+<div style="height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 14px; background: linear-gradient(#4a3524, #2c1f14); border-bottom: 2px solid #120c07; box-sizing: border-box">
+<div style="padding: 4px 22px; border-radius: 10px; border: 2px solid #7d5c25; background: linear-gradient(#ffe7a3, #d9a843); color: #3a2405; font-weight: 900; font-size: 19px; box-shadow: 0 3px 0 #5a3f14">編成</div>
+<div style="font-weight: 700; font-size: 13px; color: #bfae8c">タップで出撃に選択／解除。選択したゴーレムだけが戦場に出ます</div>
+<div style="flex: 1"></div>
+<div style="padding: 4px 14px; border-radius: 999px; background: rgba(0,0,0,0.55); font-weight: 900; font-size: 14px">出撃 <span style="color: #ffd45c">5</span> / 10</div>
+<button aria-label="閉じる" style="width: 38px; height: 36px; border-radius: 50%; border: 2px solid #5a1a14; border-bottom-width: 4px; background: linear-gradient(#ff8a7a, #c8453a)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div style="flex: 1; display: flex; gap: 12px; padding: 12px; min-height: 0">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 10px; border-radius: 14px; background: rgba(10,7,4,0.75); box-shadow: inset 0 2px 10px #000; min-height: 0">
+<div style="display: flex; gap: 6px">
+<sc-for list="{{roles}}" as="r" hint-placeholder-count="8">
+<button style="height: 30px; padding: 0 14px; border-radius: 999px; border: 2px solid {{r.border}}; background: {{r.bg}}; color: {{r.color}}; font: 900 12px 'M PLUS Rounded 1c', sans-serif">{{r.label}}</button>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; overflow: hidden">
+<sc-for list="{{golems}}" as="g" hint-placeholder-count="18">
+<button style="position: relative; height: 150px; padding: 0; border-radius: 12px; border: {{g.border}}; background: {{g.bg}}; color: #f7ecd2; font-family: 'M PLUS Rounded 1c', sans-serif; overflow: hidden; box-sizing: border-box">
+<img src="{{g.img}}" alt="" style="position: absolute; left: 50%; top: 6px; width: 104px; transform: translateX(-50%)">
+<sc-if value="{{g.on}}" hint-placeholder-val="{{ false }}">
+<svg style="position: absolute; right: 5px; top: 5px" width="28" height="28" viewBox="0 0 28 28" aria-label="選択中" role="img"><circle cx="14" cy="14" r="12" fill="#4fae3b" stroke="#ffd45c" stroke-width="2.5"/><path d="M8 14.5l4 4 8-9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div style="position: absolute; left: 5px; top: 5px; min-width: 20px; height: 20px; border-radius: 10px; background: rgba(0,0,0,0.7); font-weight: 900; font-size: 11px; line-height: 20px; color: #ffd45c">{{g.order}}</div>
+</sc-if>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; padding: 4px 0 6px; background: linear-gradient(transparent, rgba(0,0,0,0.75) 40%)">
+<div style="font-weight: 900; font-size: 12px">{{g.name}}</div>
+<div style="font-weight: 800; font-size: 10px; color: #bfae8c">{{g.sub}}</div>
+</div>
+</button>
+</sc-for>
+</div>
+</div>
+<div style="width: 300px; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px; border-radius: 14px; background: rgba(10,7,4,0.75); box-shadow: inset 0 2px 10px #000; box-sizing: border-box">
+<div style="width: 100%; height: 190px; border-radius: 12px; display: grid; place-items: center; background: radial-gradient(ellipse at 50% 35%, rgba(255,231,163,0.25), transparent 65%), linear-gradient(#3a2b1d, #120c07)"><img src="/_blob/4150c887b7cfe90b0a23185f1108d4b5" alt="アイアン" style="height: 176px"></div>
+<div style="display: flex; align-items: center; gap: 8px"><span style="font-weight: 900; font-size: 20px">アイアン</span><span style="padding: 0 8px; border-radius: 6px; background: #b8b8b8; color: #1a1206; font-weight: 900; font-size: 12px">N</span></div>
+<div style="font-weight: 700; font-size: 12px; color: #bfae8c">タンク ｜ Lv.8 ｜ 出撃 2番目</div>
+<sc-for list="{{stats}}" as="s" hint-placeholder-count="3">
+<div style="width: 100%; display: grid; grid-template-columns: 56px 1fr 60px; gap: 8px; align-items: center; font-size: 13px">
+<span style="color: #bfae8c; font-weight: 800">{{s.k}}</span>
+<div style="height: 10px; border-radius: 5px; background: #000; overflow: hidden"><div style="width: {{s.w}}; height: 100%; background: {{s.c}}"></div></div>
+<span style="text-align: right; font-weight: 900">{{s.v}}</span>
+</div>
+</sc-for>
+<div style="padding: 4px 12px; border-radius: 999px; background: rgba(0,0,0,0.55); font-weight: 800; font-size: 12px">生成：鉄鉱石 ×5 ／ 再生成 10秒</div>
+<div style="padding: 4px 12px; border-radius: 999px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.25); font-weight: 800; font-size: 12px">味方の被弾を一部肩代わり</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1160,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const R = { N: 'linear-gradient(rgba(140,140,140,0.35), #2b2016 60%)', R: 'linear-gradient(rgba(58,127,208,0.45), #2b2016 60%)', SR: 'linear-gradient(rgba(150,90,220,0.45), #2b2016 60%)', SSR: 'linear-gradient(rgba(224,162,58,0.5), #2b2016 60%)', UR: 'linear-gradient(135deg, rgba(255,138,208,0.45), rgba(122,240,255,0.35), #2b2016 65%)' };
+    const list = [
+      ['8d9b0ede97651e647134b49529e301a8', 'ストーン', 'N', 'タンク', 1], ['4150c887b7cfe90b0a23185f1108d4b5', 'アイアン', 'N', 'タンク', 2],
+      ['ac6768eb71f28ec9f08f161ecaf3ffea', 'コッパー', 'N', '戦士', 3], ['eddd1da0236e93652d9ff9bd46547b92', 'コール', 'N', 'メイジ', 4],
+      ['6a74bf130a71de4e372635906be13da9', 'ティン', 'N', 'ヒーラー', 5], ['650a842372558b4a164bf964ca72f397', 'シルバー', 'N', 'アサシン', 0],
+      ['a78d7f7cb1de530a7dfdfea322a34d5f', 'ゴールド', 'N', '支援', 0], ['ade1c35cf8fc6ba4d89ffb4cf9e58f28', 'オブシディアン', 'N', '戦士', 0],
+      ['7d23acea13da770000557a8762ada9e7', 'クリスタル', 'N', 'メイジ', 0], ['013ec9014ee5b03c703b6b2d64a4da0a', 'ルビー', 'N', 'メイジ', 0],
+      ['3037ca08fde55afb860270414e4eac74', 'サファイア', 'R', 'ヒーラー', 0], ['00eaea31c35a27d85ecc2a889177ef24', 'エメラルド', 'R', '支援', 0],
+      ['28c9b89160a5aa17b6e5e5981d8f15a9', 'マナ', 'R', 'メイジ', 0], ['1ec3d852e4eac9affce1c7fd2b751f07', 'ミスリル', 'R', '戦士', 0],
+      ['9ffd601cc7a091d8aeb8e6b7bfa540b4', 'アダマン', 'R', 'タンク', 0], ['fca12930b13473cd3b2524453b30a00f', 'サン', 'SSR', '支援', 0],
+      ['816cd7ed6115ee18ff51f12a01b00505', 'ドラゴン', 'SSR', '戦士', 0], ['ddb474d043d5486ed6309f18f45ff728', 'フェニックス', 'SSR', '戦士', 0]
+    ];
+    const golems = list.map(([id, name, r, role, order]) => ({
+      img: '/_blob/' + id, name, sub: r + ' ｜ ' + role, on: order > 0, order,
+      bg: R[r],
+      border: order > 0 ? '3px solid #ffd45c; box-shadow: 0 0 14px rgba(255,212,92,0.5)' : '2px solid #5a4430'
+    }));
+    const roles = ['すべて', 'タンク', '戦士', 'メイジ', 'ヒーラー', 'アサシン', '支援', '万能'].map((label, i) => ({
+      label, border: i === 0 ? '#6e4a10' : '#5a4430', bg: i === 0 ? 'linear-gradient(#ffe08a, #e0a23a)' : '#2b2016', color: i === 0 ? '#3a2405' : '#bfae8c'
+    }));
+    return {
+      golems, roles,
+      stats: [
+        { k: 'HP', w: '42%', v: '910', c: 'linear-gradient(#c8f09a, #6fae45)' },
+        { k: '攻撃', w: '22%', v: '35', c: 'linear-gradient(#ff9a8a, #c8453a)' },
+        { k: '射程', w: '21%', v: '30', c: 'linear-gradient(#ffe08a, #e0a23a)' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

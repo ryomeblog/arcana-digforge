@@ -1,0 +1,17 @@
+{
+	"_note": "鉱石を掘る一振り。頭上の振りかぶりから左前方に打ち込み、反動を経て構えに戻る。",
+	"frames": 30,
+	"fps": 30,
+	"size": 256,
+	"impact_frame": 14,
+	"ease": "inout",
+	"keys": [
+		{"t": 0, "grip_x": 0, "grip_y": 0, "tool": 0, "spacing": 1, "head": 0, "lean": 0, "squash": 0},
+		{"t": 7, "grip_x": 36, "grip_y": 8, "tool": 49, "spacing": 0.62, "head": -4, "lean": -4, "squash": -0.02, "ease": "out"},
+		{"t": 14, "grip_x": 25, "grip_y": -63, "tool": 137, "spacing": 0.48, "head": 8, "lean": 8, "squash": 0.04, "ease": "in"},
+		{"t": 16, "grip_x": 27, "grip_y": -63, "tool": 137, "spacing": 0.48, "head": 12, "lean": 9, "squash": 0.06, "ease": "out"},
+		{"t": 20, "grip_x": 29, "grip_y": -47, "tool": 111, "spacing": 0.49, "head": 2, "lean": 4, "squash": 0.01, "ease": "out"},
+		{"t": 25, "grip_x": 30, "grip_y": 2, "tool": 48, "spacing": 0.55, "head": 0, "lean": 0, "squash": 0, "ease": "inout"},
+		{"t": 29, "grip_x": 0, "grip_y": 0, "tool": 0, "spacing": 1, "head": 0, "lean": 0, "squash": 0}
+	]
+}

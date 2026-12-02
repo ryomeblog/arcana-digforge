@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>設定</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#ffd45c}a:hover{color:#fff0b8}
+</style>
+</helmet>
+<div style="width: 1160px; height: 640px; box-sizing: border-box; display: flex; flex-direction: column; border-radius: 18px; border: 3px solid #c9a24a; background: linear-gradient(#33251a, #1f160e); box-shadow: inset 0 0 0 2px #5a4020, 0 20px 50px rgba(0,0,0,0.6); font-family: 'M PLUS Rounded 1c', sans-serif; color: #f7ecd2; overflow: hidden">
+<div style="height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 14px; background: linear-gradient(#4a3524, #2c1f14); border-bottom: 2px solid #120c07; box-sizing: border-box">
+<div style="padding: 4px 22px; border-radius: 10px; border: 2px solid #7d5c25; background: linear-gradient(#ffe7a3, #d9a843); color: #3a2405; font-weight: 900; font-size: 19px; box-shadow: 0 3px 0 #5a3f14">設定</div>
+<div style="flex: 1"></div>
+<button aria-label="閉じる" style="width: 38px; height: 36px; border-radius: 50%; border: 2px solid #5a1a14; border-bottom-width: 4px; background: linear-gradient(#ff8a7a, #c8453a)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div style="flex: 1; display: flex; gap: 12px; padding: 12px; min-height: 0">
+<div style="width: 260px; position: relative; border-radius: 14px; overflow: hidden; background: radial-gradient(ellipse at 50% 35%, rgba(255,231,163,0.22), transparent 65%), linear-gradient(#3a2b1d, #120c07); box-shadow: inset 0 2px 10px #000">
+<img src="/_blob/7300b81bc195b8fea6ec09970e7f2395" alt="ハナ" style="position: absolute; left: 50%; bottom: 60px; width: 230px; transform: translateX(-50%)">
+<div style="position: absolute; left: 14px; right: 14px; top: 16px; padding: 10px 12px; border-radius: 12px; background: #f7ecd2; color: #3a2405; font-weight: 800; font-size: 13px; line-height: 1.5">音量や表示は、作業のじゃまにならないように調整してね。</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 18px; text-align: center; font-weight: 700; font-size: 11px; color: #bfae8c">Ver 0.1.0 ｜ 最終セーブ 19:42</div>
+</div>
+<div style="flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{groups}}" as="g" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 14px; border-radius: 14px; background: rgba(10,7,4,0.75); box-shadow: inset 0 2px 10px #000">
+<div style="font-weight: 900; font-size: 14px; color: #e2bb62; letter-spacing: 0.06em">{{g.title}}</div>
+<sc-for list="{{g.rows}}" as="r" hint-placeholder-count="2">
+<div style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 12px; border-radius: 12px; background: rgba(255,255,255,0.05)">
+<div style="flex: 1"><div style="font-weight: 900; font-size: 14px">{{r.label}}</div><div style="font-weight: 700; font-size: 11px; color: #bfae8c">{{r.desc}}</div></div>
+<sc-if value="{{r.isSwitch}}" hint-placeholder-val="{{ true }}">
+<button aria-label="{{r.label}}" aria-pressed="{{r.on}}" style="position: relative; width: 56px; height: 30px; border-radius: 15px; border: 2px solid #120c07; background: {{r.track}}"><span style="position: absolute; top: 3px; left: {{r.knob}}; width: 20px; height: 20px; border-radius: 50%; background: #fff7e0; box-shadow: 0 2px 0 rgba(0,0,0,0.4)"></span></button>
+</sc-if>
+<sc-if value="{{r.isSlider}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 8px">
+<div style="position: relative; width: 150px; height: 10px; border-radius: 5px; background: #000"><div style="width: {{r.value}}; height: 100%; border-radius: 5px; background: linear-gradient(#ffe08a, #e0a23a)"></div><div style="position: absolute; top: -6px; left: {{r.value}}; width: 22px; height: 22px; margin-left: -11px; border-radius: 50%; border: 2px solid #6e4a10; background: linear-gradient(#fff3c0, #e0a23a)"></div></div>
+<span style="width: 48px; text-align: right; font-weight: 900; font-size: 13px">{{r.text}}</span>
+</div>
+</sc-if>
+<sc-if value="{{r.isChoice}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 4px">
+<sc-for list="{{r.options}}" as="o" hint-placeholder-count="2">
+<button style="height: 32px; padding: 0 14px; border-radius: 999px; border: 2px solid {{o.border}}; background: {{o.bg}}; color: {{o.color}}; font: 900 12px 'M PLUS Rounded 1c', sans-serif">{{o.label}}</button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1160,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const sw = (label, desc, on) => ({ label, desc, isSwitch: true, on: on ? 'true' : 'false', track: on ? 'linear-gradient(#86d564, #4f9a3b)' : '#3a2b1d', knob: on ? '30px' : '3px' });
+    const sl = (label, desc, v, unit) => ({ label, desc, isSlider: true, value: v + '%', text: unit });
+    const ch = (label, desc, opts, sel) => ({ label, desc, isChoice: true, options: opts.map((o) => ({ label: o, border: o === sel ? '#6e4a10' : '#5a4430', bg: o === sel ? 'linear-gradient(#ffe08a, #e0a23a)' : '#2b2016', color: o === sel ? '#3a2405' : '#bfae8c' })) });
+    return {
+      groups: [
+        { title: 'ウィンドウ', rows: [sw('常に最前面', '他のウィンドウより手前に表示', true), sl('ウィンドウの高さ', '画面下端に常駐する帯の高さ', 45, '340px'), ch('表示する画面', 'ディスプレイが複数あるとき', ['メイン', 'サブ'], 'メイン')] },
+        { title: 'サウンド', rows: [sl('BGM', 'ステージ・ボス・休憩所の曲', 30, '30%'), sl('効果音', '採掘・攻撃・ガチャなど', 50, '50%'), sw('最小化中は消音', 'バックグラウンドでは鳴らさない', true)] },
+        { title: '表示・演出', rows: [ch('描画FPS', '低いほど省電力', ['30', '60'], '30'), sw('ダメージ数字', '戦闘中に数値を表示', true), ch('ガチャ演出', 'スキップの既定', ['すべて見る', '高レアのみ'], 'すべて見る')] },
+        { title: 'データ', rows: [sw('自動セーブ', '30秒ごと＋購入・報酬・合成の直後', true), ch('バックアップ', '直前の正常なセーブから復元', ['復元する'], ''), ch('はじめから', 'セーブを消して最初から（2回確認）', ['リセット'], '')] }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

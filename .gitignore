@@ -21,3 +21,7 @@ __pycache__/
 .DS_Store
 Thumbs.db
 *.tmp
+
+# 資材生成の作業領域（codex の生出力。大容量のため管理しない）
+/_work/
+*.stackdump

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>常駐メイン画面</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#ffd45c}a:hover{color:#fff0b8}
+</style>
+</helmet>
+<div style="width: 1920px; height: 340px; box-sizing: border-box; display: flex; flex-direction: column; background: #21170f; font-family: 'M PLUS Rounded 1c', sans-serif; color: #f7ecd2; border-top: 3px solid #c9a24a; overflow: hidden">
+
+<div style="height: 40px; display: flex; align-items: center; gap: 12px; padding: 0 14px; background: linear-gradient(#4a3524, #2c1f14); border-bottom: 2px solid #120c07; box-sizing: border-box">
+<div style="font-weight: 900; font-size: 17px; letter-spacing: 0.04em; color: #ffd45c; text-shadow: 0 2px 0 #000">ARCANA DIGFORGE</div>
+<button style="display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 14px; border-radius: 15px; border: 2px solid #c9a24a; background: linear-gradient(#5a4230, #3a2a1c); color: #f7ecd2; font: 800 13px 'M PLUS Rounded 1c', sans-serif">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ff8a7a" stroke-width="2.5" aria-hidden="true"><path d="M5 21V4h12l-3 4 3 4H5"/></svg>
+S1 草原の侵攻
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#c9a24a" stroke-width="3" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+</button>
+<div style="flex: 1"></div>
+<div style="display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 14px 0 6px; border-radius: 14px; background: rgba(0,0,0,0.55); border: 1px solid #000; font-weight: 900; font-size: 15px; color: #ffd45c">
+<span style="width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff6b0, #f2c23c 45%, #a8700c); box-shadow: inset 0 -2px 0 #7a5208"></span>128,500</div>
+<button aria-label="最小化" style="width: 32px; height: 28px; border-radius: 8px; border: 2px solid #221810; border-bottom-width: 4px; background: linear-gradient(#7a5c3c, #4a3826)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#f7ecd2" stroke-width="3" aria-hidden="true"><path d="M5 18h14"/></svg></button>
+<button aria-label="閉じる" style="width: 32px; height: 28px; border-radius: 8px; border: 2px solid #5a1a14; border-bottom-width: 4px; background: linear-gradient(#ff8a7a, #c8453a)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+
+<div style="flex: 1; display: flex; min-height: 0">
+<div style="position: relative; width: 1344px; height: 100%; overflow: hidden; border-right: 4px solid #120c07">
+<img src="/_blob/7dac230960b5cb078b39dd9f798a83c9" alt="" style="position: absolute; left: 0; top: -150px; width: 1344px; height: 378px; object-fit: cover">
+<img src="/_blob/4afe80cf1bd4d4713144886457b8a6ad" alt="" style="position: absolute; left: 0; top: -150px; width: 1344px; height: 378px; object-fit: cover">
+<img src="/_blob/c284cdb93f1eb11c3ed53ecf80150fda" alt="敵陣" style="position: absolute; left: 4px; bottom: 34px; height: 168px">
+<img src="/_blob/c555dfefb57716d3b76f2bff6f7b090e" alt="自陣（鍛造炉）" style="position: absolute; right: 2px; bottom: 30px; height: 176px">
+
+<img src="/_blob/72dd09f2a02dc4901ad732600cb41338" alt="スライム" style="position: absolute; left: 236px; bottom: 44px; width: 70px">
+<img src="/_blob/6e311af8015806b5f554b23c6abe6ab0" alt="洞窟ネズミ" style="position: absolute; left: 330px; bottom: 44px; width: 74px">
+<img src="/_blob/7bf93708961ce4c0c9500d7ba17b4f9a" alt="キングスライム" style="position: absolute; left: 150px; bottom: 40px; width: 118px">
+<img src="/_blob/8d9b0ede97651e647134b49529e301a8" alt="ストーン" style="position: absolute; left: 404px; bottom: 44px; width: 84px">
+<img src="/_blob/ac6768eb71f28ec9f08f161ecaf3ffea" alt="コッパー" style="position: absolute; left: 520px; bottom: 44px; width: 82px">
+<img src="/_blob/eddd1da0236e93652d9ff9bd46547b92" alt="コール" style="position: absolute; left: 650px; bottom: 44px; width: 80px">
+<img src="/_blob/4150c887b7cfe90b0a23185f1108d4b5" alt="アイアン" style="position: absolute; left: 880px; bottom: 44px; width: 86px">
+<img src="/_blob/6a74bf130a71de4e372635906be13da9" alt="ティン" style="position: absolute; left: 1040px; bottom: 44px; width: 76px">
+
+<div style="position: absolute; left: 300px; top: 96px; font: 900 22px 'M PLUS Rounded 1c', sans-serif; color: #fff; text-shadow: 0 2px 0 #000, 0 0 6px #000">-15</div>
+<div style="position: absolute; left: 248px; top: 70px; font: 900 26px 'M PLUS Rounded 1c', sans-serif; color: #ffd45c; text-shadow: 0 2px 0 #000, 0 0 6px #000">-40</div>
+
+<div style="position: absolute; left: 10px; top: 8px; width: 220px; padding: 6px 10px; border-radius: 10px; background: rgba(0,0,0,0.72); border: 1px solid #000; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 13px"><span>敵陣</span><span>1,240 / 2,000</span></div>
+<div style="height: 8px; margin-top: 4px; border-radius: 4px; background: #000; overflow: hidden"><div style="width: 62%; height: 100%; background: linear-gradient(#ff9a8a, #c8453a)"></div></div>
+</div>
+<div style="position: absolute; left: 50%; top: 8px; transform: translateX(-50%); padding: 4px 16px; border-radius: 999px; background: rgba(0,0,0,0.72); font-weight: 800; font-size: 13px; white-space: nowrap">周回 18 ｜ ボス出現中</div>
+<div style="position: absolute; right: 10px; top: 8px; width: 220px; padding: 6px 10px; border-radius: 10px; background: rgba(0,0,0,0.72); border: 1px solid #000; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 13px"><span>自陣</span><span>1,000 / 1,000</span></div>
+<div style="height: 8px; margin-top: 4px; border-radius: 4px; background: #000; overflow: hidden"><div style="width: 100%; height: 100%; background: linear-gradient(#c8f09a, #6fae45)"></div></div>
+</div>
+
+<div style="position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); display: flex; gap: 6px">
+<sc-for list="{{slots}}" as="s" hint-placeholder-count="5">
+<div style="position: relative; width: 66px; height: 58px; border-radius: 10px; border: 2px solid {{s.border}}; border-bottom-width: 4px; background: linear-gradient(#4a3826, #241a12); box-sizing: border-box; overflow: hidden">
+<img src="{{s.img}}" alt="{{s.name}}" style="position: absolute; left: 2px; top: 2px; width: 40px">
+<div style="position: absolute; right: 4px; top: 3px; font: 800 10px 'M PLUS Rounded 1c', sans-serif; text-align: right; color: {{s.costColor}}">{{s.cost}}</div>
+<div style="position: absolute; left: 0; bottom: 0; height: 4px; width: {{s.ct}}; background: linear-gradient(90deg, #7fd0ff, #c8f0ff)"></div>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="position: relative; flex: 1; overflow: hidden">
+<img src="/_blob/fd77c2ea86db6459e56f0ba9ec3cb9a4" alt="地表の採石場" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<div style="position: absolute; left: 10px; top: 8px; display: flex; gap: 6px; align-items: center">
+<button style="height: 26px; padding: 0 12px; border-radius: 13px; border: 1px solid #c9a24a; background: rgba(0,0,0,0.75); color: #f7ecd2; font: 800 12px 'M PLUS Rounded 1c', sans-serif">地表の採石場</button>
+<div style="display: flex; align-items: center; gap: 4px; height: 24px; padding: 0 10px 0 2px; border-radius: 12px; background: rgba(0,0,0,0.7); font-weight: 800; font-size: 12px"><img src="/_blob/d681f0e81cb7cbafdf1527c035cd6fee" alt="" style="width: 22px">石ころ 342</div>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 8px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))">
+<sc-for list="{{moles}}" as="m" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; align-items: center">
+<img src="{{m.img}}" alt="{{m.name}}" style="width: 92px; margin-bottom: -4px">
+<div style="font: 800 11px 'M PLUS Rounded 1c', sans-serif; text-shadow: 0 1px 2px #000">{{m.name}} Lv.{{m.lv}}</div>
+<div style="width: 92px; height: 6px; border-radius: 3px; background: rgba(0,0,0,0.75); overflow: hidden; margin-top: 2px"><div style="width: {{m.hp}}; height: 100%; background: linear-gradient(#c8f09a, #6fae45)"></div></div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+
+<nav style="height: 58px; display: flex; gap: 8px; align-items: center; padding: 0 12px; background: linear-gradient(#2a1d13, #150e08); border-top: 2px solid #4a3826; box-sizing: border-box">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="10">
+<a href="{{n.href}}" style="display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 14px; border-radius: 12px; border: 2px solid #6a5034; border-bottom-width: 4px; background: linear-gradient(#5a4430, #2f2318); color: #f7ecd2; text-decoration: none; font: 800 13px 'M PLUS Rounded 1c', sans-serif; box-sizing: border-box">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffd45c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"/></svg>{{n.label}}</a>
+</sc-for>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":340}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const G = { G01: '/_blob/8d9b0ede97651e647134b49529e301a8', G02: '/_blob/ac6768eb71f28ec9f08f161ecaf3ffea', G03: '/_blob/eddd1da0236e93652d9ff9bd46547b92', G04: '/_blob/4150c887b7cfe90b0a23185f1108d4b5', G05: '/_blob/6a74bf130a71de4e372635906be13da9' };
+    return {
+      slots: [
+        { name: 'ストーン', img: G.G01, cost: '石ころ5', ct: '100%', border: '#ffd45c', costColor: '#f7ecd2' },
+        { name: 'アイアン', img: G.G04, cost: '鉄鉱石5', ct: '40%', border: '#6a5034', costColor: '#f7ecd2' },
+        { name: 'コッパー', img: G.G02, cost: '石3 砂2', ct: '100%', border: '#ffd45c', costColor: '#f7ecd2' },
+        { name: 'コール', img: G.G03, cost: '石炭4', ct: '70%', border: '#6a5034', costColor: '#f7ecd2' },
+        { name: 'ティン', img: G.G05, cost: '錫鉱石4', ct: '100%', border: '#6a5034', costColor: '#ff8f7f' }
+      ],
+      moles: [
+        { name: 'ゴンタ', lv: 120, hp: '62%', img: '/_blob/3f39c3d183eac94a59b43b2ff72b542d' },
+        { name: 'モモ', lv: 85, hp: '35%', img: '/_blob/3250d18ba5069dba8b34b503aa1ed15a' },
+        { name: 'テツ', lv: 64, hp: '88%', img: '/_blob/4d5ebbde52f85be8a41b858c14fdf6b8' },
+        { name: 'ハナ', lv: 12, hp: '97%', img: '/_blob/7300b81bc195b8fea6ec09970e7f2395' }
+      ],
+      nav: [
+        { label: 'モグラ', href: 'Mole.dc.html', icon: 'M6 13a6 6 0 0 1 12 0v3H6zM4 16h16M12 7V4' },
+        { label: '採掘所', href: 'Mine.dc.html', icon: 'M3 20l6-11 4 6 3-4 5 9z' },
+        { label: '編成', href: 'Team.dc.html', icon: 'M4 18v-6h4v6M10 18V8h4v10M16 18v-6h4v6' },
+        { label: 'アイテム', href: 'Items.dc.html', icon: 'M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2' },
+        { label: 'ショップ', href: '#', icon: 'M4 9h16l-2-5H6zM5 9v11h14V9M10 20v-6h4v6' },
+        { label: '製作所', href: '#', icon: 'M4 11h12l4-3M8 11l2 5h4l2-5M7 20h10' },
+        { label: 'ガチャ', href: 'Gacha.dc.html', icon: 'M12 3a6 6 0 1 1 0 12 6 6 0 0 1 0-12zM6 9h12M8 21h8l-1-6H9z' },
+        { label: '合成', href: '#', icon: 'M8 12a4 4 0 1 1 0 .1M16 12a4 4 0 1 1 0 .1M12 8v8' },
+        { label: '図鑑', href: '#', icon: 'M4 5h7v15H4zM13 5h7v15h-7z' },
+        { label: '設定', href: '#', icon: 'M12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM12 2v3M12 19v3M2 12h3M19 12h3' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

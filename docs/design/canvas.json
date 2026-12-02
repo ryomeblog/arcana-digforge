@@ -1,0 +1,14 @@
+{"v":3,"createdOnFiles":{"v":1,"at":"2026-12-02T10:20:00Z"},"title":"Arcana Digforge 画面デザイン","launch":{"view":"canvas"},"pages":[],
+"boards":{
+"Main.dc.html":{"x":0,"y":0,"w":1920,"h":340,"title":"常駐メイン画面（画面下端・1920×340）"},
+"Mole.dc.html":{"x":0,"y":620,"w":1160,"h":640,"title":"モグラ"},
+"Mine.dc.html":{"x":1240,"y":620,"w":1160,"h":640,"title":"採掘所（枠の色で選択）"},
+"Team.dc.html":{"x":2480,"y":620,"w":1160,"h":640,"title":"編成（枠の色＋右上チェック）"},
+"Items.dc.html":{"x":0,"y":1380,"w":1160,"h":640,"title":"アイテム（所持品・装備）"},
+"Gacha.dc.html":{"x":1240,"y":1380,"w":2400,"h":640,"title":"ガチャ演出の流れ"},
+"Stage.dc.html":{"x":0,"y":2140,"w":1160,"h":640,"title":"ステージ選択"},
+"Settings.dc.html":{"x":1240,"y":2140,"w":1160,"h":640,"title":"設定"}
+},
+"order":["Main.dc.html","Mole.dc.html","Mine.dc.html","Team.dc.html","Items.dc.html","Gacha.dc.html","Stage.dc.html","Settings.dc.html"],
+"notes":{"t1":{"x":0,"y":-300,"text":"Arcana Digforge — 常駐メイン画面","kind":"title1","maxW":1920},"t2":{"x":0,"y":380,"text":"メニュー画面（常駐ウィンドウの上に開く）","kind":"title1","maxW":3640}},
+"designSystems":[]}

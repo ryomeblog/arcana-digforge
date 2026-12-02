@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>ステージ選択</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#ffd45c}a:hover{color:#fff0b8}
+</style>
+</helmet>
+<div style="width: 1160px; height: 640px; box-sizing: border-box; display: flex; flex-direction: column; border-radius: 18px; border: 3px solid #c9a24a; background: linear-gradient(#33251a, #1f160e); box-shadow: inset 0 0 0 2px #5a4020, 0 20px 50px rgba(0,0,0,0.6); font-family: 'M PLUS Rounded 1c', sans-serif; color: #f7ecd2; overflow: hidden">
+<div style="height: 56px; display: flex; align-items: center; gap: 12px; padding: 0 14px; background: linear-gradient(#4a3524, #2c1f14); border-bottom: 2px solid #120c07; box-sizing: border-box">
+<div style="padding: 4px 22px; border-radius: 10px; border: 2px solid #7d5c25; background: linear-gradient(#ffe7a3, #d9a843); color: #3a2405; font-weight: 900; font-size: 19px; box-shadow: 0 3px 0 #5a3f14">ステージ選択</div>
+<div style="font-weight: 700; font-size: 13px; color: #bfae8c">タップで出撃先を選択。戦闘中は次の周回から切り替わります</div>
+<div style="flex: 1"></div>
+<button aria-label="閉じる" style="width: 38px; height: 36px; border-radius: 50%; border: 2px solid #5a1a14; border-bottom-width: 4px; background: linear-gradient(#ff8a7a, #c8453a)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</div>
+<div style="flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-content: start; margin: 12px; padding: 12px; border-radius: 14px; background: rgba(10,7,4,0.75); box-shadow: inset 0 2px 10px #000">
+<sc-for list="{{stages}}" as="s" hint-placeholder-count="11">
+<button style="position: relative; height: 166px; padding: 0; border-radius: 12px; border: {{s.border}}; background: #2b2016; overflow: hidden; color: #f7ecd2; font-family: 'M PLUS Rounded 1c', sans-serif; box-sizing: border-box; text-align: left">
+<img src="{{s.bg}}" alt="" style="position: absolute; left: 0; top: 0; width: 100%; height: 112px; object-fit: cover; filter: {{s.filter}}">
+<img src="{{s.base}}" alt="" style="position: absolute; left: 6px; top: 22px; height: 88px; filter: {{s.filter}}">
+<div style="position: absolute; left: 8px; top: 6px; font-weight: 900; font-size: 20px; color: #fff; text-shadow: 0 2px 0 #000, 0 0 6px #000">{{s.no}}</div>
+<sc-if value="{{s.clear}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; right: 0; top: 8px; padding: 1px 10px; border-radius: 8px 0 0 8px; background: linear-gradient(#a8f08a, #4f9a3b); font-weight: 900; font-size: 11px; color: #fff; box-shadow: 0 2px 0 #24451b">CLEAR</div>
+</sc-if>
+<sc-if value="{{s.locked}}" hint-placeholder-val="{{ false }}">
+<svg style="position: absolute; left: 50%; top: 34px; transform: translateX(-50%)" width="34" height="38" viewBox="0 0 24 28" fill="#ffd45c" stroke="#5a3f14" stroke-width="1.5" aria-hidden="true"><rect x="3" y="12" width="18" height="14" rx="3"/><path d="M7 12V8a5 5 0 0 1 10 0v4" fill="none" stroke="#ffd45c" stroke-width="3"/></svg>
+</sc-if>
+<div style="position: absolute; left: 0; right: 0; bottom: 0; height: 54px; padding: 6px 10px; box-sizing: border-box; background: linear-gradient(#3a2b1d, #241a12)">
+<div style="font-weight: 900; font-size: 14px">{{s.name}}</div>
+<div style="font-weight: 700; font-size: 11px; color: {{s.subColor}}">{{s.sub}}</div>
+</div>
+</button>
+</sc-for>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1160,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const bg = ['dda2d1d198e0d5fd13d8b6421ea051b1','46e027ca8c5707203ea5f90d144834d6','28cc6b7ac70f1054bfac8195080c8cf0','f21de53ff54aa52c72616ebf20a38f38','2ada0e0de9ff6d51d09286e64af42630','2d0e528e53bdf4dc152f5cda4bc2e7d9','f507fd819bed9123435f63b25667b9f5','da04a24d8543348c30d5ba8a7017a6bb','c38238f272b4d0aacca105180144fe52','244be76e1da366e3cda222592ebf80ea'];
+    const base = ['449e2673df4d35186c39591e5fe3b209','3fb3f7f2b5034f84337c8ff8eccee4ba','35475580376f1cf3c5004ec9e6b539f9','f6441336f2f7dc3cbe930ea39975c2b8','59d7d55c0e6a4994a9d76a75cdc3548e','25906b7333fb4ef39d7b21f2debd2ae8','efd0b3f762c3054261a00c27a544ebb5','acdd85c1f13fc09702c4f2b3169ef450','f87f0cc5f4a67cf9d6cb09c8a52b2c9a','e88e0c7d8a6b7fc7702b0a6066eb55b3'];
+    const names = ['草原の侵攻','ゴブリン街道','亡者の墓地','溶岩要塞','氷結山脈','暗黒城','古代機械都市','深淵宮殿','虚空神殿','終焉の聖域'];
+    const gold = [100,400,900,1600,2500,3600,4900,6400,8100,10000];
+    const cleared = 2, current = 2;
+    const stages = names.map((name, i) => {
+      const locked = i > cleared;
+      return {
+        no: 'S' + (i + 1), name, bg: '/_blob/' + bg[i], base: '/_blob/' + base[i], locked, clear: i < cleared,
+        filter: locked ? 'grayscale(0.75) brightness(0.45)' : 'none',
+        sub: locked ? 'S' + i + ' クリアで解放' : '報酬 ' + gold[i].toLocaleString() + 'G' + (i === current ? '　出撃中' : ''),
+        subColor: i === current ? '#8fe07a' : '#bfae8c',
+        border: i === current ? '3px solid #ffd45c; box-shadow: 0 0 14px rgba(255,212,92,0.55)' : '2px solid #5a4430'
+      };
+    });
+    stages.push({ no: '休', name: 'モグラの休憩所', bg: '/_blob/24415613b222541ceae78d37b0a2d79a', base: '/_blob/df071fdcf4f1da752b8bf53d171f0796', locked: false, clear: false, filter: 'none', sub: '非戦闘ステージ（モグラが休憩）', subColor: '#9fe0ff', border: '2px solid #3a8fd0' });
+    return { stages };
+  }
+}
+</script>
+</body>
+</html>

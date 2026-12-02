@@ -4,7 +4,6 @@ Godot 4.7 / GDScript / GL Compatibility レンダラー / Jolt Physics。デス�
 
 ## 最優先ルール
 - 仕様の優先順位：`docs/SPECIFICATION.md` 13章 ＞ 同1〜12章 ＞ `docs/GAME_CONCEPT_v0.4.md`。設計（モジュール・データ・保存）は `docs/DESIGN.md`。実装前に該当章を読むこと。「暫定」は未確定の実装案。
-- 画面レイアウトの参考は `docs/WIREFRAME.html`。
 - 調整値はデータ駆動。`data/*.json` は `tools/gen_masters.py` が仕様書の表から生成する（`roles.json` のみ手書き）。生成物を直接編集せず、仕様書を直して `python tools/gen_masters.py` を再実行。
 - 既存作品（にゃんこ大戦争など）の素材・キャラクター・名称・ロゴを流用しない。
 - `.godot/` はエディタ生成物。読み書き禁止。
