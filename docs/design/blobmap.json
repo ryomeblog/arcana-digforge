@@ -132,5 +132,18 @@
 "icon_R09": "/_blob/174d6a289d3b0fe88c73154071ae718a",
 "icon_R10": "/_blob/eead365ab52eb5c45a6e7d67a4eee8eb",
 "icon_SP01": "/_blob/7c91656dbdd62a3294f0b701395bef5c",
-"icon_SP02": "/_blob/749c19cb1426bfea07e71628615d266e"
+"icon_SP02": "/_blob/749c19cb1426bfea07e71628615d266e",
+"base_enemy_S01_destroyed": "/_blob/8197ca132129febde867c99009cd106f",
+"npc_dex_talk": "/_blob/fd05bdf9146fd70bf4e4ae84ba39681d",
+"npc_forge_base": "/_blob/5e5e15e1ab15cdca02250e1add6719e5",
+"npc_forge_happy": "/_blob/c55efc3416a9f9bd5e87816857f52871",
+"npc_fusion_talk": "/_blob/d2bc1eae753daceba084b197789479b1",
+"npc_shop_base": "/_blob/8b481685ff5f48dd1f1bd0ab36c8f580",
+"npc_shop_talk": "/_blob/084aa0fce742713351ae0395230335be",
+"room_dex_bg": "/_blob/259fa37d261d0e08563c9ab1edbb9d65",
+"room_forge_bg": "/_blob/87f60a4a7643cc81a5a651dceba5e75a",
+"room_fusion_bg": "/_blob/11e38add332a1b7f4328fb8afc82c08e",
+"room_shop_bg": "/_blob/306e7821658dbdf89fbfcc7c099c933c",
+"ui_banner_boss": "/_blob/0030912beeed81c046c48d685f0d0fa3",
+"ui_banner_victory": "/_blob/d0aad2efb2725d02bc5bf1d34c311f82"
 }
