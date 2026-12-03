@@ -16,7 +16,15 @@ func title() -> String:
 	return "モグラ"
 
 
+var open_rebirth := false  ## 開いたらすぐ転生の確認を出す（確認用）
+
+
 func header_extra(row: HBoxContainer) -> void:
+	var assign := GameButton.make("穴の配置を変える", {"top": Color("#9fe0ff"), "bottom": Color("#3a8fd0"), "border": Color("#2f5d8a"), "color": Color.WHITE, "radius": 16.0, "font_size": 13, "weight": 900})
+	assign.custom_minimum_size = Vector2(0, 34)
+	assign.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	assign.pressed.connect(func() -> void: MenuHost.open("assign"))
+	row.add_child(assign)
 	row.add_child(GoldChip.new())
 
 
@@ -76,6 +84,8 @@ func build_body(b: Control) -> void:
 	rw.add_child(right)
 	_refresh()
 	Game.state_changed.connect(_refresh)
+	if open_rebirth:
+		RebirthDialog.new().open_on(self, _sel)
 
 
 func _process(delta: float) -> void:
@@ -233,8 +243,7 @@ func _build_right(m: Dictionary) -> void:
 		if not can_rb:
 			Toast.show_text("Lv.1000 で転生できます", UIKit.RED)
 			return
-		var err := Game.rebirth(i)
-		Toast.show_text(err if err != "" else "転生しました！", UIKit.RED if err != "" else UIKit.GOLD))
+		RebirthDialog.new().open_on(self, i))
 	btns.add_child(rbb)
 	right.add_child(btns)
 

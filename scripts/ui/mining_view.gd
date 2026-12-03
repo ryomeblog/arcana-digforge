@@ -58,6 +58,15 @@ func _ready() -> void:
 func _make_hole(parent: Control) -> Dictionary:
 	var stage := Control.new()
 	stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var hit := Control.new()  # 穴のあたりをクリックすると配置画面を開く
+	hit.position = Vector2(-50, -110)
+	hit.size = Vector2(100, 140)
+	hit.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	hit.tooltip_text = "モグラの配置を変える"
+	hit.gui_input.connect(func(e: InputEvent) -> void:
+		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+			MenuHost.open("assign"))
+	stage.add_child(hit)
 	parent.add_child(stage)
 	var spr := Sprite2D.new()
 	stage.add_child(spr)

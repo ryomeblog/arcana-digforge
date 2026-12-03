@@ -139,6 +139,23 @@ func upgrade(uid: int) -> String:
 	return command(eco.upgrade(state, uid))
 
 
+func gacha(n: int) -> Array:
+	## 取引を先に確定して保存し、確定済みの結果を返す（演出は結果を再生するだけ）
+	var res := eco.gacha(state, n)
+	if not res.is_empty():
+		save_now()
+		state_changed.emit()
+	return res
+
+
+func fuse(recipe: Dictionary) -> String:
+	return command(eco.fuse(state, recipe))
+
+
+func level_up_golem(gid: String) -> String:
+	return command(eco.level_up_golem(state, gid))
+
+
 func set_setting(key: String, value: Variant) -> void:
 	state.settings[key] = value
 	save_now()

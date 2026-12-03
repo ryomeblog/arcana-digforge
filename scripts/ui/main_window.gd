@@ -169,12 +169,20 @@ func _shot_mode() -> void:
 	## `-- --shot=<dir>` で数秒進めて画面を保存して終了（確認用、CLAUDE.md）
 	var shot := ""
 	var menu := ""
+	var pull := 0
+	var seed := -1
 	var wait := 6.0
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--shot="):
 			shot = a.substr(7)
 		elif a.begins_with("--wait="):
 			wait = float(a.substr(7))
+		elif a.begins_with("--gold="):
+			Game.state.gold = int(a.substr(7))
+		elif a.begins_with("--pull="):
+			pull = int(a.substr(7))
+		elif a.begins_with("--seed="):
+			seed = int(a.substr(7))
 		elif a.begins_with("--menu="):
 			menu = a.substr(7)
 		elif a.begins_with("--speed="):
@@ -190,6 +198,17 @@ func _shot_mode() -> void:
 			await get_tree().create_timer(1.0).timeout
 			if MenuHost._win:
 				MenuHost._win.get_texture().get_image().save_png(shot.path_join("menu_%s.png" % key))
+				if key == "gacha" and pull > 0:
+					# ガチャ演出の確認：引いてから段階ごとに保存
+					if seed >= 0:
+						Game.rng.seed = seed
+					var scr: Node = MenuHost._win.get_child(0)
+					scr.call("_pull", pull)
+					var t0 := 0.0
+					for t: float in [0.5, 1.4, 2.4, 3.2, 3.9, 4.6, 6.0, 8.0, 11.0]:
+						await get_tree().create_timer(t - t0).timeout
+						t0 = t
+						MenuHost._win.get_texture().get_image().save_png(shot.path_join("gacha_%04.1f.png" % t))
 			MenuHost.close()
 			await get_tree().process_frame
 	get_tree().quit()

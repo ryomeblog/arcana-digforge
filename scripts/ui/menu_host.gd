@@ -10,6 +10,12 @@ const SCREENS := {
 	"items": "res://scripts/ui/screens/items_screen.gd",
 	"shop": "res://scripts/ui/screens/shop_screen.gd",
 	"settings": "res://scripts/ui/screens/settings_screen.gd",
+	"forge": "res://scripts/ui/screens/forge_screen.gd",
+	"fusion": "res://scripts/ui/screens/forge_screen.gd",
+	"gacha": "res://scripts/ui/screens/gacha_screen.gd",
+	"dex": "res://scripts/ui/screens/dex_screen.gd",
+	"assign": "res://scripts/ui/screens/mole_assign_screen.gd",
+	"rebirth": "res://scripts/ui/screens/mole_screen.gd",
 }
 const SIZE := Vector2i(1160, 640)
 
@@ -35,6 +41,10 @@ static func open(key: String) -> void:
 	w.unresizable = true
 	w.size = SIZE
 	var screen: MenuScreen = load(SCREENS[key]).new()
+	if key == "rebirth":
+		screen.set("open_rebirth", true)
+	if key == "fusion":
+		screen.set("tab", 2)  # 合成は製作所の「合成」タブで開く
 	screen.closed.connect(close)
 	w.add_child(screen)
 	w.close_requested.connect(close)
@@ -47,6 +57,7 @@ static func open(key: String) -> void:
 	_win = w
 	_key = key
 	w.grab_focus()
+	Sfx.play("ui_open")
 
 
 static func close() -> void:
