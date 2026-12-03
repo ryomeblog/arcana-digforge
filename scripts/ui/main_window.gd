@@ -55,20 +55,7 @@ func _ready() -> void:
 
 
 func _place_window() -> void:
-	## 利用可能な画面領域（タスクバーを除く）の下端に、画面幅いっぱいで置く
-	var w := get_window()
-	var scr := DisplayServer.window_get_current_screen()
-	var area := DisplayServer.screen_get_usable_rect(scr)
-	var h := int(Game.state.settings.get("height", DESIGN_H))
-	if h < 240:
-		h = int(DESIGN_H)
-	w.borderless = true
-	w.always_on_top = bool(Game.state.settings.get("always_on_top", true))
-	w.size = Vector2i(area.size.x, h)
-	w.position = Vector2i(area.position.x, area.position.y + area.size.y - h)
-	w.content_scale_size = Vector2i(int(round(area.size.x * DESIGN_H / h)), int(DESIGN_H))
-	w.content_scale_mode = Window.CONTENT_SCALE_MODE_CANVAS_ITEMS
-	w.content_scale_aspect = Window.CONTENT_SCALE_ASPECT_KEEP_HEIGHT
+	MainWindowPlacer.apply()
 
 
 func _header() -> Control:

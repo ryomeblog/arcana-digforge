@@ -227,6 +227,8 @@ func _gate_flash() -> void:
 
 
 func _float_text(px: float, text: String, kind: String) -> void:
+	if not bool(Game.state.settings.get("damage_numbers", true)) and kind != "base":
+		return
 	var col := Color.WHITE
 	var fs := 22
 	if kind == "heal":

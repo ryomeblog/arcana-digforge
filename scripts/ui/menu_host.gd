@@ -6,6 +6,10 @@ const SCREENS := {
 	"mine": "res://scripts/ui/screens/mine_screen.gd",
 	"team": "res://scripts/ui/screens/team_screen.gd",
 	"stage": "res://scripts/ui/screens/stage_screen.gd",
+	"mole": "res://scripts/ui/screens/mole_screen.gd",
+	"items": "res://scripts/ui/screens/items_screen.gd",
+	"shop": "res://scripts/ui/screens/shop_screen.gd",
+	"settings": "res://scripts/ui/screens/settings_screen.gd",
 }
 const SIZE := Vector2i(1160, 640)
 

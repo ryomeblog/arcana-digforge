@@ -111,6 +111,40 @@ func lineup_toggle(gid: String) -> String:
 	return command(eco.lineup_toggle(state, gid))
 
 
+func set_digging(i: int, on: bool) -> String:
+	return command(eco.set_digging(state, i, on))
+
+
+func equip(i: int, uid: int) -> String:
+	return command(eco.equip(state, i, uid))
+
+
+func rebirth(i: int) -> String:
+	return command(eco.rebirth(state, i))
+
+
+func buy_mole() -> String:
+	return command(eco.buy_mole(state))
+
+
+func buy_pickaxe(id: String) -> String:
+	return command(eco.buy_pickaxe(state, id))
+
+
+func craft(id: String) -> String:
+	return command(eco.craft(state, id))
+
+
+func upgrade(uid: int) -> String:
+	return command(eco.upgrade(state, uid))
+
+
+func set_setting(key: String, value: Variant) -> void:
+	state.settings[key] = value
+	save_now()
+	state_changed.emit()
+
+
 func select_stage(index: int) -> void:
 	battle.pending_stage = index  # 戦闘間の変更は次周回から（SPEC 13章）
 	state_changed.emit()
@@ -132,6 +166,22 @@ func mole_texture(look: int) -> Texture2D:
 
 func ore_texture(oid: String) -> Texture2D:
 	return _tex("res://assets/images/items/ores/%s.png" % oid)
+
+
+func pickaxe_texture(pid: String) -> Texture2D:
+	return _tex("res://assets/images/pickaxes/%s.png" % pid)
+
+
+func material_texture(mid: String) -> Texture2D:
+	return _tex("res://assets/images/items/materials/%s.png" % mid)
+
+
+func item_texture(id: String) -> Texture2D:
+	if repo.pickaxes.has(id):
+		return pickaxe_texture(id)
+	if repo.ores.has(id):
+		return ore_texture(id)
+	return material_texture(id)
 
 
 func golem_size(gid: String) -> String:

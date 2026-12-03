@@ -147,3 +147,4 @@ static func select_border(card: GradBox, on: bool) -> void:
 	card.border_color = UIKit.GOLD if on else Color("#5a4430")
 	card.border_width = 3.0 if on else 2.0
 	card.glow_color = Color(1.0, 0.83, 0.36, 0.55) if on else Color(0, 0, 0, 0)
+
