@@ -11,6 +11,7 @@ signal rest_event(e: Dictionary)           ## 休憩所：spawn / tea
 signal mode_changed                        ## 戦闘 ⇄ 休憩所
 
 const AUTOSAVE_SEC := 30.0
+const LOCK_PORT := 47913   ## 二重起動の検出用（127.0.0.1 のみで待ち受け、通信はしない）
 
 var repo: MasterRepository
 var state: GameState
@@ -25,10 +26,13 @@ var paused := false
 var no_save := false   ## `-- --fresh`：新規データで起動し保存しない（画面確認用）
 var designs: Dictionary = {}  ## data/golem_designs.json（見た目の大きさ・技名など）
 var _save_timer := 0.0
+var _lock := TCPServer.new()
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS  # 最小化中も進行する
+	if not _single_instance():
+		return
 	repo = MasterRepository.load_default()
 	if not repo.errors.is_empty():
 		push_error("マスター検証エラー: %s" % [repo.errors])
@@ -68,6 +72,20 @@ func _process(delta: float) -> void:
 	_save_timer += delta
 	if _save_timer >= AUTOSAVE_SEC:
 		save_now()
+
+
+func _single_instance() -> bool:
+	## 二重起動を防ぐ（DESIGN 8章）。同じセーブを2つのプロセスが書き換えないようにする。
+	## 確認用の `--fresh`（保存しない）とテスト実行は対象外。
+	var args := OS.get_cmdline_user_args()
+	if args.has("--fresh") or DisplayServer.get_name() == "headless":
+		return true
+	if _lock.listen(LOCK_PORT, "127.0.0.1") == OK:
+		return true
+	OS.alert("Arcana Digforge はすでに起動しています。", "Arcana Digforge")
+	get_tree().quit()
+	set_process(false)
+	return false
 
 
 func _flush_events() -> void:

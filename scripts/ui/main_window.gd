@@ -17,6 +17,8 @@ var mining: MiningView
 
 
 func _ready() -> void:
+	if Game.state == null:
+		return  # 二重起動で終了するところ
 	_place_window()
 	var bgc := ColorRect.new()
 	bgc.color = Color("#21170f")
