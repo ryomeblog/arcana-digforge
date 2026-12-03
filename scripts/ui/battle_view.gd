@@ -46,7 +46,7 @@ func _ready() -> void:
 	add_child(fx_layer)
 	_build_hud()
 	resized.connect(_layout)
-	Game.stepped.connect(func(_n: int) -> void: _sync())
+	Game.stepped.connect(func(_n: int) -> void: if visible: _sync())
 	Game.battle_event.connect(_on_event)
 	Game.state_changed.connect(_refresh_slots)
 	_apply_stage()
@@ -191,6 +191,7 @@ func _sync() -> void:
 		_float_text(lane_to_px(float(f["x"])), String(f["text"]), String(f["kind"]))
 		if f["kind"] == "base":
 			_shake["e" if float(f["x"]) < 500.0 else "h"] = 1.0
+			Sfx.play_throttled("base_hit", 0.15, randf_range(0.95, 1.05), 0.45)
 	Game.battle.floats.clear()
 
 
@@ -203,12 +204,16 @@ func _make_sprite(u: Dictionary) -> UnitSprite:
 	elif u["boss"]:
 		h = 118.0
 	var sp := UnitSprite.new()
+	sp.role = String(u["role"])
 	sp.setup(tex, h, g, size.y - GROUND)
 	sp.position = Vector2(lane_to_px(float(u["x"])), size.y - GROUND)
 	sp.target_x = sp.position.x
 	units_layer.add_child(sp)
 	if g:
 		_gate_flash()
+		Sfx.play_throttled("gate_open", 0.3, 1.0, 0.35)
+	else:
+		Sfx.play_throttled("enemy_spawn", 0.3, 1.0, 0.3)
 	return sp
 
 
@@ -268,6 +273,8 @@ func _on_event(e: Dictionary) -> void:
 				_show_banner("勝利！", sub, UIKit.GOLD)
 			else:
 				_show_banner("敗北…", "3秒後に再挑戦", Color("#b8b8b8"))
+			if e["win"]:
+				Sfx.play("base_destroy", 1.0, 0.6)
 
 
 func _show_banner(title: String, sub: String, col: Color) -> void:

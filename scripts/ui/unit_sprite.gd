@@ -21,6 +21,7 @@ var _dir := -1.0        # 進行方向（ゴーレムは左）
 var _hp_ratio := 1.0
 var _hp_show := 0.0
 var _bs := 1.0          # 立ち絵の基本倍率
+var role := ""
 
 
 func setup(tex: Texture2D, height: float, golem: bool, _ground_y: float) -> void:
@@ -67,12 +68,14 @@ func update_from(u: Dictionary) -> void:
 	if _hp >= 0.0 and hp < _hp - 0.01:
 		_hurt = 1.0
 		_hp_show = 2.5
+		Sfx.play_throttled("unit_hit_0%d" % randi_range(1, 3), 0.06, randf_range(0.92, 1.08), 0.35)
 	_hp = hp
 	_hp_ratio = clampf(hp / float(u["max"]), 0.0, 1.0)
 	var ht := float(u["hit_t"])
 	if ht != _hit_t:
 		if _hit_t > -9.0 or ht > 0.0:
 			_attack = 1.0
+			Sfx.play_throttled(_attack_sound(), 0.07, randf_range(0.94, 1.06), 0.4)
 		_hit_t = ht
 
 
@@ -127,7 +130,23 @@ func _process(delta: float) -> void:
 	hp_root.modulate.a = clampf(_hp_show, 0.0, 1.0) if _hp_ratio < 0.999 else 0.0
 
 
+func _attack_sound() -> String:
+	match role:
+		"メイジ":
+			return "attack_magic"
+		"ヒーラー":
+			return "attack_heal"
+		"遠距離":
+			return "attack_arrow_0%d" % randi_range(1, 3)
+		"戦士", "アサシン", "速攻":
+			return "attack_slash_0%d" % randi_range(1, 3)
+		"タンク", "ボス":
+			return "attack_bash_0%d" % randi_range(1, 3)
+	return "attack_punch_0%d" % randi_range(1, 3)
+
+
 func die() -> void:
+	Sfx.play_throttled("unit_die", 0.1, randf_range(0.9, 1.1), 0.45)
 	set_process(false)
 	hp_root.visible = false
 	var tw := create_tween()

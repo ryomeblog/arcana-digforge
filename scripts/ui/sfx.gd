@@ -8,6 +8,18 @@ static var _players: Array = []
 static var _next := 0
 
 
+static var _last: Dictionary = {}   # name -> 最後に鳴らした時刻（同じ音の鳴りすぎを防ぐ）
+
+
+## 同じ音を min_gap 秒以内に重ねない（戦闘・採掘など頻繁に起きる音用）
+static func play_throttled(name: String, min_gap := 0.08, pitch := 1.0, volume_scale := 1.0) -> void:
+	var now := Time.get_ticks_msec() / 1000.0
+	if now - float(_last.get(name, -10.0)) < min_gap:
+		return
+	_last[name] = now
+	play(name, pitch, volume_scale)
+
+
 static func play(name: String, pitch := 1.0, volume_scale := 1.0) -> void:
 	var tree := Engine.get_main_loop() as SceneTree
 	if tree == null:

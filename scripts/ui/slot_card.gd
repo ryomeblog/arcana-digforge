@@ -54,7 +54,8 @@ static func _cost_text(golem_id: String) -> String:
 
 func tick() -> void:
 	var b := Game.battle
-	var cd := float(b.cooldowns.get(gid, 0.0))
+	var cds: Dictionary = Game.rest.cooldowns if Game.state.stage_mode == "rest" else b.cooldowns
+	var cd := float(cds.get(gid, 0.0))
 	var full := float(Game.repo.golems[gid]["cooldown"])
 	var ratio := 1.0 - (cd / full if full > 0.0 else 0.0)
 	ct_bar.size.x = 62.0 * ratio

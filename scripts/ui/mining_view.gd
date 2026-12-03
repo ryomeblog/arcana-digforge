@@ -194,7 +194,10 @@ func _process(delta: float) -> void:
 		h["t"] = fmod(float(h["t"]) + delta * rate, 1.0)
 		var spr: Sprite2D = h["sprite"]
 		if h.get("is_sheet", false):
-			spr.frame = int(float(h["t"]) * DIG_FRAMES) % DIG_FRAMES
+			var f := int(float(h["t"]) * DIG_FRAMES) % DIG_FRAMES
+			if f == 14 and spr.frame != 14:  # ツルハシが当たるフレーム（mole1_dig.json の impact_frame）
+				Sfx.play_throttled("dig_hit_0%d" % randi_range(1, 5), 0.05, randf_range(0.95, 1.05), 0.22)
+			spr.frame = f
 			spr.rotation = 0.0
 		else:
 			_fake_swing(spr, float(h["t"]))
@@ -219,6 +222,8 @@ func _fake_swing(spr: Sprite2D, t: float) -> void:
 
 
 func _on_ore(mole: int, oid: String) -> void:
+	var rare := int(Game.repo.ores[oid]["required_tier"]) >= 3
+	Sfx.play_throttled("ore_get_rare" if rare else "ore_get_0%d" % randi_range(1, 3), 0.12, randf_range(0.95, 1.1), 0.3)
 	for h: Dictionary in holes:
 		if int(h["mole"]) != mole:
 			continue
@@ -244,6 +249,7 @@ func _on_ore(mole: int, oid: String) -> void:
 
 
 func _on_level(mole: int, level: int) -> void:
+	Sfx.play_throttled("mole_levelup", 0.5, 1.0, 0.5)
 	for h: Dictionary in holes:
 		if int(h["mole"]) == mole:
 			var stage: Control = h["stage"]

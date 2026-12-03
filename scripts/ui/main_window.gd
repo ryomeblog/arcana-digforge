@@ -12,6 +12,7 @@ const NAV := [
 var gold_label: Label
 var stage_btn: GameButton
 var battle: BattleView
+var rest: RestView
 var mining: MiningView
 
 
@@ -34,6 +35,11 @@ func _ready() -> void:
 	battle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	battle.size_flags_stretch_ratio = 7.0
 	body.add_child(battle)
+	rest = RestView.new()
+	rest.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rest.size_flags_stretch_ratio = 7.0
+	body.add_child(rest)
+	Game.mode_changed.connect(_apply_mode)
 	var sep := ColorRect.new()
 	sep.color = UIKit.DARK
 	sep.custom_minimum_size = Vector2(4, 0)
@@ -51,7 +57,15 @@ func _ready() -> void:
 	add_child(top_line)
 	Game.state_changed.connect(_refresh)
 	_refresh()
+	_apply_mode()
 	_shot_mode()
+
+
+func _apply_mode() -> void:
+	var r := Game.state.stage_mode == "rest"
+	battle.visible = not r
+	battle.set_process(not r)
+	rest.visible = r
 
 
 func _place_window() -> void:
@@ -156,6 +170,8 @@ func _refresh() -> void:
 	var st: Dictionary = Game.battle.stage(Game.state)
 	var pending := Game.battle.pending_stage
 	var txt := "S%d %s" % [int(st["index"]), String(st["name"])]
+	if Game.state.stage_mode == "rest":
+		txt = "モグラの休憩所"
 	if pending >= 0 and pending != Game.state.stage_index:
 		txt += " → S%d（次の周回から）" % (pending + 1)
 	stage_btn.label.text = txt
@@ -183,6 +199,11 @@ func _shot_mode() -> void:
 			pull = int(a.substr(7))
 		elif a.begins_with("--seed="):
 			seed = int(a.substr(7))
+		elif a == "--rest":
+			Game.state.moles[0]["digging"] = false
+			Game.state.moles[0]["stamina"] = Rules.stamina_max(1, 0) * 0.4
+			Game.state.ores["O01"] = 200
+			Game.enter_rest()
 		elif a.begins_with("--menu="):
 			menu = a.substr(7)
 		elif a.begins_with("--speed="):

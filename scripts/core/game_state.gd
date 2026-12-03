@@ -17,6 +17,7 @@ var golems: Dictionary = {}
 var lineup: Array = []
 var mine_id: String = "M01"
 var stage_index: int = 0         # 0 始まり
+var stage_mode: String = "battle"  # "battle" ／ "rest"（モグラの休憩所）
 var cleared: int = 0             # 初回クリア済みステージ数
 var stats: Dictionary = {"wins": 0, "losses": 0, "rounds": 0}
 var settings: Dictionary = {"always_on_top": true, "height": 280, "speed": 1, "bgm": 30, "se": 50}
@@ -98,7 +99,7 @@ func to_dict() -> Dictionary:
 	return {
 		"schemaVersion": SCHEMA_VERSION, "gold": gold, "ores": ores, "materials": materials,
 		"moles": moles, "pickaxes": pickaxes, "next_uid": next_uid, "golems": golems, "lineup": lineup,
-		"mine_id": mine_id, "stage_index": stage_index, "cleared": cleared, "stats": stats, "settings": settings,
+		"mine_id": mine_id, "stage_index": stage_index, "stage_mode": stage_mode, "cleared": cleared, "stats": stats, "settings": settings,
 	}
 
 
@@ -115,6 +116,7 @@ static func from_dict(d: Dictionary, repo: MasterRepository) -> GameState:
 	s.lineup = d.get("lineup", s.lineup)
 	s.mine_id = d.get("mine_id", "M01")
 	s.stage_index = int(d.get("stage_index", 0))
+	s.stage_mode = String(d.get("stage_mode", "battle"))
 	s.cleared = int(d.get("cleared", 0))
 	s.stats.merge(d.get("stats", {}), true)
 	s.settings.merge(d.get("settings", {}), true)

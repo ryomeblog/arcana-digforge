@@ -7,6 +7,8 @@ signal battle_event(e: Dictionary)         ## round_start / result など
 signal ore_gained(mole: int, ore: String)  ## 採掘成功
 signal mole_level_up(mole: int, level: int)
 signal state_changed                       ## 在庫・設定・編成などが変わった
+signal rest_event(e: Dictionary)           ## 休憩所：spawn / tea
+signal mode_changed                        ## 戦闘 ⇄ 休憩所
 
 const AUTOSAVE_SEC := 30.0
 
@@ -17,6 +19,8 @@ var clock := GameClock.new()
 var mining: MiningSystem
 var battle: BattleSystem
 var eco: Economy
+var rest: RestSystem
+var bgm: Bgm
 var paused := false
 var no_save := false   ## `-- --fresh`：新規データで起動し保存しない（画面確認用）
 var designs: Dictionary = {}  ## data/golem_designs.json（見た目の大きさ・技名など）
@@ -37,7 +41,13 @@ func _ready() -> void:
 	mining = MiningSystem.new(repo, rng)
 	battle = BattleSystem.new(repo, rng)
 	eco = Economy.new(repo, rng)
+	rest = RestSystem.new(repo)
 	battle.start_round(state)
+	if state.stage_mode == "rest":
+		rest.reset({})
+	bgm = Bgm.new()
+	add_child(bgm)
+	_update_bgm()
 	_flush_events()
 	get_tree().auto_accept_quit = false
 
@@ -48,7 +58,10 @@ func _process(delta: float) -> void:
 	var n := clock.advance(delta * float(state.settings.get("speed", 1)))
 	for i in n:
 		mining.step(state, GameClock.STEP)
-		battle.step(state, GameClock.STEP)
+		if state.stage_mode == "rest":
+			rest.step(state, GameClock.STEP)  # 休憩所：敵・勝敗・報酬なし
+		else:
+			battle.step(state, GameClock.STEP)
 		_flush_events()
 	if n > 0:
 		stepped.emit(n)
@@ -69,7 +82,17 @@ func _flush_events() -> void:
 		battle_event.emit(e)
 		if e["type"] == "result":
 			had_result = true
+			Sfx.play("jingle_victory" if e["win"] else "jingle_defeat", 1.0, 0.9)
+			bgm.duck(4.0)
+		elif e["type"] == "boss":
+			Sfx.play("boss_appear")
+		_update_bgm()
 	battle.events.clear()
+	for e: Dictionary in rest.events:
+		rest_event.emit(e)
+		if e["type"] == "tea" and int(e["mole"]) >= 0:
+			Sfx.play("tea_deliver")
+	rest.events.clear()
 	if had_result:
 		save_now()  # 報酬確定直後に保存（DESIGN 8章）
 		state_changed.emit()
@@ -162,7 +185,51 @@ func set_setting(key: String, value: Variant) -> void:
 	state_changed.emit()
 
 
+func enter_rest() -> void:
+	## 戦闘→休憩所：戦闘の進み具合は破棄（報酬なし）、CT・在庫・体力は保持（DESIGN 6章）
+	if state.stage_mode == "rest":
+		return
+	rest.reset(battle.cooldowns)
+	battle.units.clear()
+	state.stage_mode = "rest"
+	_after_mode_change()
+
+
+func leave_rest() -> void:
+	## 休憩所→戦闘：直前の戦闘ステージを新しく始める。運んでいる途中のお茶は消える（返金なし）
+	if state.stage_mode != "rest":
+		return
+	state.stage_mode = "battle"
+	battle.start_round(state)
+	battle.cooldowns = rest.cooldowns.duplicate()  # 休憩との切替では CT を保持
+	rest.reset({})
+	_flush_events()
+	_after_mode_change()
+
+
+func _after_mode_change() -> void:
+	save_now()
+	_update_bgm()
+	mode_changed.emit()
+	state_changed.emit()
+
+
+func _update_bgm() -> void:
+	if bgm == null:
+		return
+	if state.stage_mode == "rest":
+		bgm.play("bgm_rest")
+	elif battle.boss_spawned and battle.result == "":
+		bgm.play("bgm_boss")
+	else:
+		bgm.play("stage_%s" % battle.stage(state)["id"])
+
+
 func select_stage(index: int) -> void:
+	if state.stage_mode == "rest":
+		state.stage_index = index
+		leave_rest()
+		return
 	battle.pending_stage = index  # 戦闘間の変更は次周回から（SPEC 13章）
 	state_changed.emit()
 

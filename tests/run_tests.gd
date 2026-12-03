@@ -12,7 +12,7 @@ func _initialize() -> void:
 	var tests: Array[String] = [
 		"test_master_loads", "test_master_counts", "test_all_ores_minable",
 		"test_gacha_rates", "test_golem_acquisition", "test_fusion_acyclic", "test_game_clock",
-		"test_rules_mining", "test_rules_stamina", "test_special_pickaxe", "test_mole_limits", "test_atomic_spend",
+		"test_rules_mining", "test_rules_stamina", "test_special_pickaxe", "test_mole_limits", "test_atomic_spend", "test_rest_stage",
 	]
 	for t in tests:
 		var before: int = _failures
@@ -153,3 +153,53 @@ func test_atomic_spend() -> void:
 	var eco := Economy.new(repo, rng)
 	s.gold = 500
 	check(eco.gacha(s, 1).is_empty() and s.gold == 500, "G不足のガチャは何も消費しない")
+
+
+func test_rest_stage() -> void:
+	## SPEC 4.5・13章：休憩所では敵が出ず、差し入れは到着時に1回だけ最も体力割合の低い休憩個体を回復し、
+	## 満タンを超えない。対象がいなければ新規生成しない。鉱石不足でも自然回復は続く。
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 1
+	var s := GameState.new_game(repo)
+	var uid := s.add_pickaxe("P01")
+	s.add_mole(repo, uid)            # 2体目（穴にいる）
+	s.moles[1]["digging"] = false    # 2体目を休ませる
+	var hmax := Rules.stamina_max(1, 0)
+	s.moles[1]["stamina"] = hmax * 0.5
+	s.ores["O01"] = 100
+	var rest := RestSystem.new(repo)
+	var mining := MiningSystem.new(repo, rng)
+	check(RestSystem.pick_target(s) == 1, "差し入れ対象は休憩中のモグラ")
+	var teas := 0
+	var spawns := 0
+	for i in 600:  # 60秒
+		mining.step(s, 0.1)
+		rest.step(s, 0.1)
+		for e: Dictionary in rest.events:
+			if e["type"] == "tea" and int(e["mole"]) == 1:
+				teas += 1
+			if e["type"] == "spawn":
+				spawns += 1
+		rest.events.clear()
+	check(spawns >= 1, "編成のゴーレムが差し入れに出る")
+	check(teas >= 1, "到着時に差し入れで回復する")
+	check(float(s.moles[1]["stamina"]) <= hmax + 0.0001, "満タンを超えない")
+	check(float(s.moles[1]["stamina"]) > hmax * 0.5 + hmax * 0.05 * teas * 0.99 - 0.001, "差し入れ1回につき最大体力の5%%回復（＋自然回復）")
+	check(s.ore("O01") < 100, "通常の鉱石費用を使う")
+	# 全員満タンなら生成しない
+	s.moles[1]["stamina"] = hmax
+	rest.reset({})
+	for i in 100:
+		rest.step(s, 0.1)
+	check(rest.units.is_empty(), "全員満タンなら差し入れを生成しない")
+	# 休憩中がいなければ対象なし
+	s.moles[1]["digging"] = true
+	check(RestSystem.pick_target(s) == -1, "休憩中がいなければ対象なし")
+	# 鉱石不足でも自然回復は続く
+	s.moles[1]["digging"] = false
+	s.moles[1]["stamina"] = hmax * 0.3
+	s.ores["O01"] = 0
+	for i in 100:
+		mining.step(s, 0.1)
+		rest.step(s, 0.1)
+	check(float(s.moles[1]["stamina"]) > hmax * 0.3, "鉱石不足でも自然回復する")
