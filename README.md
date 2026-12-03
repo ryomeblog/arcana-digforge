@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/readme/app_icon.png" width="128" alt="Arcana Digforge のアイコン"></p>
+
 # Arcana Digforge
 
 **デスクトップの下端に住みつく、モグラ採掘 × ゴーレム拠点攻防の放置ゲーム。**

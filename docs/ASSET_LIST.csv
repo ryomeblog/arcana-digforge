@@ -540,7 +540,7 @@ pick_P08,装備/ツルハシ,星鉄のツルハシ,P08,ショップ・製作所�
 pick_P09,装備/ツルハシ,天界のツルハシ,P09,ショップ・製作所・装備画面のアイコン。モグラの手持ちにも流用,PNG,256x256,,codex,assets/images/pickaxes/P09.png,作成済み,,icon_P09
 pick_P10,装備/ツルハシ,創世のツルハシ,P10,ショップ・製作所・装備画面のアイコン。モグラの手持ちにも流用,PNG,256x256,,codex,assets/images/pickaxes/P10.png,作成済み,,icon_P10
 pick_SP01,装備/ツルハシ,修行のツルハシ,SP01,ショップ・製作所・装備画面のアイコン。モグラの手持ちにも流用,PNG,256x256,,codex,assets/images/pickaxes/SP01.png,作成済み,,icon_SP01
-pick_SP02,装備/ツルハシ,疾風のツルハシ,SP02,ショップ・製作所・装備画面のアイコン。モグラの手持ちにも流用,PNG,256x256,,codex,assets/images/pickaxes/SP02.png,未着手,,icon_SP02
+pick_SP02,装備/ツルハシ,疾風のツルハシ,SP02,ショップ・製作所・装備画面のアイコン。モグラの手持ちにも流用,PNG,256x256,,codex,assets/images/pickaxes/SP02.png,作成済み,,icon_SP02
 ore_O01,アイコン/鉱石,石ころ,O01,必要等級1,PNG,128x128,,codex,assets/images/items/ores/O01.png,作成済み,,icon_O01
 ore_O02,アイコン/鉱石,砂岩,O02,必要等級1,PNG,128x128,,codex,assets/images/items/ores/O02.png,作成済み,,icon_O02
 ore_O03,アイコン/鉱石,石炭,O03,必要等級1,PNG,128x128,,codex,assets/images/items/ores/O03.png,作成済み,,icon_O03
@@ -686,7 +686,7 @@ ui_lock,UI,lock,,a small golden padlock,PNG,元解像度→用途に合わせ縮
 ui_check_badge,UI,check_badge,,a round green check-mark badge with a gold rim (selected indicator),PNG,元解像度→用途に合わせ縮小,,codex,assets/images/ui/check_badge.png,作成済み,,ui_check_badge
 ui_frame_selected,UI,frame_selected,,"a glowing golden selection frame border for a card, empty center",PNG,元解像度→用途に合わせ縮小,,codex,assets/images/ui/frame_selected.png,作成済み,,ui_frame_selected
 ui_logo_emblem,UI,logo_emblem,,"a game logo emblem: a crossed pickaxe and hammer over a glowing gem with a mole helmet, no letters",PNG,元解像度→用途に合わせ縮小,,codex,assets/images/ui/logo_emblem.png,作成済み,,ui_logo_emblem
-app_icon,UI,アプリアイコン,,ウィンドウ・タスクバー用,PNG/ICO,256x256,,codex,assets/images/ui/app_icon.png,未着手,,app_icon
+app_icon,UI,アプリアイコン,,ウィンドウ・タスクバー用,PNG/ICO,256x256,,codex,assets/images/ui/app_icon.png,作成済み,,app_icon
 room_shop_bg,背景/メニュー,ショップ 室内背景,SHOP,"a cozy underground general store carved into rock: wooden shelves of pickaxes, lanterns, ore sacks and potion jars, a hanging price-tag garland (no text), warm lantern light, a wooden counter at the bottom",PNG,1152x720,灯りの揺らぎ・火の粉（エンジン側）,codex,assets/images/bg/room/shop.png,作成済み,,room_shop_bg
 npc_shop,キャラ/店主,ショップの店主,SHOP,"a plump elderly mole merchant with round spectacles, a green apron with many pockets, a tiny abacus and a coin pouch, cheerful welcoming smile",PNG x3,1024x1024 x3（通常・喜び・会話）,呼吸・まばたき（カットアウト）,codex,"assets/images/npc/shop_{base,happy,talk}.png",作成済み,,npc_shop_base npc_shop_happy npc_shop_talk
 room_forge_bg,背景/メニュー,製作所 室内背景,FORGE,"the inside of a dwarven forge workshop: a roaring furnace on the left, an anvil, racks of hammers and tongs, glowing ingots cooling, sparks and embers drifting, warm orange light",PNG,1152x720,灯りの揺らぎ・火の粉（エンジン側）,codex,assets/images/bg/room/forge.png,作成済み,,room_forge_bg
