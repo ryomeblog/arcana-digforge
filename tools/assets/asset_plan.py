@@ -215,14 +215,28 @@ for k, d in [("house_a", "a small cozy miner's cottage with a round door, chimne
     j = job(f"home_{k}", f"Prop for the player's forge base area: {d}. Front-side view, matching the forge tower style. {TRANS} {SQ}.")
     asset(f"home_{k}", "拠点", f"自陣小物：{k}", "HOME", d, "PNG", "256x256", "揺れ・煙（エンジン側）", "codex", f"assets/images/bases/props/{k}.png", "", [j])
 
-# ---------------- 敵 ----------------
+# ---------------- 敵（data/enemy_designs.json のバイブルに従う。右向き） ----------------
+ENEMY_DESIGNS = {d["id"]: d for d in json.loads((ROOT / "data" / "enemy_designs.json").read_text(encoding="utf-8"))}
 for e in enemies:
-    si = (int(e["id"][1:]) - 1) // 3
-    st = stages[si]
-    subject = (f"Enemy monster '{e['name']}' ({ENEMY_ROLE[e['role']]}) from the stage '{st['name']}' ({STAGE_LOOK[st['id']]}). "
-               f"Trait: {e['ability_text']}. Cartoonish, mischievous rather than gory. Faces right.")
-    character(f"enemy_{e['id']}", subject, "キャラ/敵", e["name"], e["id"], f"{e['role']}・{e['ability_text']}", "384x384" if e["role"] == "ボス" else "256x256", f"assets/images/enemies/{e['id']}_sheet.png")
-    unit_effects(f"enemy_{e['id']}", e["name"], e["id"], attack_style(e["role"], e["ability_text"], {"S01": "#7ccf5c", "S02": "#c8a070", "S03": "#9a8fd0", "S04": "#ff6a2c", "S05": "#9fe0ff", "S06": "#7a4aa0", "S07": "#d0a040", "S08": "#a35cff", "S09": "#7af0ff", "S10": "#ffe7a3"}[stages[si]["id"]], "e", "", {"S01": "acid slime", "S02": "earth", "S03": "ghostly void", "S04": "fire", "S05": "ice", "S06": "dark void", "S07": "lightning", "S08": "void", "S09": "star", "S10": "holy"}[stages[si]["id"]]))
+    d = ENEMY_DESIGNS[e["id"]]
+    motions = "、".join(f"{m['id']} {m['frames']}f" for m in d["motions"])
+    # 基準画像のジョブ名は従来どおり（E01〜E08 は生成済みの絵をそのまま使い、未生成の分だけバイブルの見た目で作る）
+    base = job(f"enemy_{e['id']}_base", f"Character design: {d['appearance_en']} Pose: neutral standing idle, full body, faces right. {TRANS} {SQ}.")
+    asset(f"enemy_{e['id']}_sheet", "キャラ/敵", e["name"], e["id"], f"{e['role']}・{e['ability_text']}{'・ボス' if d['boss'] else ''}。モーション：{motions}",
+          "PNG スプライトシート＋JSON", "384x384" if d["boss"] else "256x256", motions, "カットアウト", f"assets/images/enemies/{e['id']}_sheet.png", "", [base])
+    asset(f"enemy_{e['id']}_portrait", "キャラ/敵", f"{e['name']}（立ち絵）", e["id"], d["concept_ja"], "PNG", "512x512", "", "codex",
+          f"assets/images/enemies/{e['id']}_portrait.png", "", [base])
+    for fx in d["effects"]:
+        n = keyframe_count(int(fx["frames"]))
+        what = f"{fx['description_en']} (layer: {fx['layer']}, anchored at: {fx['anchor']}, phase: {PHASE_EN.get(fx.get('phase', 'main'), 'main')})"
+        k1 = job(f"enemyv2_{e['id']}_fx_{fx['id']}_k1", f"Game visual effect for the attack of the enemy '{e['name']}' (it faces right), keyframe 1 of {n}: {what}, at its very start. Hand-drawn anime game VFX matching the characters' style. {TRANS} {SQ}.")
+        srcs = [k1] + [job(f"enemyv2_{e['id']}_fx_{fx['id']}_k{i}",
+                           f"Use the attached reference image. The SAME visual effect (same style, colors, shape language, same anchor point and scale), keyframe {i} of {n}: "
+                           f"{'growing and travelling' if i < n * 0.5 else 'at full strength' if i < n else 'fading and dissipating'}. {what}. {TRANS} {SQ}.", ref=k1)
+                       for i in range(2, n + 1)]
+        asset(f"enemy_{e['id']}_fx_{fx['id']}", "エフェクト/敵", f"{e['name']} {fx['id']}", e["id"], fx["description_en"], "PNG スプライトシート＋JSON",
+              f"256x256 x キー{n}枚 → {fx['frames']}f（エンジン補間・パーティクル・発光）", f"同期 {fx.get('sync', '')}", "codex",
+              f"assets/images/fx/enemies/{e['id']}_{fx['id']}_sheet.png", f"layer={fx['layer']} anchor={fx['anchor']} phase={fx.get('phase', '')}", srcs)
 
 # ---------------- アイコン ----------------
 for p in picks:
