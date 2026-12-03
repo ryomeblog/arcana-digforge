@@ -17,6 +17,7 @@ var enemy_base: TextureRect
 var home_base: TextureRect
 var units_layer: Control
 var fx_layer: Control
+var fx2d: Node2D        ## 技の演出（ユニット層と同じ座標）
 var enemy_bar: Control
 var home_bar: Control
 var enemy_text: Label
@@ -24,7 +25,7 @@ var home_text: Label
 var center_pill: Label
 var slots_row: HBoxContainer
 var banner: Control
-var _sprites: Dictionary = {}    # uid -> UnitSprite
+var _sprites: Dictionary = {}    # uid -> GolemRig
 var _stage_id := ""
 var _scroll := 0.0
 var _shake := {"e": 0.0, "h": 0.0}
@@ -41,6 +42,8 @@ func _ready() -> void:
 	units_layer = Control.new()
 	units_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(units_layer)
+	fx2d = Node2D.new()
+	add_child(fx2d)
 	fx_layer = Control.new()
 	fx_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(fx_layer)
@@ -173,18 +176,21 @@ func _process(delta: float) -> void:
 func _sync() -> void:
 	_apply_stage()
 	var alive := {}
-	for u: Dictionary in Game.battle.units:
+	var now := Time.get_ticks_msec() / 1000.0
+	var units: Array = Game.battle.units
+	for u: Dictionary in units:
 		var uid := int(u["uid"])
 		alive[uid] = true
-		var sp: UnitSprite = _sprites.get(uid)
+		var sp: GolemRig = _sprites.get(uid)
 		if sp == null:
 			sp = _make_sprite(u)
 			_sprites[uid] = sp
 		sp.target_x = lane_to_px(float(u["x"]))
-		sp.update_from(u)
+		sp.target_px = _target_of(u, units)
+		sp.update_from(u, now)
 	for uid: int in _sprites.keys():
 		if not alive.has(uid):
-			var sp: UnitSprite = _sprites[uid]
+			var sp: GolemRig = _sprites[uid]
 			_sprites.erase(uid)
 			sp.die()
 	for f: Dictionary in Game.battle.floats:
@@ -195,7 +201,34 @@ func _sync() -> void:
 	Game.battle.floats.clear()
 
 
-func _make_sprite(u: Dictionary) -> UnitSprite:
+func _target_of(u: Dictionary, units: Array) -> Vector2:
+	## 攻撃先：前方の最も近い相手。いなければ相手の拠点の前面。ヒーラーは最も弱っている味方
+	var g: bool = u["side"] == "g"
+	var dirx := -1.0 if g else 1.0
+	var best := -1.0
+	var best_d := INF
+	for o: Dictionary in units:
+		var same: bool = o["side"] == u["side"]
+		if u["role"] == "ヒーラー":
+			if not same or o["uid"] == u["uid"]:
+				continue
+			var r := float(o["hp"]) / float(o["max"])
+			if r < best_d:
+				best_d = r
+				best = float(o["x"])
+			continue
+		if same:
+			continue
+		var d := (float(o["x"]) - float(u["x"])) * dirx
+		if d >= -5.0 and d < best_d:
+			best_d = d
+			best = float(o["x"])
+	if best < 0.0:
+		best = BattleSystem.ENEMY_FRONT if g else BattleSystem.HOME_FRONT
+	return Vector2(lane_to_px(best), size.y - GROUND)
+
+
+func _make_sprite(u: Dictionary) -> GolemRig:
 	var g: bool = u["side"] == "g"
 	var tex: Texture2D = Game.golem_texture(u["id"]) if g else Game.enemy_texture(u["id"])
 	var h := 72.0
@@ -203,9 +236,9 @@ func _make_sprite(u: Dictionary) -> UnitSprite:
 		h = float(SIZE_H.get(Game.golem_size(u["id"]), 84.0))
 	elif u["boss"]:
 		h = 118.0
-	var sp := UnitSprite.new()
-	sp.role = String(u["role"])
-	sp.setup(tex, h, g, size.y - GROUND)
+	var sp := GolemRig.new()
+	sp.setup(tex, h, g, String(u["id"]), String(u["role"]), float(u["interval"]))
+	sp.fx_request.connect(func(rig: GolemRig, e: Dictionary) -> void: BattleFx.spawn(fx2d, rig, e))
 	sp.position = Vector2(lane_to_px(float(u["x"])), size.y - GROUND)
 	sp.target_x = sp.position.x
 	units_layer.add_child(sp)

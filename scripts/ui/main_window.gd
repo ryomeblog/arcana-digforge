@@ -189,6 +189,7 @@ func _shot_mode() -> void:
 	var menu := ""
 	var pull := 0
 	var seed := -1
+	var burst := 0
 	var wait := 6.0
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--shot="):
@@ -201,6 +202,17 @@ func _shot_mode() -> void:
 			pull = int(a.substr(7))
 		elif a.begins_with("--seed="):
 			seed = int(a.substr(7))
+		elif a.begins_with("--lineup="):
+			# 確認用：指定ゴーレムを解放して編成し、鉱石を十分に持たせる
+			Game.state.lineup.clear()
+			for g in a.substr(9).split(","):
+				Game.state.golems[g]["unlocked"] = true
+				Game.state.lineup.append(g)
+			for oid: String in Game.repo.ores:
+				Game.state.ores[oid] = 99999
+			Game.state_changed.emit()
+		elif a.begins_with("--burst="):
+			burst = int(a.substr(8))
 		elif a == "--rest":
 			Game.state.moles[0]["digging"] = false
 			Game.state.moles[0]["stamina"] = Rules.stamina_max(1, 0) * 0.4
@@ -215,6 +227,9 @@ func _shot_mode() -> void:
 	await get_tree().create_timer(wait).timeout
 	DirAccess.make_dir_recursive_absolute(shot)
 	get_viewport().get_texture().get_image().save_png(shot.path_join("main.png"))
+	for k in burst:  # 連続撮影（モーション・演出の確認）
+		await get_tree().create_timer(0.12).timeout
+		get_viewport().get_texture().get_image().save_png(shot.path_join("burst_%02d.png" % k))
 	if menu != "":
 		for key in menu.split(","):
 			MenuHost.open(key)

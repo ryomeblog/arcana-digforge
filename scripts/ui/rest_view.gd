@@ -15,7 +15,7 @@ var units_layer: Control
 var fx: Control
 var info_label: Label
 var slots_row: HBoxContainer
-var _sprites: Dictionary = {}   # uid -> UnitSprite
+var _sprites: Dictionary = {}   # uid -> GolemRig
 var _moles: Dictionary = {}     # mole index -> {node, sprite, bar}
 var _t := 0.0
 var _scroll := 0.0
@@ -195,11 +195,11 @@ func _sync() -> void:
 	for u: Dictionary in Game.rest.units:
 		var uid := int(u["uid"])
 		alive[uid] = true
-		var sp: UnitSprite = _sprites.get(uid)
+		var sp: GolemRig = _sprites.get(uid)
 		if sp == null:
-			sp = UnitSprite.new()
+			sp = GolemRig.new()
 			var h := float(BattleView.SIZE_H.get(Game.golem_size(u["id"]), 84.0))
-			sp.setup(Game.golem_texture(u["id"]), h, true, size.y - GROUND)
+			sp.setup(Game.golem_texture(u["id"]), h, true, String(u["id"]), "", 1.5)
 			sp.position = Vector2(lane_to_px(float(u["x"])), size.y - GROUND)
 			var tray := TeaCup.new()
 			tray.tray = true
@@ -210,7 +210,7 @@ func _sync() -> void:
 		sp.target_x = lane_to_px(float(u["x"]))
 	for uid: int in _sprites.keys():
 		if not alive.has(uid):
-			var sp: UnitSprite = _sprites[uid]
+			var sp: GolemRig = _sprites[uid]
 			_sprites.erase(uid)
 			var tw := sp.create_tween()
 			tw.tween_property(sp, "modulate:a", 0.0, 0.4)
@@ -220,7 +220,7 @@ func _sync() -> void:
 func _on_event(e: Dictionary) -> void:
 	if e["type"] != "tea":
 		return
-	var sp: UnitSprite = _sprites.get(int(e["uid"]))
+	var sp: GolemRig = _sprites.get(int(e["uid"]))
 	if sp:  # 盆を差し出す（お辞儀）
 		var tw := sp.create_tween()
 		tw.tween_property(sp, "rotation", -0.15, 0.15)
