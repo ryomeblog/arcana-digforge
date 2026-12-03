@@ -14,6 +14,13 @@ var dur := 0.5
 var size_px := 84.0
 var _t := 0.0
 var _seed := 0
+## キーフレーム画像（codex 製）があれば、それを再生する（なければ手続き描画）
+var _sheet: Texture2D
+var _cols := 1
+var _count := 0
+var _cell := 256.0
+var _a: Sprite2D
+var _b: Sprite2D
 
 
 static func spawn(layer: Node, rig: GolemRig, e: Dictionary) -> void:
@@ -46,6 +53,7 @@ static func spawn(layer: Node, rig: GolemRig, e: Dictionary) -> void:
 		fx.from_p = rig.anchor_point("sky_above_target")
 		fx.to_p = rig.anchor_point("ground_target")
 	fx.position = Vector2.ZERO
+	fx._try_sheet(rig, String(e.get("id", "")))
 	layer.add_child(fx)
 	if String(e.get("layer", "front")) in ["back", "ground"]:
 		layer.move_child(fx, 0)
@@ -80,12 +88,66 @@ static func classify(e: Dictionary, attack_type: String) -> String:
 	return "burst" if attack_type == "melee" else "aura"
 
 
+func _try_sheet(rig: GolemRig, effect_id: String) -> void:
+	var folder := "golems" if rig.is_golem else "enemies"
+	var base := "res://assets/images/fx/%s/%s_%s_sheet" % [folder, rig.gid, effect_id]
+	if not ResourceLoader.exists(base + ".png") or not FileAccess.file_exists(base + ".json"):
+		return
+	var meta: Variant = JSON.parse_string(FileAccess.get_file_as_string(base + ".json"))
+	if not meta is Dictionary:
+		return
+	_sheet = load(base + ".png")
+	_cols = int(meta.get("columns", 1))
+	_cell = float(meta.get("cell_width", 256))
+	var anims: Dictionary = meta.get("animations", {})
+	_count = int((anims.values()[0] as Dictionary).get("frames", 1)) if not anims.is_empty() else 1
+	var sc := size_px * 1.5 / _cell  # ユニットの大きさに合わせる
+	for i in 2:
+		var sp := Sprite2D.new()
+		sp.texture = _sheet
+		sp.hframes = _cols
+		sp.vframes = int(ceil(float(_count) / _cols))
+		sp.scale = Vector2(sc, sc)
+		sp.flip_h = dir > 0.0 and kind in ["slash", "beam", "projectile"]
+		add_child(sp)
+		if i == 0:
+			_a = sp
+		else:
+			_b = sp
+
+
 func _process(delta: float) -> void:
 	_t += delta
 	if _t >= dur:
 		queue_free()
 		return
-	queue_redraw()
+	if _sheet:
+		_play_sheet()
+	else:
+		queue_redraw()
+
+
+func _play_sheet() -> void:
+	## キーフレームの間はクロスフェードでつなぐ（30fps 相当に見せる）。飛び道具・落下は軌道に沿って動かす
+	var p := clampf(_t / dur, 0.0, 1.0)
+	var f := p * float(_count - 1)
+	var i0 := int(floor(f))
+	var i1 := mini(i0 + 1, _count - 1)
+	var w := f - float(i0)
+	_a.frame = i0
+	_b.frame = i1
+	_a.modulate.a = 1.0 - w
+	_b.modulate.a = w
+	var pos := to_p
+	if kind == "projectile":
+		var q := _ease_in(minf(p * 1.25, 1.0))
+		pos = from_p.lerp(to_p, q) + Vector2(0, -sin(PI * q) * 20.0)
+	elif kind == "fall":
+		pos = from_p.lerp(to_p, _ease_in(minf(p * 1.6, 1.0)))
+	elif kind in ["slash", "beam"]:
+		pos = from_p.lerp(to_p, 0.5) if kind == "beam" else from_p
+	_a.position = pos
+	_b.position = pos
 
 
 func _draw() -> void:
