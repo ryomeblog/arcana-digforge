@@ -134,7 +134,7 @@
 
 - 攻撃：首をのけぞらせて冷気を溜め、氷のブレスを吹きつけて一帯を凍らせる。3回目は翼で吹雪を起こし、氷柱を降らせる。（範囲（約120px）・前方を扇状に）
 - タイミング：breath: 0〜22f 溜め／26f 吐き始め／32f 命中・鈍足。blizzard: 0〜24f 羽ばたき／36f 氷柱着弾
-- モーション：idle 36f、walk 30f、hurt 16f、death 48f、roar 40f（命中 24f）、attack_frost_breath 48f（命中 32f）、attack_blizzard 52f（命中 36f）
+- モーション：fly_idle 36f、fly 30f、hurt 16f、death 48f、roar 40f（命中 24f）、attack_frost_breath 48f（命中 32f）、attack_blizzard 52f（命中 36f）
 - 演出：frost_breath_cone（weapon・attack_frost_breath@26）、frost_ground（ground_target・attack_frost_breath@32）、icicle_rain（sky_above_target・attack_blizzard@28）
 
 ## E16 暗黒騎士（タンク・軽減）
@@ -242,7 +242,7 @@
 
 - 攻撃：翼を広げて星の光を溜め、虚空のブレスで前方一帯を薙ぎ払う。3回目は空に虚空の裂け目を開き、星を降らせる。（範囲（約130px））
 - タイミング：breath: 0〜24f 溜め／28f 吐き始め／34f 命中。starfall: 0〜24f 裂け目／38f 着弾
-- モーション：idle 36f、walk 30f、hurt 16f、death 48f、roar 40f（命中 24f）、attack_void_breath 50f（命中 34f）、attack_starfall 54f（命中 38f）
+- モーション：fly_idle 36f、fly 30f、hurt 16f、death 48f、roar 40f（命中 24f）、attack_void_breath 50f（命中 34f）、attack_starfall 54f（命中 38f）
 - 演出：void_breath（weapon・attack_void_breath@28）、void_burst（target・attack_void_breath@34）、starfall（sky_above_target・attack_starfall@30）
 
 ## E28 神殿守護者（タンク・軽減）

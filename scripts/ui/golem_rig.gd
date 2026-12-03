@@ -48,6 +48,10 @@ var _flash := 0.0
 var _fired: Dictionary = {}      ## このモーション再生中に発火済みの演出
 var _dead := false
 var _t := 0.0
+var _fall := 0.0                 ## 撃破時の落下（0→1）
+var _flyer := false              ## 飛ぶ・浮く（ドラゴン・不死鳥・浮遊系）。地面から浮いて進む
+var _hover := 0.0                ## 浮いている高さ（px）
+var _hn := PackedFloat32Array()  ## 頂点ごとの高さ（0 足元〜1 頭頂）。歩行の足さばき用
 
 
 ## モグラの採掘：30f のツルハシ振り（14f で当たり）をループ再生する。当たりは fx_request（id="dig_hit"）で知らせる
@@ -102,10 +106,33 @@ func _load_motions() -> void:
 		_motions[id] = {"frames": frames, "hit": int(m.get("hit_frame", int(frames * 0.55))), "loop": bool(m.get("loop", false))}
 		if _kind(id) == "attack":
 			_attacks.append(id)
+	var arche := String(design.get("archetype", ""))
+	for id: String in _motions:
+		if id.begins_with("fly") or id.begins_with("float") or id.begins_with("hover"):
+			_flyer = true
+	if arche in ["dragon", "phoenix"]:
+		_flyer = true
+	if _flyer:
+		# 浮いて進む：移動・待機は飛行／浮遊の動作を優先（地上の walk より）
+		for id in ["fly", "fly_hover", "hover_move", "float_move", "float_walk"]:
+			if _motions.has(id):
+				_motions["walk"] = _motions[id]
+				break
+		for id in ["fly_idle", "hover_idle", "float_idle"]:
+			if _motions.has(id):
+				_motions["idle"] = _motions[id]
+				break
+		var floaty := not (arche in ["dragon", "phoenix"] or _motions.has("fly"))
+		_hover = _h * (0.18 if floaty else 0.42)  # 浮遊はすこし、飛行は高く
 	if not _motions.has("walk"):
 		for id: String in _motions:
-			if id.begins_with("fly") or id.begins_with("float") or id.begins_with("hover") or id.begins_with("dash"):
+			if id.begins_with("dash"):
 				_motions["walk"] = _motions[id]
+				break
+	if not _motions.has("idle"):
+		for id: String in _motions:
+			if id.ends_with("idle"):
+				_motions["idle"] = _motions[id]
 				break
 	if not _motions.has("idle"):
 		_motions["idle"] = {"frames": 30, "hit": 0, "loop": true}
@@ -147,6 +174,7 @@ func _build_mesh(tex: Texture2D) -> void:
 	var feet := Vector2(bb.position.x + bb.size.x * 0.5, bb.position.y + bb.size.y)
 	var uv := PackedVector2Array()
 	_rest = PackedVector2Array()
+	_hn = PackedFloat32Array()
 	_weights.clear()
 	for r in ROWS + 1:
 		for c in COLS + 1:
@@ -155,6 +183,7 @@ func _build_mesh(tex: Texture2D) -> void:
 			var local := (p - feet) * sc
 			_rest.append(local)
 			var hn := 1.0 - float(r) / ROWS  # 0 足元 → 1 頭頂
+			_hn.append(hn)
 			_weights.append(_weights_for(hn))
 	var polys: Array = []
 	for r in ROWS:
@@ -206,7 +235,7 @@ static func _weights_for(hn: float) -> Array:
 
 func _build_hp() -> void:
 	_hp_root = Node2D.new()
-	_hp_root.position = Vector2(-_h * 0.3, -_h - 12)
+	_hp_root.position = Vector2(-_h * 0.3, -_h - 12 - _hover)
 	var track := Polygon2D.new()
 	track.polygon = PackedVector2Array([Vector2(0, 0), Vector2(_h * 0.6, 0), Vector2(_h * 0.6, 5), Vector2(0, 5)])
 	track.color = Color(0, 0, 0, 0.8)
@@ -334,24 +363,37 @@ func _pose() -> Dictionary:
 	var frames := float(m["frames"])
 	var p := clampf(_f / frames, 0.0, 1.0)
 	var hit := float(m["hit"]) / frames
-	var po := {"lean": 0.0, "hip": 0.0, "chest": 0.0, "head": 0.0, "sx": 1.0, "sy": 1.0, "dx": 0.0, "dy": 0.0}
+	var po := {"lean": 0.0, "hip": 0.0, "chest": 0.0, "head": 0.0, "sx": 1.0, "sy": 1.0, "dx": 0.0, "dy": 0.0, "step": 0.0}
 	var kind := _kind(_cur)
 	var big := _h >= 100.0
 	match kind:
 		"idle":
 			var b := sin(TAU * p)
+			if _flyer:
+				po["dy"] = sin(TAU * p * 2.0) * _h * 0.04  # 空中でゆっくり上下
 			po["sy"] = 1.0 + b * 0.018
 			po["sx"] = 1.0 - b * 0.008
 			po["chest"] = b * 0.02
 			po["head"] = sin(TAU * p + 0.8) * 0.03
 		"walk":
-			var ph := TAU * p * 2.0
-			po["dy"] = -absf(sin(ph * 0.5)) * _h * (0.03 if big else 0.045)
-			po["lean"] = 0.06 * dir + sin(ph * 0.5) * 0.025
-			po["hip"] = sin(ph * 0.5) * 0.05
-			po["chest"] = -sin(ph * 0.5) * 0.04
-			po["head"] = sin(ph * 0.5 + 0.6) * 0.03
-			po["sy"] = 1.0 - absf(cos(ph * 0.5)) * 0.025
+			if _flyer:
+				# 羽ばたき：打ち下ろしで少し沈んで伸び、打ち上げで縮む。前傾して滑空
+				var wb := sin(TAU * p * 2.0)
+				po["dy"] = wb * _h * 0.045
+				po["sy"] = 1.0 + wb * 0.035
+				po["sx"] = 1.0 - wb * 0.02
+				po["lean"] = 0.1 * dir
+				po["chest"] = -wb * 0.03 * dir
+				po["head"] = sin(TAU * p * 2.0 + 0.9) * 0.04
+			else:
+				var ph := TAU * p * 2.0
+				po["dy"] = -absf(sin(ph * 0.5)) * _h * (0.03 if big else 0.045)
+				po["lean"] = 0.06 * dir + sin(ph * 0.5) * 0.025
+				po["hip"] = sin(ph * 0.5) * 0.05
+				po["chest"] = -sin(ph * 0.5) * 0.04
+				po["head"] = sin(ph * 0.5 + 0.6) * 0.03
+				po["sy"] = 1.0 - absf(cos(ph * 0.5)) * 0.025
+				po["step"] = sin(ph * 0.5) * _h * 0.06  # 足さばき（足元を前後に振る）
 		"attack", "skill":
 			_attack_pose(po, p, hit)
 		"hurt":
@@ -473,7 +515,8 @@ func _apply_pose(po: Dictionary) -> void:
 	var jp: Array = []
 	var ja: Array = []
 	var acc := 0.0
-	var pos := Vector2(float(po["dx"]), float(po["dy"]))
+	var hover := _hover * (1.0 - _fall)  # 撃破されると地面へ落ちる
+	var pos := Vector2(float(po["dx"]), float(po["dy"]) - hover)
 	for i in 4:
 		acc += angles[i]
 		if i > 0:
@@ -496,9 +539,14 @@ func _apply_pose(po: Dictionary) -> void:
 			var jy: float = -JOINTS[i] * _h
 			var local := Vector2(r.x * sx, (r.y - jy) * sy)
 			acc_p += (jp[i] + local.rotated(ja[i])) * wi
+		var stp := float(po["step"])
+		if stp != 0.0 and _hn[v] < 0.3:
+			acc_p.x += stp * (1.0 - _hn[v] / 0.3)
 		out[v] = acc_p
 	_mesh.polygon = out
-	_shadow.scale = Vector2(1.0 + float(po["dy"]) / _h * 0.8, 1.0)
+	var lift := clampf((hover - float(po["dy"])) / _h, 0.0, 1.0)
+	_shadow.scale = Vector2(1.0 + float(po["dy"]) / _h * 0.8 - lift * 0.5, 1.0 - lift * 0.4)
+	_shadow.modulate.a = 1.0 - lift * 0.55
 	_shadow.position.x = float(po["dx"]) * 0.5
 
 
@@ -526,6 +574,7 @@ func die() -> void:
 	var tw := create_tween()
 	tw.tween_method(func(f: float) -> void:
 		_f = f
+		_fall = clampf(f / frames * 2.0, 0.0, 1.0)
 		_apply_pose(_pose())
 		_mesh.modulate = Color(1.0 + (1.0 - f / frames) * 0.6, 1.0, 1.0, clampf(1.6 - f / frames * 1.6, 0.0, 1.0)), 0.0, frames, frames / FPS)
 	tw.parallel().tween_property(_shadow, "modulate:a", 0.0, frames / FPS)
@@ -552,9 +601,9 @@ func _attack_sound() -> String:
 func anchor_point(anchor: String) -> Vector2:
 	match anchor:
 		"self":
-			return position + Vector2(0, -_h * 0.5)
+			return position + Vector2(0, -_h * 0.5 - _hover)
 		"weapon":
-			return position + Vector2(dir * _h * 0.42, -_h * 0.55)
+			return position + Vector2(dir * _h * 0.42, -_h * 0.55 - _hover)
 		"target":
 			return target_px + Vector2(0, -_h * 0.45)
 		"ground_target":
@@ -562,8 +611,8 @@ func anchor_point(anchor: String) -> Vector2:
 		"sky_above_target":
 			return target_px + Vector2(0, -_h * 2.0)
 		"projectile":
-			return position + Vector2(dir * _h * 0.4, -_h * 0.6)
-	return position + Vector2(0, -_h * 0.5)
+			return position + Vector2(dir * _h * 0.4, -_h * 0.6 - _hover)
+	return position + Vector2(0, -_h * 0.5 - _hover)
 
 
 func height() -> float:

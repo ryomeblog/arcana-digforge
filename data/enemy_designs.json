@@ -1183,16 +1183,16 @@
 		},
 		"motions": [
 			{
-				"id": "idle",
+				"id": "fly_idle",
 				"frames": 36,
 				"loop": true,
-				"description_en": "Breathes frost mist, wings slightly shifting."
+				"description_en": "Hovers with slow wingbeats, breathing frost mist."
 			},
 			{
-				"id": "walk",
+				"id": "fly",
 				"frames": 30,
 				"loop": true,
-				"description_en": "Heavy prowl, wings folded."
+				"description_en": "Flies low over the ground with slow powerful wingbeats, tail trailing."
 			},
 			{
 				"id": "hurt",
@@ -2265,16 +2265,16 @@
 		},
 		"motions": [
 			{
-				"id": "idle",
+				"id": "fly_idle",
 				"frames": 36,
 				"loop": true,
-				"description_en": "Breathes slowly, stars twinkling inside its body."
+				"description_en": "Hovers with slow wingbeats, stars twinkling inside its body."
 			},
 			{
-				"id": "walk",
+				"id": "fly",
 				"frames": 30,
 				"loop": true,
-				"description_en": "Heavy prowl, wings shimmering."
+				"description_en": "Glides forward on shimmering nebula wings."
 			},
 			{
 				"id": "hurt",

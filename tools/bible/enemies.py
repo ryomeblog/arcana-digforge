@@ -160,7 +160,7 @@ D = [
 	      "氷結山脈の頂に棲む白い竜。翼から吹雪を巻き起こし、氷のブレスで一帯を凍てつかせる。",
 	      "A majestic ice dragon with pale blue-white scales, frosted crystal horns, translucent icy wings and a long tail with ice spikes.",
 	      A("breath", "area", "weapon", "範囲（約120px）・前方を扇状に", "首をのけぞらせて冷気を溜め、氷のブレスを吹きつけて一帯を凍らせる。3回目は翼で吹雪を起こし、氷柱を降らせる。", "breath: 0〜22f 溜め／26f 吐き始め／32f 命中・鈍足。blizzard: 0〜24f 羽ばたき／36f 氷柱着弾"),
-	      [M("idle", 36, "Breathes frost mist, wings slightly shifting.", loop=True), M("walk", 30, "Heavy prowl, wings folded.", loop=True),
+	      [M("fly_idle", 36, "Hovers with slow wingbeats, breathing frost mist.", loop=True), M("fly", 30, "Flies low over the ground with slow powerful wingbeats, tail trailing.", loop=True),
 	       M("hurt", 16, "Rears back with a hiss."), M("death", 48, "Crashes down and shatters into ice shards."),
 	       M("roar", 40, "Boss entrance: spreads its wings and roars, snow swirling.", hit=24),
 	       M("attack_frost_breath", 48, "Rears its head and inhales (0-22), breathes a cone of ice at 26, hits at 32, closes its jaws (33-48).", hit=32),
@@ -277,7 +277,7 @@ D = [
 	      "虚空神殿に巣くう、星の闇をまとった竜。虚空のブレスで一帯を消し飛ばす。",
 	      "A void dragon with a pitch-black body full of tiny stars like the night sky, glowing cyan cracks, nebula-colored wings and a crown of crystal horns.",
 	      A("breath", "area", "weapon", "範囲（約130px）", "翼を広げて星の光を溜め、虚空のブレスで前方一帯を薙ぎ払う。3回目は空に虚空の裂け目を開き、星を降らせる。", "breath: 0〜24f 溜め／28f 吐き始め／34f 命中。starfall: 0〜24f 裂け目／38f 着弾"),
-	      [M("idle", 36, "Breathes slowly, stars twinkling inside its body.", loop=True), M("walk", 30, "Heavy prowl, wings shimmering.", loop=True),
+	      [M("fly_idle", 36, "Hovers with slow wingbeats, stars twinkling inside its body.", loop=True), M("fly", 30, "Glides forward on shimmering nebula wings.", loop=True),
 	       M("hurt", 16, "Roars and recoils, stars scattering."), M("death", 48, "Collapses into a swirl of stars that fades."),
 	       M("roar", 40, "Boss entrance: unfolds nebula wings and roars.", hit=24),
 	       M("attack_void_breath", 50, "Inhales starlight (0-24), breathes a void stream at 28, hits at 34, closes (35-50).", hit=34),
@@ -332,6 +332,8 @@ def main() -> None:
 		d["ability"] = m["ability_text"]
 		ids = {x["id"] for x in d["motions"]}
 		for need in ("idle", "hurt", "death"):
+			if need == "idle" and any(k.endswith("idle") for k in ids):
+				continue
 			if need not in ids:
 				errors.append(f"{d['id']} no {need}")
 		if not any(k.startswith("attack") for k in ids):
