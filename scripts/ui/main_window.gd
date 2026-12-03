@@ -215,6 +215,11 @@ func _shot_mode() -> void:
 			for k in int(a.substr(8)) - Game.state.moles.size():
 				Game.state.add_mole(Game.repo, Game.state.add_pickaxe("P02"))
 			Game.state_changed.emit()
+		elif a.begins_with("--stage="):
+			Game.state.stage_index = clampi(int(a.substr(8)) - 1, 0, 9)
+			Game.state.cleared = maxi(Game.state.cleared, Game.state.stage_index)
+			Game.battle.start_round(Game.state)
+			Game.state_changed.emit()
 		elif a.begins_with("--burst="):
 			burst = int(a.substr(8))
 		elif a == "--rest":

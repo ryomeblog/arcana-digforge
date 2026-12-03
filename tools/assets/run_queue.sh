@@ -10,6 +10,7 @@ R="python -X utf8 tools/assets/run_codex.py --parallel 6"
 $R --only golemv2_ --base-only --skip "_fx_"
 for p in icon_ room_ npc_ ui_ gacha_ base_ fx_ home_ app_; do $R --only "$p"; done
 $R --only enemy_ --base-only            # 敵 E09〜E30 の基準画像（敵のバイブル準拠）
+$R --only nav_                         # 下部メニューのアイコン
 $R --only golemv2_
 $R --only enemyv2_
 $R --base-only
