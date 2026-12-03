@@ -138,7 +138,7 @@ def build(item: dict) -> tuple[int, int]:
     for image, output in image_pairs:
         if item["category"] == "背景/戦闘":
             image = stage_image(image, size, output.stem.endswith("_near"))
-        elif item["category"] == "背景/採掘所" or item["asset_id"] == "gacha_backdrop":
+        elif item["category"] in ("背景/採掘所", "背景/メニュー") or item["asset_id"] == "gacha_backdrop":
             image = ImageOps.fit(image, size, method=Image.Resampling.LANCZOS, centering=(0.5, 1.0))
         elif item["format"] == "PNG x3" or item["asset_id"] in {"base_lodge", "app_icon"}:
             image = image.resize(size, Image.Resampling.LANCZOS)
