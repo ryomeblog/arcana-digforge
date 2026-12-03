@@ -211,6 +211,10 @@ func _shot_mode() -> void:
 			for oid: String in Game.repo.ores:
 				Game.state.ores[oid] = 99999
 			Game.state_changed.emit()
+		elif a.begins_with("--moles="):
+			for k in int(a.substr(8)) - Game.state.moles.size():
+				Game.state.add_mole(Game.repo, Game.state.add_pickaxe("P02"))
+			Game.state_changed.emit()
 		elif a.begins_with("--burst="):
 			burst = int(a.substr(8))
 		elif a == "--rest":

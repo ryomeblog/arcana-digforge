@@ -123,6 +123,10 @@ func _refresh() -> void:
 		var spr: Sprite2D = h["sprite"]
 		if h["mole"] < 0:
 			spr.visible = false
+			if h.has("rig"):
+				(h["rig"] as GolemRig).queue_free()
+				h.erase("rig")
+				h["rig_look"] = -1
 			h["name"].text = ""
 			h["bar"].visible = false
 			continue
@@ -135,15 +139,25 @@ func _refresh() -> void:
 			spr.hframes = DIG_FRAMES
 			spr.vframes = 1
 			# 足元（mole1_dig.json の ground）を原点に合わせる
-			spr.scale = Vector2.ONE * 0.5
+			spr.scale = Vector2.ONE * 0.58  # 立ち絵のモグラ（高さ92px）と大きさをそろえる
 			spr.offset = Vector2(128.0 - 109.67, 128.0 - 202.17)
 			spr.centered = true
 		else:
-			spr.texture = Game.mole_texture(look)
-			spr.hframes = 1
-			var th := float(spr.texture.get_height()) if spr.texture else 512.0
-			spr.scale = Vector2.ONE * (92.0 / th)
-			spr.offset = Vector2(0, -th * 0.5)
+			spr.visible = false
+			if h.get("rig_look", -1) != look:
+				if h.has("rig"):
+					(h["rig"] as GolemRig).queue_free()
+				var rig := GolemRig.new()
+				rig.setup_digger(Game.mole_texture(look), 92.0)
+				rig.position = Vector2(0, 4)
+				rig.fx_request.connect(func(_r: GolemRig, _e: Dictionary) -> void: _dig_hit(h))
+				(h["stage"] as Control).add_child(rig)
+				h["rig"] = rig
+				h["rig_look"] = look
+		if look == 0 and _sheet != null and h.has("rig"):
+			(h["rig"] as GolemRig).queue_free()
+			h.erase("rig")
+			h["rig_look"] = -1
 		h["is_sheet"] = look == 0 and _sheet != null
 
 
@@ -199,8 +213,29 @@ func _process(delta: float) -> void:
 				Sfx.play_throttled("dig_hit_0%d" % randi_range(1, 5), 0.05, randf_range(0.95, 1.05), 0.22)
 			spr.frame = f
 			spr.rotation = 0.0
-		else:
-			_fake_swing(spr, float(h["t"]))
+		elif h.has("rig"):
+			(h["rig"] as GolemRig).set_speed(rate)
+
+
+func _dig_hit(h: Dictionary) -> void:
+	## ツルハシが当たった瞬間：土煙と音
+	Sfx.play_throttled("dig_hit_0%d" % randi_range(1, 5), 0.05, randf_range(0.95, 1.05), 0.22)
+	var st: Control = h["stage"]
+	for i in 5:
+		var p := Polygon2D.new()
+		var pts := PackedVector2Array()
+		for k in 8:
+			pts.append(Vector2(cos(TAU * k / 8.0), sin(TAU * k / 8.0)) * randf_range(3.0, 6.0))
+		p.polygon = pts
+		p.color = Color(0.78, 0.62, 0.45, 0.75)
+		p.position = Vector2(-34 + randf_range(-6, 6), 0)
+		st.add_child(p)
+		var d := Vector2(randf_range(-1.0, 0.4), randf_range(-0.9, -0.3)).normalized() * randf_range(14, 26)
+		var tw := p.create_tween().set_parallel()
+		tw.tween_property(p, "position", p.position + d, 0.4).set_ease(Tween.EASE_OUT)
+		tw.tween_property(p, "scale", Vector2(1.8, 1.8), 0.4)
+		tw.tween_property(p, "modulate:a", 0.0, 0.4)
+		tw.chain().tween_callback(p.queue_free)
 
 
 func _fake_swing(spr: Sprite2D, t: float) -> void:

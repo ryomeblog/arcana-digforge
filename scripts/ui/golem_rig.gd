@@ -50,6 +50,25 @@ var _dead := false
 var _t := 0.0
 
 
+## モグラの採掘：30f のツルハシ振り（14f で当たり）をループ再生する。当たりは fx_request（id="dig_hit"）で知らせる
+func setup_digger(tex: Texture2D, height: float) -> void:
+	is_golem = true
+	dir = -1.0
+	_h = height
+	design = {"attack": {"type": "melee"}, "motions": [{"id": "attack_dig", "frames": 30, "hit_frame": 14, "loop": true}],
+		"effects": [{"id": "dig_hit", "frames": 12, "anchor": "ground_target", "phase": "impact", "sync": "attack_dig@14"}]}
+	palette = ["#c89a6a", "#8a5a2a", "#f0dcc0", "#ffffff"]
+	_load_motions()
+	_build_shadow()
+	_build_mesh(tex)
+	_build_hp()
+	play("attack_dig", randf() * 30.0)
+
+
+func set_speed(sp: float) -> void:
+	_speed = sp
+
+
 func setup(tex: Texture2D, height: float, golem: bool, unit_id: String, unit_role: String, interval: float) -> void:
 	is_golem = golem
 	gid = unit_id
