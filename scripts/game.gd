@@ -308,11 +308,12 @@ func item_name(id: String) -> String:
 
 
 func _load_designs() -> void:
-	var f := FileAccess.get_file_as_string("res://data/golem_designs.json")
-	var arr: Variant = JSON.parse_string(f)
-	if arr is Array:
-		for d: Dictionary in arr:
-			designs[d["id"]] = d
+	## ゴーレム（G01〜）と敵（E01〜）のデザインバイブル
+	for path in ["res://data/golem_designs.json", "res://data/enemy_designs.json"]:
+		var arr: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+		if arr is Array:
+			for d: Dictionary in arr:
+				designs[d["id"]] = d
 
 
 func mole_name(look: int) -> String:

@@ -1,0 +1,2632 @@
+[
+	{
+		"id": "E01",
+		"name": "スライム",
+		"size": "small",
+		"palette": [
+			"#8ee04a",
+			"#3f8f2a",
+			"#d8ff9a",
+			"#ffffff"
+		],
+		"concept_ja": "草原にわく黄緑のスライム。ぷるんと縮んでから体当たりしてくる、いちばん最初の相手。",
+		"appearance_en": "A round lime-green slime blob with a glossy highlight, big angry cartoon eyes and a toothy grin. Original monster design. Hand-drawn 2D cartoon game art, polished commercial mobile-game quality, bold clean dark-brown outlines (not black), soft cel shading with one gentle highlight, saturated colors, lighting from top-left, side view FACING RIGHT, full body, centered, transparent background, no ground shadow, no text, no letters, no logo. Menacing but cartoonish, readable silhouette at small size.",
+		"attack": {
+			"type": "melee",
+			"target": "single",
+			"origin": "self",
+			"range_feel": "密着（約20px）",
+			"description_ja": "ぐっと縮んで溜め、跳ねて体ごとぶつかる。",
+			"hit_timing_ja": "0〜14f 縮む／18f 命中／19〜30f 着地して元に戻る"
+		},
+		"motions": [
+			{
+				"id": "idle",
+				"frames": 30,
+				"loop": true,
+				"description_en": "Breathing idle with a small sway."
+			},
+			{
+				"id": "walk",
+				"frames": 24,
+				"loop": true,
+				"description_en": "Hops to the right: squash, leap, land with a jiggle."
+			},
+			{
+				"id": "hurt",
+				"frames": 14,
+				"loop": false,
+				"description_en": "Recoils away from the hit with a squint."
+			},
+			{
+				"id": "death",
+				"frames": 30,
+				"loop": false,
+				"description_en": "Flashes, staggers back and collapses into dust that drifts away."
+			},
+			{
+				"id": "attack_body_slam",
+				"frames": 30,
+				"loop": false,
+				"hit_frame": 18,
+				"description_en": "Squashes flat (0-12), springs forward (13-17), slams into the target at 18 with a big jiggle, settles (19-30)."
+			}
+		],
+		"effects": [
+			{
+				"id": "slime_splat",
+				"frames": 12,
+				"loop": false,
+				"phase": "impact",
+				"layer": "front",
+				"anchor": "target",
+				"sync": "attack_body_slam@18",
+				"description_en": "Green slime splat droplets bursting from the hit point."
+			}
+		],
+		"boss": false,
+		"role": "戦士",
+		"ability": "標準"
+	},
+	{
+		"id": "E02",
+		"name": "洞窟ネズミ",
+		"size": "small",
+		"palette": [
+			"#8a8078",
+			"#5a504a",
+			"#ff8a9a",
+			"#ffffff"
+		],
+		"concept_ja": "坑道から逃げ出してきた灰色の大ネズミ。素早く走り込んで前歯でかじる。",
+		"appearance_en": "A large grey cave rat with a pink tail, red glinting eyes and big front teeth, low crouching pose. Original monster design. Hand-drawn 2D cartoon game art, polished commercial mobile-game quality, bold clean dark-brown outlines (not black), soft cel shading with one gentle highlight, saturated colors, lighting from top-left, side view FACING RIGHT, full body, centered, transparent background, no ground shadow, no text, no letters, no logo. Menacing but cartoonish, readable silhouette at small size.",
+		"attack": {
+			"type": "melee",
+			"target": "single",
+			"origin": "weapon",
+			"range_feel": "密着（約20px）",
+			"description_ja": "低く構えて飛びかかり、前歯でかじる。",
+			"hit_timing_ja": "0〜10f 低く構える／16f 噛みつき命中／17〜30f 離れる"
+		},
+		"motions": [
+			{
+				"id": "idle",
+				"frames": 30,
+				"loop": true,
+				"description_en": "Breathing idle with a small sway."
+			},
+			{
+				"id": "dash_run",
+				"frames": 24,
+				"loop": true,
+				"description_en": "Fast scurry with quick legs and a whipping tail."
+			},
+			{
+				"id": "hurt",
+				"frames": 14,
+				"loop": false,
+				"description_en": "Recoils away from the hit with a squint."
+			},
+			{
+				"id": "death",
+				"frames": 30,
+				"loop": false,
+				"description_en": "Flashes, staggers back and collapses into dust that drifts away."
+			},
+			{
+				"id": "attack_gnaw",
+				"frames": 30,
+				"loop": false,
+				"hit_frame": 16,
+				"description_en": "Crouches low (0-10), lunges (11-15), bites at 16, hops back (17-30)."
+			}
+		],
+		"effects": [
+			{
+				"id": "gnaw_bite_marks",
+				"frames": 10,
+				"loop": false,
+				"phase": "impact",
+				"layer": "front",
+				"anchor": "target",
+				"sync": "attack_gnaw@16",
+				"description_en": "Two small white bite-arc slashes with tiny sparks."
+			}
+		],
+		"boss": false,
+		"role": "速攻",
+		"ability": "高速"
+	},
+	{
+		"id": "E03",
+		"name": "キングスライム",
+		"size": "huge",
+		"palette": [
+			"#5fbf3a",
+			"#2f6a1e",
+			"#ffd24a",
+			"#ffffff"
+		],
+		"concept_ja": "王冠をかぶった巨大スライム。のしかかりで周りをまとめて押しつぶす、草原の主。",
+		"appearance_en": "A huge dripping dark-green king slime with a small golden crown, furious eyes and a wide fanged mouth. Original monster design. Hand-drawn 2D cartoon game art, polished commercial mobile-game quality, bold clean dark-brown outlines (not black), soft cel shading with one gentle highlight, saturated colors, lighting from top-left, side view FACING RIGHT, full body, centered, transparent background, no ground shadow, no text, no letters, no logo. Menacing but cartoonish, readable silhouette at small size.",
+		"attack": {
+			"type": "aoe",
+			"target": "area",
+			"origin": "self",
+			"range_feel": "周囲約60px",
+			"description_ja": "高く伸び上がってから落ちて、周りをまとめて押しつぶす。3回目は分裂したスライム弾を降らせる。",
+			"hit_timing_ja": "press: 0〜18f 伸び上がる／24f 着地命中／25〜40f 波打つ。rain: 12f 弾を吐く／30f 着弾"
+		},
+		"motions": [
+			{
+				"id": "idle",
+				"frames": 36,
+				"loop": true,
+				"description_en": "Breathing idle with a small sway."
+			},
+			{
+				"id": "walk",
+				"frames": 24,
+				"loop": true,
+				"description_en": "Heavy slow slide with a wobbling body and dripping slime."
+			},
+			{
+				"id": "hurt",
+				"frames": 14,
+				"loop": false,
+				"description_en": "Recoils away from the hit with a squint."
+			},
+			{
+				"id": "death",
+				"frames": 40,
+				"loop": false,
+				"description_en": "Wobbles violently, the crown pops off, then melts into a puddle."
+			},
+			{
+				"id": "roar",
+				"frames": 36,
+				"loop": false,
+				"hit_frame": 20,
+				"description_en": "Boss entrance: puffs up huge and roars, crown wobbling."
+			},
+			{
+				"id": "attack_royal_press",
+				"frames": 40,
+				"loop": false,
+				"hit_frame": 24,
+				"description_en": "Stretches tall (0-18), leaps, crashes down at 24 spreading outward, wobbles (25-40)."
+			},
+			{
+				"id": "attack_slime_rain",
+				"frames": 44,
+				"loop": false,
+				"hit_frame": 30,
+				"description_en": "Puffs cheeks (0-11), spits a spray of slime globs upward at 12, they fall on the targets around 30."
+			}
+		],
+		"effects": [
+			{
+				"id": "press_shockwave",
+				"frames": 16,
+				"loop": false,
+				"phase": "impact",
+				"layer": "ground",
+				"anchor": "ground_target",
+				"sync": "attack_royal_press@24",
+				"description_en": "Green slime shockwave ring spreading on the ground with splashes."
+			},
+			{
+				"id": "slime_glob_fall",
+				"frames": 18,
+				"loop": false,
+				"phase": "impact",
+				"layer": "front",
+				"anchor": "sky_above_target",
+				"sync": "attack_slime_rain@24",
+				"description_en": "Several green slime globs falling from above and splatting."
+			},
+			{
+				"id": "roar_burst",
+				"frames": 20,
+				"loop": false,
+				"phase": "main",
+				"layer": "front",
+				"anchor": "self",
+				"sync": "roar@20",
+				"description_en": "Green slime droplets bursting outward with a roar ring."
+			}
+		],
+		"boss": true,
+		"role": "ボス",
+		"ability": "範囲攻撃"
+	},
+	{
+		"id": "E04",
+		"name": "ゴブリン",
+		"size": "small",
+		"palette": [
+			"#8fbf4a",
+			"#6a3e1e",
+			"#ffd48a",
+			"#ffffff"
+		],
+		"concept_ja": "街道で待ち伏せする小柄なゴブリン。棍棒を振り回して殴りかかる。",
+		"appearance_en": "A small green goblin with long pointed ears, a patched leather vest and shorts, grinning and holding a wooden club. Original monster design. Hand-drawn 2D cartoon game art, polished commercial mobile-game quality, bold clean dark-brown outlines (not black), soft cel shading with one gentle highlight, saturated colors, lighting from top-left, side view FACING RIGHT, full body, centered, transparent background, no ground shadow, no text, no letters, no logo. Menacing but cartoonish, readable silhouette at small size.",
+		"attack": {
+			"type": "melee",
+			"target": "single",
+			"origin": "weapon",
+			"range_feel": "密着（約25px）",
+			"description_ja": "棍棒を振りかぶって叩きつける。",
+			"hit_timing_ja": "0〜14f 振りかぶる／19f 命中／20〜32f 振り抜き"
+		},
+		"motions": [
+			{
+				"id": "idle",
+				"frames": 30,
+				"loop": true,
+				"description_en": "Breathing idle with a small sway."
+			},
+			{
+				"id": "walk",
+				"frames": 24,
+				"loop": true,
+				"description_en": "Steady march to the right with a 2-step bob."
+			},
+			{
+				"id": "hurt",
+				"frames": 14,
+				"loop": false,
+				"description_en": "Recoils away from the hit with a squint."
+			},
+			{
+				"id": "death",
+				"frames": 30,
+				"loop": false,
+				"description_en": "Flashes, staggers back and collapses into dust that drifts away."
+			},
+			{
+				"id": "attack_club_bonk",
+				"frames": 32,
+				"loop": false,
+				"hit_frame": 19,
+				"description_en": "Raises the club behind the head (0-14), swings down hard (15-18), bonks at 19, follow-through (20-32)."
+			}
+		],
+		"effects": [
+			{
+				"id": "club_bonk_stars",
+				"frames": 12,
+				"loop": false,
+				"phase": "impact",
+				"layer": "front",
+				"anchor": "target",
+				"sync": "attack_club_bonk@19",
+				"description_en": "Cartoon impact star burst with small dizzy stars."
+			}
+		],
+		"boss": false,
+		"role": "戦士",
+		"ability": "標準"
+	},
+	{
+		"id": "E05",
+		"name": "ゴブリン弓兵",
+		"size": "small",
+		"palette": [
+			"#7aa83a",
+			"#8a2a1a",
+			"#e8c070",
+			"#ffffff"
+		],
+		"concept_ja": "赤い頭巾のゴブリンの弓兵。後ろから矢を放ってくる。",
+		"appearance_en": "A green goblin archer with a red pointed hood, leather armor and a short bow with a quiver of arrows. Original monster design. Hand-drawn 2D cartoon game art, polished commercial mobile-game quality, bold clean dark-brown outlines (not black), soft cel shading with one gentle highlight, saturated colors, lighting from top-left, side view FACING RIGHT, full body, centered, transparent background, no ground shadow, no text, no letters, no logo. Menacing but cartoonish, readable silhouette at small size.",
+		"attack": {
+			"type": "projectile",
+			"target": "single",
+			"origin": "weapon",
+			"range_feel": "遠距離（約140px）",
+			"description_ja": "弓を引き絞って矢を放つ。",
+			"hit_timing_ja": "0〜16f 引き絞る／18f 矢を放つ／命中は飛翔後"
+		},
+		"motions": [
+			{
+				"id": "idle",
+				"frames": 30,
+				"loop": true,
+				"description_en": "Breathing idle with a small sway."
+			},
+			{
+				"id": "walk",
+				"frames": 24,
+				"loop": true,
+				"description_en": "Steady march to the right with a 2-step bob."
+			},
+			{
+				"id": "hurt",
+				"frames": 14,
+				"loop": false,
+				"description_en": "Recoils away from the hit with a squint."
+			},
+			{
+				"id": "death",
+				"frames": 30,
+				"loop": false,
+				"description_en": "Flashes, staggers back and collapses into dust that drifts away."
+			},
+			{
+				"id": "attack_bow_shot",
+				"frames": 32,
+				"loop": false,
+				"hit_frame": 18,
+				"description_en": "Nocks an arrow and draws the bow (0-16), releases at 18 with string recoil, lowers the bow (19-32)."
+			}
+		],
+		"effects": [
+			{
+				"id": "arrow_flight",
+				"frames": 12,
+				"loop": false,
+				"phase": "main",
+				"layer": "front",
+				"anchor": "projectile",
+				"sync": "attack_bow_shot@18",
+				"description_en": "A wooden arrow with a small motion trail flying straight."
+			},
+			{
+				"id": "arrow_hit",
+				"frames": 10,
+				"loop": false,
+				"phase": "impact",
+				"layer": "front",
+				"anchor": "target",
+				"sync": "attack_bow_shot@26",
+				"description_en": "Small splinter burst where the arrow hits."
+			}
+		],
+		"boss": false,
+		"role": "遠距離",
+		"ability": "長射程"
+	},
+	{
+		"id": "E06",
+		"name": "オーク隊長",
+		"size": "large",
+		"palette": [
+			"#7aa040",
+			"#8a2418",
+			"#c8a060",
+			"#ffffff"
+		],
+		"concept_ja": "ゴブリンたちを率いる大柄なオーク。鉄の肩当てに赤い腰布、こぶしの一撃が重い。",
+		"appearance_en": "A burly green orc captain with tusks, a red topknot, iron pauldrons, a red sash and heavy leather armor. Original monster design. Hand-drawn 2D cartoon game art, polished commercial mobile-game quality, bold clean dark-brown outlines (not black), soft cel shading with one gentle highlight, saturated colors, lighting from top-left, side view FACING RIGHT, full body, centered, transparent background, no ground shadow, no text, no letters, no logo. Menacing but cartoonish, readable silhouette at small size.",
+		"attack": {
+			"type": "melee",
+			"target": "single",
+			"origin": "weapon",
+			"range_feel": "近距離（約35px）",
+			"description_ja": "腕を振りかぶって叩き割る。3回目は雄叫びで地面を踏み鳴らし、周りを吹き飛ばす。",
+			"hit_timing_ja": "smash: 0〜18f 溜め／24f 命中。stomp: 0〜20f 雄叫び／26f 踏み鳴らし命中"
+		},
+		"motions": [
+			{
+				"id": "idle",
+				"frames": 32,
+				"loop": true,
+				"description_en": "Breathing idle with a small sway."
+			},
+			{
+				"id": "walk",
+				"frames": 24,
+				"loop": true,
+				"description_en": "Heavy stomping march, shoulders rolling."
+			},
+			{
+				"id": "hurt",
+				"frames": 14,
+				"loop": false,
+				"description_en": "Recoils away from the hit with a squint."
+			},
+			{
+				"id": "death",
+				"frames": 40,
+				"loop": false,
+				"description_en": "Flashes, staggers back and collapses into dust that drifts away."
+			},
+			{
+				"id": "roar",
+				"frames": 36,
+				"loop": false,
+				"hit_frame": 20,
+				"description_en": "Boss entrance: beats its chest and roars."
+			},
+			{
+				"id": "attack_iron_smash",
+				"frames": 40,
+				"loop": false,
+				"hit_frame": 24,
+				"description_en": "Winds up a huge overhead blow (0-18), smashes down at 24, cracks the ground, recovers (25-40)."
+			},
+			{
+				"id": "attack_war_stomp",
+				"frames": 44,
+				"loop": false,
+				"hit_frame": 26,
+				"description_en": "Roars with arms wide (0-20), stomps at 26 sending a dust wave, settles (27-44)."
+			}
+		],
+		"effects": [
+			{
+				"id": "smash_crack",
+				"frames": 14,
+				"loop": false,
+				"phase": "impact",
+				"layer": "ground",
+				"anchor": "ground_target",
+				"sync": "attack_iron_smash@24",
+				"description_en": "Ground cracks and flying rock chips."
+			},
+			{
+				"id": "stomp_wave",
+				"frames": 18,
+				"loop": false,
+				"phase": "impact",
+				"layer": "ground",
+				"anchor": "ground_target",
+				"sync": "attack_war_stomp@26",
+				"description_en": "Expanding brown dust shockwave along the ground."
+			},
+			{
+				"id": "roar_lines",
+				"frames": 18,
+				"loop": false,
+				"phase": "main",
+				"layer": "front",
+				"anchor": "self",
+				"sync": "roar@20",
+				"description_en": "Rough roar shout lines radiating from the mouth."
+			}
+		],
+		"boss": true,
+		"role": "ボス",
+		"ability": "高HP"
+	},
+	{
+		"id": "E07",
+		"name": "スケルトン",
+		"size": "medium",
+		"palette": [
+			"#efe6d0",
+			"#6a3a5a",
+			"#9a8fd0",
+			"#ffffff"
+		],
+		"concept_ja": "墓地から起き上がった骸骨兵。ぼろ布をまとい、骨の腕で殴りかかる。",
+		"appearance_en": "A cartoon skeleton warrior with a big skull, tattered purple cape and a belt, grinning. Original monster design. Hand-drawn 2D cartoon game art, polished commercial mobile-game quality, bold clean dark-brown outlines (not black), soft cel shading with one gentle highlight, saturated colors, lighting from top-left, side view FACING RIGHT, full body, centered, transparent background, no ground shadow, no text, no letters, no logo. Menacing but cartoonish, readable silhouette at small size.",
+		"attack": {
+			"type": "melee",
+			"target": "single",
+			"origin": "weapon",
+			"range_feel": "密着（約25px）",
+			"description_ja": "骨の腕を大きく振って叩く。",
+			"hit_timing_ja": "0〜14f 振りかぶり／18f 命中"
+		},
+		"motions": [
+			{
+				"id": "idle",
+				"frames": 30,
+				"loop": true,
+				"description_en": "Breathing idle with a small sway."
+			},
+			{
+				"id": "walk",
+				"frames": 24,
+				"loop": true,
+				"description_en": "Clacking jerky march, skull bobbing."
+			},
+			{
+				"id": "hurt",
+				"frames": 14,
+				"loop": false,
+				"description_en": "Recoils away from the hit with a squint."
+			},
+			{
+				"id": "death",
+				"frames": 30,
+				"loop": false,
+				"description_en": "Bones fall apart into a pile with the skull rolling."
+			},
+			{
+				"id": "attack_bone_swipe",
+				"frames": 32,
+				"loop": false,
+				"hit_frame": 18,
+				"description_en": "Rattles and pulls an arm back (0-14), swipes at 18, bones clatter (19-32)."
+			}
+		],
+		"effects": [
+			{
+				"id": "bone_swipe_arc",
+				"frames": 10,
+				"loop": false,
+				"phase": "main",
+				"layer": "front",
+				"anchor": "weapon",
+				"sync": "attack_bone_swipe@16",
+				"description_en": "Pale bone-white swipe arc with tiny bone chips."
+			}
+		],
+		"boss": false,
+		"role": "戦士",
+		"ability": "標準"
+	},
+	{
+		"id": "E08",
+		"name": "ゴースト",
+		"size": "medium",
+		"palette": [
+			"#e8c8f0",
+			"#9a6ac0",
+			"#ffffff",
+			"#ffffff"
+		],
+		"concept_ja": "ふわふわ漂う紫の幽霊。すり抜けるように近づき、冷たい手で触れる。攻撃をかわすことがある。",
+		"appearance_en": "A translucent lilac ghost with a wispy tail, a sly grin and half-closed eyes, floating. Original monster design. Hand-drawn 2D cartoon game art, polished commercial mobile-game quality, bold clean dark-brown outlines (not black), soft cel shading with one gentle highlight, saturated colors, lighting from top-left, side view FACING RIGHT, full body, centered, transparent background, no ground shadow, no text, no letters, no logo. Menacing but cartoonish, readable silhouette at small size.",
+		"attack": {
+			"type": "melee",
+			"target": "single",
+			"origin": "self",
+			"range_feel": "近距離（約30px）",
+			"description_ja": "すうっと迫って冷たい手でなでる。",
+			"hit_timing_ja": "0〜14f 透けて迫る／18f 命中"
+		},
+		"motions": [
+			{
+				"id": "idle",
+				"frames": 30,
+				"loop": true,
+				"description_en": "Floating bob with a waving tail."
+			},
+			{
+				"id": "float_move",
+				"frames": 24,
+				"loop": true,
+				"description_en": "Glides forward with a wavy tail."
+			},
+			{
+				"id": "hurt",
+				"frames": 14,
+				"loop": false,
+				"description_en": "Flickers transparent and jolts back."
+			},
+			{
+				"id": "death",
+				"frames": 30,
+				"loop": false,
+				"description_en": "Fades into sparkles drifting upward."
+			},
+			{
+				"id": "attack_chill_touch",
+				"frames": 32,
+				"loop": false,
+				"hit_frame": 18,
+				"description_en": "Fades semi-transparent (0-14), swoops in and touches at 18, drifts back (19-32)."
+			}
+		],
+		"effects": [
+			{
+				"id": "chill_touch_frost",
+				"frames": 12,
+				"loop": false,
+				"phase": "impact",
+				"layer": "front",
+				"anchor": "target",
+				"sync": "attack_chill_touch@18",
+				"description_en": "Pale purple frosty wisps swirling at the touch point."
+			}
+		],
+		"boss": false,
+		"role": "速攻",
+		"ability": "回避"
+	},
+	{
+		"id": "E09",
+		"name": "リッチ",
+		"size": "large",
+		"palette": [
+			"#5a3a8a",
+			"#1a1030",
+			"#8af0c0",
+			"#ffffff"
+		],
+		"concept_ja": "墓地の奥に潜む骸骨の大魔導師。緑の魂火を宿した杖で、地面一帯に呪いの魔法陣を広げる。",
+		"appearance_en": "A tall skeletal lich sorcerer in a tattered deep-purple robe with a bone crown, glowing green eyes, holding a staff topped with a floating green soul flame. Original monster design. Hand-drawn 2D cartoon game art, polished commercial mobile-game quality, bold clean dark-brown outlines (not black), soft cel shading with one gentle highlight, saturated colors, lighting from top-left, side view FACING RIGHT, full body, centered, transparent background, no ground shadow, no text, no letters, no logo. Menacing but cartoonish, readable silhouette at small size.",
+		"attack": {
+			"type": "aoe",
+			"target": "area",
+			"origin": "weapon",
+			"range_feel": "範囲（約100px）",
+			"description_ja": "杖を掲げて敵陣の地面に呪いの魔法陣を描き、緑の魂火を噴き上げる。3回目は空から魂の流星を降らせる。",
+			"hit_timing_ja": "curse: 0〜20f 詠唱／24f 魔法陣／30f 噴き上げ命中。meteor: 0〜22f 詠唱／34f 着弾"
+		},
+		"motions": [
+			{
+				"id": "idle",
+				"frames": 36,
+				"loop": true,
+				"description_en": "Floats slightly with robe swaying and staff flame flickering."
+			},
+			{
+				"id": "float_move",
+				"frames": 30,
+				"loop": true,
+				"description_en": "Glides forward, robe trailing."
+			},
+			{
+				"id": "hurt",
+				"frames": 16,
+				"loop": false,
+				"description_en": "Robe flutters back, eyes flare."
+			},
+			{
+				"id": "death",
+				"frames": 44,
+				"loop": false,
+				"description_en": "Bones collapse inside the robe, the crown falls, soul flame drifts away."
+			},
+			{
+				"id": "roar",
+				"frames": 40,
+				"loop": false,
+				"hit_frame": 24,
+				"description_en": "Boss entrance: raises the staff and cackles, green flames flare."
+			},
+			{
+				"id": "attack_curse_circle",
+				"frames": 44,
+				"loop": false,
+				"hit_frame": 30,
+				"description_en": "Raises the staff and chants (0-20), a cursed circle appears under the targets at 24, green soul fire erupts at 30."
+			},
+			{
+				"id": "attack_soul_meteor",
+				"frames": 50,
+				"loop": false,
+				"hit_frame": 34,
+				"description_en": "Lifts both arms (0-22), green soul meteors fall onto the targets at 34."
+			}
+		],
+		"effects": [
+			{
+				"id": "curse_circle",
+				"frames": 20,
+				"loop": false,
+				"phase": "main",
+				"layer": "ground",
+				"anchor": "ground_target",
+				"sync": "attack_curse_circle@24",
+				"description_en": "A sickly green rune circle with skull glyphs on the ground."
+			},
+			{
+				"id": "soul_fire_eruption",
+				"frames": 16,
+				"loop": false,
+				"phase": "impact",
+				"layer": "front",
+				"anchor": "target",
+				"sync": "attack_curse_circle@30",
+				"description_en": "Green ghostly flames erupting upward."
+			},
+			{
+				"id": "soul_meteor",
+				"frames": 18,
+				"loop": false,
+				"phase": "impact",
+				"layer": "front",
+				"anchor": "sky_above_target",
+				"sync": "attack_soul_meteor@26",
+				"description_en": "Green soul fire meteors streaking down and bursting."
+			},
+			{
+				"id": "lich_aura",
+				"frames": 24,
+				"loop": false,
+				"phase": "main",
+				"layer": "back",
+				"anchor": "self",
+				"sync": "roar@10",
+				"description_en": "Dark purple aura with green motes around the lich."
+			}
+		],
+		"boss": true,
+		"role": "ボス",
+		"ability": "範囲魔法"
+	},
+	{
+		"id": "E10",
+		"name": "火蜥蜴",
+		"size": "medium",
+		"palette": [
+			"#ff7a2c",
+			"#a8301a",
+			"#ffd24a",
+			"#ffffff"
+		],
+		"concept_ja": "溶岩の割れ目に棲む火の蜥蜴。背中の炎のトサカを揺らし、噛みついた相手を燃やす。",
+		"appearance_en": "A red-orange fire salamander lizard with a flaming crest along its back, glowing yellow belly and a flame-tipped tail, low four-legged stance. Original monster design. Hand-drawn 2D cartoon game art, polished commercial mobile-game quality, bold clean dark-brown outlines (not black), soft cel shading with one gentle highlight, saturated colors, lighting from top-left, side view FACING RIGHT, full body, centered, transparent background, no ground shadow, no text, no letters, no logo. Menacing but cartoonish, readable silhouette at small size.",
+		"attack": {
+			"type": "melee",
+			"target": "single",
+			"origin": "weapon",
+			"range_feel": "密着（約25px）",
+			"description_ja": "低く構えて噛みつき、炎を移して燃やす。",
+			"hit_timing_ja": "0〜12f 構える／17f 噛みつき命中／燃え移り"
+		},
+		"motions": [
+			{
+				"id": "idle",
+				"frames": 30,
+				"loop": true,
+				"description_en": "Breathing idle with a small sway."
+			},
+			{
+				"id": "walk",
+				"frames": 24,
+				"loop": true,
+				"description_en": "Low four-legged crawl with a swishing flame tail."
+			},
+			{
+				"id": "hurt",
+				"frames": 14,
+				"loop": false,
+				"description_en": "Recoils away from the hit with a squint."
+			},
+			{
+				"id": "death",
+				"frames": 30,
+				"loop": false,
+				"description_en": "Flashes, staggers back and collapses into dust that drifts away."
+			},
+			{
+				"id": "attack_flame_bite",
+				"frames": 32,
+				"loop": false,
+				"hit_frame": 17,
+				"description_en": "Lowers its head (0-12), lunges and bites at 17 with flames flaring from the jaws, backs off (18-32)."
+			}
+		],
+		"effects": [
+			{
+				"id": "flame_bite_burst",
+				"frames": 12,
+				"loop": false,
+				"phase": "impact",
+				"layer": "front",
+				"anchor": "target",
+				"sync": "attack_flame_bite@17",
+				"description_en": "Small orange flame burst with embers."
+			},
+			{
+				"id": "burn_embers",
+				"frames": 20,
+				"loop": false,
+				"phase": "after",
+				"layer": "front",
+				"anchor": "target",
+				"sync": "attack_flame_bite@19",
+				"description_en": "Lingering embers and small flames (burn)."
+			}
+		],
+		"boss": false,
+		"role": "戦士",
+		"ability": "炎上"
+	},
+	{
+		"id": "E11",
+		"name": "火炎精霊",
+		"size": "medium",
+		"palette": [
+			"#ffb03a",
+			"#ff4a1a",
+			"#fff2a0",
+			"#ffffff"
+		],
+		"concept_ja": "炎がそのまま形をとった精霊。宙に浮かび、火の玉を投げ込んで周りを焼く。",
+		"appearance_en": "A floating fire elemental spirit made of swirling flames with a bright core face, flame arms and no legs, a wispy flame tail. Original monster design. Hand-drawn 2D cartoon game art, polished commercial mobile-game quality, bold clean dark-brown outlines (not black), soft cel shading with one gentle highlight, saturated colors, lighting from top-left, side view FACING RIGHT, full body, centered, transparent background, no ground shadow, no text, no letters, no logo. Menacing but cartoonish, readable silhouette at small size.",
+		"attack": {
+			"type": "projectile",
+			"target": "area",
+			"origin": "weapon",
+			"range_feel": "遠距離（約130px）・着弾点の周囲約40px",
+			"description_ja": "両手に火を集めて火の玉を投げ、着弾点で爆ぜる。",
+			"hit_timing_ja": "0〜16f 火を集める／18f 投擲／28f 着弾爆発"
+		},
+		"motions": [
+			{
+				"id": "idle",
+				"frames": 30,
+				"loop": true,
+				"description_en": "Flames flicker and swirl while hovering."
+			},
+			{
+				"id": "float_move",
+				"frames": 24,
+				"loop": true,
+				"description_en": "Drifts forward, flame tail streaming."
+			},
+			{
+				"id": "hurt",
+				"frames": 14,
+				"loop": false,
+				"description_en": "Flames gutter and shrink."
+			},
+			{
+				"id": "death",
+				"frames": 30,
+				"loop": false,
+				"description_en": "Flares bright and puffs out into smoke."
+			},
+			{
+				"id": "attack_fireball",
+				"frames": 34,
+				"loop": false,
+				"hit_frame": 28,
+				"description_en": "Gathers fire between its hands (0-16), hurls a fireball at 18, flames surge (19-34)."
+			}
+		],
+		"effects": [
+			{
+				"id": "fireball_flight",
+				"frames": 10,
+				"loop": false,
+				"phase": "main",
+				"layer": "front",
+				"anchor": "projectile",
+				"sync": "attack_fireball@18",
+				"description_en": "A roaring fireball with a flame trail."
+			},
+			{
+				"id": "fireball_explosion",
+				"frames": 14,
+				"loop": false,
+				"phase": "impact",
+				"layer": "front",
+				"anchor": "target",
+				"sync": "attack_fireball@28",
+				"description_en": "Orange fire explosion with smoke puffs."
+			}
+		],
+		"boss": false,
+		"role": "遠距離",
+		"ability": "範囲"
+	},
+	{
+		"id": "E12",
+		"name": "溶岩巨人",
+		"size": "huge",
+		"palette": [
+			"#3a2a2a",
+			"#ff5a1a",
+			"#ffd24a",
+			"#ffffff"
+		],
+		"concept_ja": "溶岩要塞の門番。黒い岩の体の割れ目から溶岩が光る巨人。拳で地面を割り、溶岩を噴き出させる。",
+		"appearance_en": "A towering lava giant with a body of black volcanic rock plates, glowing orange lava in the cracks, molten fists and burning eyes. Original monster design. Hand-drawn 2D cartoon game art, polished commercial mobile-game quality, bold clean dark-brown outlines (not black), soft cel shading with one gentle highlight, saturated colors, lighting from top-left, side view FACING RIGHT, full body, centered, transparent background, no ground shadow, no text, no letters, no logo. Menacing but cartoonish, readable silhouette at small size.",
+		"attack": {
+			"type": "aoe",
+			"target": "area",
+			"origin": "weapon",
+			"range_feel": "範囲（約80px）",
+			"description_ja": "両拳を振り上げて地面を叩き割り、割れ目から溶岩を噴き上げる。3回目は溶岩の塊を投げつける。",
+			"hit_timing_ja": "slam: 0〜22f 振り上げ／28f 叩き割り命中。boulder: 0〜20f 持ち上げ／22f 投擲／34f 着弾"
+		},
+		"motions": [
+			{
+				"id": "idle",
+				"frames": 36,
+				"loop": true,
+				"description_en": "Breathing idle with a small sway."
+			},
+			{
+				"id": "walk",
+				"frames": 24,
+				"loop": true,
+				"description_en": "Slow earth-shaking stride, lava dripping."
+			},
+			{
+				"id": "hurt",
+				"frames": 14,
+				"loop": false,
+				"description_en": "Recoils away from the hit with a squint."
+			},
+			{
+				"id": "death",
+				"frames": 44,
+				"loop": false,
+				"description_en": "Cools to grey, cracks and crumbles into rubble."
+			},
+			{
+				"id": "roar",
+				"frames": 40,
+				"loop": false,
+				"hit_frame": 22,
+				"description_en": "Boss entrance: rises up, lava bursting from its cracks."
+			},
+			{
+				"id": "attack_magma_slam",
+				"frames": 44,
+				"loop": false,
+				"hit_frame": 28,
+				"description_en": "Raises both fists (0-22), slams the ground at 28 splitting it, lava geysers, recovers (29-44)."
+			},
+			{
+				"id": "attack_lava_boulder",
+				"frames": 46,
+				"loop": false,
+				"hit_frame": 34,
+				"description_en": "Rips up a glowing lava boulder (0-20), hurls it at 22, it crashes at 34."
+			}
+		],
+		"effects": [
+			{
+				"id": "magma_geyser",
+				"frames": 18,
+				"loop": false,
+				"phase": "impact",
+				"layer": "ground",
+				"anchor": "ground_target",
+				"sync": "attack_magma_slam@28",
+				"description_en": "Lava geysers bursting from cracks in the ground."
+			},
+			{
+				"id": "lava_boulder",
+				"frames": 12,
+				"loop": false,
+				"phase": "main",
+				"layer": "front",
+				"anchor": "projectile",
+				"sync": "attack_lava_boulder@22",
+				"description_en": "A molten boulder trailing smoke."
+			},
+			{
+				"id": "boulder_impact",
+				"frames": 16,
+				"loop": false,
+				"phase": "impact",
+				"layer": "front",
+				"anchor": "target",
+				"sync": "attack_lava_boulder@34",
+				"description_en": "Lava splash explosion with rock shards."
+			}
+		],
+		"boss": true,
+		"role": "ボス",
+		"ability": "高耐久"
+	},
+	{
+		"id": "E13",
+		"name": "氷狼",
+		"size": "medium",
+		"palette": [
+			"#d8f0ff",
+			"#5aa0d0",
+			"#ffffff",
+			"#ffffff"
+		],
+		"concept_ja": "雪山を駆ける白銀の狼。氷の牙で噛みつき、相手の足を凍えさせて鈍らせる。",
+		"appearance_en": "A sleek silver-white ice wolf with frosty blue markings, icicle spikes on its back and glowing pale blue eyes. Original monster design. Hand-drawn 2D cartoon game art, polished commercial mobile-game quality, bold clean dark-brown outlines (not black), soft cel shading with one gentle highlight, saturated colors, lighting from top-left, side view FACING RIGHT, full body, centered, transparent background, no ground shadow, no text, no letters, no logo. Menacing but cartoonish, readable silhouette at small size.",
+		"attack": {
+			"type": "melee",
+			"target": "single",
+			"origin": "weapon",
+			"range_feel": "密着（約25px）",
+			"description_ja": "飛びかかって氷の牙で噛み、霜で動きを鈍らせる。",
+			"hit_timing_ja": "0〜12f 身をかがめる／16f 噛みつき命中／鈍足"
+		},
+		"motions": [
+			{
+				"id": "idle",
+				"frames": 30,
+				"loop": true,
+				"description_en": "Breathing idle with a small sway."
+			},
+			{
+				"id": "dash_run",
+				"frames": 24,
+				"loop": true,
+				"description_en": "Fast loping run, breath misting."
+			},
+			{
+				"id": "hurt",
+				"frames": 14,
+				"loop": false,
+				"description_en": "Recoils away from the hit with a squint."
+			},
+			{
+				"id": "death",
+				"frames": 30,
+				"loop": false,
+				"description_en": "Flashes, staggers back and collapses into dust that drifts away."
+			},
+			{
+				"id": "attack_frost_fang",
+				"frames": 30,
+				"loop": false,
+				"hit_frame": 16,
+				"description_en": "Crouches (0-12), leaps and bites at 16 with frost, lands (17-30)."
+			}
+		],
+		"effects": [
+			{
+				"id": "frost_fang_bite",
+				"frames": 10,
+				"loop": false,
+				"phase": "impact",
+				"layer": "front",
+				"anchor": "target",
+				"sync": "attack_frost_fang@16",
+				"description_en": "Icy bite arcs with ice crystals."
+			},
+			{
+				"id": "slow_frost",
+				"frames": 20,
+				"loop": false,
+				"phase": "after",
+				"layer": "ground",
+				"anchor": "ground_target",
+				"sync": "attack_frost_fang@18",
+				"description_en": "Frost patch spreading on the ground (slow)."
+			}
+		],
+		"boss": false,
+		"role": "速攻",
+		"ability": "鈍足"
+	},
+	{
+		"id": "E14",
+		"name": "氷魔導士",
+		"size": "medium",
+		"palette": [
+			"#9fe0ff",
+			"#3a5aa0",
+			"#ffffff",
+			"#ffffff"
+		],
+		"concept_ja": "氷の杖を持つ魔導士。氷の槍を放ち、当たった相手を凍らせる。",
+		"appearance_en": "An ice mage in a deep-blue hooded robe with frost fur trim, a pale face with a scarf, holding a crystal ice staff. Original monster design. Hand-drawn 2D cartoon game art, polished commercial mobile-game quality, bold clean dark-brown outlines (not black), soft cel shading with one gentle highlight, saturated colors, lighting from top-left, side view FACING RIGHT, full body, centered, transparent background, no ground shadow, no text, no letters, no logo. Menacing but cartoonish, readable silhouette at small size.",
+		"attack": {
+			"type": "projectile",
+			"target": "single",
+			"origin": "weapon",
+			"range_feel": "遠距離（約130px）",
+			"description_ja": "杖に冷気を集め、氷の槍を撃ち出す。当たると凍りつく。",
+			"hit_timing_ja": "0〜16f 冷気を集める／18f 発射／26f 命中・凍結"
+		},
+		"motions": [
+			{
+				"id": "idle",
+				"frames": 30,
+				"loop": true,
+				"description_en": "Breathing idle with a small sway."
+			},
+			{
+				"id": "walk",
+				"frames": 24,
+				"loop": true,
+				"description_en": "Steady march to the right with a 2-step bob."
+			},
+			{
+				"id": "hurt",
+				"frames": 14,
+				"loop": false,
+				"description_en": "Recoils away from the hit with a squint."
+			},
+			{
+				"id": "death",
+				"frames": 30,
+				"loop": false,
+				"description_en": "Flashes, staggers back and collapses into dust that drifts away."
+			},
+			{
+				"id": "attack_ice_lance",
+				"frames": 34,
+				"loop": false,
+				"hit_frame": 26,
+				"description_en": "Points the staff and gathers frost (0-16), fires an ice lance at 18, robe flutters (19-34)."
+			}
+		],
+		"effects": [
+			{
+				"id": "ice_lance",
+				"frames": 10,
+				"loop": false,
+				"phase": "main",
+				"layer": "front",
+				"anchor": "projectile",
+				"sync": "attack_ice_lance@18",
+				"description_en": "A sharp ice lance with frosty mist trail."
+			},
+			{
+				"id": "freeze_block",
+				"frames": 18,
+				"loop": false,
+				"phase": "impact",
+				"layer": "front",
+				"anchor": "target",
+				"sync": "attack_ice_lance@26",
+				"description_en": "Ice crystals forming around the target (freeze)."
+			}
+		],
+		"boss": false,
+		"role": "遠距離",
+		"ability": "凍結"
+	},
+	{
+		"id": "E15",
+		"name": "氷竜",
+		"size": "huge",
+		"palette": [
+			"#c8ecff",
+			"#4a8ac0",
+			"#ffffff",
+			"#ffffff"
+		],
+		"concept_ja": "氷結山脈の頂に棲む白い竜。翼から吹雪を巻き起こし、氷のブレスで一帯を凍てつかせる。",
+		"appearance_en": "A majestic ice dragon with pale blue-white scales, frosted crystal horns, translucent icy wings and a long tail with ice spikes. Original monster design. Hand-drawn 2D cartoon game art, polished commercial mobile-game quality, bold clean dark-brown outlines (not black), soft cel shading with one gentle highlight, saturated colors, lighting from top-left, side view FACING RIGHT, full body, centered, transparent background, no ground shadow, no text, no letters, no logo. Menacing but cartoonish, readable silhouette at small size.",
+		"attack": {
+			"type": "breath",
+			"target": "area",
+			"origin": "weapon",
+			"range_feel": "範囲（約120px）・前方を扇状に",
+			"description_ja": "首をのけぞらせて冷気を溜め、氷のブレスを吹きつけて一帯を凍らせる。3回目は翼で吹雪を起こし、氷柱を降らせる。",
+			"hit_timing_ja": "breath: 0〜22f 溜め／26f 吐き始め／32f 命中・鈍足。blizzard: 0〜24f 羽ばたき／36f 氷柱着弾"
+		},
+		"motions": [
+			{
+				"id": "idle",
+				"frames": 36,
+				"loop": true,
+				"description_en": "Breathes frost mist, wings slightly shifting."
+			},
+			{
+				"id": "walk",
+				"frames": 30,
+				"loop": true,
+				"description_en": "Heavy prowl, wings folded."
+			},
+			{
+				"id": "hurt",
+				"frames": 16,
+				"loop": false,
+				"description_en": "Rears back with a hiss."
+			},
+			{
+				"id": "death",
+				"frames": 48,
+				"loop": false,
+				"description_en": "Crashes down and shatters into ice shards."
+			},
+			{
+				"id": "roar",
+				"frames": 40,
+				"loop": false,
+				"hit_frame": 24,
+				"description_en": "Boss entrance: spreads its wings and roars, snow swirling."
+			},
+			{
+				"id": "attack_frost_breath",
+				"frames": 48,
+				"loop": false,
+				"hit_frame": 32,
+				"description_en": "Rears its head and inhales (0-22), breathes a cone of ice at 26, hits at 32, closes its jaws (33-48)."
+			},
+			{
+				"id": "attack_blizzard",
+				"frames": 52,
+				"loop": false,
+				"hit_frame": 36,
+				"description_en": "Beats its wings (0-24), a blizzard brings icicles crashing down at 36."
+			}
+		],
+		"effects": [
+			{
+				"id": "frost_breath_cone",
+				"frames": 18,
+				"loop": false,
+				"phase": "main",
+				"layer": "front",
+				"anchor": "weapon",
+				"sync": "attack_frost_breath@26",
+				"description_en": "A wide cone of icy breath with snow particles."
+			},
+			{
+				"id": "frost_ground",
+				"frames": 20,
+				"loop": false,
+				"phase": "impact",
+				"layer": "ground",
+				"anchor": "ground_target",
+				"sync": "attack_frost_breath@32",
+				"description_en": "Ice spreading over the ground with frost spikes (slow)."
+			},
+			{
+				"id": "icicle_rain",
+				"frames": 18,
+				"loop": false,
+				"phase": "impact",
+				"layer": "front",
+				"anchor": "sky_above_target",
+				"sync": "attack_blizzard@28",
+				"description_en": "Icicles falling and shattering."
+			}
+		],
+		"boss": true,
+		"role": "ボス",
+		"ability": "範囲鈍足"
+	},
+	{
+		"id": "E16",
+		"name": "暗黒騎士",
+		"size": "large",
+		"palette": [
+			"#2a2a3a",
+			"#7a4aa0",
+			"#c8b0ff",
+			"#ffffff"
+		],
+		"concept_ja": "暗黒城の衛兵。黒い全身鎧と大盾で攻撃を受け止め、大剣で斬り伏せる。",
+		"appearance_en": "A dark knight in black full plate armor with purple trim, a horned helm with a glowing violet visor slit, a tower shield and a broad sword. Original monster design. Hand-drawn 2D cartoon game art, polished commercial mobile-game quality, bold clean dark-brown outlines (not black), soft cel shading with one gentle highlight, saturated colors, lighting from top-left, side view FACING RIGHT, full body, centered, transparent background, no ground shadow, no text, no letters, no logo. Menacing but cartoonish, readable silhouette at small size.",
+		"attack": {
+			"type": "melee",
+			"target": "single",
+			"origin": "weapon",
+			"range_feel": "近距離（約35px）",
+			"description_ja": "大盾で受けながら前に出て、大剣で袈裟斬りにする。受けるダメージを減らす。",
+			"hit_timing_ja": "0〜16f 構える／22f 斬撃命中"
+		},
+		"motions": [
+			{
+				"id": "idle",
+				"frames": 32,
+				"loop": true,
+				"description_en": "Breathing idle with a small sway."
+			},
+			{
+				"id": "walk",
+				"frames": 24,
+				"loop": true,
+				"description_en": "Slow armored march behind the shield."
+			},
+			{
+				"id": "hurt",
+				"frames": 14,
+				"loop": false,
+				"description_en": "Recoils away from the hit with a squint."
+			},
+			{
+				"id": "death",
+				"frames": 30,
+				"loop": false,
+				"description_en": "Flashes, staggers back and collapses into dust that drifts away."
+			},
+			{
+				"id": "attack_dark_cleave",
+				"frames": 38,
+				"loop": false,
+				"hit_frame": 22,
+				"description_en": "Raises the sword behind the shield (0-16), cleaves diagonally at 22, settles behind the shield (23-38)."
+			},
+			{
+				"id": "guard",
+				"frames": 24,
+				"loop": false,
+				"description_en": "Braces behind the tower shield, violet light on the rim."
+			}
+		],
+		"effects": [
+			{
+				"id": "dark_cleave_arc",
+				"frames": 12,
+				"loop": false,
+				"phase": "main",
+				"layer": "front",
+				"anchor": "weapon",
+				"sync": "attack_dark_cleave@20",
+				"description_en": "A heavy violet-black sword slash arc."
+			},
+			{
+				"id": "shield_ward",
+				"frames": 20,
+				"loop": false,
+				"phase": "main",
+				"layer": "front",
+				"anchor": "self",
+				"sync": "guard@4",
+				"description_en": "Violet ward glow on the shield (damage reduction)."
+			}
+		],
+		"boss": false,
+		"role": "タンク",
+		"ability": "軽減"
+	},
+	{
+		"id": "E17",
+		"name": "影の刺客",
+		"size": "medium",
+		"palette": [
+			"#2a2030",
+			"#a03a5a",
+			"#e8e0ff",
+			"#ffffff"
+		],
+		"concept_ja": "影から影へ渡る暗殺者。最初の一撃が特に鋭い双短剣の使い手。",
+		"appearance_en": "A slim shadow assassin in a dark hooded outfit and mask, glowing red eyes, a long scarf and twin curved daggers. Original monster design. Hand-drawn 2D cartoon game art, polished commercial mobile-game quality, bold clean dark-brown outlines (not black), soft cel shading with one gentle highlight, saturated colors, lighting from top-left, side view FACING RIGHT, full body, centered, transparent background, no ground shadow, no text, no letters, no logo. Menacing but cartoonish, readable silhouette at small size.",
+		"attack": {
+			"type": "melee",
+			"target": "single",
+			"origin": "weapon",
+			"range_feel": "密着（約25px）",
+			"description_ja": "影に沈んで背後から現れ、双短剣で交差斬り。初撃が強い。",
+			"hit_timing_ja": "0〜10f 影に沈む／14f 出現／18f 交差斬り命中"
+		},
+		"motions": [
+			{
+				"id": "idle",
+				"frames": 30,
+				"loop": true,
+				"description_en": "Breathing idle with a small sway."
+			},
+			{
+				"id": "dash_run",
+				"frames": 24,
+				"loop": true,
+				"description_en": "Fast low dash with the scarf trailing."
+			},
+			{
+				"id": "hurt",
+				"frames": 14,
+				"loop": false,
+				"description_en": "Recoils away from the hit with a squint."
+			},
+			{
+				"id": "death",
+				"frames": 30,
+				"loop": false,
+				"description_en": "Flashes, staggers back and collapses into dust that drifts away."
+			},
+			{
+				"id": "attack_shadow_strike",
+				"frames": 32,
+				"loop": false,
+				"hit_frame": 18,
+				"description_en": "Melts into shadow (0-10), reappears at 14 and slashes crosswise at 18, vanishes back (19-32)."
+			}
+		],
+		"effects": [
+			{
+				"id": "shadow_x_slash",
+				"frames": 10,
+				"loop": false,
+				"phase": "impact",
+				"layer": "front",
+				"anchor": "target",
+				"sync": "attack_shadow_strike@18",
+				"description_en": "A sharp crimson X-shaped double slash."
+			},
+			{
+				"id": "shadow_smoke",
+				"frames": 14,
+				"loop": false,
+				"phase": "main",
+				"layer": "back",
+				"anchor": "self",
+				"sync": "attack_shadow_strike@2",
+				"description_en": "Black smoke puffs as it sinks into shadow."
+			}
+		],
+		"boss": false,
+		"role": "速攻",
+		"ability": "初撃強化"
+	},
+	{
+		"id": "E18",
+		"name": "死の騎士",
+		"size": "huge",
+		"palette": [
+			"#1a1a24",
+			"#6aff9a",
+			"#c0c0d0",
+			"#ffffff"
+		],
+		"concept_ja": "暗黒城の主。骸骨の馬にまたがり、死の大鎌を振るう騎士。攻撃を受けると即座に斬り返す。",
+		"appearance_en": "A death knight riding a skeletal nightmare horse, wearing spiked black armor with a ragged cape, ghostly green fire in the eyes, wielding a huge scythe. Original monster design. Hand-drawn 2D cartoon game art, polished commercial mobile-game quality, bold clean dark-brown outlines (not black), soft cel shading with one gentle highlight, saturated colors, lighting from top-left, side view FACING RIGHT, full body, centered, transparent background, no ground shadow, no text, no letters, no logo. Menacing but cartoonish, readable silhouette at small size.",
+		"attack": {
+			"type": "melee",
+			"target": "area",
+			"origin": "weapon",
+			"range_feel": "近距離（約50px）・前方を薙ぐ",
+			"description_ja": "大鎌で前方を大きく薙ぎ払う。受けた攻撃には斬り返しで応じる。3回目は冥府の騎馬突撃。",
+			"hit_timing_ja": "reap: 0〜20f 振りかぶり／26f 薙ぎ払い命中。charge: 0〜16f 馬が棹立ち／30f 突撃命中"
+		},
+		"motions": [
+			{
+				"id": "idle",
+				"frames": 36,
+				"loop": true,
+				"description_en": "Breathing idle with a small sway."
+			},
+			{
+				"id": "walk",
+				"frames": 24,
+				"loop": true,
+				"description_en": "The skeletal horse trots, cape billowing."
+			},
+			{
+				"id": "hurt",
+				"frames": 14,
+				"loop": false,
+				"description_en": "Recoils away from the hit with a squint."
+			},
+			{
+				"id": "death",
+				"frames": 48,
+				"loop": false,
+				"description_en": "Horse collapses, the knight dissolves into green ghost fire."
+			},
+			{
+				"id": "roar",
+				"frames": 40,
+				"loop": false,
+				"hit_frame": 24,
+				"description_en": "Boss entrance: the horse rears and the knight raises the scythe."
+			},
+			{
+				"id": "attack_death_reap",
+				"frames": 44,
+				"loop": false,
+				"hit_frame": 26,
+				"description_en": "Draws the scythe back (0-20), reaps in a wide arc at 26, spins it back (27-44)."
+			},
+			{
+				"id": "attack_nether_charge",
+				"frames": 48,
+				"loop": false,
+				"hit_frame": 30,
+				"description_en": "Horse rears (0-16), charges forward wreathed in green fire, impact at 30, wheels around (31-48)."
+			},
+			{
+				"id": "counter",
+				"frames": 20,
+				"loop": false,
+				"hit_frame": 10,
+				"description_en": "Instant parry and riposte slash."
+			}
+		],
+		"effects": [
+			{
+				"id": "reap_arc",
+				"frames": 14,
+				"loop": false,
+				"phase": "main",
+				"layer": "front",
+				"anchor": "weapon",
+				"sync": "attack_death_reap@24",
+				"description_en": "A huge ghostly green scythe arc."
+			},
+			{
+				"id": "nether_charge_trail",
+				"frames": 20,
+				"loop": false,
+				"phase": "main",
+				"layer": "back",
+				"anchor": "self",
+				"sync": "attack_nether_charge@16",
+				"description_en": "Green ghost fire trail behind the charging horse."
+			},
+			{
+				"id": "charge_impact",
+				"frames": 14,
+				"loop": false,
+				"phase": "impact",
+				"layer": "front",
+				"anchor": "target",
+				"sync": "attack_nether_charge@30",
+				"description_en": "Green fire impact burst."
+			},
+			{
+				"id": "counter_flash",
+				"frames": 10,
+				"loop": false,
+				"phase": "impact",
+				"layer": "front",
+				"anchor": "weapon",
+				"sync": "counter@10",
+				"description_en": "A quick bright riposte slash."
+			}
+		],
+		"boss": true,
+		"role": "ボス",
+		"ability": "反撃"
+	},
+	{
+		"id": "E19",
+		"name": "機械兵",
+		"size": "medium",
+		"palette": [
+			"#c8a050",
+			"#5a4a3a",
+			"#7af0ff",
+			"#ffffff"
+		],
+		"concept_ja": "古代都市を守る真鍮の機械兵。腕のピストンで連続パンチを繰り出す。",
+		"appearance_en": "A brass clockwork soldier robot with riveted plates, a round head with a single cyan eye lens, piston arms and gear joints. Original monster design. Hand-drawn 2D cartoon game art, polished commercial mobile-game quality, bold clean dark-brown outlines (not black), soft cel shading with one gentle highlight, saturated colors, lighting from top-left, side view FACING RIGHT, full body, centered, transparent background, no ground shadow, no text, no letters, no logo. Menacing but cartoonish, readable silhouette at small size.",
+		"attack": {
+			"type": "melee",
+			"target": "single",
+			"origin": "weapon",
+			"range_feel": "密着（約25px）",
+			"description_ja": "ピストンの腕で2連続のパンチ。",
+			"hit_timing_ja": "0〜12f 蒸気を溜める／16f・22f 連撃命中"
+		},
+		"motions": [
+			{
+				"id": "idle",
+				"frames": 30,
+				"loop": true,
+				"description_en": "Breathing idle with a small sway."
+			},
+			{
+				"id": "walk",
+				"frames": 24,
+				"loop": true,
+				"description_en": "Mechanical stomping march with puffs of steam."
+			},
+			{
+				"id": "hurt",
+				"frames": 14,
+				"loop": false,
+				"description_en": "Recoils away from the hit with a squint."
+			},
+			{
+				"id": "death",
+				"frames": 30,
+				"loop": false,
+				"description_en": "Sparks, gears pop out and it topples over."
+			},
+			{
+				"id": "attack_piston_combo",
+				"frames": 36,
+				"loop": false,
+				"hit_frame": 22,
+				"hit_frames": [
+					16,
+					22
+				],
+				"description_en": "Vents steam (0-12), punches at 16 and again at 22, pistons reset (23-36)."
+			}
+		],
+		"effects": [
+			{
+				"id": "piston_punch_spark",
+				"frames": 8,
+				"loop": false,
+				"phase": "impact",
+				"layer": "front",
+				"anchor": "target",
+				"sync": "attack_piston_combo@16",
+				"description_en": "Brass spark burst with a small steam puff."
+			},
+			{
+				"id": "piston_punch_spark2",
+				"frames": 8,
+				"loop": false,
+				"phase": "impact",
+				"layer": "front",
+				"anchor": "target",
+				"sync": "attack_piston_combo@22",
+				"description_en": "Second brass spark burst."
+			}
+		],
+		"boss": false,
+		"role": "戦士",
+		"ability": "連撃"
+	},
+	{
+		"id": "E20",
+		"name": "砲撃機",
+		"size": "medium",
+		"palette": [
+			"#a88040",
+			"#4a4030",
+			"#ffb03a",
+			"#ffffff"
+		],
+		"concept_ja": "背中に大砲を積んだ四脚の機械。遠くから砲弾を撃ち込んでくる。",
+		"appearance_en": "A four-legged clockwork artillery walker with a brass cannon on its back, smoking chimney and copper plating. Original monster design. Hand-drawn 2D cartoon game art, polished commercial mobile-game quality, bold clean dark-brown outlines (not black), soft cel shading with one gentle highlight, saturated colors, lighting from top-left, side view FACING RIGHT, full body, centered, transparent background, no ground shadow, no text, no letters, no logo. Menacing but cartoonish, readable silhouette at small size.",
+		"attack": {
+			"type": "projectile",
+			"target": "single",
+			"origin": "weapon",
+			"range_feel": "超遠距離（約150px）",
+			"description_ja": "脚を踏ん張って砲身を上げ、砲弾を撃ち込む。",
+			"hit_timing_ja": "0〜16f 照準／18f 発射／30f 着弾爆発"
+		},
+		"motions": [
+			{
+				"id": "idle",
+				"frames": 30,
+				"loop": true,
+				"description_en": "Breathing idle with a small sway."
+			},
+			{
+				"id": "walk",
+				"frames": 24,
+				"loop": true,
+				"description_en": "Clanking four-legged walk."
+			},
+			{
+				"id": "hurt",
+				"frames": 14,
+				"loop": false,
+				"description_en": "Recoils away from the hit with a squint."
+			},
+			{
+				"id": "death",
+				"frames": 30,
+				"loop": false,
+				"description_en": "Flashes, staggers back and collapses into dust that drifts away."
+			},
+			{
+				"id": "attack_cannon_shot",
+				"frames": 38,
+				"loop": false,
+				"hit_frame": 30,
+				"description_en": "Braces its legs and raises the cannon (0-16), fires at 18 with recoil and smoke, resets (19-38)."
+			}
+		],
+		"effects": [
+			{
+				"id": "cannon_muzzle",
+				"frames": 8,
+				"loop": false,
+				"phase": "main",
+				"layer": "front",
+				"anchor": "weapon",
+				"sync": "attack_cannon_shot@18",
+				"description_en": "Cannon muzzle flash and smoke ring."
+			},
+			{
+				"id": "cannon_shell",
+				"frames": 12,
+				"loop": false,
+				"phase": "main",
+				"layer": "front",
+				"anchor": "projectile",
+				"sync": "attack_cannon_shot@18",
+				"description_en": "An iron cannonball arcing with a smoke trail."
+			},
+			{
+				"id": "shell_explosion",
+				"frames": 14,
+				"loop": false,
+				"phase": "impact",
+				"layer": "front",
+				"anchor": "target",
+				"sync": "attack_cannon_shot@30",
+				"description_en": "Orange explosion with brass shrapnel."
+			}
+		],
+		"boss": false,
+		"role": "遠距離",
+		"ability": "長射程"
+	},
+	{
+		"id": "E21",
+		"name": "古代機神",
+		"size": "huge",
+		"palette": [
+			"#d0a040",
+			"#3a3a4a",
+			"#7af0ff",
+			"#ffffff"
+		],
+		"concept_ja": "古代機械都市の中枢を守る巨大な機神。胸の主砲から光線を放ち、肩の砲で一帯を砲撃する。",
+		"appearance_en": "A colossal ancient machine god of brass and dark iron, a glowing cyan core in its chest, shoulder cannons, huge gear wings on its back. Original monster design. Hand-drawn 2D cartoon game art, polished commercial mobile-game quality, bold clean dark-brown outlines (not black), soft cel shading with one gentle highlight, saturated colors, lighting from top-left, side view FACING RIGHT, full body, centered, transparent background, no ground shadow, no text, no letters, no logo. Menacing but cartoonish, readable silhouette at small size.",
+		"attack": {
+			"type": "beam",
+			"target": "line",
+			"origin": "weapon",
+			"range_feel": "直線（約160px）",
+			"description_ja": "胸の主砲に光を溜め、前方一直線を光線で薙ぐ。3回目は肩の砲で一帯を絨毯砲撃。",
+			"hit_timing_ja": "beam: 0〜24f 充填／28f 発射／30〜40f 照射。barrage: 0〜18f 展開／30f 着弾"
+		},
+		"motions": [
+			{
+				"id": "idle",
+				"frames": 36,
+				"loop": true,
+				"description_en": "Breathing idle with a small sway."
+			},
+			{
+				"id": "walk",
+				"frames": 24,
+				"loop": true,
+				"description_en": "Slow massive stride, gears turning."
+			},
+			{
+				"id": "hurt",
+				"frames": 14,
+				"loop": false,
+				"description_en": "Recoils away from the hit with a squint."
+			},
+			{
+				"id": "death",
+				"frames": 48,
+				"loop": false,
+				"description_en": "Core flickers out, plates fall off, it kneels and powers down."
+			},
+			{
+				"id": "roar",
+				"frames": 40,
+				"loop": false,
+				"hit_frame": 24,
+				"description_en": "Boss entrance: gear wings unfold and the core lights up."
+			},
+			{
+				"id": "attack_core_beam",
+				"frames": 50,
+				"loop": false,
+				"hit_frame": 32,
+				"description_en": "Chest core charges (0-24), fires a beam at 28 sweeping forward (28-40), vents (41-50)."
+			},
+			{
+				"id": "attack_barrage",
+				"frames": 48,
+				"loop": false,
+				"hit_frame": 30,
+				"description_en": "Opens shoulder cannons (0-18), fires volleys that rain down at 30."
+			}
+		],
+		"effects": [
+			{
+				"id": "core_charge",
+				"frames": 24,
+				"loop": false,
+				"phase": "anticipation",
+				"layer": "front",
+				"anchor": "self",
+				"sync": "attack_core_beam@0",
+				"description_en": "Cyan energy gathering into the chest core."
+			},
+			{
+				"id": "core_beam",
+				"frames": 14,
+				"loop": false,
+				"phase": "main",
+				"layer": "front",
+				"anchor": "weapon",
+				"sync": "attack_core_beam@28",
+				"description_en": "A thick cyan energy beam."
+			},
+			{
+				"id": "barrage_shells",
+				"frames": 18,
+				"loop": false,
+				"phase": "impact",
+				"layer": "front",
+				"anchor": "sky_above_target",
+				"sync": "attack_barrage@22",
+				"description_en": "Shells raining down and exploding."
+			}
+		],
+		"boss": true,
+		"role": "ボス",
+		"ability": "範囲砲撃"
+	},
+	{
+		"id": "E22",
+		"name": "堕天兵",
+		"size": "medium",
+		"palette": [
+			"#4a3a6a",
+			"#c8a0ff",
+			"#f0e0ff",
+			"#ffffff"
+		],
+		"concept_ja": "深淵に堕ちた天の兵士。黒ずんだ羽と槍を持ち、鎧の隙間を貫く一撃は防御を無視する。",
+		"appearance_en": "A fallen angel soldier with dark tattered wings, cracked dark-violet armor and a halo fragment, holding a long spear. Original monster design. Hand-drawn 2D cartoon game art, polished commercial mobile-game quality, bold clean dark-brown outlines (not black), soft cel shading with one gentle highlight, saturated colors, lighting from top-left, side view FACING RIGHT, full body, centered, transparent background, no ground shadow, no text, no letters, no logo. Menacing but cartoonish, readable silhouette at small size.",
+		"attack": {
+			"type": "melee",
+			"target": "single",
+			"origin": "weapon",
+			"range_feel": "近距離（約40px）",
+			"description_ja": "槍を引いて溜め、鎧を無視して貫く突き。",
+			"hit_timing_ja": "0〜14f 構える／20f 突き命中"
+		},
+		"motions": [
+			{
+				"id": "idle",
+				"frames": 30,
+				"loop": true,
+				"description_en": "Breathing idle with a small sway."
+			},
+			{
+				"id": "walk",
+				"frames": 24,
+				"loop": true,
+				"description_en": "Marches with wings half-spread."
+			},
+			{
+				"id": "hurt",
+				"frames": 14,
+				"loop": false,
+				"description_en": "Recoils away from the hit with a squint."
+			},
+			{
+				"id": "death",
+				"frames": 30,
+				"loop": false,
+				"description_en": "Flashes, staggers back and collapses into dust that drifts away."
+			},
+			{
+				"id": "attack_piercing_thrust",
+				"frames": 34,
+				"loop": false,
+				"hit_frame": 20,
+				"description_en": "Draws the spear back (0-14), thrusts at 20 with a violet streak, withdraws (21-34)."
+			}
+		],
+		"effects": [
+			{
+				"id": "pierce_streak",
+				"frames": 10,
+				"loop": false,
+				"phase": "impact",
+				"layer": "front",
+				"anchor": "target",
+				"sync": "attack_piercing_thrust@20",
+				"description_en": "A violet piercing streak bursting through the target."
+			}
+		],
+		"boss": false,
+		"role": "戦士",
+		"ability": "防御無視"
+	},
+	{
+		"id": "E23",
+		"name": "深淵術師",
+		"size": "medium",
+		"palette": [
+			"#3a1a5a",
+			"#a35cff",
+			"#7af0ff",
+			"#ffffff"
+		],
+		"concept_ja": "深淵の魔力を操る術師。敵の足元に紫の呪いを張り、力を弱める。",
+		"appearance_en": "An abyss sorcerer in a dark purple robe with eye patterns, a masked face, floating orbs of violet energy around the hands. Original monster design. Hand-drawn 2D cartoon game art, polished commercial mobile-game quality, bold clean dark-brown outlines (not black), soft cel shading with one gentle highlight, saturated colors, lighting from top-left, side view FACING RIGHT, full body, centered, transparent background, no ground shadow, no text, no letters, no logo. Menacing but cartoonish, readable silhouette at small size.",
+		"attack": {
+			"type": "aoe",
+			"target": "area",
+			"origin": "ground",
+			"range_feel": "範囲（約70px）",
+			"description_ja": "両手の魔球から呪いを放ち、敵の足元に弱体化の紋を広げる。",
+			"hit_timing_ja": "0〜18f 詠唱／24f 紋が広がる命中"
+		},
+		"motions": [
+			{
+				"id": "idle",
+				"frames": 30,
+				"loop": true,
+				"description_en": "Breathing idle with a small sway."
+			},
+			{
+				"id": "walk",
+				"frames": 24,
+				"loop": true,
+				"description_en": "Glides forward with orbs circling."
+			},
+			{
+				"id": "hurt",
+				"frames": 14,
+				"loop": false,
+				"description_en": "Recoils away from the hit with a squint."
+			},
+			{
+				"id": "death",
+				"frames": 30,
+				"loop": false,
+				"description_en": "Flashes, staggers back and collapses into dust that drifts away."
+			},
+			{
+				"id": "attack_hex_field",
+				"frames": 38,
+				"loop": false,
+				"hit_frame": 24,
+				"description_en": "Raises the orbs and chants (0-18), a violet hex sigil spreads under the targets at 24, fades (25-38)."
+			}
+		],
+		"effects": [
+			{
+				"id": "hex_sigil",
+				"frames": 20,
+				"loop": false,
+				"phase": "main",
+				"layer": "ground",
+				"anchor": "ground_target",
+				"sync": "attack_hex_field@20",
+				"description_en": "A violet eye-shaped hex sigil on the ground (weaken)."
+			},
+			{
+				"id": "hex_orbs",
+				"frames": 18,
+				"loop": false,
+				"phase": "anticipation",
+				"layer": "front",
+				"anchor": "self",
+				"sync": "attack_hex_field@0",
+				"description_en": "Violet orbs swirling and gathering."
+			}
+		],
+		"boss": false,
+		"role": "遠距離",
+		"ability": "弱体化"
+	},
+	{
+		"id": "E24",
+		"name": "深淵王",
+		"size": "huge",
+		"palette": [
+			"#2a1040",
+			"#a35cff",
+			"#ffd24a",
+			"#ffffff"
+		],
+		"concept_ja": "深淵宮殿の玉座に君臨する王。冠と外套をまとい、周りの敵をまとめて弱らせる。",
+		"appearance_en": "An abyss king with a towering dark crown, a flowing violet-black cloak with gold trim, glowing eyes in shadow, holding a scepter with a violet gem. Original monster design. Hand-drawn 2D cartoon game art, polished commercial mobile-game quality, bold clean dark-brown outlines (not black), soft cel shading with one gentle highlight, saturated colors, lighting from top-left, side view FACING RIGHT, full body, centered, transparent background, no ground shadow, no text, no letters, no logo. Menacing but cartoonish, readable silhouette at small size.",
+		"attack": {
+			"type": "aoe",
+			"target": "area",
+			"origin": "weapon",
+			"range_feel": "範囲（約120px）",
+			"description_ja": "王笏を掲げて深淵の重圧を広げ、範囲内の敵をまとめて弱らせる。3回目は深淵の門を開き、闇の手を地面から伸ばす。",
+			"hit_timing_ja": "pressure: 0〜20f 掲げる／28f 波動命中。gate: 0〜24f 門を開く／36f 闇の手命中"
+		},
+		"motions": [
+			{
+				"id": "idle",
+				"frames": 36,
+				"loop": true,
+				"description_en": "Breathing idle with a small sway."
+			},
+			{
+				"id": "walk",
+				"frames": 24,
+				"loop": true,
+				"description_en": "Slow regal stride, cloak flowing."
+			},
+			{
+				"id": "hurt",
+				"frames": 14,
+				"loop": false,
+				"description_en": "Recoils away from the hit with a squint."
+			},
+			{
+				"id": "death",
+				"frames": 48,
+				"loop": false,
+				"description_en": "The crown falls, it dissolves into violet smoke."
+			},
+			{
+				"id": "roar",
+				"frames": 40,
+				"loop": false,
+				"hit_frame": 24,
+				"description_en": "Boss entrance: rises from the throne and spreads the cloak."
+			},
+			{
+				"id": "attack_abyss_pressure",
+				"frames": 44,
+				"loop": false,
+				"hit_frame": 28,
+				"description_en": "Raises the scepter (0-20), a violet pressure wave pulses out at 28."
+			},
+			{
+				"id": "attack_abyss_gate",
+				"frames": 52,
+				"loop": false,
+				"hit_frame": 36,
+				"description_en": "Opens a dark gate (0-24), shadow hands burst from the ground at 36."
+			}
+		],
+		"effects": [
+			{
+				"id": "pressure_wave",
+				"frames": 18,
+				"loop": false,
+				"phase": "impact",
+				"layer": "ground",
+				"anchor": "ground_target",
+				"sync": "attack_abyss_pressure@28",
+				"description_en": "Violet ring wave flattening the ground (weaken)."
+			},
+			{
+				"id": "shadow_hands",
+				"frames": 20,
+				"loop": false,
+				"phase": "impact",
+				"layer": "front",
+				"anchor": "target",
+				"sync": "attack_abyss_gate@34",
+				"description_en": "Shadowy hands clawing up from the ground."
+			},
+			{
+				"id": "king_aura",
+				"frames": 24,
+				"loop": false,
+				"phase": "main",
+				"layer": "back",
+				"anchor": "self",
+				"sync": "roar@8",
+				"description_en": "Violet aura with gold sparks."
+			}
+		],
+		"boss": true,
+		"role": "ボス",
+		"ability": "範囲弱体化"
+	},
+	{
+		"id": "E25",
+		"name": "星獣",
+		"size": "large",
+		"palette": [
+			"#3a4a9a",
+			"#7af0ff",
+			"#ffffff",
+			"#ffffff"
+		],
+		"concept_ja": "星空の模様をもつ神獣。星の障壁を張って攻撃を防ぎながら前進する。",
+		"appearance_en": "A large celestial beast like a stag-lion with a starry night-sky pattern on its fur, crystal antlers and a glowing mane. Original monster design. Hand-drawn 2D cartoon game art, polished commercial mobile-game quality, bold clean dark-brown outlines (not black), soft cel shading with one gentle highlight, saturated colors, lighting from top-left, side view FACING RIGHT, full body, centered, transparent background, no ground shadow, no text, no letters, no logo. Menacing but cartoonish, readable silhouette at small size.",
+		"attack": {
+			"type": "melee",
+			"target": "single",
+			"origin": "weapon",
+			"range_feel": "近距離（約35px）",
+			"description_ja": "星の角で突き上げる。自身に星の障壁を張る。",
+			"hit_timing_ja": "0〜16f 頭を下げる／22f 突き上げ命中"
+		},
+		"motions": [
+			{
+				"id": "idle",
+				"frames": 32,
+				"loop": true,
+				"description_en": "Breathing idle with a small sway."
+			},
+			{
+				"id": "walk",
+				"frames": 24,
+				"loop": true,
+				"description_en": "Proud stride, mane sparkling."
+			},
+			{
+				"id": "hurt",
+				"frames": 14,
+				"loop": false,
+				"description_en": "Recoils away from the hit with a squint."
+			},
+			{
+				"id": "death",
+				"frames": 30,
+				"loop": false,
+				"description_en": "Flashes, staggers back and collapses into dust that drifts away."
+			},
+			{
+				"id": "attack_star_horn",
+				"frames": 36,
+				"loop": false,
+				"hit_frame": 22,
+				"description_en": "Lowers the antlers (0-16), tosses upward at 22 with starlight, recovers (23-36)."
+			},
+			{
+				"id": "barrier",
+				"frames": 30,
+				"loop": false,
+				"description_en": "Raises its head, a starry barrier forms around it."
+			}
+		],
+		"effects": [
+			{
+				"id": "star_horn_burst",
+				"frames": 12,
+				"loop": false,
+				"phase": "impact",
+				"layer": "front",
+				"anchor": "target",
+				"sync": "attack_star_horn@22",
+				"description_en": "Burst of small stars and cyan sparkles."
+			},
+			{
+				"id": "star_barrier",
+				"frames": 24,
+				"loop": false,
+				"phase": "main",
+				"layer": "front",
+				"anchor": "self",
+				"sync": "barrier@6",
+				"description_en": "A transparent starry dome barrier."
+			}
+		],
+		"boss": false,
+		"role": "タンク",
+		"ability": "バリア"
+	},
+	{
+		"id": "E26",
+		"name": "虚空狩人",
+		"size": "medium",
+		"palette": [
+			"#1a1a2a",
+			"#7af0ff",
+			"#c0f0ff",
+			"#ffffff"
+		],
+		"concept_ja": "虚空を渡る素早い狩人。光の刃で目にも止まらぬ連撃を浴びせる。",
+		"appearance_en": "A sleek void hunter in dark armor with cyan glowing lines, a visored helmet and twin light blades on its forearms. Original monster design. Hand-drawn 2D cartoon game art, polished commercial mobile-game quality, bold clean dark-brown outlines (not black), soft cel shading with one gentle highlight, saturated colors, lighting from top-left, side view FACING RIGHT, full body, centered, transparent background, no ground shadow, no text, no letters, no logo. Menacing but cartoonish, readable silhouette at small size.",
+		"attack": {
+			"type": "melee",
+			"target": "single",
+			"origin": "weapon",
+			"range_feel": "密着（約25px）",
+			"description_ja": "瞬間移動で間合いを詰め、光の刃で3連撃。",
+			"hit_timing_ja": "0〜8f 瞬間移動／12f・16f・20f 連撃命中"
+		},
+		"motions": [
+			{
+				"id": "idle",
+				"frames": 30,
+				"loop": true,
+				"description_en": "Breathing idle with a small sway."
+			},
+			{
+				"id": "dash_run",
+				"frames": 24,
+				"loop": true,
+				"description_en": "Very fast dash leaving afterimages."
+			},
+			{
+				"id": "hurt",
+				"frames": 14,
+				"loop": false,
+				"description_en": "Recoils away from the hit with a squint."
+			},
+			{
+				"id": "death",
+				"frames": 30,
+				"loop": false,
+				"description_en": "Flashes, staggers back and collapses into dust that drifts away."
+			},
+			{
+				"id": "attack_void_flurry",
+				"frames": 32,
+				"loop": false,
+				"hit_frame": 20,
+				"hit_frames": [
+					12,
+					16,
+					20
+				],
+				"description_en": "Blinks forward (0-8), slashes at 12, 16 and 20, blinks back (21-32)."
+			}
+		],
+		"effects": [
+			{
+				"id": "flurry_slashes",
+				"frames": 12,
+				"loop": false,
+				"phase": "main",
+				"layer": "front",
+				"anchor": "weapon",
+				"sync": "attack_void_flurry@12",
+				"description_en": "Three rapid cyan light slashes."
+			},
+			{
+				"id": "blink_afterimage",
+				"frames": 10,
+				"loop": false,
+				"phase": "anticipation",
+				"layer": "back",
+				"anchor": "self",
+				"sync": "attack_void_flurry@0",
+				"description_en": "Cyan afterimage streak."
+			}
+		],
+		"boss": false,
+		"role": "速攻",
+		"ability": "高速連撃"
+	},
+	{
+		"id": "E27",
+		"name": "虚空竜",
+		"size": "huge",
+		"palette": [
+			"#0a0a1a",
+			"#7af0ff",
+			"#c8a0ff",
+			"#ffffff"
+		],
+		"concept_ja": "虚空神殿に巣くう、星の闇をまとった竜。虚空のブレスで一帯を消し飛ばす。",
+		"appearance_en": "A void dragon with a pitch-black body full of tiny stars like the night sky, glowing cyan cracks, nebula-colored wings and a crown of crystal horns. Original monster design. Hand-drawn 2D cartoon game art, polished commercial mobile-game quality, bold clean dark-brown outlines (not black), soft cel shading with one gentle highlight, saturated colors, lighting from top-left, side view FACING RIGHT, full body, centered, transparent background, no ground shadow, no text, no letters, no logo. Menacing but cartoonish, readable silhouette at small size.",
+		"attack": {
+			"type": "breath",
+			"target": "area",
+			"origin": "weapon",
+			"range_feel": "範囲（約130px）",
+			"description_ja": "翼を広げて星の光を溜め、虚空のブレスで前方一帯を薙ぎ払う。3回目は空に虚空の裂け目を開き、星を降らせる。",
+			"hit_timing_ja": "breath: 0〜24f 溜め／28f 吐き始め／34f 命中。starfall: 0〜24f 裂け目／38f 着弾"
+		},
+		"motions": [
+			{
+				"id": "idle",
+				"frames": 36,
+				"loop": true,
+				"description_en": "Breathes slowly, stars twinkling inside its body."
+			},
+			{
+				"id": "walk",
+				"frames": 30,
+				"loop": true,
+				"description_en": "Heavy prowl, wings shimmering."
+			},
+			{
+				"id": "hurt",
+				"frames": 16,
+				"loop": false,
+				"description_en": "Roars and recoils, stars scattering."
+			},
+			{
+				"id": "death",
+				"frames": 48,
+				"loop": false,
+				"description_en": "Collapses into a swirl of stars that fades."
+			},
+			{
+				"id": "roar",
+				"frames": 40,
+				"loop": false,
+				"hit_frame": 24,
+				"description_en": "Boss entrance: unfolds nebula wings and roars."
+			},
+			{
+				"id": "attack_void_breath",
+				"frames": 50,
+				"loop": false,
+				"hit_frame": 34,
+				"description_en": "Inhales starlight (0-24), breathes a void stream at 28, hits at 34, closes (35-50)."
+			},
+			{
+				"id": "attack_starfall",
+				"frames": 54,
+				"loop": false,
+				"hit_frame": 38,
+				"description_en": "Opens a rift in the sky (0-24), stars fall onto the targets at 38."
+			}
+		],
+		"effects": [
+			{
+				"id": "void_breath",
+				"frames": 18,
+				"loop": false,
+				"phase": "main",
+				"layer": "front",
+				"anchor": "weapon",
+				"sync": "attack_void_breath@28",
+				"description_en": "A dark void stream with cyan star sparkles."
+			},
+			{
+				"id": "void_burst",
+				"frames": 16,
+				"loop": false,
+				"phase": "impact",
+				"layer": "front",
+				"anchor": "target",
+				"sync": "attack_void_breath@34",
+				"description_en": "Implosion burst of dark energy."
+			},
+			{
+				"id": "starfall",
+				"frames": 20,
+				"loop": false,
+				"phase": "impact",
+				"layer": "front",
+				"anchor": "sky_above_target",
+				"sync": "attack_starfall@30",
+				"description_en": "Glowing stars falling and exploding."
+			}
+		],
+		"boss": true,
+		"role": "ボス",
+		"ability": "範囲攻撃"
+	},
+	{
+		"id": "E28",
+		"name": "神殿守護者",
+		"size": "large",
+		"palette": [
+			"#f0e0b0",
+			"#c8a040",
+			"#fff8e0",
+			"#ffffff"
+		],
+		"concept_ja": "終焉の聖域を守る白金の守護像。大盾で受け止め、受けるダメージを減らす。",
+		"appearance_en": "A towering white-and-gold temple guardian statue with a serene mask, a halo ring, a massive ornate shield and a spear. Original monster design. Hand-drawn 2D cartoon game art, polished commercial mobile-game quality, bold clean dark-brown outlines (not black), soft cel shading with one gentle highlight, saturated colors, lighting from top-left, side view FACING RIGHT, full body, centered, transparent background, no ground shadow, no text, no letters, no logo. Menacing but cartoonish, readable silhouette at small size.",
+		"attack": {
+			"type": "melee",
+			"target": "single",
+			"origin": "weapon",
+			"range_feel": "近距離（約35px）",
+			"description_ja": "大盾ごと押し込み、槍で突く。受けるダメージを減らす。",
+			"hit_timing_ja": "0〜16f 構える／22f 突き命中"
+		},
+		"motions": [
+			{
+				"id": "idle",
+				"frames": 32,
+				"loop": true,
+				"description_en": "Breathing idle with a small sway."
+			},
+			{
+				"id": "walk",
+				"frames": 24,
+				"loop": true,
+				"description_en": "Slow solemn advance, halo glowing."
+			},
+			{
+				"id": "hurt",
+				"frames": 14,
+				"loop": false,
+				"description_en": "Recoils away from the hit with a squint."
+			},
+			{
+				"id": "death",
+				"frames": 30,
+				"loop": false,
+				"description_en": "Flashes, staggers back and collapses into dust that drifts away."
+			},
+			{
+				"id": "attack_holy_thrust",
+				"frames": 36,
+				"loop": false,
+				"hit_frame": 22,
+				"description_en": "Braces behind the shield (0-16), thrusts the spear at 22, returns to guard (23-36)."
+			},
+			{
+				"id": "guard",
+				"frames": 24,
+				"loop": false,
+				"description_en": "Raises the shield, golden light."
+			}
+		],
+		"effects": [
+			{
+				"id": "holy_thrust_burst",
+				"frames": 12,
+				"loop": false,
+				"phase": "impact",
+				"layer": "front",
+				"anchor": "target",
+				"sync": "attack_holy_thrust@22",
+				"description_en": "Golden holy light burst."
+			},
+			{
+				"id": "holy_ward",
+				"frames": 20,
+				"loop": false,
+				"phase": "main",
+				"layer": "front",
+				"anchor": "self",
+				"sync": "guard@4",
+				"description_en": "Golden ward on the shield."
+			}
+		],
+		"boss": false,
+		"role": "タンク",
+		"ability": "軽減"
+	},
+	{
+		"id": "E29",
+		"name": "終焉の使徒",
+		"size": "medium",
+		"palette": [
+			"#f0f0ff",
+			"#ffd24a",
+			"#c8a0ff",
+			"#ffffff"
+		],
+		"concept_ja": "終焉を告げる使徒。光の輪から裁きの光を降らせ、広い範囲を焼く。",
+		"appearance_en": "An apostle of the end in white and gold robes with six small light wings, a blindfold and a floating halo of light runes. Original monster design. Hand-drawn 2D cartoon game art, polished commercial mobile-game quality, bold clean dark-brown outlines (not black), soft cel shading with one gentle highlight, saturated colors, lighting from top-left, side view FACING RIGHT, full body, centered, transparent background, no ground shadow, no text, no letters, no logo. Menacing but cartoonish, readable silhouette at small size.",
+		"attack": {
+			"type": "aoe",
+			"target": "area",
+			"origin": "sky",
+			"range_feel": "広範囲（約120px）",
+			"description_ja": "光輪を掲げ、空から裁きの光柱を降らせる。",
+			"hit_timing_ja": "0〜20f 光輪が広がる／30f 光柱着弾"
+		},
+		"motions": [
+			{
+				"id": "idle",
+				"frames": 30,
+				"loop": true,
+				"description_en": "Floats serenely, halo rotating."
+			},
+			{
+				"id": "float_move",
+				"frames": 24,
+				"loop": true,
+				"description_en": "Glides forward, wings fluttering."
+			},
+			{
+				"id": "hurt",
+				"frames": 14,
+				"loop": false,
+				"description_en": "Halo flickers, recoils."
+			},
+			{
+				"id": "death",
+				"frames": 36,
+				"loop": false,
+				"description_en": "Dissolves into feathers of light."
+			},
+			{
+				"id": "attack_judgment_light",
+				"frames": 40,
+				"loop": false,
+				"hit_frame": 30,
+				"description_en": "Raises the halo (0-20), pillars of light strike the targets at 30."
+			}
+		],
+		"effects": [
+			{
+				"id": "judgment_pillars",
+				"frames": 20,
+				"loop": false,
+				"phase": "impact",
+				"layer": "front",
+				"anchor": "sky_above_target",
+				"sync": "attack_judgment_light@22",
+				"description_en": "Pillars of golden judgment light striking down."
+			},
+			{
+				"id": "halo_spread",
+				"frames": 20,
+				"loop": false,
+				"phase": "anticipation",
+				"layer": "back",
+				"anchor": "self",
+				"sync": "attack_judgment_light@0",
+				"description_en": "Expanding halo of light runes."
+			}
+		],
+		"boss": false,
+		"role": "遠距離",
+		"ability": "広範囲"
+	},
+	{
+		"id": "E30",
+		"name": "終焉神",
+		"size": "huge",
+		"palette": [
+			"#fff8e0",
+			"#ffd24a",
+			"#7a4aa0",
+			"#ffffff"
+		],
+		"concept_ja": "終焉の聖域の最奥にいる神。光と闇の翼をもち、障壁で身を守りながら世界の終わりを告げる光で全てを焼き払う。",
+		"appearance_en": "A god of the end with one wing of light and one of darkness, golden armor robes, a giant halo of runes behind it, faceless glowing visage, holding a scepter of light. Original monster design. Hand-drawn 2D cartoon game art, polished commercial mobile-game quality, bold clean dark-brown outlines (not black), soft cel shading with one gentle highlight, saturated colors, lighting from top-left, side view FACING RIGHT, full body, centered, transparent background, no ground shadow, no text, no letters, no logo. Menacing but cartoonish, readable silhouette at small size.",
+		"attack": {
+			"type": "beam",
+			"target": "area",
+			"origin": "sky",
+			"range_feel": "広範囲（約160px）",
+			"description_ja": "光輪から終焉の光を放ち、広い範囲を焼き払う。障壁で身を守る。3回目は光と闇の翼を広げ、裁きの大爆発を起こす。",
+			"hit_timing_ja": "ray: 0〜24f 光輪が回る／32f 照射命中。cataclysm: 0〜30f 翼を広げる／40f 大爆発"
+		},
+		"motions": [
+			{
+				"id": "idle",
+				"frames": 40,
+				"loop": true,
+				"description_en": "Floats, halo slowly rotating, wings shifting."
+			},
+			{
+				"id": "float_move",
+				"frames": 30,
+				"loop": true,
+				"description_en": "Glides forward majestically."
+			},
+			{
+				"id": "hurt",
+				"frames": 16,
+				"loop": false,
+				"description_en": "The halo cracks briefly, it recoils."
+			},
+			{
+				"id": "death",
+				"frames": 60,
+				"loop": false,
+				"description_en": "The halo shatters, it fades into falling light and dark feathers."
+			},
+			{
+				"id": "roar",
+				"frames": 48,
+				"loop": false,
+				"hit_frame": 28,
+				"description_en": "Boss entrance: wings unfold, halo blazes, light pours down."
+			},
+			{
+				"id": "attack_end_ray",
+				"frames": 50,
+				"loop": false,
+				"hit_frame": 32,
+				"description_en": "The halo spins up (0-24), rays of ending light fire at 32, fade (33-50)."
+			},
+			{
+				"id": "attack_cataclysm",
+				"frames": 60,
+				"loop": false,
+				"hit_frame": 40,
+				"description_en": "Spreads both wings (0-30), a cataclysmic explosion of light and dark at 40."
+			},
+			{
+				"id": "barrier",
+				"frames": 30,
+				"loop": false,
+				"description_en": "A rune barrier forms around it."
+			}
+		],
+		"effects": [
+			{
+				"id": "end_ray",
+				"frames": 16,
+				"loop": false,
+				"phase": "main",
+				"layer": "front",
+				"anchor": "weapon",
+				"sync": "attack_end_ray@30",
+				"description_en": "Golden rays of light with violet edges."
+			},
+			{
+				"id": "cataclysm_blast",
+				"frames": 24,
+				"loop": false,
+				"phase": "impact",
+				"layer": "front",
+				"anchor": "target",
+				"sync": "attack_cataclysm@40",
+				"description_en": "Huge explosion of golden light and violet darkness."
+			},
+			{
+				"id": "god_barrier",
+				"frames": 24,
+				"loop": false,
+				"phase": "main",
+				"layer": "front",
+				"anchor": "self",
+				"sync": "barrier@6",
+				"description_en": "Golden rune barrier sphere."
+			},
+			{
+				"id": "god_aura",
+				"frames": 30,
+				"loop": false,
+				"phase": "main",
+				"layer": "back",
+				"anchor": "self",
+				"sync": "roar@10",
+				"description_en": "Light and dark aura swirling."
+			}
+		],
+		"boss": true,
+		"role": "ボス",
+		"ability": "広範囲・バリア"
+	}
+]

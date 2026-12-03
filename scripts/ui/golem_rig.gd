@@ -77,13 +77,16 @@ func setup(tex: Texture2D, height: float, golem: bool, unit_id: String, unit_rol
 	_h = height
 	_interval = interval
 	_t = randf() * 10.0
-	design = Game.designs.get(unit_id, {}) if golem else {}
-	palette = design.get("palette", ["#ffd45c", "#c8453a", "#fff2dc", "#ffffff"]) if golem else ["#a8e06a", "#ff6a5a", "#fff2dc", "#ffffff"]
+	design = Game.designs.get(unit_id, {})  # ゴーレムも敵もバイブルから
+	palette = design.get("palette", ["#ffd45c", "#c8453a", "#fff2dc", "#ffffff"] if golem else ["#a8e06a", "#ff6a5a", "#fff2dc", "#ffffff"])
 	_load_motions()
 	_build_shadow()
 	_build_mesh(tex)
 	_build_hp()
-	play("spawn" if _motions.has("spawn") else "idle")
+	if _motions.has("roar"):
+		play("roar")  # ボスの登場
+	else:
+		play("spawn" if _motions.has("spawn") else "idle")
 
 
 # ---------------- 準備 ----------------
@@ -116,7 +119,7 @@ static func _kind(id: String) -> String:
 	for k in ["walk", "fly", "float", "hover", "dash"]:
 		if id.begins_with(k):
 			return "walk"
-	for k in ["idle", "hurt", "death", "spawn", "takeoff", "land"]:
+	for k in ["idle", "hurt", "death", "spawn", "takeoff", "land", "roar"]:
 		if id.begins_with(k):
 			return k
 	return "idle"
@@ -362,6 +365,21 @@ func _pose() -> Dictionary:
 			po["sy"] = 1.0 - 0.15 * p
 			po["dx"] = -dir * _h * 0.15 * p
 			po["dy"] = _h * 0.12 * _ease_in(p)
+		"roar":
+			# ボスの登場：のけぞって伸び上がり、咆哮の瞬間に前へ突き出す
+			var hp2 := float(m["hit"]) / frames
+			if p < hp2:
+				var w := _ease_out(p / maxf(hp2, 0.01))
+				po["lean"] = -0.12 * dir * w
+				po["chest"] = -0.2 * dir * w
+				po["head"] = -0.25 * dir * w
+				po["sy"] = 1.0 + 0.1 * w
+			else:
+				var k := 1.0 - _ease_out((p - hp2) / maxf(1.0 - hp2, 0.01))
+				po["chest"] = 0.15 * dir * k
+				po["head"] = 0.25 * dir * k
+				po["sx"] = 1.0 + 0.08 * k
+				po["dx"] = sin(_t * 60.0) * 2.0 * k  # 咆哮の震え
 		"spawn":
 			var e := _ease_out_back(clampf(p * 1.4, 0.0, 1.0))
 			po["sy"] = lerpf(0.2, 1.0, e)
