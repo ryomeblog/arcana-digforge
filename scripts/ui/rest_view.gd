@@ -10,6 +10,7 @@ var far: TextureRect
 var near: TextureRect
 var lodge: TextureRect
 var home: TextureRect
+var village: HomeVillage
 var moles_layer: Control
 var units_layer: Control
 var fx: Control
@@ -25,6 +26,8 @@ func _ready() -> void:
 	clip_contents = true
 	far = _layer("res://assets/images/bg/stage/REST_far.png")
 	near = _layer("res://assets/images/bg/stage/REST_near.png")
+	village = HomeVillage.new()
+	add_child(village)
 	lodge = _rect("res://assets/images/bases/lodge.png")
 	home = _rect("res://assets/images/bases/home_normal.png")
 	moles_layer = Control.new()
@@ -100,6 +103,8 @@ func _layout() -> void:
 	lodge.position = Vector2(8, h - 30 - 176)
 	home.size = Vector2(176 * 512.0 / 768.0, 176)
 	home.position = Vector2(w - 2 - home.size.x, h - 30 - 176)
+	village.size = size
+	village.place(Rect2(home.position, home.size), h - 30)
 	(get_node("Info") as Control).position = Vector2(10, 8)
 	var cp: Control = get_node("Center")
 	cp.position = Vector2((w - cp.size.x) * 0.5, 8)

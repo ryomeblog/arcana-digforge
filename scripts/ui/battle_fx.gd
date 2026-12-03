@@ -19,6 +19,14 @@ var _seed := 0
 static func spawn(layer: Node, rig: GolemRig, e: Dictionary) -> void:
 	var fx := BattleFx.new()
 	fx.kind = classify(e, String(rig.design.get("attack", {}).get("type", "melee")))
+	var sync := String(e.get("sync", ""))
+	var on_attack := sync.begins_with("attack") or sync.begins_with("heal") or sync.begins_with("buff")
+	if not on_attack:
+		# 出現・離着陸・待機などの演出は自分の位置だけに出す（標的へ飛ばさない）
+		if fx.kind in ["projectile", "beam", "fall", "slash"]:
+			fx.kind = "aura" if fx.kind != "slash" else "burst"
+		e = e.duplicate()
+		e["anchor"] = "self" if String(e.get("anchor", "self")) not in ["self", "weapon"] else e["anchor"]
 	fx.dir = rig.dir
 	fx.size_px = rig.height()
 	fx.dur = maxf(0.25, float(e.get("frames", 14)) / 30.0)

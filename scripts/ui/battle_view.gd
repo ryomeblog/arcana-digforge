@@ -15,6 +15,8 @@ var far: TextureRect
 var near: TextureRect
 var enemy_base: TextureRect
 var home_base: TextureRect
+var village: HomeVillage
+var _base_state := {"e": "", "h": ""}
 var units_layer: Control
 var fx_layer: Control
 var fx2d: Node2D        ## 技の演出（ユニット層と同じ座標）
@@ -36,6 +38,8 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_PASS
 	far = _layer()
 	near = _layer()
+	village = HomeVillage.new()
+	add_child(village)
 	enemy_base = _base_rect()
 	home_base = _base_rect()
 	home_base.texture = UIKit.tex("res://assets/images/bases/home_normal.png")
@@ -127,6 +131,8 @@ func _layout() -> void:
 	enemy_base.position = Vector2(4, h - 34 - ENEMY_BASE_H)
 	home_base.size = Vector2(HOME_BASE_H * 512.0 / 768.0, HOME_BASE_H)
 	home_base.position = Vector2(w - 2 - home_base.size.x, h - 30 - HOME_BASE_H)
+	village.size = size
+	village.place(Rect2(home_base.position, home_base.size), h - 30)
 	var hp: Control = get_node("HomePanel")
 	hp.position = Vector2(w - 10 - hp.size.x, 8)
 	var cp: Control = get_node("CenterPill")
@@ -149,6 +155,7 @@ func _apply_stage() -> void:
 	far.texture = UIKit.tex("res://assets/images/bg/stage/%s_far.png" % _stage_id)
 	near.texture = UIKit.tex("res://assets/images/bg/stage/%s_near.png" % _stage_id)
 	enemy_base.texture = UIKit.tex("res://assets/images/bases/enemy_%s_normal.png" % _stage_id)
+	_base_state = {"e": "normal", "h": ""}
 
 
 func _process(delta: float) -> void:
@@ -159,6 +166,8 @@ func _process(delta: float) -> void:
 	enemy_base.position.x = 4 + sin(Time.get_ticks_msec() * 0.06) * 3.0 * float(_shake["e"])
 	home_base.position.x = size.x - 2 - home_base.size.x + sin(Time.get_ticks_msec() * 0.06) * 3.0 * float(_shake["h"])
 	var b := Game.battle
+	_base_texture("e", b.enemy_hp / b.enemy_max)
+	_base_texture("h", b.home_hp / b.home_max)
 	UIKit.set_bar(enemy_bar, b.enemy_hp / b.enemy_max)
 	UIKit.set_bar(home_bar, b.home_hp / b.home_max)
 	enemy_text.text = "%s / %s" % [UIKit.fmt(int(ceil(b.enemy_hp))), UIKit.fmt(int(b.enemy_max))]
@@ -171,6 +180,26 @@ func _process(delta: float) -> void:
 		status = "敗北"
 	center_pill.text = "周回 %d ｜ %s" % [b.round_id, status]
 	_tick_slots()
+
+
+func _base_texture(side: String, ratio: float) -> void:
+	## 拠点の見た目：体力 50% 超は通常、0 より上は損傷、0 で破壊（差分画像がなければ通常のまま）
+	var st := "normal" if ratio > 0.5 else ("damaged" if ratio > 0.0 else "destroyed")
+	if _base_state[side] == st:
+		return
+	var path := ("res://assets/images/bases/enemy_%s_%s.png" % [_stage_id, st]) if side == "e" else "res://assets/images/bases/home_%s.png" % st
+	var t := UIKit.tex(path)
+	if t == null:
+		return
+	var node := enemy_base if side == "e" else home_base
+	var changed: bool = _base_state[side] != ""
+	_base_state[side] = st
+	node.texture = t
+	if changed and st != "normal":  # 崩れる瞬間：白く光って揺れる
+		_shake[side] = 1.5
+		var tw := create_tween()
+		tw.tween_property(node, "modulate", Color(2.2, 2.0, 1.8), 0.06)
+		tw.tween_property(node, "modulate", Color.WHITE, 0.35)
 
 
 func _sync() -> void:
@@ -252,15 +281,14 @@ func _make_sprite(u: Dictionary) -> GolemRig:
 
 func _gate_flash() -> void:
 	## 出撃ゲートの光（ゲート画像の生成後に開閉アニメへ差し替え）
-	var glow := ColorRect.new()
+	var glow := GlowSpot.new()
 	glow.color = Color(1.0, 0.7, 0.3, 0.0)
-	glow.size = Vector2(60, 90)
-	glow.position = Vector2(home_base.position.x + 10, size.y - GROUND - 86)
-	glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	glow.size = Vector2(110, 130)
+	glow.position = Vector2(home_base.position.x - 20, size.y - GROUND - 110)
 	fx_layer.add_child(glow)
 	var tw := create_tween()
-	tw.tween_property(glow, "color:a", 0.45, 0.12)
-	tw.tween_property(glow, "color:a", 0.0, 0.35)
+	tw.tween_property(glow, "color:a", 0.7, 0.12)
+	tw.tween_property(glow, "color:a", 0.0, 0.45)
 	tw.tween_callback(glow.queue_free)
 
 
@@ -295,6 +323,7 @@ func _on_event(e: Dictionary) -> void:
 			if banner:
 				banner.queue_free()
 				banner = null
+			_base_state = {"e": "", "h": ""}
 			_apply_stage()
 		"boss":
 			_show_banner("WARNING", "ボス出現！", Color("#ff6a5a"))
@@ -327,6 +356,26 @@ func _show_banner(title: String, sub: String, col: Color) -> void:
 	box.set_anchors_preset(Control.PRESET_FULL_RECT)
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	banner.add_child(box)
+	var art: Texture2D = null
+	if title == "勝利！":
+		art = UIKit.tex("res://assets/images/ui/banner_victory.png")
+	elif title == "WARNING":
+		art = UIKit.tex("res://assets/images/ui/banner_boss.png")
+	elif title.begins_with("敗北"):
+		art = UIKit.tex("res://assets/images/ui/banner_defeat.png")
+	if art:
+		var ar := TextureRect.new()
+		ar.texture = art
+		ar.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		ar.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		ar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ar.size = Vector2(520, 200)
+		ar.position = Vector2((size.x - 520) * 0.5, (size.y - 200) * 0.5 - 18)
+		ar.pivot_offset = ar.size * 0.5
+		ar.scale = Vector2(0.6, 0.6)
+		banner.add_child(ar)
+		banner.move_child(ar, 1)
+		ar.create_tween().tween_property(ar, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	var t := UIKit.outlined(UIKit.label(title, 44, col, 900), Color("#3a1a06"), 10)
 	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	box.add_child(t)
