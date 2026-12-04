@@ -5,7 +5,7 @@ extends Control
 const DESIGN_H := 340.0
 const NAV := [
 	["モグラ", "mole", "mole"], ["採掘所", "mine", "mine"], ["編成", "team", "team"], ["アイテム", "items", "items"],
-	["ショップ", "shop", "shop"], ["製作所", "forge", "forge"], ["ガチャ", "gacha", "gacha"], ["合成", "fusion", "fusion"],
+	["ショップ", "shop", "shop"], ["製作所", "forge", "forge"], ["ガチャ", "gacha", "gacha"], ["合成", "fuse", "fusion"],
 	["図鑑", "dex", "dex"], ["設定", "settings", "settings"],
 ]
 

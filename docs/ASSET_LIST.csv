@@ -658,14 +658,14 @@ icon_rebirth,アイコン/UI,rebirth,,a circular arrow made of light around a sm
 nav_mole,アイコン/UI,メニュー：mole,,a mole miner's helmet with lamp,PNG,128x128,,codex,assets/images/ui/nav/mole.png,作成済み,,nav_mole
 nav_mine,アイコン/UI,メニュー：mine,,a mine entrance with a cart,PNG,128x128,,codex,assets/images/ui/nav/mine.png,作成済み,,nav_mine
 nav_team,アイコン/UI,メニュー：team,,three small golems standing in a row,PNG,128x128,,codex,assets/images/ui/nav/team.png,作成済み,,nav_team
-nav_shop,アイコン/UI,メニュー：shop,,a shop awning with a coin bag,PNG,128x128,,codex,assets/images/ui/nav/shop.png,未着手,,nav_shop
-nav_forge,アイコン/UI,メニュー：forge,,an anvil with a hammer and sparks,PNG,128x128,,codex,assets/images/ui/nav/forge.png,未着手,,nav_forge
-nav_gacha,アイコン/UI,メニュー：gacha,,a capsule toy with sparkles,PNG,128x128,,codex,assets/images/ui/nav/gacha.png,未着手,,nav_gacha
-nav_fuse,アイコン/UI,メニュー：fuse,,two glowing orbs merging into one,PNG,128x128,,codex,assets/images/ui/nav/fuse.png,未着手,,nav_fuse
-nav_dex,アイコン/UI,メニュー：dex,,an open monster encyclopedia book,PNG,128x128,,codex,assets/images/ui/nav/dex.png,未着手,,nav_dex
+nav_shop,アイコン/UI,メニュー：shop,,a shop awning with a coin bag,PNG,128x128,,codex,assets/images/ui/nav/shop.png,作成済み,,nav_shop
+nav_forge,アイコン/UI,メニュー：forge,,an anvil with a hammer and sparks,PNG,128x128,,codex,assets/images/ui/nav/forge.png,作成済み,,nav_forge
+nav_gacha,アイコン/UI,メニュー：gacha,,a capsule toy with sparkles,PNG,128x128,,codex,assets/images/ui/nav/gacha.png,作成済み,,nav_gacha
+nav_fuse,アイコン/UI,メニュー：fuse,,two glowing orbs merging into one,PNG,128x128,,codex,assets/images/ui/nav/fuse.png,作成済み,,nav_fuse
+nav_dex,アイコン/UI,メニュー：dex,,an open monster encyclopedia book,PNG,128x128,,codex,assets/images/ui/nav/dex.png,作成済み,,nav_dex
 nav_settings,アイコン/UI,メニュー：settings,,a brass gear,PNG,128x128,,codex,assets/images/ui/nav/settings.png,作成済み,,nav_settings
 nav_stage,アイコン/UI,メニュー：stage,,a red battle flag on a pole,PNG,128x128,,codex,assets/images/ui/nav/stage.png,作成済み,,nav_stage
-nav_rest,アイコン/UI,メニュー：rest,,a steaming tea cup,PNG,128x128,,codex,assets/images/ui/nav/rest.png,未着手,,nav_rest
+nav_rest,アイコン/UI,メニュー：rest,,a steaming tea cup,PNG,128x128,,codex,assets/images/ui/nav/rest.png,作成済み,,nav_rest
 nav_items,アイコン/UI,メニュー：items,,an open leather adventurer bag with a pickaxe and ores peeking out,PNG,128x128,,codex,assets/images/ui/nav/items.png,作成済み,,nav_items
 ui_frame_window,UI,frame_window,,"an ornate fantasy game UI window frame: dark walnut wood panel with gold metal corners and rivets, empty center, symmetric, suitable for 9-slice",PNG,元解像度→用途に合わせ縮小,,codex,assets/images/ui/frame_window.png,作成済み,,ui_frame_window
 ui_frame_card_N,UI,frame_card_N,,"a game card frame, silver-grey simple border, empty center, for rarity N",PNG,元解像度→用途に合わせ縮小,,codex,assets/images/ui/frame_card_N.png,作成済み,,ui_frame_card_N
