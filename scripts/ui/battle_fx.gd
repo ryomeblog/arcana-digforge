@@ -49,6 +49,9 @@ static func spawn(layer: Node, rig: GolemRig, e: Dictionary) -> void:
 		fx.to_p = rig.anchor_point("target")
 		if anchor == "sky_above_target":
 			fx.from_p = rig.anchor_point("sky_above_target")
+	if fx.kind == "dust":
+		fx.to_p = rig.position + Vector2(0, -2)  # 足元
+		fx.dur = minf(fx.dur, 0.45)
 	if fx.kind == "fall":
 		fx.from_p = rig.anchor_point("sky_above_target")
 		fx.to_p = rig.anchor_point("ground_target")
@@ -67,6 +70,8 @@ static func classify(e: Dictionary, attack_type: String) -> String:
 			if s.contains(w):
 				return true
 		return false
+	if has.call(["footstep", "step", "puff", "skid", "landing dust"]) and anchor in ["self", ""]:
+		return "dust"
 	if anchor == "sky_above_target" or has.call(["meteor", "falling", "rain", "drop from", "star fall", "comet"]):
 		return "fall"
 	if anchor == "projectile" or has.call(["projectile", "orb", "bolt", "fireball", "arrow", "needle", "bullet", "shot", "missile", "throw", "rolling", "boulder"]):
@@ -227,6 +232,13 @@ func _draw() -> void:
 			if q2 >= 1.0:
 				_burst(to_p, 36.0 * s * clampf((p - 0.62) * 3.0, 0.0, 1.0), a, 12)
 				_ellipse(to_p, 50.0 * s * p, 12.0 * s, Color(c0, a), 3.0, 0.0, false)
+		"dust":
+			var rng3 := RandomNumberGenerator.new()
+			rng3.seed = _seed
+			for k in 4:
+				var off := Vector2(rng3.randf_range(-12.0, 12.0) * s, 0)
+				var rise := Vector2(-dir * rng3.randf_range(4.0, 12.0), -rng3.randf_range(2.0, 8.0)) * s * _ease_out(p)
+				draw_circle(to_p + off + rise, (3.0 + 4.0 * p) * s * 0.6, Color(0.85, 0.78, 0.65, a * 0.55))
 		_:  # aura
 			var r3 := 40.0 * s * (0.8 + 0.2 * sin(_t * 8.0))
 			_ellipse(to_p, r3, r3 * 1.1, Color(c0, a * 0.45), 4.0, 0.0, false)

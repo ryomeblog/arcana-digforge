@@ -342,18 +342,17 @@ func _process(delta: float) -> void:
 
 
 func _fire_effects() -> void:
+	## sync は "motion@frame" をカンマで複数並べられる（例 "walk@6,walk@18"）
 	for e: Dictionary in _effects:
-		var sync := String(e.get("sync", ""))
-		var at := sync.find("@")
-		if at < 0:
-			continue
-		if sync.substr(0, at) != _cur:
-			continue
-		var fr := int(sync.substr(at + 1))
-		var key := String(e["id"]) + sync
-		if _f >= fr and not _fired.has(key):
-			_fired[key] = true
-			fx_request.emit(self, e)
+		for sync: String in String(e.get("sync", "")).split(","):
+			var at := sync.find("@")
+			if at < 0 or sync.substr(0, at) != _cur:
+				continue
+			var fr := int(sync.substr(at + 1))
+			var key := String(e["id"]) + sync
+			if _f >= fr and not _fired.has(key):
+				_fired[key] = true
+				fx_request.emit(self, e)
 
 
 # ---------------- ポーズ（関節角・伸縮・移動） ----------------
