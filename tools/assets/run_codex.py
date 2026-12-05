@@ -82,6 +82,14 @@ def _limit_wait(log_path: Path) -> float:
         return float(int(m[-1]) + 60)
     if "usage limit" not in text:
         return 0.0
+    # 週単位の上限は日付つき（例 "try again at Dec 10th, 2026 10:36 PM"）
+    md = re.findall(r"try again at ([A-Z][a-z]{2}) (\d{1,2})(?:st|nd|rd|th)?, (\d{4}) (\d{1,2}):(\d{2})\s*(AM|PM)", text)
+    if md:
+        mon, day, year, hh, mm, ap = md[-1]
+        months = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+        h = int(hh) % 12 + (12 if ap == "PM" else 0)
+        t = datetime.datetime(int(year), months.index(mon) + 1, int(day), h, int(mm))
+        return max(60.0, (t - datetime.datetime.now()).total_seconds() + 60)
     m = re.findall(r"try again at (\d{1,2}):(\d{2})\s*(AM|PM)", text)
     now = datetime.datetime.now()
     if not m:
@@ -138,6 +146,8 @@ def run(job: dict, codex: str) -> bool:
                 if time.time() + wait > _resume_at:
                     _resume_at = time.time() + wait
                     log(f"codex の利用上限：{int(wait // 60)} 分待って再開します")
+            text = (LOGS / f"{job['name']}.log").read_text(encoding="utf-8", errors="replace")
+            (WORK / "limit_last.txt").write_text(text[-3000:], encoding="utf-8")  # 原因の確認用に最後の上限メッセージを残す
             (LOGS / f"{job['name']}.log").write_text("", encoding="utf-8")  # 上限メッセージを消して判定をやり直せるように
             continue  # 上限による失敗は試行回数に数えない
         attempt += 1
