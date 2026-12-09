@@ -251,9 +251,15 @@ func _craft() -> void:
 		mats_row.add_child(_mat_box(Game.material_texture(k), Game.item_name(k), Game.state.mat(k), int(r2["materials"][k])))
 	mats_row.add_child(_mat_box(UIKit.tex("res://assets/images/ui/coin.png"), "ゴールド", Game.state.gold, int(r2["gold"])))
 	info.add_child(mats_row)
-	var btn := GameButton.make("鍛える", {"top": Color("#ffc06a"), "bottom": Color("#e0702a"), "border": Color("#6e3a10"), "color": Color.WHITE, "radius": 16.0, "font_size": 22, "weight": 900, "lip": 6.0, "shadow": Color("#6e3a10")}, UIKit.tex("res://assets/images/ui/forge_anvil.png"), 34.0)
+	var ok := Game.state.gold >= int(r2["gold"])
+	for k: String in r2["materials"]:
+		ok = ok and Game.state.mat(k) >= int(r2["materials"][k])
+	# 足りないときはショップと同じ暗いボタン（押すと不足の理由を出す）
+	var style := {"top": Color("#ffc06a"), "bottom": Color("#e0702a"), "border": Color("#6e3a10"), "color": Color.WHITE, "shadow": Color("#6e3a10")} if ok \
+		else {"top": Color("#2b2016"), "bottom": Color("#2b2016"), "border": Color("#5a4430"), "color": Color("#8c7b5e")}
+	var btn := GameButton.make("鍛える" if ok else "素材が足りません", style.merged({"radius": 16.0, "font_size": 22 if ok else 18, "weight": 900, "lip": 6.0}), UIKit.tex("res://assets/images/ui/forge_anvil.png"), 34.0)
 	btn.custom_minimum_size = Vector2(300, 58)
-	btn.glow_color = Color(1.0, 0.6, 0.25, 0.5)
+	btn.glow_color = Color(1.0, 0.6, 0.25, 0.5) if ok else Color(0, 0, 0, 0)
 	btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	var id2 := _sel_recipe
 	btn.pressed.connect(func() -> void:
@@ -410,7 +416,10 @@ func _upgrade() -> void:
 	v.add_child(spc)
 	var btns := HBoxContainer.new()
 	btns.add_theme_constant_override("separation", 8)
-	var go := GameButton.make("強化", {"top": Color("#ffc06a"), "bottom": Color("#e0702a"), "border": Color("#6e3a10"), "color": Color.WHITE, "radius": 14.0, "font_size": 20, "weight": 900, "lip": 5.0, "shadow": Color("#6e3a10")})
+	var can := k < 100 and s.gold >= int(cost["gold"]) and s.mat(String(cost["shard"])) >= int(cost["count"])
+	var go_style := {"top": Color("#ffc06a"), "bottom": Color("#e0702a"), "border": Color("#6e3a10"), "color": Color.WHITE, "shadow": Color("#6e3a10")} if can \
+		else {"top": Color("#2b2016"), "bottom": Color("#2b2016"), "border": Color("#5a4430"), "color": Color("#8c7b5e")}
+	var go := GameButton.make("強化" if can else ("上限です" if k >= 100 else "素材が足りません"), go_style.merged({"radius": 14.0, "font_size": 20 if can else 16, "weight": 900, "lip": 5.0}))
 	go.custom_minimum_size = Vector2(0, 54)
 	go.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var uid2 := _sel_uid
