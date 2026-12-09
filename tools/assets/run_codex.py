@@ -55,6 +55,26 @@ def valid_png(path: Path) -> bool:
         return False
 
 
+def reject_if_opaque(path: Path) -> bool:
+    """演出のキーフレームなのに背景が透明でない（縁の帯の半分以上が不透明）なら _work/rejected へ退避して True。
+    実例：G44 歯車の k5 は全面に不透明度 16 前後の白い膜があり、縁の 70% が不透明だった（正常は 0〜8%）。"""
+    if "_fx_" not in path.name or not valid_png(path):
+        return False
+    with Image.open(path) as im:
+        a = im.convert("RGBA").getchannel("A")
+        w, h = a.size
+        b = max(4, w // 25)
+        strips = [a.crop(box) for box in ((0, 0, w, b), (0, h - b, w, h), (0, 0, b, h), (w - b, 0, w, h))]
+        total = sum(s.size[0] * s.size[1] for s in strips)
+        opaque = sum(sum(s.point(lambda v: 255 if v > 4 else 0).histogram()[255:]) for s in strips)
+    if opaque / total < 0.5:
+        return False
+    (WORK / "rejected").mkdir(exist_ok=True)
+    path.replace(WORK / "rejected" / path.name)
+    log(f"rejected {path.stem}（背景が透明でない）")
+    return True
+
+
 def find_codex() -> str | None:
     if os.name != "nt":
         return shutil.which("codex")
@@ -137,7 +157,7 @@ def run(job: dict, codex: str) -> bool:
                                stderr=subprocess.STDOUT, timeout=900)
             except (OSError, subprocess.TimeoutExpired) as exc:
                 output.write(f"\n{exc}\n".encode("utf-8"))
-        if valid_png(out):
+        if valid_png(out) and not reject_if_opaque(out):
             log(f"ok   {job['name']}")
             return True
         wait = _limit_wait(LOGS / f"{job['name']}.log")
@@ -211,7 +231,7 @@ def run_group(jobs: list[dict], codex: str) -> list[bool]:
                                stderr=subprocess.STDOUT, timeout=900 + 300 * len(todo))
             except (OSError, subprocess.TimeoutExpired) as exc:
                 output.write(f"\n{exc}\n".encode("utf-8"))
-        made = [j for j in todo if valid_png(RAW / f"{j['name']}.png")]
+        made = [j for j in todo if valid_png(RAW / f"{j['name']}.png") and not reject_if_opaque(RAW / f"{j['name']}.png")]
         for j in made:
             log(f"ok   {j['name']}")
         if len(made) == len(todo):

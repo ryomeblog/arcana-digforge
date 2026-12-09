@@ -1,0 +1,12 @@
+{
+  "cell_width": 256,
+  "cell_height": 256,
+  "columns": 6,
+  "animations": {
+    "default": {
+      "start": 0,
+      "frames": 6,
+      "fps": 12
+    }
+  }
+}

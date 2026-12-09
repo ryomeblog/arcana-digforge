@@ -1,10 +1,12 @@
 class_name MiningView
 extends Control
 ## 採掘断面（右 30%）。採掘所ごとの背景、4つの穴で採掘中のモグラ、鉱石の獲得演出。
-## ゴンタ（mole1）は 30 フレームのカットアウト採掘アニメ（_work/rig/mole1_v2 → assets）を再生。
-## ほかのモグラは部位分けリグが揃うまで、立ち絵にツルハシを振る仮の動き（溜め→振り下ろし→反動）を付ける。
+## モグラは 30 フレームのカットアウト採掘アニメ（assets/images/moles/moleN_dig_sheet.png）を再生する。
+## ゴンタは _work/rig/mole1_v2、ほかは tools/assets/mole_parts.py がゴンタの骨組みで焼き出したもの。
+## シートがまだ無いモグラは、立ち絵にツルハシを振る仮の動き（GolemRig.setup_digger）を付ける。
 
-const DIG_SHEET := "res://assets/images/moles/mole1_dig_sheet.png"
+const DIG_SHEET := "res://assets/images/moles/mole%d_dig_sheet.png"
+const DIG_META := "res://assets/images/moles/mole%d_dig.json"
 const DIG_FRAMES := 30
 const HOLE_X := [0.135, 0.382, 0.629, 0.877]  ## 背景画像（1152×720）の坑道の中心
 const FLOOR_Y := 0.885                         ## 坑道の床の高さ（画像の上からの割合）
@@ -15,12 +17,24 @@ var ore_row: HBoxContainer
 var holes: Array = []       # [{root, sprite, name, bar, mole_index}]
 var fx: Control
 var _mine_id := ""
-var _sheet: Texture2D
+var _sheets: Dictionary = {}  # look -> {tex, ground}（無ければ空の辞書）
+
+
+## モグラの見た目（look 0〜7）ごとの採掘シートと足元の位置。無ければ {}
+func _dig_sheet(look: int) -> Dictionary:
+	if not _sheets.has(look):
+		var d := {}
+		var path := DIG_SHEET % (look + 1)
+		if ResourceLoader.exists(path):
+			var meta: Variant = JSON.parse_string(FileAccess.get_file_as_string(DIG_META % (look + 1)))
+			if meta is Dictionary and (meta as Dictionary).has("ground"):
+				d = {"tex": UIKit.tex(path), "ground": Vector2(meta["ground"][0], meta["ground"][1]), "impact": int(meta.get("impact_frame", 14))}
+		_sheets[look] = d
+	return _sheets[look]
 
 
 func _ready() -> void:
 	clip_contents = true
-	_sheet = UIKit.tex(DIG_SHEET)
 	bg = TextureRect.new()
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
@@ -134,14 +148,16 @@ func _refresh() -> void:
 		spr.visible = true
 		h["bar"].visible = true
 		var look := int(mo["look"])
-		if look == 0 and _sheet:
-			spr.texture = _sheet
+		var dig := _dig_sheet(look)
+		if not dig.is_empty():
+			spr.texture = dig["tex"]
 			spr.hframes = DIG_FRAMES
 			spr.vframes = 1
-			# 足元（mole1_dig.json の ground）を原点に合わせる
+			# 足元（moleN_dig.json の ground）を原点に合わせる
 			spr.scale = Vector2.ONE * 0.58  # 立ち絵のモグラ（高さ92px）と大きさをそろえる
-			spr.offset = Vector2(128.0 - 109.67, 128.0 - 202.17)
+			spr.offset = Vector2(128.0, 128.0) - (dig["ground"] as Vector2)
 			spr.centered = true
+			h["impact"] = int(dig["impact"])
 		else:
 			spr.visible = false
 			if h.get("rig_look", -1) != look:
@@ -154,11 +170,11 @@ func _refresh() -> void:
 				(h["stage"] as Control).add_child(rig)
 				h["rig"] = rig
 				h["rig_look"] = look
-		if look == 0 and _sheet != null and h.has("rig"):
+		if not dig.is_empty() and h.has("rig"):
 			(h["rig"] as GolemRig).queue_free()
 			h.erase("rig")
 			h["rig_look"] = -1
-		h["is_sheet"] = look == 0 and _sheet != null
+		h["is_sheet"] = not dig.is_empty()
 
 
 func _ore_chip(oid: String) -> Control:
@@ -209,7 +225,8 @@ func _process(delta: float) -> void:
 		var spr: Sprite2D = h["sprite"]
 		if h.get("is_sheet", false):
 			var f := int(float(h["t"]) * DIG_FRAMES) % DIG_FRAMES
-			if f == 14 and spr.frame != 14:  # ツルハシが当たるフレーム（mole1_dig.json の impact_frame）
+			var hit := int(h.get("impact", 14))
+			if f == hit and spr.frame != hit:  # ツルハシが当たるフレーム（moleN_dig.json の impact_frame）
 				Sfx.play_throttled("dig_hit_0%d" % randi_range(1, 5), 0.05, randf_range(0.95, 1.05), 0.22)
 			spr.frame = f
 			spr.rotation = 0.0
