@@ -137,6 +137,7 @@ func _layout() -> void:
 	hp.position = Vector2(w - 10 - hp.size.x, 8)
 	var cp: Control = get_node("CenterPill")
 	cp.position = Vector2((w - cp.size.x) * 0.5, 8)
+	slots_row.size = slots_row.get_combined_minimum_size()  # コンテナは自分では縮まないので毎回合わせる
 	slots_row.position = Vector2((w - slots_row.size.x) * 0.5, h - 6 - 58)
 
 
@@ -320,6 +321,8 @@ func _on_event(e: Dictionary) -> void:
 			for uid: int in _sprites.keys():
 				_sprites[uid].queue_free()
 			_sprites.clear()
+			for c in fx2d.get_children():  # 前の周回の技の演出を残さない
+				c.queue_free()
 			if banner:
 				banner.queue_free()
 				banner = null
@@ -401,6 +404,7 @@ func _show_banner(title: String, sub: String, col: Color) -> void:
 
 func _refresh_slots() -> void:
 	for c in slots_row.get_children():
+		slots_row.remove_child(c)  # すぐ外す（queue_free だけだと1フレーム残り、並びの幅が広く計算される）
 		c.queue_free()
 	for gid: String in Game.state.lineup:
 		slots_row.add_child(SlotCard.make(gid))

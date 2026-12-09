@@ -38,6 +38,8 @@ static func play(name: String, pitch := 1.0, volume_scale := 1.0) -> void:
 		await tree.process_frame
 	var pl: AudioStreamPlayer = _players[_next]
 	_next = (_next + 1) % POOL
+	if not pl.is_inside_tree():  # 起動直後、同じフレームに続けて鳴らすと再生機がまだ木に入っていない
+		await pl.tree_entered
 	pl.stream = load(path)
 	pl.pitch_scale = pitch
 	var vol := float(Game.state.settings.get("se", 50)) / 100.0 * volume_scale
