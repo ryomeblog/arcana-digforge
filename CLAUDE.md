@@ -35,6 +35,7 @@ Godot 4.7.1 console 版で実行（`G=/c/Users/homeb/Downloads/Godot_v4.7.1-stab
 "$G" --headless --path . --import                       # 初回・アセット追加後
 "$G" --headless --path . -s res://tests/run_tests.gd    # マスター検証・受け入れテスト
 "$G" --headless --path . -s res://tests/sim_opening.gd  # 序盤60分の自動周回シミュレーション
+"$G" --headless --path . -s res://tests/sim_player.gd -- --min=180 --seed=42  # 遊び方に近い自動プレイ（バランス調整用）
 "$G" --path .                                           # ゲーム起動（画面下端に常駐）
 "$G" --path . -- --shot=<dir> --menu=mole [--tab=..]    # 画面を PNG 保存して終了（確認用）
 ```

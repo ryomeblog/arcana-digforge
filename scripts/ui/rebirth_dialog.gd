@@ -87,7 +87,7 @@ func _build() -> void:
 	v.add_child(note)
 	var rows := [
 		["レベル", "Lv.%d" % maxi(lv, Rules.MAX_LEVEL), "Lv.1", false],
-		["基礎の採掘速度", "%.2f回/秒" % (0.2 + 0.01 * rb), "%.2f回/秒" % (0.2 + 0.01 * nrb), true],
+		["基礎の採掘速度", "%.2f回/秒" % (Rules.BASE_SPEED + 0.01 * rb), "%.2f回/秒" % (Rules.BASE_SPEED + 0.01 * nrb), true],
 		["レベルごとの伸び", "+%d%%" % (2 * rb), "+%d%%" % (2 * nrb), true],
 		["最大体力（採掘できる時間）", "×%.2f" % (1.0 + 0.03 * rb), "×%.2f" % (1.0 + 0.03 * nrb), true],
 	]

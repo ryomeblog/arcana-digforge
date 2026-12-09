@@ -9,6 +9,7 @@ const MAX_MOLES := 8
 const GOLEM_MAX_LEVEL := 100
 const LINEUP_MAX := 10
 const UNIT_CAP := 50
+const BASE_SPEED := 0.4   ## 転生0・Lv.1・素手相当の採掘速度（回/秒）。2026-12-09 に 0.2→0.4（sim_player で調整）
 
 
 ## 最低速度到達時間 T（分）
@@ -47,7 +48,7 @@ static func fatigue_label(ratio: float) -> String:
 
 ## 採掘速度（回/秒、疲労補正前）
 static func mining_speed(level: int, rebirth: int, pick_speed: float, upgrade: int) -> float:
-	var base := 0.2 + 0.01 * rebirth + (level - 1) * 0.0005 * (1.0 + 0.02 * rebirth)
+	var base := BASE_SPEED + 0.01 * rebirth + (level - 1) * 0.0005 * (1.0 + 0.02 * rebirth)
 	return base * pick_speed * (1.0 + 0.05 * upgrade)
 
 
@@ -56,8 +57,9 @@ static func ore_probability(base_p: float, level: int, pick_bonus: float) -> flo
 	return minf(1.0, base_p + (1.0 - base_p) * float(level - 1) / 999.0 + pick_bonus)
 
 
+## 次のレベルに必要な経験値。2026-12-09 に 10+2×Lv → 5+⌊Lv/4⌋（Lv.100 まで約40分、sim_player で調整）
 static func xp_to_next(level: int) -> int:
-	return 10 + 2 * level
+	return 5 + int(level / 4.0)
 
 
 ## ツルハシで掘れるか（特殊ツルハシの対応鉱石指定は等級判定より優先）

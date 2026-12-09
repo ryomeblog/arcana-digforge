@@ -204,7 +204,7 @@ func _process(delta: float) -> void:
 		h["name"].text = "%s Lv.%d" % [Game.mole_name(int(mo["look"])), int(mo["level"])]
 		# 1回の採掘（30f = 1秒）を実効速度に合わせて回す。疲れると遅くなる
 		var speed := Game.mining.effective_speed(s, mo)
-		var rate := clampf(speed / 0.25, 0.35, 2.0)
+		var rate := clampf(speed / (Rules.BASE_SPEED * 1.25), 0.35, 2.0)  # 元気な Lv.1 で 0.8 倍（1回 1.25 秒）
 		h["t"] = fmod(float(h["t"]) + delta * rate, 1.0)
 		var spr: Sprite2D = h["sprite"]
 		if h.get("is_sheet", false):

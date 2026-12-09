@@ -374,8 +374,8 @@ func _upgrade() -> void:
 	head.add_child(UIKit.label("→", 22, UIKit.GOLD, 900))
 	head.add_child(UIKit.outlined(UIKit.label("+%d" % (k + 1), 34, UIKit.GOLD, 900), Color("#6e4a10"), 6))
 	v.add_child(head)
-	var sp_a := Rules.mining_speed(1, 0, float(pm["speed_multiplier"]), k) / 0.2
-	var sp_b := Rules.mining_speed(1, 0, float(pm["speed_multiplier"]), k + 1) / 0.2
+	var sp_a := Rules.mining_speed(1, 0, float(pm["speed_multiplier"]), k) / Rules.BASE_SPEED
+	var sp_b := Rules.mining_speed(1, 0, float(pm["speed_multiplier"]), k + 1) / Rules.BASE_SPEED
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
 	var kl := UIKit.label("採掘速度", 13, UIKit.MUTED, 800)

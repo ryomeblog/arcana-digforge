@@ -237,7 +237,7 @@ func _pick_detail(uid: int) -> void:
 	nm.add_child(UIKit.label(String(pm["name"]), 17, UIKit.CREAM, 900))
 	nm.add_child(UIKit.label(" +%d" % int(p["upgrade"]), 17, UIKit.GOLD, 900))
 	v.add_child(nm)
-	var spd := Rules.mining_speed(1, 0, float(pm["speed_multiplier"]), int(p["upgrade"])) / 0.2
+	var spd := Rules.mining_speed(1, 0, float(pm["speed_multiplier"]), int(p["upgrade"])) / Rules.BASE_SPEED
 	v.add_child(UIKit.label("等級%d ｜ 速度 ×%.2f（強化込み）" % [int(pm["tier"]), spd], 12, UIKit.MUTED, 700))
 	head.add_child(v)
 	detail.add_child(head)
