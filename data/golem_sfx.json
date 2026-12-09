@@ -1,0 +1,610 @@
+{
+	"G03": [
+		{
+			"sfx": "golem_G03_coal_roll_loop",
+			"motions": [],
+			"effects": [
+				"rolling_coal_boulder"
+			]
+		}
+	],
+	"G04": [
+		{
+			"sfx": "golem_G04_chain_link",
+			"motions": [
+				"guard_link"
+			],
+			"effects": []
+		},
+		{
+			"sfx": "golem_G04_chain_absorb",
+			"motions": [
+				"absorb_hit"
+			],
+			"effects": []
+		}
+	],
+	"G05": [
+		{
+			"sfx": "golem_G05_oil_squeeze_drop_01",
+			"motions": [
+				"heal_oilshot"
+			],
+			"effects": []
+		},
+		{
+			"sfx": "golem_G05_oil_squeeze_drop_02",
+			"motions": [
+				"heal_oilshot"
+			],
+			"effects": []
+		},
+		{
+			"sfx": "golem_G05_oil_squeeze_drop_03",
+			"motions": [
+				"heal_oilshot"
+			],
+			"effects": []
+		}
+	],
+	"G06": [
+		{
+			"sfx": "golem_G06_blade_shing_01",
+			"motions": [
+				"attack_first_dash"
+			],
+			"effects": []
+		},
+		{
+			"sfx": "golem_G06_blade_shing_02",
+			"motions": [
+				"attack_first_dash"
+			],
+			"effects": []
+		}
+	],
+	"G07": [
+		{
+			"sfx": "golem_G07_belly_drum_01",
+			"motions": [
+				"attack_drum_shot"
+			],
+			"effects": []
+		},
+		{
+			"sfx": "golem_G07_belly_drum_02",
+			"motions": [
+				"attack_drum_shot"
+			],
+			"effects": []
+		},
+		{
+			"sfx": "golem_G07_belly_drum_03",
+			"motions": [
+				"attack_drum_shot"
+			],
+			"effects": []
+		},
+		{
+			"sfx": "golem_G07_drumroll",
+			"motions": [
+				"buff_drumroll"
+			],
+			"effects": []
+		}
+	],
+	"G08": [
+		{
+			"sfx": "golem_G08_obsidian_ring_01",
+			"motions": [
+				"counter_slash"
+			],
+			"effects": []
+		},
+		{
+			"sfx": "golem_G08_obsidian_ring_02",
+			"motions": [
+				"counter_slash"
+			],
+			"effects": []
+		}
+	],
+	"G10": [
+		{
+			"sfx": "golem_G10_burn_crackle_loop",
+			"motions": [],
+			"effects": [
+				"burning_debuff"
+			]
+		}
+	],
+	"G11": [
+		{
+			"sfx": "golem_G11_urn_pour_01",
+			"motions": [
+				"heal_rain_call"
+			],
+			"effects": []
+		},
+		{
+			"sfx": "golem_G11_urn_pour_02",
+			"motions": [
+				"heal_rain_call"
+			],
+			"effects": []
+		}
+	],
+	"G12": [
+		{
+			"sfx": "golem_G12_barrier_build",
+			"motions": [
+				"barrier_raise"
+			],
+			"effects": []
+		},
+		{
+			"sfx": "golem_G12_barrier_break",
+			"motions": [],
+			"effects": [
+				"barrier_break_shatter"
+			]
+		}
+	],
+	"G13": [
+		{
+			"sfx": "golem_G13_rune_spin_01",
+			"motions": [
+				"attack_rune_bolt"
+			],
+			"effects": []
+		},
+		{
+			"sfx": "golem_G13_rune_spin_02",
+			"motions": [
+				"attack_rune_bolt"
+			],
+			"effects": []
+		}
+	],
+	"G14": [
+		{
+			"sfx": "golem_G14_pierce_01",
+			"motions": [
+				"attack_pierce_thrust"
+			],
+			"effects": []
+		},
+		{
+			"sfx": "golem_G14_pierce_02",
+			"motions": [
+				"attack_pierce_thrust"
+			],
+			"effects": []
+		},
+		{
+			"sfx": "golem_G14_pierce_03",
+			"motions": [
+				"attack_pierce_thrust"
+			],
+			"effects": []
+		}
+	],
+	"G15": [
+		{
+			"sfx": "golem_G15_dash_wind_loop",
+			"motions": [],
+			"effects": [
+				"speed_wind_trail"
+			]
+		}
+	],
+	"G16": [
+		{
+			"sfx": "golem_G16_spirit_bell_01",
+			"motions": [
+				"heal_wisp_release"
+			],
+			"effects": []
+		},
+		{
+			"sfx": "golem_G16_spirit_bell_02",
+			"motions": [
+				"heal_wisp_release"
+			],
+			"effects": []
+		},
+		{
+			"sfx": "golem_G16_spirit_bell_amplified",
+			"motions": [
+				"heal_wisp_release_amplified"
+			],
+			"effects": []
+		}
+	],
+	"G17": [
+		{
+			"sfx": "golem_G17_anchor_drive",
+			"motions": [
+				"anchor_brace"
+			],
+			"effects": []
+		}
+	],
+	"G18": [
+		{
+			"sfx": "golem_G18_steam_piston",
+			"motions": [
+				"attack_siege_ram"
+			],
+			"effects": []
+		}
+	],
+	"G19": [
+		{
+			"sfx": "golem_G19_fire_rain_whistle",
+			"motions": [
+				"attack_scarlet_rain"
+			],
+			"effects": []
+		}
+	],
+	"G20": [
+		{
+			"sfx": "golem_G20_emperor_roar",
+			"motions": [
+				"buff_emperor_roar",
+				"spawn",
+				"death"
+			],
+			"effects": []
+		}
+	],
+	"G21": [
+		{
+			"sfx": "golem_G21_tuning_fork_01",
+			"motions": [
+				"attack_resonance_wave",
+				"cleanse_chime"
+			],
+			"effects": []
+		},
+		{
+			"sfx": "golem_G21_tuning_fork_02",
+			"motions": [
+				"attack_resonance_wave",
+				"cleanse_chime"
+			],
+			"effects": []
+		},
+		{
+			"sfx": "golem_G21_tuning_fork_03",
+			"motions": [
+				"attack_resonance_wave",
+				"cleanse_chime"
+			],
+			"effects": []
+		}
+	],
+	"G23": [
+		{
+			"sfx": "golem_G23_teacup_clink_01",
+			"motions": [
+				"attack_frost_teacup"
+			],
+			"effects": []
+		},
+		{
+			"sfx": "golem_G23_teacup_clink_02",
+			"motions": [
+				"attack_frost_teacup"
+			],
+			"effects": []
+		},
+		{
+			"sfx": "golem_G23_teacup_clink_03",
+			"motions": [
+				"attack_frost_teacup"
+			],
+			"effects": []
+		}
+	],
+	"G24": [
+		{
+			"sfx": "golem_G24_sand_evade",
+			"motions": [
+				"evade_sandshift"
+			],
+			"effects": []
+		}
+	],
+	"G25": [
+		{
+			"sfx": "golem_G25_lava_bubble_loop",
+			"motions": [],
+			"effects": [
+				"lava_pool_floor",
+				"spawn_lava_puddle"
+			]
+		},
+		{
+			"sfx": "golem_G25_imp_giggle",
+			"motions": [
+				"attack_lava_fork",
+				"spawn"
+			],
+			"effects": []
+		}
+	],
+	"G26": [
+		{
+			"sfx": "golem_G26_musicbox_hum_01",
+			"motions": [
+				"heal_lullaby"
+			],
+			"effects": []
+		},
+		{
+			"sfx": "golem_G26_musicbox_hum_02",
+			"motions": [
+				"heal_lullaby"
+			],
+			"effects": []
+		}
+	],
+	"G27": [
+		{
+			"sfx": "golem_G27_sun_anthem",
+			"motions": [
+				"buff_anthem"
+			],
+			"effects": []
+		}
+	],
+	"G28": [
+		{
+			"sfx": "golem_G28_shooting_star",
+			"motions": [
+				"attack_meteor_leap"
+			],
+			"effects": []
+		}
+	],
+	"G30": [
+		{
+			"sfx": "golem_G30_young_dragon_roar",
+			"motions": [
+				"spawn",
+				"death",
+				"attack_sky_breath"
+			],
+			"effects": []
+		},
+		{
+			"sfx": "golem_G30_wing_flap_01",
+			"motions": [
+				"takeoff",
+				"land"
+			],
+			"effects": []
+		},
+		{
+			"sfx": "golem_G30_wing_flap_02",
+			"motions": [
+				"takeoff",
+				"land"
+			],
+			"effects": []
+		},
+		{
+			"sfx": "golem_G30_wing_flap_03",
+			"motions": [
+				"takeoff",
+				"land"
+			],
+			"effects": []
+		}
+	],
+	"G32": [
+		{
+			"sfx": "golem_G32_armor_step_01",
+			"motions": [
+				"walk",
+				"spawn"
+			],
+			"effects": []
+		},
+		{
+			"sfx": "golem_G32_armor_step_02",
+			"motions": [
+				"walk",
+				"spawn"
+			],
+			"effects": []
+		},
+		{
+			"sfx": "golem_G32_armor_step_03",
+			"motions": [
+				"walk",
+				"spawn"
+			],
+			"effects": []
+		}
+	],
+	"G34": [
+		{
+			"sfx": "golem_G34_life_drain_01",
+			"motions": [
+				"attack_crimson_slash"
+			],
+			"effects": []
+		},
+		{
+			"sfx": "golem_G34_life_drain_02",
+			"motions": [
+				"attack_crimson_slash"
+			],
+			"effects": []
+		}
+	],
+	"G35": [
+		{
+			"sfx": "golem_G35_sparkle_cheer_synth",
+			"motions": [
+				"buff_spotlight"
+			],
+			"effects": []
+		}
+	],
+	"G36": [
+		{
+			"sfx": "golem_G36_watering_can_01",
+			"motions": [
+				"heal_bloom_shower"
+			],
+			"effects": []
+		},
+		{
+			"sfx": "golem_G36_watering_can_02",
+			"motions": [
+				"heal_bloom_shower"
+			],
+			"effects": []
+		}
+	],
+	"G37": [
+		{
+			"sfx": "golem_G37_mammoth_trumpet",
+			"motions": [
+				"attack_tusk_upheave",
+				"spawn",
+				"frost_retaliation"
+			],
+			"effects": []
+		}
+	],
+	"G38": [
+		{
+			"sfx": "golem_G38_phoenix_cry",
+			"motions": [
+				"spawn",
+				"rebirth",
+				"death_to_ashes",
+				"attack_flame_dive"
+			],
+			"effects": []
+		}
+	],
+	"G39": [
+		{
+			"sfx": "golem_G39_candle_bell",
+			"motions": [
+				"heal_moon_sanctum"
+			],
+			"effects": []
+		}
+	],
+	"G42": [
+		{
+			"sfx": "golem_G42_iai_flash",
+			"motions": [
+				"attack_eclipse_iai"
+			],
+			"effects": []
+		}
+	],
+	"G43": [
+		{
+			"sfx": "golem_G43_barrier_hum_loop",
+			"motions": [],
+			"effects": [
+				"giant_barrier_dome"
+			]
+		}
+	],
+	"G44": [
+		{
+			"sfx": "golem_G44_tick_accel",
+			"motions": [
+				"buff_time_accel"
+			],
+			"effects": []
+		},
+		{
+			"sfx": "golem_G44_watch_close",
+			"motions": [
+				"buff_time_accel",
+				"attack_clockhand_throw"
+			],
+			"effects": []
+		}
+	],
+	"G45": [
+		{
+			"sfx": "golem_G45_demon_laugh",
+			"motions": [
+				"attack_abyss_gate",
+				"death",
+				"spawn"
+			],
+			"effects": []
+		}
+	],
+	"G46": [
+		{
+			"sfx": "golem_G46_heavenly_choir",
+			"motions": [
+				"resurrection_aria",
+				"spawn"
+			],
+			"effects": []
+		}
+	],
+	"G47": [
+		{
+			"sfx": "golem_G47_flame_blade_roar",
+			"motions": [
+				"attack_twilight_cleave",
+				"attack_ragnarok_siege"
+			],
+			"effects": []
+		}
+	],
+	"G48": [
+		{
+			"sfx": "golem_G48_nebula_call",
+			"motions": [
+				"spawn",
+				"attack_nebula_mist",
+				"death"
+			],
+			"effects": []
+		}
+	],
+	"G49": [
+		{
+			"sfx": "golem_G49_turtle_groan",
+			"motions": [
+				"spawn",
+				"regen_bloom",
+				"death"
+			],
+			"effects": []
+		}
+	],
+	"G50": [
+		{
+			"sfx": "golem_G50_aurora_charge",
+			"motions": [
+				"attack_omega_cannon"
+			],
+			"effects": []
+		},
+		{
+			"sfx": "golem_G50_aurora_beam",
+			"motions": [
+				"attack_omega_cannon"
+			],
+			"effects": []
+		}
+	]
+}

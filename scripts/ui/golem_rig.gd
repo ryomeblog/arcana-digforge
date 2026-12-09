@@ -46,6 +46,8 @@ var _attack_count := 0
 var _hurt := 0.0
 var _flash := 0.0
 var _fired: Dictionary = {}      ## このモーション再生中に発火済みの演出
+var _sfx_m: Dictionary = {}      ## モーションID -> [固有の効果音]（開始時に1つ鳴らす）
+var _sfx_e: Dictionary = {}      ## 演出ID -> [固有の効果音]（演出が出た瞬間に鳴らす）
 var _dead := false
 var _t := 0.0
 var _fall := 0.0                 ## 撃破時の落下（0→1）
@@ -84,6 +86,8 @@ func setup(tex: Texture2D, height: float, golem: bool, unit_id: String, unit_rol
 	design = Game.designs.get(unit_id, {})  # ゴーレムも敵もバイブルから
 	palette = design.get("palette", ["#ffd45c", "#c8453a", "#fff2dc", "#ffffff"] if golem else ["#a8e06a", "#ff6a5a", "#fff2dc", "#ffffff"])
 	_load_motions()
+	if golem:
+		_load_sfx()
 	_build_shadow()
 	_build_mesh(tex)
 	_build_hp()
@@ -252,6 +256,8 @@ func _build_hp() -> void:
 func play(id: String, from_frame := 0.0, speed := 1.0) -> void:
 	if not _motions.has(id):
 		id = "idle"
+	if _sfx_m.has(id) and (id != _cur or _kind(id) == "attack"):
+		_sound(_sfx_m[id], float(motion_frames(id)) / FPS / maxf(speed, 0.1))
 	_cur = id
 	_f = from_frame
 	_speed = speed
@@ -292,7 +298,8 @@ func update_from(u: Dictionary, now: float) -> void:
 			var m: Dictionary = _motions.get(id, {"hit": 0})
 			play(id, maxf(0.0, float(m["hit"]) - 6.0), _fit_speed(id))
 		_attack_count += 1
-		Sfx.play_throttled(_attack_sound(), 0.07, randf_range(0.94, 1.06), 0.4)
+		if not _sfx_m.has(_cur):  # 固有の効果音がある技は、汎用の攻撃音を重ねない
+			Sfx.play_throttled(_attack_sound(), 0.07, randf_range(0.94, 1.06), 0.4)
 
 
 func _fit_speed(id: String) -> float:
@@ -353,6 +360,8 @@ func _fire_effects() -> void:
 			if _f >= fr and not _fired.has(key):
 				_fired[key] = true
 				fx_request.emit(self, e)
+				if _sfx_e.has(e["id"]):
+					_sound(_sfx_e[e["id"]], float(e.get("frames", 24)) / FPS)
 
 
 # ---------------- ポーズ（関節角・伸縮・移動） ----------------
@@ -579,6 +588,23 @@ func die() -> void:
 	tw.parallel().tween_property(_shadow, "modulate:a", 0.0, frames / FPS)
 	tw.tween_callback(queue_free)
 	_dead = true
+
+
+## 固有技の効果音（data/golem_sfx.json）。別テイクがあれば1つ選ぶ。_loop は seconds の間だけ繰り返す
+func _load_sfx() -> void:
+	for r: Dictionary in Game.golem_sfx.get(gid, []):
+		for mid: String in r["motions"]:
+			(_sfx_m.get_or_add(mid, []) as Array).append(r["sfx"])
+		for eid: String in r["effects"]:
+			(_sfx_e.get_or_add(eid, []) as Array).append(r["sfx"])
+
+
+func _sound(names: Array, seconds: float) -> void:
+	var n: String = names[randi() % names.size()]
+	if n.ends_with("_loop"):
+		Sfx.play_loop(n, seconds, 0.4)
+	else:
+		Sfx.play_throttled(n, 0.25, randf_range(0.97, 1.03), 0.45)
 
 
 func _attack_sound() -> String:

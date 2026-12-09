@@ -13,6 +13,7 @@ func _initialize() -> void:
 		"test_master_loads", "test_master_counts", "test_all_ores_minable",
 		"test_gacha_rates", "test_golem_acquisition", "test_fusion_acyclic", "test_game_clock",
 		"test_rules_mining", "test_rules_stamina", "test_special_pickaxe", "test_mole_limits", "test_atomic_spend", "test_rest_stage",
+		"test_golem_sfx",
 	]
 	for t in tests:
 		var before: int = _failures
@@ -203,3 +204,24 @@ func test_rest_stage() -> void:
 		mining.step(s, 0.1)
 		rest.step(s, 0.1)
 	check(float(s.moles[1]["stamina"]) > hmax * 0.3, "鉱石不足でも自然回復する")
+
+
+func test_golem_sfx() -> void:
+	## 固有技の効果音（data/golem_sfx.json）：音のファイルがあり、バイブルのモーション・演出に結び付いている
+	var sfx: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/golem_sfx.json"))
+	check(sfx is Dictionary and (sfx as Dictionary).size() > 0, "golem_sfx.json を読める")
+	if not sfx is Dictionary:
+		return
+	var designs: Dictionary = {}
+	for d: Dictionary in JSON.parse_string(FileAccess.get_file_as_string("res://data/golem_designs.json")):
+		designs[d["id"]] = d
+	for gid: String in sfx:
+		var ms: Array = designs[gid]["motions"].map(func(m: Dictionary) -> String: return m["id"])
+		var es: Array = designs[gid]["effects"].map(func(e: Dictionary) -> String: return e["id"])
+		for r: Dictionary in sfx[gid]:
+			check(ResourceLoader.exists("res://assets/audio/sfx/%s.wav" % r["sfx"]), "%s の音がある" % r["sfx"])
+			check(r["motions"].size() + r["effects"].size() > 0, "%s が鳴る場面がある" % r["sfx"])
+			for mid: String in r["motions"]:
+				check(ms.has(mid), "%s のモーション %s がバイブルにある" % [r["sfx"], mid])
+			for eid: String in r["effects"]:
+				check(es.has(eid), "%s の演出 %s がバイブルにある" % [r["sfx"], eid])

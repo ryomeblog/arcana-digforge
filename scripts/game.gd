@@ -25,6 +25,7 @@ var bgm: Bgm
 var paused := false
 var no_save := false   ## `-- --fresh`：新規データで起動し保存しない（画面確認用）
 var designs: Dictionary = {}  ## data/golem_designs.json（見た目の大きさ・技名など）
+var golem_sfx: Dictionary = {}  ## data/golem_sfx.json（固有技の効果音。tools/audio/golem_sfx_json.py が生成）
 var _save_timer := 0.0
 var _lock := TCPServer.new()
 
@@ -314,6 +315,9 @@ func _load_designs() -> void:
 		if arr is Array:
 			for d: Dictionary in arr:
 				designs[d["id"]] = d
+	var sfx: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/golem_sfx.json"))
+	if sfx is Dictionary:
+		golem_sfx = sfx
 
 
 func mole_name(look: int) -> String:
