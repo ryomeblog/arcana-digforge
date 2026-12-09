@@ -29,6 +29,7 @@
 - `python tools/assets/asset_plan.py` … 全資材の唯一の定義。`docs/ASSET_LIST.csv`（最終資材 838 件）と `_work/jobs.json`（画像ジョブ 1,844 件）を出力。ゴーレムは `data/golem_designs.json` に従う（ジョブ名 `golemv2_*`）。
 - `python tools/assets/run_codex.py --parallel 6 [--base-only] [--only <接頭辞>] [--skip <正規表現>]` … codex で並列生成。出力 `_work/raw/<job>.png`。既存はスキップ（再開可能）。`ref` 付きジョブは参照画像を `-i` 添付して同一キャラ・同一演出の派生を描かせる。**codex の利用上限メッセージを検知すると解除時刻まで全ワーカーが待って自動再開**（上限による失敗は試行回数に数えない）。ログ `_work/progress.log`、`_work/logs/`。
 - `bash tools/assets/run_queue.sh` … 生成キュー。1) 新ゴーレム基準画像 2) アイコン（icon_）3) メニューの室内背景（room_）4) 店主（npc_）5) ゴーレム演出キーフレーム 6) 残りの基準画像 7) 残りの派生、を順に1本ずつ実行。キューを止めるときは TaskStop だけでは `run_queue.sh` の bash が残るので、bash と run_codex.py の両プロセスを止めること。**ランナーは常に1本だけ**（2本同時で上限に早く当たった前例あり。確認：PowerShell `Get-CimInstance Win32_Process -Filter "Name='python.exe'" | ? CommandLine -match 'run_codex'`）。
+  - 2026-12-09：まとめ生成に変更。同じ演出のキーフレーム k1〜kn を codex 1回の実行で作る（k2 以降は k1 を見本、最大6枚、`--no-group` で従来の1枚ずつ）。説明書の読み込み・フォルダ調査・縮小と検査をさせないよう指示し、取り込み側（build_assets.py）で大きさをそろえる。5枚で約1.6〜4.8万トークン（従来は1枚で1.2〜2.6万）、残り489件が111回の実行になる。
 - `python -X utf8 tools/assets/build_assets.py` … 生画像 → 最終資材（余白調整、差分の整列、背景切り出し、シート＋JSON、ASSET_LIST の状況更新）。
 - `_work/` は git 管理外（生画像は約 5GB）。
 

@@ -121,7 +121,7 @@ def run(job: dict, codex: str) -> bool:
         else:
             log(f"SKIP {job['name']} (ref missing)")
             return False
-    prompt = f"{STYLE}\n\nIMAGE TO MAKE: {job['prompt']}\nSave the final PNG to ./{job['name']}.png (in the current directory)."
+    prompt = f"{STYLE}\n\n{GROUP_RULES}\n\nIMAGE TO MAKE: {job['prompt']}\nSave the final PNG to ./{job['name']}.png (in the current directory)."
     cmd = [codex, "exec", "--skip-git-repo-check", "-s", "workspace-write"]
     if job["ref"]:
         cmd += ["-i", str(RAW / f"{job['ref']}.png")]
@@ -156,9 +156,93 @@ def run(job: dict, codex: str) -> bool:
     return False
 
 
+## まとめ生成：codex の上限は実行1回ごとの消費（説明書の読み込み・調査・検査で毎回1〜2.6万トークン）が大きいので、
+## 同じ演出のキーフレーム k1〜kn を1回の実行でまとめて作る（画像は1枚ずつ image_gen で作り、k2 以降は k1 を見本にする）。
+GROUP_RULES = """HOW TO WORK (important, keep it cheap):
+- Do NOT read SKILL.md, docs or any other files, and do NOT list directories. You already know how to use your built-in image_gen tool.
+- For each image below, in order: call image_gen once, then copy the newly generated PNG from $CODEX_HOME/generated_images/... to the exact file name given, unchanged.
+- Do NOT resize, crop, re-encode or verify pixels (the game pipeline does that). Do not create any other files.
+- Reply with the saved file names only."""
+
+
+def _group_key(name: str) -> str:
+    return re.sub(r"_k\d+$", "", name)
+
+
+def _group_prompt(jobs: list[dict], have_ref: Path | None) -> str:
+    parts = [STYLE, "", GROUP_RULES, "", f"MAKE THESE {len(jobs)} IMAGES (keyframes of ONE game visual effect):"]
+    first = _group_key(jobs[0]["name"]) + "_k1"
+    for i, j in enumerate(jobs, 1):
+        p = j["prompt"]
+        if j["ref"]:
+            if have_ref is not None:
+                p = p.replace("Use the attached reference image.", f"Use the attached reference image ({j['ref']}.png).")
+            else:
+                p = p.replace("Use the attached reference image.", f"Use image 1 of this list ({first}.png, which you generate first) as the reference.")
+        parts.append(f"\n{i}. Save as ./{j['name']}.png\n{p}")
+    return "\n".join(parts)
+
+
+def run_group(jobs: list[dict], codex: str) -> list[bool]:
+    """同じ演出のキーフレームを1回の codex 実行でまとめて作る。足りない分だけ最大3回まで作り直す。"""
+    global _resume_at
+    key = _group_key(jobs[0]["name"])
+    log_path = LOGS / f"{key}.group.log"
+    attempt = 0
+    while attempt < 3:
+        todo = [j for j in jobs if not valid_png(RAW / f"{j['name']}.png")]
+        if not todo:
+            break
+        ref_name = todo[0]["ref"] if todo[0]["ref"] else None  # 先頭が k1 なら参照なし（k1 から作る）
+        ref = RAW / f"{ref_name}.png" if ref_name else None
+        if ref is not None and not valid_png(ref):
+            log(f"SKIP {key} (ref missing)")
+            return [valid_png(RAW / f"{j['name']}.png") for j in jobs]
+        cmd = [codex, "exec", "--skip-git-repo-check", "-s", "workspace-write"]
+        if ref is not None:
+            cmd += ["-i", str(ref)]
+        cmd += ["-"]
+        _wait_if_limited()
+        with log_path.open("ab") as output:
+            output.write(f"\n--- attempt {attempt + 1} ({len(todo)} images) ---\n".encode("utf-8"))
+            output.flush()
+            try:
+                subprocess.run(cmd, input=_group_prompt(todo, ref).encode("utf-8"), cwd=RAW, stdout=output,
+                               stderr=subprocess.STDOUT, timeout=900 + 300 * len(todo))
+            except (OSError, subprocess.TimeoutExpired) as exc:
+                output.write(f"\n{exc}\n".encode("utf-8"))
+        made = [j for j in todo if valid_png(RAW / f"{j['name']}.png")]
+        for j in made:
+            log(f"ok   {j['name']}")
+        if len(made) == len(todo):
+            break
+        wait = _limit_wait(log_path)
+        if wait > 0:
+            with lock:
+                if time.time() + wait > _resume_at:
+                    _resume_at = time.time() + wait
+                    log(f"codex の利用上限：{int(wait // 60)} 分待って再開します")
+            text = log_path.read_text(encoding="utf-8", errors="replace")
+            (WORK / "limit_last.txt").write_text(text[-3000:], encoding="utf-8")
+            log_path.write_text("", encoding="utf-8")
+            continue  # 上限による失敗は試行回数に数えない
+        attempt += 1
+        if not made:
+            log(f"retry{attempt} {key}（{len(todo)}枚）")
+        else:
+            log(f"retry{attempt} {key}（残り{len(todo) - len(made)}枚）")
+    ok = [valid_png(RAW / f"{j['name']}.png") for j in jobs]
+    for j, good in zip(jobs, ok):
+        if not good:
+            log(f"FAIL {j['name']}")
+    return ok
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--parallel", type=int, default=8)
+    ap.add_argument("--no-group", action="store_true", help="キーフレームをまとめず1枚ずつ作る（従来の方式）")
+    ap.add_argument("--group-max", type=int, default=6, help="1回の実行でまとめる最大枚数")
     ap.add_argument("--only", default="")
     ap.add_argument("--base-only", action="store_true", help="参照なし（基準画像）のジョブだけ実行")
     ap.add_argument("--codex", help="Codex CLI の実行ファイルのパス")
@@ -179,9 +263,25 @@ def main() -> int:
     priority = {name: index for index, name in enumerate(FIRST_JOBS)}
     jobs.sort(key=lambda j: (j["ref"] is not None, priority.get(j["name"], len(priority))))
     todo = [j for j in jobs if not valid_png(RAW / f"{j['name']}.png")]
-    log(f"start: {len(todo)} / {len(jobs)} jobs, parallel {a.parallel}")
+    if a.no_group:
+        log(f"start: {len(todo)} / {len(jobs)} jobs, parallel {a.parallel}")
+        with ThreadPoolExecutor(a.parallel) as ex:
+            results = list(ex.map(lambda job: run(job, codex), todo))
+        log(f"done: ok {sum(results)} / fail {len(results) - sum(results)}")
+        return 0 if all(results) else 1
+    # キーフレーム（_kN）は演出ごとにまとめ、k1 を先頭にして k の順に並べる。それ以外は1枚ずつ
+    groups: dict[str, list[dict]] = {}
+    for j in todo:
+        k = _group_key(j["name"]) if re.search(r"_k\d+$", j["name"]) else j["name"]
+        groups.setdefault(k, []).append(j)
+    batches: list[list[dict]] = []
+    for g in groups.values():
+        g.sort(key=lambda j: int(re.search(r"_k(\d+)$", j["name"]).group(1)) if re.search(r"_k\d+$", j["name"]) else 0)
+        for i in range(0, len(g), a.group_max):
+            batches.append(g[i:i + a.group_max])
+    log(f"start: {len(todo)} / {len(jobs)} jobs in {len(batches)} codex runs, parallel {a.parallel}")
     with ThreadPoolExecutor(a.parallel) as ex:
-        results = list(ex.map(lambda job: run(job, codex), todo))
+        results = [r for rs in ex.map(lambda b: run_group(b, codex) if len(b) > 1 else [run(b[0], codex)], batches) for r in rs]
     log(f"done: ok {sum(results)} / fail {len(results) - sum(results)}")
     return 0 if all(results) else 1
 

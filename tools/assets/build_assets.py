@@ -58,6 +58,12 @@ def stage_image(image: Image.Image, size: tuple[int, int], near: bool) -> Image.
 
 
 def fixed_canvas(images: list[Image.Image]) -> None:
+    # まとめ生成では codex が縮めずに保存する（1254px など）。縦横比が同じならキャンバスごと同じ大きさにそろえる
+    # （キャンバス全体を同じ倍率で縮めるので、キーフレーム間の位置合わせは崩れない）
+    w0, h0 = images[0].size
+    for i, image in enumerate(images):
+        if image.size != (w0, h0) and abs(image.size[0] * h0 - image.size[1] * w0) <= max(w0, h0) // 100:
+            images[i] = image.resize((w0, h0), Image.Resampling.LANCZOS)
     if any(image.size != images[0].size for image in images):
         raise ValueError("Related frames must use the same source canvas")
     for image in images:
