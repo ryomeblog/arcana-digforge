@@ -136,6 +136,51 @@ def segment_joints(a: np.ndarray, inset: float = 0.42) -> tuple[tuple[float, flo
     return pts[0], pts[1]
 
 
+def thickness(a: np.ndarray, j0, j1) -> float:
+    """関節を結ぶ線に直角な方向の、部品の厚み（px）。"""
+    v = np.subtract(j1, j0, dtype=float)
+    v /= np.linalg.norm(v)
+    ys, xs = np.nonzero(a)
+    t = (np.stack([xs, ys], 1) - np.asarray(j0)) @ np.array([-v[1], v[0]])
+    return float(t.max() - t.min())
+
+
+def column_mid(a: np.ndarray, x: float) -> tuple[float, float]:
+    col = np.nonzero(a[:, int(round(x))])[0]
+    if col.size:
+        return float(x), float((col.min() + col.max()) / 2)
+    _, y0, _, y1 = bbox(a)
+    return float(x), float((y0 + y1) / 2)
+
+
+def fit_joints(a: np.ndarray, key: str, length: float, target: float) -> tuple[tuple[float, float], tuple[float, float]]:
+    """描き上がりの太さがゴンタと同じ（target px）になるよう関節の間隔を決める。
+    上腕は肩側、前腕は手側（手のひらの中心＝握る点）を固定して、もう一方の関節を内側へ寄せる。"""
+    j0, j1 = segment_joints(a)
+    src = thickness(a, j0, j1)
+    span = j1[0] - j0[0]
+    jd = min(span, max(span * 0.45, length * src / max(1.0, target)))
+    if key == "upper":
+        return j0, column_mid(a, j0[0] + jd)
+    x0, y0, x1, y1 = bbox(a)
+    hand = column_mid(a, x1 - (y1 - y0) * 0.5)
+    return column_mid(a, hand[0] - jd), hand
+
+
+def template_thickness(tpl: dict) -> list[dict]:
+    """ゴンタの腕が描き上がりで何 px の太さか（腕ごと・部位ごと）。"""
+    sheet = Image.open(TEMPLATE / "arm_segments.png").convert("RGBA")
+    out = []
+    for spec in tpl["arms"]:
+        d = {}
+        for i, key in enumerate(("upper", "fore")):
+            a = alpha(sheet.crop(spec[key]["region"]))
+            j0, j1 = spec[key]["joints"]
+            d[key] = thickness(a, j0, j1) * spec["lengths"][i] / math.dist(j0, j1)
+        out.append(d)
+    return out
+
+
 # ---------------- 焼き出し ----------------
 
 def build(n: int) -> None:
@@ -173,17 +218,18 @@ def build(n: int) -> None:
         x0, y0, x1, y1 = bbox(alpha(im))
         pad = 8
         crop = im.crop((x0 - pad, y0 - pad, x1 + pad, y1 + pad))
-        j0, j1 = segment_joints(alpha(crop))
-        segs.append((crop, j0, j1))
-    cw = max(c.size[0] for c, _, _ in segs)
-    ch = max(c.size[1] for c, _, _ in segs)
+        segs.append(crop)
+    cw = max(c.size[0] for c in segs)
+    ch = max(c.size[1] for c in segs)
+    target = template_thickness(tpl)
     sheet = Image.new("RGBA", (cw * 2, ch * 2))
     dark = lambda im: ImageEnhance.Brightness(im).enhance(0.82)  # noqa: E731
     arms = []
     for row, spec in enumerate(tpl["arms"]):  # 0: 奥（上の握り）1: 手前（下の握り）
         parts = {}
         for col, key in enumerate(("upper", "fore")):
-            crop, j0, j1 = segs[col]
+            crop = segs[col]
+            j0, j1 = fit_joints(alpha(crop), key, spec["lengths"][col], target[row][key])
             art = dark(crop) if row == 0 else crop
             sheet.alpha_composite(art, (col * cw, row * ch))
             parts[key] = {"region": [col * cw, row * ch, (col + 1) * cw, (row + 1) * ch],
