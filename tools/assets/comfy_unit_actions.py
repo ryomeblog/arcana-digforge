@@ -18,7 +18,7 @@ RAW = ROOT / "_work" / "raw"
 WORK_OUT = ROOT / "_work" / "unit_actions"
 NEG = NEGATIVE + ", grid lines, cell borders, labels, ground, floor, scenery, backdrop, cast shadow, drop shadow, reflection, extra characters, visual effects, magic effects, projectile, explosion, dust cloud"
 
-PROMPT = """Create a single PNG image containing a precise 2x2 grid of four animation keyframes, arranged left-to-right then top-to-bottom. Use <image1> as the exact character reference: the same original character, silhouette, body parts, colors, outfit, face, proportions, line style, lighting and facing direction. Each cell has the full body centered at the same scale with its ground contact point on the same baseline, on a fully transparent background. Do not crop the character. Do not draw grid lines, borders, ground, shadows, scenery, text, letters or numbers.
+PROMPT = """Create a single PNG image containing a precise 2x2 grid of four animation keyframes, arranged left-to-right then top-to-bottom. Use <image1> as the exact character reference: the same original character, silhouette, body parts, colors, outfit, face, proportions, line style, lighting and facing direction. Each cell has the full body centered at the same scale with its ground contact point on the same baseline, on a fully transparent background. Do not crop the character. Keep every character fully inside its own cell with a clear empty margin at the cell edges; never overlap into another row or column. Do not draw grid lines, borders, ground, shadows, scenery, text, letters or numbers.
 Character: {appearance}
 Motion '{motion_id}': compress this animation into four key poses. Frame 1 is the start pose, frame 2 is the anticipation or first major change, frame 3 is the impact / peak / most extreme pose, and frame 4 is the recovery or end pose. For a looping motion, frame 4 must connect smoothly back to frame 1. Animation description: {description}
 Show only the character's body and permanent equipment. Do not draw separate visual effects, magic, projectiles, damage flashes, dust clouds or scenery; those are layered by the game engine. Preserve character identity perfectly across all four cells. Hand-drawn 2D game art, thick warm brown outlines, cel shading, polished commercial mobile-game quality."""
@@ -163,7 +163,7 @@ def multi_motion_prompt(design: dict, motions: list[dict]) -> str:
     row_texts = []
     for index, motion in enumerate(motions, 1):
         row_texts.append(f"Row {index} motion '{motion['id']}': {motion.get('description_en', '')}")
-    return f"""Create a single PNG image containing a precise 4x4 grid of sixteen animation keyframes. The four columns are frame 1, frame 2, frame 3, and frame 4. Each row is a separate motion for the same character. Use <image1> as the exact character reference: the same original character, silhouette, body parts, colors, outfit, face, proportions, line style, lighting and facing direction. Each cell has the full body centered at the same scale with its ground contact point on the same baseline, on a fully transparent background. Do not crop the character. Do not draw grid lines, borders, ground, shadows, scenery, text, letters or numbers.
+    return f"""Create a single PNG image containing a precise 4x4 grid of sixteen animation keyframes. The four columns are frame 1, frame 2, frame 3, and frame 4. Each row is a separate motion for the same character. Use <image1> as the exact character reference: the same original character, silhouette, body parts, colors, outfit, face, proportions, line style, lighting and facing direction. Each cell has the full body centered at the same scale with its ground contact point on the same baseline, on a fully transparent background. Do not crop the character. Keep every character fully inside its own cell with a clear empty margin at the cell edges; never overlap into another row or column. Do not draw grid lines, borders, ground, shadows, scenery, text, letters or numbers.
 Character: {design.get('appearance_en', '')}
 {chr(10).join(row_texts)}
 For every row, frame 1 is the start pose, frame 2 is the anticipation or first major change, frame 3 is the impact / peak / most extreme pose, and frame 4 is the recovery or end pose. For a looping motion, frame 4 must connect smoothly back to frame 1. Keep the motions in their correct rows and do not mix them. Show only the character's body and permanent equipment. Do not draw separate visual effects, magic, projectiles, damage flashes, dust clouds or scenery; those are layered by the game engine. Preserve character identity perfectly across all sixteen cells. Hand-drawn 2D game art, thick warm brown outlines, cel shading, polished commercial mobile-game quality."""
@@ -284,11 +284,14 @@ def combine(unit_id: str, *, force: bool = False) -> Path:
     frames = []
     animations = {}
     ground = None
+    content_height = 0
     for index, motion in enumerate(motions):
         mid = motion["id"]
         path = motion_work_path(unit_id, mid)
         meta = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
         part = split_motion_sheet(path, 4)
+        if index == 0:
+            content_height = max(alpha_bbox(frame)[3] - alpha_bbox(frame)[1] for frame in part)
         part_ground = tuple(meta.get("ground", [cell_size * 0.5, cell_size * 0.9]))
         if ground is None:
             ground = part_ground
@@ -313,7 +316,8 @@ def combine(unit_id: str, *, force: bool = False) -> Path:
         sheet.alpha_composite(frame, (frame_index % columns * cell_size, frame_index // columns * cell_size))
     output.parent.mkdir(parents=True, exist_ok=True)
     save_png(sheet, output)
-    meta = {"cell_width": cell_size, "cell_height": cell_size, "columns": columns, "animations": animations, "ground": ground}
+    meta = {"cell_width": cell_size, "cell_height": cell_size, "columns": columns, "animations": animations, "ground": ground,
+            "content_height": content_height}
     output.with_suffix(".json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
     comfy_enemy_fx.update_asset_list(("golem_" if unit_id.startswith("G") else "enemy_") + unit_id + "_sheet")
     print(f"sheet {output}", flush=True)

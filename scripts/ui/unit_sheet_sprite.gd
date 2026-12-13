@@ -40,7 +40,8 @@ func setup(base: String, meta: Dictionary, height: float) -> bool:
 	var ground := Vector2(cell_w * 0.5, cell_h * 0.86)
 	if meta.has("ground"):
 		ground = Vector2(float(meta["ground"][0]), float(meta["ground"][1]))
-	var sc := height / maxf(1.0, cell_h * 0.78)
+	var content_h := maxf(1.0, float(meta.get("content_height", cell_h * 0.78)))
+	var sc := height / content_h
 	for i in 2:
 		var sp := Sprite2D.new()
 		sp.texture = texture
