@@ -134,19 +134,25 @@ func _refresh() -> void:
 			continue
 		var node := Node2D.new()
 		moles_layer.add_child(node)
-		var spr := Sprite2D.new()
-		spr.texture = Game.mole_texture(int(Game.state.moles[i]["look"]))
-		var th := float(spr.texture.get_height()) if spr.texture else 512.0
-		spr.scale = Vector2(-1, 1) * (84.0 / th)  # 自陣（右）からのお茶を待って右を向く
-		spr.offset = Vector2(0, -th * 0.5)
-		node.add_child(spr)
-		var cup := TeaCup.new()
-		cup.position = Vector2(26, -36)
-		node.add_child(cup)
+		var look := int(Game.state.moles[i]["look"])
+		var visual: Node2D = MoleActionSprite.create(look, "rest", 84.0, true)
+		var procedural := visual == null
+		if visual == null:
+			var spr := Sprite2D.new()
+			spr.texture = Game.mole_texture(look)
+			var th := float(spr.texture.get_height()) if spr.texture else 512.0
+			spr.scale = Vector2(-1, 1) * (84.0 / th)  # 自陣（右）からのお茶を待って右を向く
+			spr.offset = Vector2(0, -th * 0.5)
+			visual = spr
+		node.add_child(visual)
+		if procedural:
+			var cup := TeaCup.new()
+			cup.position = Vector2(26, -36)
+			node.add_child(cup)
 		var bar := UIKit.bar(64, 6, 1.0, Color("#7fd0ff"), Color("#c8f0ff"))
 		bar.position = Vector2(-32, -100)
 		node.add_child(bar)
-		_moles[i] = {"node": node, "sprite": spr, "bar": bar, "ph": randf() * 6.0}
+		_moles[i] = {"node": node, "sprite": visual, "bar": bar, "ph": randf() * 6.0, "procedural": procedural}
 	for c in slots_row.get_children():
 		c.queue_free()
 	for gid: String in Game.state.lineup:
@@ -181,11 +187,12 @@ func _process(delta: float) -> void:
 		var d: Dictionary = _moles[i]
 		var r := RestSystem.ratio(s, i)
 		UIKit.set_bar(d["bar"], r)
-		# 飲茶モーション：ゆっくり揺れて、ときどきカップを口元へ
+		# 飲茶モーション：シートが無い場合はゆっくり揺れて、ときどきカップを口元へ
 		var ph := _t * 1.6 + float(d["ph"])
-		var spr: Sprite2D = d["sprite"]
-		spr.rotation = sin(ph) * 0.04 - (0.08 if fmod(ph, 6.0) < 1.0 else 0.0)
-		spr.position.y = -absf(sin(ph * 0.5)) * 2.0
+		var spr: Node2D = d["sprite"]
+		if bool(d.get("procedural", false)):
+			spr.rotation = sin(ph) * 0.04 - (0.08 if fmod(ph, 6.0) < 1.0 else 0.0)
+			spr.position.y = -absf(sin(ph * 0.5)) * 2.0
 		need_min = maxf(need_min, (1.0 - r) * 600.0 / 60.0)  # 自然回復は最大体力の 1/600 毎秒
 	info_label.text = ("休憩中 %d体 ｜ 自然回復 満タンまで約%d分" % [resting.size(), ceili(need_min)]) if not resting.is_empty() else "休憩中のモグラがいません（「休憩させるモグラ」から選ぶ）"
 	for c in slots_row.get_children():
@@ -248,7 +255,17 @@ func _on_event(e: Dictionary) -> void:
 	tw2.tween_property(l, "position:y", l.position.y - 24, 1.0).set_ease(Tween.EASE_OUT)
 	tw2.tween_property(l, "modulate:a", 0.0, 0.4).set_delay(0.7)
 	tw2.chain().tween_callback(l.queue_free)
-	var spr: Sprite2D = _moles[i]["sprite"]
-	var b := spr.create_tween()
-	b.tween_property(spr, "modulate", Color(1.4, 1.5, 1.2), 0.15)
-	b.tween_property(spr, "modulate", Color.WHITE, 0.4)
+	var spr: Node2D = _moles[i]["sprite"]
+	var cheer := MoleActionSprite.create(int(Game.state.moles[i]["look"]), "cheer", 84.0, true)
+	if cheer != null:
+		spr.visible = false
+		n.add_child(cheer)
+		cheer.play("cheer", false)
+		cheer.finished.connect(func(_action: String) -> void:
+			spr.visible = true
+			cheer.queue_free()
+		)
+	else:
+		var b := spr.create_tween()
+		b.tween_property(spr, "modulate", Color(1.4, 1.5, 1.2), 0.15)
+		b.tween_property(spr, "modulate", Color.WHITE, 0.4)

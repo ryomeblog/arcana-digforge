@@ -4,6 +4,7 @@ extends MenuScreen
 var list_box: VBoxContainer
 var stage: Control
 var big: TextureRect
+var big_anim: MoleActionSprite
 var name_pill: Label
 var stage_note: Label
 var right: VBoxContainer
@@ -91,7 +92,7 @@ func build_body(b: Control) -> void:
 func _process(delta: float) -> void:
 	## 待機モーション（呼吸）。カットアウトの idle が揃ったら差し替える
 	_t += delta
-	if big:
+	if big and big.visible:
 		big.scale = Vector2(1.0 + sin(_t * 2.2) * 0.006, 1.0 + sin(_t * 2.2) * 0.018)
 	var pp: Control = stage.get_node_or_null("NamePill") if stage else null
 	if pp:
@@ -106,7 +107,18 @@ func _refresh() -> void:
 	for i in Rules.MAX_MOLES:
 		list_box.add_child(_row(i))
 	var m: Dictionary = s.moles[_sel]
-	big.texture = Game.mole_texture(int(m["look"]))
+	var look := int(m["look"])
+	big.texture = Game.mole_texture(look)
+	big.visible = true
+	if big_anim != null:
+		big_anim.queue_free()
+		big_anim = null
+	var idle := MoleActionSprite.create(look, "idle", 300.0)
+	if idle != null:
+		big.visible = false
+		idle.position = big.position + Vector2(165, 330)
+		stage.add_child(idle)
+		big_anim = idle
 	var stars := mini(5, int(m["rebirth"]) / 20 + 1)
 	name_pill.text = "%s  %s" % [Game.mole_name(int(m["look"])), "★".repeat(stars) + "☆".repeat(5 - stars)]
 	var mine := String(Game.repo.mines[s.mine_id]["name"])

@@ -5,6 +5,7 @@ extends Control
 ## ゴンタは _work/rig/mole1_v2、ほかは tools/assets/mole_parts.py がゴンタの骨組みで焼き出したもの。
 ## シートがまだ無いモグラは、立ち絵にツルハシを振る仮の動き（GolemRig.setup_digger）を付ける。
 
+const MOLE_SHEET := "res://assets/images/moles/mole%d_sheet"
 const DIG_SHEET := "res://assets/images/moles/mole%d_dig_sheet.png"
 const DIG_META := "res://assets/images/moles/mole%d_dig.json"
 const DIG_FRAMES := 30
@@ -24,11 +25,27 @@ var _sheets: Dictionary = {}  # look -> {tex, ground}（無ければ空の辞書
 func _dig_sheet(look: int) -> Dictionary:
 	if not _sheets.has(look):
 		var d := {}
-		var path := DIG_SHEET % (look + 1)
-		if ResourceLoader.exists(path):
-			var meta: Variant = JSON.parse_string(FileAccess.get_file_as_string(DIG_META % (look + 1)))
-			if meta is Dictionary and (meta as Dictionary).has("ground"):
-				d = {"tex": UIKit.tex(path), "ground": Vector2(meta["ground"][0], meta["ground"][1]), "impact": int(meta.get("impact_frame", 14))}
+		var n := look + 1
+		var unified := MOLE_SHEET % n
+		if ResourceLoader.exists(unified + ".png") and FileAccess.file_exists(unified + ".json"):
+			var um: Variant = JSON.parse_string(FileAccess.get_file_as_string(unified + ".json"))
+			if um is Dictionary and (um as Dictionary).has("ground"):
+				var anims: Dictionary = (um as Dictionary).get("animations", {})
+				if anims.has("dig"):
+					var clip: Dictionary = anims["dig"]
+					var total := 0
+					for a: Dictionary in anims.values():
+						total += int(a.get("frames", 1))
+					d = {"tex": UIKit.tex(unified + ".png"), "ground": Vector2(um["ground"][0], um["ground"][1]),
+						"impact": int(clip.get("impact_frame", 14)), "start": int(clip.get("start", 0)), "frames": int(clip.get("frames", DIG_FRAMES)),
+						"hframes": maxi(1, int(um.get("columns", 1))), "vframes": maxi(1, int(ceil(float(total) / maxf(1.0, float(um.get("columns", 1))))))}
+		if d.is_empty():
+			var path := DIG_SHEET % n
+			if ResourceLoader.exists(path):
+				var meta: Variant = JSON.parse_string(FileAccess.get_file_as_string(DIG_META % n))
+				if meta is Dictionary and (meta as Dictionary).has("ground"):
+					d = {"tex": UIKit.tex(path), "ground": Vector2(meta["ground"][0], meta["ground"][1]), "impact": int(meta.get("impact_frame", 14)),
+						"start": 0, "frames": DIG_FRAMES, "hframes": DIG_FRAMES, "vframes": 1}
 		_sheets[look] = d
 	return _sheets[look]
 
@@ -151,13 +168,15 @@ func _refresh() -> void:
 		var dig := _dig_sheet(look)
 		if not dig.is_empty():
 			spr.texture = dig["tex"]
-			spr.hframes = DIG_FRAMES
-			spr.vframes = 1
+			spr.hframes = int(dig.get("hframes", DIG_FRAMES))
+			spr.vframes = int(dig.get("vframes", 1))
 			# 足元（moleN_dig.json の ground）を原点に合わせる
 			spr.scale = Vector2.ONE * 0.58  # 立ち絵のモグラ（高さ92px）と大きさをそろえる
 			spr.offset = Vector2(128.0, 128.0) - (dig["ground"] as Vector2)
 			spr.centered = true
 			h["impact"] = int(dig["impact"])
+			h["start"] = int(dig.get("start", 0))
+			h["frames"] = int(dig.get("frames", DIG_FRAMES))
 		else:
 			spr.visible = false
 			if h.get("rig_look", -1) != look:
@@ -224,11 +243,13 @@ func _process(delta: float) -> void:
 		h["t"] = fmod(float(h["t"]) + delta * rate, 1.0)
 		var spr: Sprite2D = h["sprite"]
 		if h.get("is_sheet", false):
-			var f := int(float(h["t"]) * DIG_FRAMES) % DIG_FRAMES
+			var count := int(h.get("frames", DIG_FRAMES))
+			var start := int(h.get("start", 0))
+			var f := int(float(h["t"]) * count) % count
 			var hit := int(h.get("impact", 14))
-			if f == hit and spr.frame != hit:  # ツルハシが当たるフレーム（moleN_dig.json の impact_frame）
+			if f == hit and spr.frame != start + hit:  # ツルハシが当たるフレーム（impact_frame）
 				_dig_hit(h)
-			spr.frame = f
+			spr.frame = start + f
 			spr.rotation = 0.0
 		elif h.has("rig"):
 			(h["rig"] as GolemRig).set_speed(rate)
@@ -316,3 +337,17 @@ func _on_level(mole: int, level: int) -> void:
 			tw.tween_property(l, "position:y", l.position.y - 24, 1.2)
 			tw.tween_property(l, "modulate:a", 0.0, 0.4).set_delay(0.8)
 			tw.chain().tween_callback(l.queue_free)
+			var look := int(Game.state.moles[mole]["look"])
+			var cheer := MoleActionSprite.create(look, "cheer", 92.0)
+			if cheer != null:
+				var visual: CanvasItem = h["sprite"] if h.get("is_sheet", false) else h.get("rig")
+				if visual != null:
+					visual.visible = false
+				cheer.position = Vector2(0, 4)
+				stage.add_child(cheer)
+				cheer.play("cheer", false)
+				cheer.finished.connect(func(_action: String) -> void:
+					if visual != null:
+						visual.visible = true
+					cheer.queue_free()
+				)

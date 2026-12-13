@@ -295,7 +295,7 @@ def update_asset_list(asset_id: str) -> None:
             if "ComfyUI/Qwen Image 2.1" not in row.get("notes", ""):
                 row["notes"] = (row.get("notes", "") + "; ComfyUI/Qwen Image 2.1").strip("; ")
     with ASSET_LIST.open("w", encoding="utf-8-sig", newline="") as f:
-        writer = csv.DictWriter(f, fieldnames=fields)
+        writer = csv.DictWriter(f, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
