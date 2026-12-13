@@ -10,7 +10,7 @@ from PIL import Image
 
 import comfy_enemy_fx
 from build_assets import write_sheet
-from comfy_qwen import BASE, generate
+from comfy_qwen import BASE, NEGATIVE, generate
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "_work" / "raw"
@@ -22,6 +22,8 @@ ACTIONS = {
     "rest": """the mole sitting peacefully and drinking tea. Frame 1 sitting with a small steaming teacup held low in both paws, frame 2 lifting the teacup toward its mouth, frame 3 sipping with closed happy eyes, frame 4 lowering the cup with a content smile. Keep the same sitting pose and placement. No table, no chair, no scenery.""",
     "cheer": """the mole celebrating with joy. Frame 1 crouched slightly while gripping the pickaxe, frame 2 jumping upward with both arms and the pickaxe raised, frame 3 at the peak with a huge happy open-mouth smile, frame 4 landing softly while still smiling. Keep the same outfit, pickaxe, scale and horizontal position.""",
 }
+
+MOLE_NEGATIVE = NEGATIVE + ", grid lines, cell borders, labels, ground, floor, scenery, backdrop, cast shadow, drop shadow, reflection, table, chair, cropped feet, missing pickaxe"
 
 BASE_PROMPT = """Create a single PNG image containing a precise 2x2 grid of four animation keyframes, arranged left-to-right then top-to-bottom. Use <image1> as the exact character reference: the same cute mole miner, outfit, helmet, scarf, satchel, fur color, face, proportions, pickaxe design, line style, colors and lighting. Each cell has the full body centered at the same scale with the feet on the same baseline, on a fully transparent background. Do not crop the character. Do not draw grid lines, borders, ground, shadows, scenery, text, letters or numbers.
 Animation: {action}
@@ -36,6 +38,16 @@ def alpha_bbox(im: Image.Image) -> tuple[int, int, int, int]:
     if len(xs) == 0:
         raise ValueError("empty alpha")
     return int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1
+
+
+def clean_character_alpha(im: Image.Image) -> Image.Image:
+    """キャラ用に低透過ヘイズだけを落とす（黒い輪郭線は残す）。"""
+    im = im.convert("RGBA")
+    data = np.asarray(im).copy()
+    alpha = data[:, :, 3].copy()
+    alpha[alpha < 24] = 0
+    data[:, :, 3] = alpha
+    return Image.fromarray(data, "RGBA")
 
 
 def valid_cell(path: Path) -> bool:
@@ -80,7 +92,7 @@ def make(mole: int, action: str, *, force: bool = False, seed: int = 10200, atte
     for attempt in range(max(1, attempts)):
         try:
             print(f"[{time.strftime('%H:%M:%S')}] mole{mole} {action} attempt {attempt + 1}", flush=True)
-            generate(BASE, prompt, grid_path, negative=comfy_enemy_fx.FX_NEGATIVE, seed=seed + mole * 131 + attempt * 101,
+            generate(BASE, prompt, grid_path, negative=MOLE_NEGATIVE, seed=seed + mole * 131 + attempt * 101,
                      steps=8, reference_paths=[reference], resolution=1024, force=True, use_lora=True,
                      lora_strength=0.7, cfg=1.0, timeout=1800, width=CELL * 2, height=CELL * 2)
             grid = Image.open(grid_path).convert("RGBA")
@@ -98,7 +110,7 @@ def make(mole: int, action: str, *, force: bool = False, seed: int = 10200, atte
                 cell.save(raw_cell)
                 if not valid_cell(raw_cell):
                     raise RuntimeError(f"character validation failed: cell {index + 1}")
-                frames.append(comfy_enemy_fx.clean_alpha(cell).resize((256, 256), Image.Resampling.LANCZOS))
+                frames.append(clean_character_alpha(cell).resize((256, 256), Image.Resampling.LANCZOS))
             write_sheet(output, (256, 256), {"default": {"frames": frames, "fps": 8}}, ground=estimate_ground(frames))
             print(f"sheet {output}", flush=True)
             return output
