@@ -232,7 +232,7 @@ def split_unit_multi_grid(unit_id: str, motions: list[dict], grid_path: Path, *,
             inner = grid.crop((x0 + inset, y0 + inset, x0 + grid_cell - inset, y0 + grid_cell - inset))
             cell = Image.new("RGBA", (grid_cell, grid_cell), (0, 0, 0, 0))
             cell.alpha_composite(inner, (inset, inset))
-            raw_cell = RAW / f"unit_{unit_id}_multi_r{row + 1}_k{col + 1}.png"
+            raw_cell = RAW / f"{grid_path.stem}_r{row + 1}_k{col + 1}.png"
             cell.save(raw_cell)
             if not valid_cell(raw_cell):
                 valid = False
