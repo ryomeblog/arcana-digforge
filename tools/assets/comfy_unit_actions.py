@@ -169,6 +169,31 @@ Character: {design.get('appearance_en', '')}
 For every row, frame 1 is the start pose, frame 2 is the anticipation or first major change, frame 3 is the impact / peak / most extreme pose, and frame 4 is the recovery pose, or for terminal/death motions the final end pose. Death must end destroyed, collapsed or dispersed and must never return to neutral standing. The four key poses in each row must be visibly different silhouettes, not four copies of the neutral reference pose; strictly depict the extreme body pose described by the motion even when it differs from the reference image. For a looping motion, frame 4 must connect smoothly back to frame 1. Keep the motions in their correct rows and do not mix them. Show only the character's body and permanent equipment. Do not draw separate visual effects, magic, projectiles, damage flashes, dust clouds or scenery; those are layered by the game engine. Preserve character identity perfectly across all sixteen cells. Hand-drawn 2D game art, thick warm brown outlines, cel shading, polished commercial mobile-game quality."""
 
 
+
+def prefer_terminal_death_frames(rows: list[list[Image.Image]], primary_row: int, valid_rows: list[bool], motion_count: int) -> list[Image.Image]:
+    # death 行の予備バリエーションから、横向きに潰れ終わる最終フレームを優先する。
+    frames = list(rows[primary_row])
+
+    def aspect(frame: Image.Image) -> float:
+        box = alpha_bbox(frame)
+        return max(1, box[2] - box[0]) / max(1, box[3] - box[1])
+
+    candidate_rows = {primary_row}
+    candidate_rows.update(index for index in range(motion_count, 4) if valid_rows[index])
+    best_score = aspect(frames[3]) / max(aspect(frames[0]), 0.001)
+    best_frame = frames[3]
+    for row in sorted(candidate_rows):
+        first_aspect = max(aspect(rows[row][0]), 0.001)
+        for column in (2, 3):
+            frame = rows[row][column]
+            score = aspect(frame) / first_aspect
+            if score > best_score + 0.15:
+                best_score = score
+                best_frame = frame
+    frames[3] = best_frame
+    return frames
+
+
 def write_unit_motion_strip(unit_id: str, motion: dict, frames: list[Image.Image], cell_size: int) -> Path:
     output = motion_work_path(unit_id, motion["id"])
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -228,7 +253,8 @@ def split_unit_multi_grid(unit_id: str, motions: list[dict], grid_path: Path, *,
             print(f"skip {output}", flush=True)
             outputs.append(output)
             continue
-        outputs.append(write_unit_motion_strip(unit_id, motion, rows[row], cell_size))
+        frames = prefer_terminal_death_frames(rows, row, valid_rows, len(motions)) if motion["id"] == "death" else rows[row]
+        outputs.append(write_unit_motion_strip(unit_id, motion, frames, cell_size))
     if bad:
         raise RuntimeError("character validation failed: " + ", ".join(bad))
     return outputs
@@ -240,6 +266,8 @@ def make_multi_motions(unit_id: str, *, force: bool = False, seed: int = 16000, 
     render_resolution = resolution or cell_size * 4
     reference = ROOT / "assets" / "images" / ("golems" if unit_id.startswith("G") else "enemies") / f"{unit_id}_portrait.png"
     motions = list(design.get("motions", []))
+    # death は終端ポーズが最重要なので最後のグリッドへ寄せ、余り行を予備バリエーションとして使う
+    motions = [motion for motion in motions if motion["id"] != "death"] + [motion for motion in motions if motion["id"] == "death"]
     if not force:
         motions = [motion for motion in motions if not motion_work_path(unit_id, motion["id"]).exists()]
     outputs: list[Path] = []
