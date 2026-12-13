@@ -106,7 +106,7 @@ func _try_sheet(rig: GolemRig, effect_id: String) -> void:
 	_cell = float(meta.get("cell_width", 256))
 	var anims: Dictionary = meta.get("animations", {})
 	_count = int((anims.values()[0] as Dictionary).get("frames", 1)) if not anims.is_empty() else 1
-	var sc := size_px * 1.5 / _cell  # ユニットの大きさに合わせる
+	var sc := size_px * (1.9 if kind == "slash" else 1.5) / _cell  # ユニットの大きさに合わせる。斬撃は透過マージン分だけ大きめに
 	for i in 2:
 		var sp := Sprite2D.new()
 		sp.texture = _sheet
