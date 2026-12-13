@@ -9,7 +9,7 @@ import time
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageOps
+from PIL import Image, ImageFilter, ImageOps
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/assets"))
@@ -21,12 +21,13 @@ OUT = ROOT / "assets/images/fx/enemies"
 ASSET_LIST = ROOT / "docs/ASSET_LIST.csv"
 STYLE_COMMON = (
     " The visual effect is isolated: no enemy, no character, no weapon, no ground, no scenery, no text."
-    " Hand-drawn anime game VFX, clean colored outlines only where appropriate, clean cel shading,"
-    " polished commercial mobile-game quality, consistent with a fantasy mining game."
+    " fusal style. Luminous clean cel-shaded anime illustration; hand-drawn anime game VFX,"
+    " clean colored outlines only where appropriate, polished commercial mobile-game quality,"
+    " consistent with a fantasy mining game."
 )
-FX_NEGATIVE = NEGATIVE + ", visible anchor point, center marker, black dot, hole, character, creature, face, weapon, scenery, ground, floor, backdrop, cast shadow, drop shadow, reflection"
+FX_NEGATIVE = NEGATIVE + ", visible anchor point, center marker, black dot, hole, character, creature, face, weapon, scenery, ground, floor, backdrop, cast shadow, drop shadow, reflection, grid lines, cell borders, labels"
 COMMON = (
-    " Output an RGBA PNG with a real alpha channel and a fully transparent background."
+    " The image has an alpha channel and a transparent background."
     " Place the effect's invisible alignment center at the exact center of the square canvas, with transparent margin around it. Do not draw any marker, dot, object or hole at the center. Keep the effect large enough to read clearly at game size; do not make it tiny."
     + STYLE_COMMON
 )
@@ -116,6 +117,44 @@ def clean_alpha(im: Image.Image) -> Image.Image:
     return Image.fromarray(data, "RGBA")
 
 
+def center_effect(im: Image.Image) -> Image.Image:
+    alpha = np.asarray(im.getchannel("A"))
+    ys, xs = np.where(alpha > 24)
+    if len(xs) == 0:
+        return im
+    cx = (float(xs.min()) + float(xs.max())) * 0.5
+    cy = (float(ys.min()) + float(ys.max())) * 0.5
+    dx = int(round(im.width * 0.5 - cx))
+    dy = int(round(im.height * 0.5 - cy))
+    out = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    out.paste(im, (dx, dy))
+    return out
+
+
+def scale_about_center(im: Image.Image, scale: float) -> Image.Image:
+    if abs(scale - 1.0) < 0.001:
+        return im
+    nw = max(1, int(round(im.width * scale)))
+    nh = max(1, int(round(im.height * scale)))
+    scaled = im.resize((nw, nh), Image.Resampling.LANCZOS)
+    out = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    out.paste(scaled, ((im.width - nw) // 2, (im.height - nh) // 2))
+    return out
+
+
+def normalize_scale(images: list[Image.Image]) -> list[Image.Image]:
+    max_dim = 1
+    for im in images:
+        alpha = np.asarray(im.getchannel("A"))
+        ys, xs = np.where(alpha > 24)
+        if len(xs) == 0:
+            continue
+        max_dim = max(max_dim, int(xs.max() - xs.min() + 1), int(ys.max() - ys.min() + 1))
+    scale = (images[0].width * 0.78) / float(max_dim)
+    scale = min(scale, 1.8)
+    return [scale_about_center(im, scale) for im in images]
+
+
 def bake(enemy_id: str, effect: dict, count: int) -> Path:
     prefix = f"enemyv2_{enemy_id}_fx_{effect['id']}"
     images = []
@@ -123,13 +162,14 @@ def bake(enemy_id: str, effect: dict, count: int) -> Path:
         path = RAW / f"{prefix}_k{index}.png"
         if not valid_effect(path):
             raise FileNotFoundError(f"invalid or missing keyframe: {path}")
-        cleaned = clean_alpha(Image.open(path))
+        cleaned = center_effect(clean_alpha(Image.open(path)))
         if int((np.asarray(cleaned.getchannel("A")) > 24).sum()) < 20:
             raise ValueError(f"keyframe is empty after alpha cleanup: {path}")
         images.append(cleaned)
     size = images[0].size
     if any(im.size != size for im in images):
         raise ValueError("related effect frames must use the same source canvas")
+    images = normalize_scale(images)
     frames = [ImageOps.contain(im, (256, 256), method=Image.Resampling.LANCZOS) for im in images]
     output = OUT / f"{enemy_id}_{effect['id']}_sheet.png"
     write_sheet(output, (256, 256), {"default": {"frames": frames, "fps": 12}})
@@ -211,7 +251,7 @@ def grid_prompt(enemy: dict, effect: dict, count: int) -> str:
     for index in range(1, count + 1):
         cells.append(f"{positions[index - 1]} cell: keyframe {index}, {stage_label(index, count)}")
     return (
-        "This is an RGBA format image with real transparency. Treat the canvas as a transparent sticker sheet, not an illustrated scene. "
+        "This is an RGBA format image with transparency. Treat the canvas as a transparent sticker sheet, not an illustrated scene. "
         f"Create one RGBA sprite-sheet image containing {count} keyframes of the SAME game visual effect "
         f"for a fantasy mining game attack: {what}. "
         + orientation_text(effect, description)
@@ -225,8 +265,15 @@ def grid_prompt(enemy: dict, effect: dict, count: int) -> str:
         + "Do not let the effect cross into neighboring cells. "
         + element_guard(str(effect.get("description_en", "")))
         + "Every pixel outside the effect itself must have alpha 0. Do not paint any background color, ground plane, floor, fog fill, haze, vignette, rectangular panel, backdrop, cast shadow, drop shadow or reflection, even faintly. "
-        + "Output one RGBA PNG with a real alpha channel and a fully transparent background." + STYLE_COMMON
+        + "The image has an alpha channel and a transparent background." + STYLE_COMMON
     )
+
+
+def synthesize_final_frame(source: Path, dst: Path) -> None:
+    im = Image.open(source).convert("RGBA").filter(ImageFilter.GaussianBlur(1.1))
+    data = np.asarray(im).copy()
+    data[:, :, 3] = (data[:, :, 3].astype(np.float32) * 0.38).astype(np.uint8)
+    Image.fromarray(data, "RGBA").save(dst)
 
 
 def generate_grid_effect(enemy_id: str, effect_id: str, *, base: str = BASE, force: bool = False, seed: int = 7300, cell_size: int = 512, update_csv: bool = True, attempts: int = 2) -> Path:
@@ -252,8 +299,14 @@ def generate_grid_effect(enemy_id: str, effect_id: str, *, base: str = BASE, for
             for index in range(count):
                 x = (index % cols) * cell_size
                 y = (index // cols) * cell_size
-                grid.crop((x, y, x + cell_size, y + cell_size)).save(RAW / f"{prefix}_k{index + 1}.png")
-                if not valid_effect(RAW / f"{prefix}_k{index + 1}.png"):
+                cell_path = RAW / f"{prefix}_k{index + 1}.png"
+                grid.crop((x, y, x + cell_size, y + cell_size)).save(cell_path)
+                if not valid_effect(cell_path) and index == count - 1 and index > 0:
+                    previous = RAW / f"{prefix}_k{index}.png"
+                    if valid_effect(previous):
+                        print(f"synthesize faint final frame {index + 1}", flush=True)
+                        synthesize_final_frame(previous, cell_path)
+                if not valid_effect(cell_path):
                     raise RuntimeError(f"transparent VFX validation failed: grid cell {index + 1}")
             output = bake(enemy_id, effect, count)
             if update_csv:
