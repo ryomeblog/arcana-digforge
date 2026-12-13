@@ -107,7 +107,7 @@ def make(mole: int, action: str, *, force: bool = False, seed: int = 10200, atte
             print(f"[{time.strftime('%H:%M:%S')}] mole{mole} {action} attempt {attempt + 1}", flush=True)
             generate(BASE, prompt, grid_path, negative=MOLE_NEGATIVE, seed=seed + mole * 131 + attempt * 101,
                      steps=8, reference_paths=[reference], resolution=1024, force=True, use_lora=True,
-                     lora_strength=0.7, cfg=1.0, timeout=1800, width=CELL * 2, height=CELL * 2)
+                     lora_strength=0.7, cfg=1.0, timeout=7200, width=CELL * 2, height=CELL * 2)
             grid = Image.open(grid_path).convert("RGBA")
             if grid.width != grid.height or grid.width < 768:
                 raise ValueError(f"unexpected mole grid size: {grid.size}")

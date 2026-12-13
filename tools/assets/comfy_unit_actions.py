@@ -116,7 +116,7 @@ def make_motion(unit_id: str, motion_id: str, *, force: bool = False, seed: int 
             print(f"[{time.strftime('%H:%M:%S')}] {unit_id} {motion_id} attempt {attempt + 1}", flush=True)
             generate(BASE, prompt, grid_path, negative=NEG, seed=seed + int(unit_id[1:]) * 181 + attempt * 107,
                      steps=8, reference_paths=[reference], resolution=1024, force=True, use_lora=True,
-                     lora_strength=0.7, cfg=1.0, timeout=1800, width=1024, height=1024)
+                     lora_strength=0.7, cfg=1.0, timeout=7200, width=1024, height=1024)
             grid = Image.open(grid_path).convert("RGBA")
             if abs(grid.width - grid.height) > 8 or grid.width < 768:
                 raise ValueError(f"unexpected unit grid size: {grid.size}")
