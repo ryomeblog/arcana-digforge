@@ -24,6 +24,7 @@ var palette: Array = []
 var design: Dictionary = {}
 
 var _mesh: Polygon2D
+var _sheet: UnitSheetSprite
 var _shadow: Polygon2D
 var _hp_root: Node2D
 var _hp_fill: Polygon2D
@@ -90,6 +91,7 @@ func setup(tex: Texture2D, height: float, golem: bool, unit_id: String, unit_rol
 		_load_sfx()
 	_build_shadow()
 	_build_mesh(tex)
+	_try_sheet(unit_id)
 	_build_hp()
 	if _motions.has("roar"):
 		play("roar")  # ボスの登場
@@ -253,6 +255,33 @@ func _build_hp() -> void:
 
 # ---------------- モーション ----------------
 
+func _try_sheet(unit_id: String) -> void:
+	## ComfyUI/Qwen の統合シートがあれば、メッシュ変形の代わりに使う
+	_sheet = UnitSheetSprite.create(unit_id, _h)
+	if _sheet == null:
+		return
+	_mesh.visible = false
+	add_child(_sheet)
+
+
+func _visual() -> CanvasItem:
+	return _sheet if _sheet != null else _mesh
+
+
+func _update_visual() -> void:
+	if _sheet != null:
+		_sheet.set_motion_frame(_cur, _f)
+		_sheet.position = Vector2(0, -_hover * (1.0 - _fall))
+		var lift := clampf(_hover / maxf(_h, 1.0), 0.0, 1.0)
+		_shadow.scale = Vector2(1.0 - lift * 0.5, 1.0 - lift * 0.4)
+		_shadow.modulate.a = 1.0 - lift * 0.55
+	else:
+		_apply_pose(_pose())
+	var fl := 1.0 + _flash * 2.2
+	var visual := _visual()
+	visual.modulate = Color(fl, fl, fl, visual.modulate.a)
+
+
 func play(id: String, from_frame := 0.0, speed := 1.0) -> void:
 	if not _motions.has(id):
 		id = "idle"
@@ -340,9 +369,7 @@ func _process(delta: float) -> void:
 	_hurt = maxf(0.0, _hurt - delta * 4.0)
 	_flash = maxf(0.0, _flash - delta * 6.0)
 	_hp_show = maxf(0.0, _hp_show - delta)
-	_apply_pose(_pose())
-	var fl := 1.0 + _flash * 2.2
-	_mesh.modulate = Color(fl, fl, fl, _mesh.modulate.a)
+	_update_visual()
 	var w := _h * 0.6 * _hp_ratio
 	_hp_fill.polygon = PackedVector2Array([Vector2(0, 0), Vector2(w, 0), Vector2(w, 5), Vector2(0, 5)])
 	_hp_root.modulate.a = clampf(_hp_show, 0.0, 1.0) if _hp_ratio < 0.999 else 0.0
@@ -583,8 +610,13 @@ func die() -> void:
 	tw.tween_method(func(f: float) -> void:
 		_f = f
 		_fall = clampf(f / frames * 2.0, 0.0, 1.0)
-		_apply_pose(_pose())
-		_mesh.modulate = Color(1.0 + (1.0 - f / frames) * 0.6, 1.0, 1.0, clampf(1.6 - f / frames * 1.6, 0.0, 1.0)), 0.0, frames, frames / FPS)
+		if _sheet != null:
+			_sheet.set_motion_frame("death", f)
+			_sheet.position = Vector2(0, -_hover * (1.0 - _fall))
+		else:
+			_apply_pose(_pose())
+		var visual := _visual()
+		visual.modulate = Color(1.0 + (1.0 - f / frames) * 0.6, 1.0, 1.0, clampf(1.6 - f / frames * 1.6, 0.0, 1.0)), 0.0, frames, frames / FPS)
 	tw.parallel().tween_property(_shadow, "modulate:a", 0.0, frames / FPS)
 	tw.tween_callback(queue_free)
 	_dead = true

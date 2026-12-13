@@ -1,0 +1,231 @@
+"""ゴーレム・敵のモーションキーフレームを ComfyUI/Qwen Image 2.1 で生成し、統合シートへまとめる。"""
+from __future__ import annotations
+
+import argparse
+import json
+import time
+from pathlib import Path
+
+import numpy as np
+from PIL import Image
+
+import comfy_enemy_fx
+from build_assets import write_sheet
+from comfy_qwen import BASE, NEGATIVE, generate
+
+ROOT = Path(__file__).resolve().parents[2]
+RAW = ROOT / "_work" / "raw"
+WORK_OUT = ROOT / "_work" / "unit_actions"
+NEG = NEGATIVE + ", grid lines, cell borders, labels, ground, floor, scenery, backdrop, cast shadow, drop shadow, reflection, extra characters, visual effects, magic effects, projectile, explosion, dust cloud"
+
+PROMPT = """Create a single PNG image containing a precise 2x2 grid of four animation keyframes, arranged left-to-right then top-to-bottom. Use <image1> as the exact character reference: the same original character, silhouette, body parts, colors, outfit, face, proportions, line style, lighting and facing direction. Each cell has the full body centered at the same scale with its ground contact point on the same baseline, on a fully transparent background. Do not crop the character. Do not draw grid lines, borders, ground, shadows, scenery, text, letters or numbers.
+Character: {appearance}
+Motion '{motion_id}': compress this animation into four key poses. Frame 1 is the start pose, frame 2 is the anticipation or first major change, frame 3 is the impact / peak / most extreme pose, and frame 4 is the recovery or end pose. For a looping motion, frame 4 must connect smoothly back to frame 1. Animation description: {description}
+Show only the character's body and permanent equipment. Do not draw separate visual effects, magic, projectiles, damage flashes, dust clouds or scenery; those are layered by the game engine. Preserve character identity perfectly across all four cells. Hand-drawn 2D game art, thick warm brown outlines, cel shading, polished commercial mobile-game quality."""
+
+
+def load_design(unit_id: str) -> tuple[dict, str]:
+    filename = "golem_designs.json" if unit_id.startswith("G") else "enemy_designs.json"
+    designs = json.loads((ROOT / "data" / filename).read_text(encoding="utf-8"))
+    for design in designs:
+        if design["id"] == unit_id:
+            folder = "golems" if unit_id.startswith("G") else "enemies"
+            return design, folder
+    raise KeyError(unit_id)
+
+
+def alpha_bbox(im: Image.Image) -> tuple[int, int, int, int]:
+    data = np.asarray(im.convert("RGBA"))
+    alpha = data[:, :, 3].copy()
+    alpha[alpha < 20] = 0
+    ys, xs = np.where(alpha > 0)
+    if len(xs) == 0:
+        raise ValueError("empty alpha")
+    return int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1
+
+
+def clean_character_alpha(im: Image.Image) -> Image.Image:
+    im = im.convert("RGBA")
+    data = np.asarray(im).copy()
+    alpha = data[:, :, 3].copy()
+    alpha[alpha < 24] = 0
+    data[:, :, 3] = alpha
+    return Image.fromarray(data, "RGBA")
+
+
+def valid_cell(path: Path) -> bool:
+    try:
+        im = Image.open(path).convert("RGBA")
+        x0, y0, x1, y1 = alpha_bbox(im)
+        return (x1 - x0) > im.width * 0.08 and (y1 - y0) > im.height * 0.1
+    except Exception:
+        return False
+
+
+def motion_work_path(unit_id: str, motion_id: str) -> Path:
+    return WORK_OUT / unit_id / f"{motion_id}_sheet.png"
+
+
+def cell_size_for(design: dict) -> int:
+    return 384 if design.get("size") == "huge" or bool(design.get("boss", False)) else 256
+
+
+def key_times(logical: int, hit: int, loop: bool) -> list[int]:
+    if loop:
+        return [round(logical * i / 4) for i in range(4)]
+    return [0, max(1, round(hit * 0.55)), max(2, hit), max(3, logical - 1)]
+
+
+def estimate_ground(frames: list[Image.Image], cell_size: int) -> tuple[float, float]:
+    bottom = 0
+    boxes = []
+    for frame in frames:
+        box = alpha_bbox(frame)
+        boxes.append(box)
+        bottom = max(bottom, box[3])
+    xs = []
+    for frame, box in zip(frames, boxes, strict=True):
+        data = np.asarray(frame)
+        y0 = max(box[1], bottom - max(8, round((box[3] - box[1]) * 0.08)))
+        region = data[y0:box[3], box[0]:box[2], 3]
+        yy, xx = np.nonzero(region > 30)
+        if len(xx):
+            xs.extend((xx + box[0]).tolist())
+    x = float(np.mean(xs)) if xs else cell_size * 0.5
+    return round(x, 2), float(bottom)
+
+
+def make_motion(unit_id: str, motion_id: str, *, force: bool = False, seed: int = 16000, attempts: int = 2) -> Path:
+    design, folder = load_design(unit_id)
+    motions = {m["id"]: m for m in design.get("motions", [])}
+    if motion_id not in motions:
+        raise KeyError(f"{unit_id} has no motion {motion_id}")
+    motion = motions[motion_id]
+    output = motion_work_path(unit_id, motion_id)
+    if output.exists() and not force:
+        print(f"skip {output}")
+        return output
+    reference = ROOT / "assets" / "images" / folder / f"{unit_id}_portrait.png"
+    prefix = f"unit_{unit_id}_{motion_id}"
+    grid_path = RAW / f"{prefix}_grid.png"
+    prompt = PROMPT.format(appearance=design.get("appearance_en", ""), motion_id=motion_id,
+                           description=motion.get("description_en", ""))
+    last_error: Exception | None = None
+    for attempt in range(max(1, attempts)):
+        try:
+            print(f"[{time.strftime('%H:%M:%S')}] {unit_id} {motion_id} attempt {attempt + 1}", flush=True)
+            generate(BASE, prompt, grid_path, negative=NEG, seed=seed + int(unit_id[1:]) * 181 + attempt * 107,
+                     steps=8, reference_paths=[reference], resolution=1024, force=True, use_lora=True,
+                     lora_strength=0.7, cfg=1.0, timeout=1800, width=1024, height=1024)
+            grid = Image.open(grid_path).convert("RGBA")
+            if abs(grid.width - grid.height) > 8 or grid.width < 768:
+                raise ValueError(f"unexpected unit grid size: {grid.size}")
+            half_w = grid.width // 2
+            half_h = grid.height // 2
+            cell_size = cell_size_for(design)
+            frames = []
+            for index in range(4):
+                x = (index % 2) * half_w
+                y = (index // 2) * half_h
+                inset_x = max(3, half_w // 128)
+                inset_y = max(3, half_h // 128)
+                cell = grid.crop((x + inset_x, y + inset_y, x + half_w - inset_x, y + half_h - inset_y))
+                cell = cell.resize((half_w, half_h), Image.Resampling.LANCZOS)
+                raw_cell = RAW / f"{prefix}_k{index + 1}.png"
+                cell.save(raw_cell)
+                if not valid_cell(raw_cell):
+                    raise RuntimeError(f"character validation failed: cell {index + 1}")
+                side = min(half_w, half_h)
+                square = Image.new("RGBA", (side, side), (0, 0, 0, 0))
+                square.alpha_composite(cell, ((side - cell.width) // 2, (side - cell.height) // 2))
+                frames.append(clean_character_alpha(square).resize((cell_size, cell_size), Image.Resampling.LANCZOS))
+            output.parent.mkdir(parents=True, exist_ok=True)
+            logical = int(motion.get("frames", 30))
+            hit = int(motion.get("hit_frame", round(logical * 0.6)))
+            write_sheet(output, (cell_size, cell_size), {"default": {"frames": frames, "fps": 30}}, ground=estimate_ground(frames, cell_size))
+            meta = json.loads(output.with_suffix(".json").read_text(encoding="utf-8"))
+            meta["logical_frames"] = logical
+            meta["hit_frame"] = hit
+            meta["loop"] = bool(motion.get("loop", False))
+            meta["times"] = key_times(logical, hit, bool(motion.get("loop", False)))
+            output.with_suffix(".json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+            print(f"sheet {output}", flush=True)
+            return output
+        except Exception as exc:
+            last_error = exc
+            print(f"retry {unit_id} {motion_id}: {exc}", flush=True)
+    raise RuntimeError(str(last_error))
+
+
+def split_motion_sheet(path: Path, count: int = 4) -> list[Image.Image]:
+    sheet = Image.open(path).convert("RGBA")
+    cell = sheet.height
+    return [sheet.crop((i * cell, 0, (i + 1) * cell, cell)) for i in range(count)]
+
+
+def combine(unit_id: str, *, force: bool = False) -> Path:
+    design, folder = load_design(unit_id)
+    output = ROOT / "assets" / "images" / folder / f"{unit_id}_sheet.png"
+    if output.exists() and not force:
+        print(f"skip {output}")
+        return output
+    motions = design.get("motions", [])
+    missing = [str(motion_work_path(unit_id, m["id"])) for m in motions if not motion_work_path(unit_id, m["id"]).exists()]
+    if missing:
+        raise FileNotFoundError("missing: " + ", ".join(missing))
+    cell_size = cell_size_for(design)
+    frames = []
+    animations = {}
+    ground = None
+    for index, motion in enumerate(motions):
+        mid = motion["id"]
+        path = motion_work_path(unit_id, mid)
+        meta = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
+        part = split_motion_sheet(path, 4)
+        frames.extend(part)
+        if ground is None:
+            ground = tuple(meta.get("ground", [cell_size * 0.5, cell_size * 0.9]))
+        logical = int(motion.get("frames", 30))
+        hit = int(motion.get("hit_frame", round(logical * 0.6)))
+        animations[mid] = {
+            "start": index * 4,
+            "frames": 4,
+            "fps": 30,
+            "logical_frames": logical,
+            "hit_frame": hit,
+            "loop": bool(motion.get("loop", False)),
+            "times": meta.get("times", key_times(logical, hit, bool(motion.get("loop", False)))),
+        }
+    columns = 4
+    rows = (len(frames) + columns - 1) // columns
+    sheet = Image.new("RGBA", (columns * cell_size, rows * cell_size), (0, 0, 0, 0))
+    for frame_index, frame in enumerate(frames):
+        sheet.alpha_composite(frame, (frame_index % columns * cell_size, frame_index // columns * cell_size))
+    output.parent.mkdir(parents=True, exist_ok=True)
+    sheet.save(output)
+    meta = {"cell_width": cell_size, "cell_height": cell_size, "columns": columns, "animations": animations, "ground": ground}
+    output.with_suffix(".json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+    comfy_enemy_fx.update_asset_list(("golem_" if unit_id.startswith("G") else "enemy_") + unit_id + "_sheet")
+    print(f"sheet {output}", flush=True)
+    return output
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("unit")
+    parser.add_argument("motion", nargs="?")
+    parser.add_argument("--force", action="store_true")
+    parser.add_argument("--seed", type=int, default=16000)
+    parser.add_argument("--combine", action="store_true")
+    args = parser.parse_args()
+    if args.combine:
+        combine(args.unit, force=args.force)
+    elif args.motion:
+        make_motion(args.unit, args.motion, force=args.force, seed=args.seed)
+    else:
+        parser.error("motion or --combine is required")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
