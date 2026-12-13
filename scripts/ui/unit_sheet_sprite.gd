@@ -62,11 +62,25 @@ func has_motion(id: String) -> bool:
 	return _anims.has(id)
 
 
+func _resolve_motion(id: String) -> String:
+	if _anims.has(id):
+		return id
+	if id == "walk":
+		for pref: String in ["fly", "fly_hover", "hover_move", "float_move", "float_walk", "dash", "walk"]:
+			for key: Variant in _anims.keys():
+				if String(key).begins_with(pref):
+					return String(key)
+	if id == "idle":
+		for key: Variant in _anims.keys():
+			if String(key).ends_with("idle"):
+				return String(key)
+	return "idle" if _anims.has("idle") else String(_anims.keys()[0])
+
+
 func set_motion_frame(id: String, logical_frame: float) -> void:
 	if _a == null or _b == null:
 		return
-	if not _anims.has(id):
-		id = "idle" if _anims.has("idle") else String(_anims.keys()[0])
+	id = _resolve_motion(id)
 	var anim: Dictionary = _anims[id]
 	_cur = id
 	var count := maxi(1, int(anim.get("frames", 1)))
