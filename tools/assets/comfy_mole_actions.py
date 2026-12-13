@@ -6,6 +6,7 @@ import json
 import time
 from pathlib import Path
 
+import cv2
 import numpy as np
 from PIL import Image
 
@@ -28,6 +29,8 @@ ACTIONS = {
 MOLE_NEGATIVE = NEGATIVE + ", grid lines, cell borders, labels, ground, floor, scenery, backdrop, cast shadow, drop shadow, reflection, table, chair, cropped feet, missing pickaxe"
 
 ACTION_FPS = {"idle": 4, "rest": 4, "cheer": 6}
+# 生成画像はポートレート基準で大きめに描かれるため、採掘シートと同じ体格へ揃える。
+ACTION_SCALE = 0.8
 
 BASE_PROMPT = """Create a single PNG image containing a precise 2x2 grid of four animation keyframes, arranged left-to-right then top-to-bottom. Use <image1> as the exact character reference: the same cute mole miner, {appearance}, face, proportions, pickaxe design, line style, colors and lighting. Each cell has the full body centered at the same scale with the feet on the same baseline, on a fully transparent background. Do not crop the character. Do not draw grid lines, borders, ground, shadows, scenery, text, letters or numbers.
 Animation: {action}
@@ -58,12 +61,18 @@ def alpha_bbox(im: Image.Image) -> tuple[int, int, int, int]:
     return int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1
 
 
-def clean_character_alpha(im: Image.Image) -> Image.Image:
+def clean_character_alpha(im: Image.Image, min_component: int = 0) -> Image.Image:
     """キャラ用に低透過ヘイズだけを落とす（黒い輪郭線は残す）。"""
     im = im.convert("RGBA")
     data = np.asarray(im).copy()
     alpha = data[:, :, 3].copy()
     alpha[alpha < 24] = 0
+    if min_component > 0:
+        mask = (alpha > 0).astype("uint8")
+        count, labels, stats, _centers = cv2.connectedComponentsWithStats(mask, 8)
+        for index in range(1, count):
+            if stats[index, cv2.CC_STAT_AREA] < min_component:
+                alpha[labels == index] = 0
     data[:, :, 3] = alpha
     return Image.fromarray(data, "RGBA")
 
@@ -140,7 +149,7 @@ def make(mole: int, action: str, *, force: bool = False, seed: int = 10200, atte
                 cell.save(raw_cell)
                 if not valid_cell(raw_cell):
                     raise RuntimeError(f"character validation failed: cell {index + 1}")
-                frames.append(clean_character_alpha(cell).resize((256, 256), Image.Resampling.LANCZOS))
+                frames.append(clean_character_alpha(cell, min_component=80).resize((256, 256), Image.Resampling.LANCZOS))
             output.parent.mkdir(parents=True, exist_ok=True)
             write_sheet(output, (256, 256), {"default": {"frames": frames, "fps": ACTION_FPS[action]}}, ground=estimate_ground(frames))
             print(f"sheet {output}", flush=True)
@@ -176,12 +185,17 @@ def split_multi_grid(mole: int, grid_path: Path, *, overwrite: bool = False) -> 
         frames: list[Image.Image] = []
         valid = True
         for col in range(4):
-            cell = grid.crop((col * cell_size, row * cell_size, (col + 1) * cell_size, (row + 1) * cell_size))
+            inset = max(4, cell_size // 42)
+            x0 = col * cell_size
+            y0 = row * cell_size
+            inner = grid.crop((x0 + inset, y0 + inset, x0 + cell_size - inset, y0 + cell_size - inset))
+            cell = Image.new("RGBA", (cell_size, cell_size), (0, 0, 0, 0))
+            cell.alpha_composite(inner, (inset, inset))
             raw_cell = RAW / f"mole{mole}_multi_r{row + 1}_k{col + 1}.png"
             cell.save(raw_cell)
             if not valid_cell(raw_cell):
                 valid = False
-            frames.append(clean_character_alpha(cell).resize((256, 256), Image.Resampling.LANCZOS))
+            frames.append(clean_character_alpha(cell, min_component=80).resize((256, 256), Image.Resampling.LANCZOS))
         row_frames.append(frames)
         row_valid.append(valid)
     cheer_row = 2 if row_valid[2] or not row_valid[3] else 3
@@ -237,6 +251,14 @@ def split_sheet(path: Path, count: int) -> list[Image.Image]:
     return frames
 
 
+def scale_frame(frame: Image.Image, cx: float, cy: float, scale: float) -> Image.Image:
+    if abs(scale - 1.0) < 0.001:
+        return frame.copy()
+    inv = 1.0 / scale
+    return frame.transform(frame.size, Image.Transform.AFFINE,
+                           (inv, 0, cx - cx * inv, 0, inv, cy - cy * inv), resample=Image.Resampling.BICUBIC)
+
+
 def translate_frame(frame: Image.Image, dx: float, dy: float) -> Image.Image:
     if abs(dx) < 0.5 and abs(dy) < 0.5:
         return frame.copy()
@@ -266,7 +288,8 @@ def combine(mole: int, *, force: bool = False) -> Path:
         ground = tuple(meta.get("ground", [128.0, 202.0]))
         dx = float(dig_ground[0]) - float(ground[0])
         dy = float(dig_ground[1]) - float(ground[1])
-        action_clips[action] = {"frames": [translate_frame(frame, dx, dy) for frame in frames], "fps": ACTION_FPS[action]}
+        scaled = [scale_frame(frame, ground[0], ground[1], ACTION_SCALE) for frame in frames]
+        action_clips[action] = {"frames": [translate_frame(frame, dx, dy) for frame in scaled], "fps": ACTION_FPS[action]}
     dig_frames = split_sheet(dig_sheet, int(dig_meta.get("frames", 30)))
     clips = {
         "idle": action_clips["idle"],
