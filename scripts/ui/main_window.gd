@@ -276,9 +276,9 @@ func _shot_mode() -> void:
 	if fx_spec == "":
 		await get_tree().create_timer(wait).timeout
 	else:
-		await get_tree().create_timer(maxf(wait - 0.18, 0.0)).timeout
+		await get_tree().create_timer(maxf(wait - 0.05, 0.0)).timeout
 		_spawn_test_fx(fx_spec)
-		await get_tree().create_timer(0.18).timeout
+		await get_tree().create_timer(0.05).timeout
 	DirAccess.make_dir_recursive_absolute(shot)
 	get_viewport().get_texture().get_image().save_png(shot.path_join("main.png"))
 	for k in burst:  # 連続撮影（モーション・演出の確認）

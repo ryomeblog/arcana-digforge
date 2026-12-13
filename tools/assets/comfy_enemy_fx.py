@@ -13,7 +13,7 @@ from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/assets"))
-from comfy_qwen import BASE, alpha_stats, generate  # noqa: E402
+from comfy_qwen import BASE, NEGATIVE, alpha_stats, generate  # noqa: E402
 from build_assets import write_sheet  # noqa: E402
 
 RAW = ROOT / "_work/raw"
@@ -24,9 +24,10 @@ STYLE_COMMON = (
     " Hand-drawn anime game VFX, clean colored outlines only where appropriate, clean cel shading,"
     " polished commercial mobile-game quality, consistent with a fantasy mining game."
 )
+FX_NEGATIVE = NEGATIVE + ", visible anchor point, center marker, black dot, hole, character, creature, face, weapon, scenery, ground, floor, backdrop"
 COMMON = (
     " Output an RGBA PNG with a real alpha channel and a fully transparent background."
-    " Center the effect's anchor point at the exact center of the square canvas, with transparent margin around it. Keep the effect large enough to read clearly at game size; do not make it tiny."
+    " Place the effect's invisible alignment center at the exact center of the square canvas, with transparent margin around it. Do not draw any marker, dot, object or hole at the center. Keep the effect large enough to read clearly at game size; do not make it tiny."
     + STYLE_COMMON
 )
 PHASE_EN = {"charge": "wind-up / charging", "main": "the main body of the move", "impact": "the moment of impact", "linger": "the lingering after-effect"}
@@ -93,10 +94,10 @@ def prompts(enemy: dict, effect: dict, count: int) -> list[str]:
     result = [first + COMMON]
     for index in range(2, count + 1):
         preserve = (
-            "Preserve the exact style, color palette, outline color, line weight, lighting, shape language, anchor point and canvas position of <image1>, "
+            "Preserve the exact style, color palette, outline color, line weight, lighting, shape language, alignment and canvas position of <image1>, "
             "but allow the effect to become clearly smaller, broken apart and partly transparent as it dissipates. "
             if index == count else
-            "Preserve the exact style, color palette, outline color, line weight, lighting, shape language, anchor point, canvas position and approximate scale of <image1>. "
+            "Preserve the exact style, color palette, outline color, line weight, lighting, shape language, alignment, canvas position and approximate scale of <image1>. "
         )
         result.append(
             "Edit <image1>. Create keyframe "
@@ -164,13 +165,23 @@ def element_guard(description: str) -> str:
         forbidden.extend(["orbs", "solid cores"])
     if "bone" in s and "skull" not in s:
         forbidden.extend(["skulls", "creature silhouettes"])
+    if any(word in s for word in ["flame", "fire", "ember"]):
+        forbidden.extend(["lanterns", "charms", "talismans", "candles", "objects inside the flames"])
     return "Do not include " + ", ".join(forbidden) + ". "
 
 
 def grid_prompt(enemy: dict, effect: dict, count: int) -> str:
     cols, rows = grid_layout(count)
+    description = str(effect["description_en"])
+    clarity = ""
+    if str(effect.get("anchor", "")) == "ground_target":
+        description = description.replace("over the ground", "outward in all directions")
+        description = description.replace("on the ground", "outward in all directions")
+        clarity = "The effect shapes float on transparency; do not depict a surface, soil, terrain, a floor or a landscape. "
+    if any(word in description.lower() for word in ["flame", "fire", "ember"]):
+        clarity = "The flames are self-contained magical fire, continuous bright flame throughout the center, with no hole, no solid object and no source object. "
     what = (
-        f"{effect['description_en']} (layer: {effect['layer']}, anchored at: {effect['anchor']}, "
+        f"{description} (layer: {effect['layer']}, anchored at: {effect['anchor']}, "
         f"phase: {PHASE_EN.get(effect.get('phase', 'main'), 'main')})"
     )
     positions = ["top-left", "top-middle", "top-right", "bottom-left", "bottom-middle", "bottom-right"]
@@ -183,11 +194,12 @@ def grid_prompt(enemy: dict, effect: dict, count: int) -> str:
         "This is an RGBA format image with real transparency. "
         f"Create one RGBA sprite-sheet image containing {count} keyframes of the SAME game visual effect "
         f"for a fantasy mining game attack: {what}. Directional motion points toward the right. "
-        f"Arrange the keyframes in a strict {cols} by {rows} grid of equal rectangular cells, in reading order. "
+        + clarity
+        + f"Arrange the keyframes in a strict {cols} by {rows} grid of equal rectangular cells, in reading order. "
         + "; ".join(cells) + ". "
-        "Every used cell must show the same effect identity with exactly consistent colors, outline style, lighting, anchor point and canvas position. "
+        "Every used cell must show the same effect identity with exactly consistent colors, outline style, lighting, alignment and canvas position. "
         + ("The bottom-right cell is unused and must remain completely transparent. " if count < cols * rows else "")
-        + "Center the effect's anchor point at the exact center of each used cell. Do not draw grid lines, cell borders, frames, numbers or labels. "
+        + "Place the effect's invisible alignment center at the exact center of each used cell. Do not draw any marker, dot, object or hole at the center. Do not draw grid lines, cell borders, frames, numbers or labels. "
         + "Do not let the effect cross into neighboring cells. "
         + element_guard(str(effect.get("description_en", "")))
         + "Every pixel outside the effect itself must have alpha 0. Do not paint any background color, ground plane, floor, fog fill, haze, vignette, rectangular panel or backdrop, even faintly. "
@@ -204,7 +216,7 @@ def generate_grid_effect(enemy_id: str, effect_id: str, *, base: str = BASE, for
     grid_path = RAW / f"{prefix}_grid.png"
     if force or not valid_effect(grid_path):
         print(f"[{time.strftime('%H:%M:%S')}] {enemy_id} {effect_id} grid {count}f", flush=True)
-        generate(base, grid_prompt(enemy, effect, count), grid_path, seed=seed, steps=8,
+        generate(base, grid_prompt(enemy, effect, count), grid_path, negative=FX_NEGATIVE, seed=seed, steps=8,
                  resolution=cell_size, force=True, use_lora=True, lora_strength=0.7, cfg=1.0,
                  timeout=1800, need_alpha=False, width=cell_size * cols, height=cell_size * rows)
     if not valid_effect(grid_path):
@@ -238,7 +250,7 @@ def generate_effect(enemy_id: str, effect_id: str, *, base: str = BASE, force: b
             continue
         refs = [] if index == 1 else [RAW / f"{prefix}_k{index - 1}.png"]
         print(f"[{time.strftime('%H:%M:%S')}] {enemy_id} {effect_id} k{index}/{count}", flush=True)
-        generate(base, prompt, dst, seed=seed, steps=8,
+        generate(base, prompt, dst, negative=FX_NEGATIVE, seed=seed, steps=8,
                  reference_paths=refs, resolution=size, force=True,
                  use_lora=True, lora_strength=0.7, cfg=1.0, timeout=1800,
                  need_alpha=False, width=size, height=size)
