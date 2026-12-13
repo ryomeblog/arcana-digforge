@@ -158,7 +158,7 @@ def grid_layout(count: int) -> tuple[int, int]:
 
 def element_guard(description: str) -> str:
     s = description.lower()
-    forbidden = ["the enemy itself", "characters", "faces", "eyes", "mouths", "weapons", "props", "scenery", "text"]
+    forbidden = ["the enemy itself", "characters", "faces", "eyes", "mouths", "weapons", "unrelated props", "scenery", "text"]
     if not any(word in s for word in ["rune", "glyph", "sigil"]):
         forbidden.extend(["runes", "glyphs", "sigils"])
     if not any(word in s for word in ["orb", "sphere", "ball"]):
@@ -180,6 +180,8 @@ def grid_prompt(enemy: dict, effect: dict, count: int) -> str:
         clarity = "The effect shapes float on transparency; do not depict a surface, soil, terrain, a floor or a landscape. "
     if any(word in description.lower() for word in ["flame", "fire", "ember"]):
         clarity = "The flames are self-contained magical fire, continuous bright flame throughout the center, with no hole, no solid object and no source object. "
+    if any(word in description.lower() for word in ["barrier", "sphere", "dome"]):
+        clarity = "The barrier is a hollow transparent dome or sphere with empty space inside for the unit, made of thin glowing magical surfaces and small decorations, with no solid crystal mass and no creature inside. "
     what = (
         f"{description} (layer: {effect['layer']}, anchored at: {effect['anchor']}, "
         f"phase: {PHASE_EN.get(effect.get('phase', 'main'), 'main')})"
