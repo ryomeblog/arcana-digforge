@@ -68,7 +68,9 @@ def valid_effect(path: Path) -> bool:
         return False
     try:
         lo, hi, transparent = alpha_stats(path)
-        alpha = np.asarray(Image.open(path).convert("RGBA"))[:, :, 3]
+        data = np.asarray(Image.open(path).convert("RGBA"))
+        alpha = data[:, :, 3].copy()
+        alpha[np.max(data[:, :, :3], axis=2) < 28] = 0
     except Exception:
         return False
     coverage = float((alpha >= 24).mean())
@@ -116,9 +118,49 @@ def clean_alpha(im: Image.Image) -> Image.Image:
     source_alpha = data[:, :, 3].copy()
     alpha = np.power(source_alpha.astype(np.float32) / 255.0, 1.8) * 255.0
     alpha[source_alpha < 24] = 0.0
+    alpha[np.max(data[:, :, :3], axis=2) < 28] = 0.0
     alpha[alpha < 14.0] = 0.0
     data[:, :, 3] = alpha.astype(np.uint8)
     return Image.fromarray(data, "RGBA")
+
+
+def remove_unlisted_cool_colors(im: Image.Image, effect: dict) -> Image.Image:
+    description = str(effect.get("description_en", "")).lower()
+    if not any(word in description for word in ["golden", "yellow"]):
+        return im
+    if any(word in description for word in ["blue", "cyan", "violet", "purple"]):
+        return im
+    data = np.asarray(im).copy()
+    rgb = data[:, :, :3].astype(np.float32)
+    r = rgb[:, :, 0]
+    g = rgb[:, :, 1]
+    b = rgb[:, :, 2]
+    mx = np.maximum.reduce([r, g, b])
+    mn = np.minimum.reduce([r, g, b])
+    saturation = (mx - mn) / np.maximum(mx, 1.0)
+    blue_haze = (b > r * 1.15) & (b > g * 1.05) & (b > 60.0) & (saturation > 0.25)
+    data[:, :, 3] = np.where(blue_haze, 0, data[:, :, 3])
+    return Image.fromarray(data, "RGBA")
+
+
+def remove_pure_blue_backdrop(im: Image.Image, effect: dict) -> Image.Image:
+    description = str(effect.get("description_en", "")).lower()
+    if "cyan" not in description or any(word in description for word in ["violet", "purple"]):
+        return im
+    data = np.asarray(im).copy()
+    rgb = data[:, :, :3].astype(np.float32)
+    r = rgb[:, :, 0]
+    g = rgb[:, :, 1]
+    b = rgb[:, :, 2]
+    pure_blue = (b > 60.0) & (g < b * 0.22) & (r < b * 0.35)
+    data[:, :, 3] = np.where(pure_blue, 0, data[:, :, 3])
+    return Image.fromarray(data, "RGBA")
+
+
+def clean_effect_frame(path: Path, effect: dict) -> Image.Image:
+    cleaned = clean_alpha(Image.open(path))
+    cleaned = remove_unlisted_cool_colors(cleaned, effect)
+    return remove_pure_blue_backdrop(cleaned, effect)
 
 
 def shift_image(im: Image.Image, dx: int, dy: int) -> Image.Image:
@@ -184,7 +226,12 @@ def bake(enemy_id: str, effect: dict, count: int) -> Path:
         path = RAW / f"{prefix}_k{index}.png"
         if not valid_effect(path):
             raise FileNotFoundError(f"invalid or missing keyframe: {path}")
-        cleaned = clean_alpha(Image.open(path))
+        cleaned = clean_effect_frame(path, effect)
+        if int((np.asarray(cleaned.getchannel("A")) > 24).sum()) < 20 and index == count and index > 1:
+            previous = RAW / f"{prefix}_k{index - 1}.png"
+            if valid_effect(previous):
+                synthesize_final_frame(previous, path)
+                cleaned = clean_effect_frame(path, effect)
         if int((np.asarray(cleaned.getchannel("A")) > 24).sum()) < 20:
             raise ValueError(f"keyframe is empty after alpha cleanup: {path}")
         images.append(cleaned)
@@ -298,7 +345,7 @@ def grid_prompt(enemy: dict, effect: dict, count: int) -> str:
 def synthesize_final_frame(source: Path, dst: Path) -> None:
     im = Image.open(source).convert("RGBA").filter(ImageFilter.GaussianBlur(1.1))
     data = np.asarray(im).copy()
-    data[:, :, 3] = (data[:, :, 3].astype(np.float32) * 0.38).astype(np.uint8)
+    data[:, :, 3] = (data[:, :, 3].astype(np.float32) * 0.55).astype(np.uint8)
     Image.fromarray(data, "RGBA").save(dst)
 
 
@@ -326,7 +373,10 @@ def generate_grid_effect(enemy_id: str, effect_id: str, *, base: str = BASE, for
                 x = (index % cols) * cell_size
                 y = (index // cols) * cell_size
                 cell_path = RAW / f"{prefix}_k{index + 1}.png"
-                grid.crop((x, y, x + cell_size, y + cell_size)).save(cell_path)
+                inset = max(3, cell_size // 96)
+                cell = grid.crop((x + inset, y + inset, x + cell_size - inset, y + cell_size - inset))
+                cell = cell.resize((cell_size, cell_size), Image.Resampling.LANCZOS)
+                cell.save(cell_path)
                 if not valid_effect(cell_path) and index == count - 1 and index > 0:
                     previous = RAW / f"{prefix}_k{index}.png"
                     if valid_effect(previous):
