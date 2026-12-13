@@ -257,6 +257,8 @@ func _shot_mode() -> void:
 		elif a.begins_with("--stage="):
 			Game.state.stage_index = clampi(int(a.substr(8)) - 1, 0, 9)
 			Game.state.cleared = maxi(Game.state.cleared, Game.state.stage_index)
+			if Game.state.stage_mode == "rest":
+				Game.leave_rest()
 			Game.battle.start_round(Game.state)
 			Game.state_changed.emit()
 		elif a.begins_with("--burst="):

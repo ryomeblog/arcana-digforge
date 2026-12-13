@@ -157,6 +157,12 @@ def make_motion(unit_id: str, motion_id: str, *, force: bool = False, seed: int 
     raise RuntimeError(str(last_error))
 
 
+def translate_frame(frame: Image.Image, dx: float, dy: float) -> Image.Image:
+    if abs(dx) < 0.5 and abs(dy) < 0.5:
+        return frame.copy()
+    return frame.transform(frame.size, Image.Transform.AFFINE, (1, 0, -dx, 0, 1, -dy), resample=Image.Resampling.BICUBIC)
+
+
 def split_motion_sheet(path: Path, count: int = 4) -> list[Image.Image]:
     sheet = Image.open(path).convert("RGBA")
     cell = sheet.height
@@ -182,9 +188,12 @@ def combine(unit_id: str, *, force: bool = False) -> Path:
         path = motion_work_path(unit_id, mid)
         meta = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
         part = split_motion_sheet(path, 4)
-        frames.extend(part)
+        part_ground = tuple(meta.get("ground", [cell_size * 0.5, cell_size * 0.9]))
         if ground is None:
-            ground = tuple(meta.get("ground", [cell_size * 0.5, cell_size * 0.9]))
+            ground = part_ground
+        dx = float(ground[0]) - float(part_ground[0])
+        dy = float(ground[1]) - float(part_ground[1])
+        frames.extend(translate_frame(frame, dx, dy) for frame in part)
         logical = int(motion.get("frames", 30))
         hit = int(motion.get("hit_frame", round(logical * 0.6)))
         animations[mid] = {
