@@ -9,6 +9,7 @@ var _sel_recipe := "P05"
 var _sel_uid := -1
 var _sel_fuse := 0
 var _rar := "すべて"
+var _fusion_room: Control
 
 
 func title() -> String:
@@ -489,6 +490,7 @@ func _fusion() -> void:
 		list.add_child(_fuse_row(shown[i], i == _sel_fuse, i))
 	var sel: Dictionary = shown[_sel_fuse]
 	var room := _room("res://assets/images/bg/room/fusion.png", Rect2(342, 0, body.size.x - 342, body.size.y))
+	_fusion_room = room
 	var circle := MagicCircle.new()
 	circle.size = Vector2(560, 200)
 	circle.position = Vector2((room.size.x - 560) * 0.5, 240)
@@ -546,9 +548,23 @@ func _fusion() -> void:
 			Toast.show_text(err, UIKit.RED)
 			return
 		Sfx.play("fusion")
-		Toast.show_text("%s が誕生しました！" % og["name"], UIKit.GOLD))
+		Toast.show_text("%s が誕生しました！" % og["name"], UIKit.GOLD)
+		_fusion_celebrate.call_deferred(out_id))
 	right.add_child(go)
 	bottom.add_child(right)
+
+
+func _fusion_celebrate(out_id: String) -> void:
+	## 合成後の再構築が終わった部屋へ、誕生フラッシュ（UR は虹リング）を出す
+	if tab != 2 or body.get_child_count() < 2:
+		return
+	var room := _fusion_room
+	if not is_instance_valid(room) or room.is_queued_for_deletion():
+		return
+	var center := Vector2(room.size.x * 0.5, 150.0)
+	SpriteSheetFx.spawn(room, "spawn", center, 250.0, 0.8)
+	if String(Game.repo.golems[out_id]["rarity"]) == "UR":
+		SpriteSheetFx.spawn(room, "gacha_rainbow", center, 430.0, 1.2)
 
 
 func _fuse_row(r: Dictionary, on: bool, idx: int) -> Control:

@@ -128,7 +128,7 @@ def clean_alpha(im: Image.Image) -> Image.Image:
 
 def remove_unlisted_cool_colors(im: Image.Image, effect: dict) -> Image.Image:
     description = str(effect.get("description_en", "")).lower()
-    if not any(word in description for word in ["golden", "yellow", "brown", "dirt", "orange", "red", "flame", "fire", "ember", "rock", "dust", "debris"]):
+    if not any(word in description for word in ["golden", "yellow", "brown", "dirt", "orange", "red", "flame", "fire", "ember", "rock", "dust", "debris", "white"]):
         return im
     if any(word in description for word in ["blue", "cyan", "violet", "purple", "rainbow", "prismatic"]):
         return im
