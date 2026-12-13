@@ -54,7 +54,7 @@ mole5_sheet,キャラ/モグラ,モグラ5 ジン,MOLE5,採掘・待機・休憩
 mole5_portrait,キャラ/モグラ,モグラ5 ジン（立ち絵）,MOLE5,図鑑・編成・ガチャ・合成用の立ち絵,PNG,512x512,,codex,assets/images/moles/mole5_portrait.png,作成済み,,mole5_base
 mole6_sheet,キャラ/モグラ,モグラ6 コハク,MOLE6,採掘・待機・休憩・歓喜,PNG スプライトシート＋JSON,256x256 / 24〜30+フレーム/動作,待機・採掘・休憩・歓喜,ComfyUI/Qwen Image 2.1,assets/images/moles/mole6_sheet.png,作成済み,採掘30fはComfyUI/Qwen Image 2.1で作成済み（moleN_dig_sheet.png）。待機・休憩・歓喜は未作成。,mole6_base
 mole6_portrait,キャラ/モグラ,モグラ6 コハク（立ち絵）,MOLE6,図鑑・編成・ガチャ・合成用の立ち絵,PNG,512x512,,codex,assets/images/moles/mole6_portrait.png,作成済み,,mole6_base
-mole7_sheet,キャラ/モグラ,モグラ7 クロ,MOLE7,採掘・待機・休憩・歓喜,PNG スプライトシート＋JSON,256x256 / 24〜30+フレーム/動作,待機・採掘・休憩・歓喜,カットアウト,assets/images/moles/mole7_sheet.png,一部作成,採掘30fはComfyUI/Qwen Image 2.1で作成済み（moleN_dig_sheet.png）。待機・休憩・歓喜は未作成。,mole7_base
+mole7_sheet,キャラ/モグラ,モグラ7 クロ,MOLE7,採掘・待機・休憩・歓喜,PNG スプライトシート＋JSON,256x256 / 24〜30+フレーム/動作,待機・採掘・休憩・歓喜,ComfyUI/Qwen Image 2.1,assets/images/moles/mole7_sheet.png,作成済み,採掘30fはComfyUI/Qwen Image 2.1で作成済み（moleN_dig_sheet.png）。待機・休憩・歓喜は未作成。,mole7_base
 mole7_portrait,キャラ/モグラ,モグラ7 クロ（立ち絵）,MOLE7,図鑑・編成・ガチャ・合成用の立ち絵,PNG,512x512,,codex,assets/images/moles/mole7_portrait.png,作成済み,,mole7_base
 mole8_sheet,キャラ/モグラ,モグラ8 ソラ,MOLE8,採掘・待機・休憩・歓喜,PNG スプライトシート＋JSON,256x256 / 24〜30+フレーム/動作,待機・採掘・休憩・歓喜,カットアウト,assets/images/moles/mole8_sheet.png,一部作成,採掘30fはComfyUI/Qwen Image 2.1で作成済み（moleN_dig_sheet.png）。待機・休憩・歓喜は未作成。,mole8_base
 mole8_portrait,キャラ/モグラ,モグラ8 ソラ（立ち絵）,MOLE8,図鑑・編成・ガチャ・合成用の立ち絵,PNG,512x512,,codex,assets/images/moles/mole8_portrait.png,作成済み,,mole8_base
