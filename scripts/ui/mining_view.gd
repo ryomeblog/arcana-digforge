@@ -238,6 +238,8 @@ func _dig_hit(h: Dictionary) -> void:
 	## ツルハシが当たった瞬間：土煙と音
 	Sfx.play_throttled("dig_hit_0%d" % randi_range(1, 5), 0.05, randf_range(0.95, 1.05), 0.22)
 	var st: Control = h["stage"]
+	if SpriteSheetFx.spawn(st, "dig_dust", Vector2(-34, -6), 58.0, 0.45):
+		return
 	for i in 5:
 		var p := Polygon2D.new()
 		var pts := PackedVector2Array()
@@ -281,6 +283,7 @@ func _on_ore(mole: int, oid: String) -> void:
 			continue
 		var stage: Control = h["stage"]
 		var p := stage.global_position - global_position + Vector2(0, -70)
+		SpriteSheetFx.spawn(fx, "ore_pop", p + Vector2(0, 18), 66.0, 0.65)
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 2)
 		var t: Texture2D = Game.ore_texture(oid)
@@ -305,6 +308,7 @@ func _on_level(mole: int, level: int) -> void:
 	for h: Dictionary in holes:
 		if int(h["mole"]) == mole:
 			var stage: Control = h["stage"]
+			SpriteSheetFx.spawn(fx, "levelup", stage.global_position - global_position + Vector2(0, -72), 92.0, 1.0)
 			var l := UIKit.outlined(UIKit.label("Lv.%d!" % level, 15, Color("#9fe0ff"), 900), Color("#0a2a40"), 5)
 			l.position = stage.global_position - global_position + Vector2(-28, -110)
 			fx.add_child(l)

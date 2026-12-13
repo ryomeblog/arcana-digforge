@@ -228,6 +228,7 @@ func _sync() -> void:
 		if f["kind"] == "base":
 			_shake["e" if float(f["x"]) < 500.0 else "h"] = 1.0
 			Sfx.play_throttled("base_hit", 0.15, randf_range(0.95, 1.05), 0.45)
+			SpriteSheetFx.spawn(fx2d, "base_hit", Vector2(lane_to_px(float(f["x"])), size.y - GROUND - 52), 112.0, 0.7)
 	Game.battle.floats.clear()
 
 
