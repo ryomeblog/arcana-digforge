@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import time
 from pathlib import Path
 
@@ -28,9 +29,23 @@ MOLE_NEGATIVE = NEGATIVE + ", grid lines, cell borders, labels, ground, floor, s
 
 ACTION_FPS = {"idle": 4, "rest": 4, "cheer": 6}
 
-BASE_PROMPT = """Create a single PNG image containing a precise 2x2 grid of four animation keyframes, arranged left-to-right then top-to-bottom. Use <image1> as the exact character reference: the same cute mole miner, outfit, helmet, scarf, satchel, fur color, face, proportions, pickaxe design, line style, colors and lighting. Each cell has the full body centered at the same scale with the feet on the same baseline, on a fully transparent background. Do not crop the character. Do not draw grid lines, borders, ground, shadows, scenery, text, letters or numbers.
+BASE_PROMPT = """Create a single PNG image containing a precise 2x2 grid of four animation keyframes, arranged left-to-right then top-to-bottom. Use <image1> as the exact character reference: the same cute mole miner, {appearance}, face, proportions, pickaxe design, line style, colors and lighting. Each cell has the full body centered at the same scale with the feet on the same baseline, on a fully transparent background. Do not crop the character. Do not draw grid lines, borders, ground, shadows, scenery, text, letters or numbers.
 Animation: {action}
 Hand-drawn 2D game art, thick warm brown outlines, cel shading, polished commercial mobile-game quality. Preserve character identity perfectly across all four cells."""
+
+
+def mole_appearance(mole: int) -> str:
+    visuals = json.loads((ROOT / "data" / "visuals.json").read_text(encoding="utf-8"))
+    look = visuals["moles"][mole - 1]
+    extra = {
+        "scarf": "a red scarf",
+        "goggles": "round blue goggles on the helmet",
+        "bandana": "a bandana around the neck",
+        "ribbon": "a pink ribbon on the helmet",
+        "": "a small leather satchel",
+    }[look.get("extra", "")]
+    return (f"fur color {look['fur']}, belly color {look['body']}, helmet color {look['hat']} with a small lamp, "
+            f"wearing {extra}, with the same outfit and accessories")
 
 
 def alpha_bbox(im: Image.Image) -> tuple[int, int, int, int]:
@@ -100,7 +115,7 @@ def make(mole: int, action: str, *, force: bool = False, seed: int = 10200, atte
     reference = OUT / f"mole{mole}_portrait.png"
     prefix = f"mole{mole}_{action}"
     grid_path = RAW / f"{prefix}_grid.png"
-    prompt = BASE_PROMPT.format(action=ACTIONS[action])
+    prompt = BASE_PROMPT.format(action=ACTIONS[action], appearance=mole_appearance(mole))
     last_error: Exception | None = None
     for attempt in range(max(1, attempts)):
         try:
