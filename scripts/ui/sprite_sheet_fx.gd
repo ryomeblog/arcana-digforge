@@ -13,7 +13,10 @@ var _b: Sprite2D
 
 
 static func spawn(parent: Node, key: String, pos: Vector2, size_px := 96.0, duration := -1.0, loop := false) -> SpriteSheetFx:
-	var base := "res://assets/images/fx/%s_sheet" % key
+	return spawn_sheet(parent, "res://assets/images/fx/%s_sheet" % key, pos, size_px, duration, loop)
+
+
+static func spawn_sheet(parent: Node, base: String, pos: Vector2, size_px := 96.0, duration := -1.0, loop := false) -> SpriteSheetFx:
 	if not ResourceLoader.exists(base + ".png") or not FileAccess.file_exists(base + ".json"):
 		return null
 	var meta: Variant = JSON.parse_string(FileAccess.get_file_as_string(base + ".json"))
@@ -43,6 +46,8 @@ func setup(base: String, meta: Dictionary, size_px: float, duration: float) -> b
 	var fps := maxf(1.0, float(anim.get("fps", 12)))
 	life_limited = duration > 0.0
 	cycle = float(_count) / fps
+	if looping:
+		cycle = float(maxi(1, _count * 2 - 2)) / fps  # 行き帰りで繋げ、1回再生用シートの終端ジャンプを防ぐ
 	dur = duration if life_limited else cycle
 	var sc := size_px / cell
 	for i in 2:
@@ -65,8 +70,14 @@ func _process(delta: float) -> void:
 		queue_free()
 		return
 	var span := cycle if looping else dur
-	var p := fmod(_t / span, 1.0) if looping else clampf(_t / span, 0.0, 1.0)
-	var f := p * float(_count - 1)
+	var f := clampf(_t / span, 0.0, 1.0) * float(_count - 1)
+	if looping and _count > 1:
+		var pos := fmod(_t, span)
+		var half := span * 0.5
+		var q: float = pos / half
+		if pos > half:
+			q = 2.0 - q
+		f = q * float(_count - 1)
 	var i0 := int(floor(f))
 	var i1 := mini(i0 + 1, _count - 1)
 	var w := f - float(i0)
