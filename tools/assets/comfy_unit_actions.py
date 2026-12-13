@@ -162,7 +162,10 @@ def make_motion(unit_id: str, motion_id: str, *, force: bool = False, seed: int 
 def multi_motion_prompt(design: dict, motions: list[dict]) -> str:
     row_texts = []
     for index, motion in enumerate(motions, 1):
-        row_texts.append(f"Row {index} motion '{motion['id']}': {motion.get('description_en', '')}")
+        if motion["id"] == "death":
+            row_texts.append(f"Row {index} motion 'death': frame 1 is alive and upright, frame 2 shows the first damage or power loss, frame 3 is collapsing or breaking apart, and frame 4 is the final collapsed/destroyed/dispersed end state. Never return to the upright pose in frame 4. Details: {motion.get('description_en', '')}")
+        else:
+            row_texts.append(f"Row {index} motion '{motion['id']}': {motion.get('description_en', '')}")
     return f"""Create a single PNG image containing a precise 4x4 grid of sixteen animation keyframes. The four columns are frame 1, frame 2, frame 3, and frame 4. Each row is a separate motion for the same character. Use <image1> as the exact character reference: the same original character, silhouette, body parts, colors, outfit, face, proportions, line style, lighting and facing direction. Each cell has the full body centered at the same scale with its ground contact point on the same baseline, on a fully transparent background. Do not crop the character. Keep every character fully inside its own cell with a clear empty margin at the cell edges; never overlap into another row or column. Do not draw grid lines, borders, ground, shadows, scenery, text, letters or numbers.
 Character: {design.get('appearance_en', '')}
 {chr(10).join(row_texts)}
