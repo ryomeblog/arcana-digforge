@@ -271,15 +271,25 @@ func _visual() -> CanvasItem:
 func _update_visual() -> void:
 	if _sheet != null:
 		_sheet.set_motion_frame(_cur, _f)
-		_sheet.position = Vector2(0, -_hover * (1.0 - _fall))
-		var lift := clampf(_hover / maxf(_h, 1.0), 0.0, 1.0)
-		_shadow.scale = Vector2(1.0 - lift * 0.5, 1.0 - lift * 0.4)
-		_shadow.modulate.a = 1.0 - lift * 0.55
+		_apply_sheet_pose(_pose(), _hover * (1.0 - _fall))
 	else:
 		_apply_pose(_pose())
 	var fl := 1.0 + _flash * 2.2
 	var visual := _visual()
 	visual.modulate = Color(fl, fl, fl, visual.modulate.a)
+
+
+func _apply_sheet_pose(po: Dictionary, hover: float) -> void:
+	## 焼き出しシートは関節を曲げられないため、接地位置を軸に全身へ姿勢を重ねる
+	var dx := float(po["dx"])
+	var dy := float(po["dy"])
+	_sheet.position = Vector2(dx, dy - hover)
+	_sheet.rotation = float(po["lean"]) + float(po["chest"]) * 0.55 + float(po["head"]) * 0.15
+	_sheet.scale = Vector2(float(po["sx"]), float(po["sy"]))
+	var lift := clampf((hover - dy) / maxf(_h, 1.0), 0.0, 1.0)
+	_shadow.scale = Vector2(1.0 + dy / _h * 0.8 - lift * 0.5, 1.0 - lift * 0.4)
+	_shadow.modulate.a = 1.0 - lift * 0.55
+	_shadow.position.x = dx * 0.5
 
 
 func play(id: String, from_frame := 0.0, speed := 1.0) -> void:
@@ -612,7 +622,7 @@ func die() -> void:
 		_fall = clampf(f / frames * 2.0, 0.0, 1.0)
 		if _sheet != null:
 			_sheet.set_motion_frame("death", f)
-			_sheet.position = Vector2(0, -_hover * (1.0 - _fall))
+			_apply_sheet_pose(_pose(), _hover * (1.0 - _fall))
 		else:
 			_apply_pose(_pose())
 		var visual := _visual()
