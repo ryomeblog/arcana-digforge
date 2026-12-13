@@ -229,6 +229,10 @@ func _sync() -> void:
 			_shake["e" if float(f["x"]) < 500.0 else "h"] = 1.0
 			Sfx.play_throttled("base_hit", 0.15, randf_range(0.95, 1.05), 0.45)
 			SpriteSheetFx.spawn(fx2d, "base_hit", Vector2(lane_to_px(float(f["x"])), size.y - GROUND - 52), 112.0, 0.7)
+		elif f["kind"] == "dmg":
+			SpriteSheetFx.spawn(fx2d, "hit", Vector2(lane_to_px(float(f["x"])), size.y - GROUND - 48), 56.0, 0.35)
+		elif f["kind"] == "heal":
+			SpriteSheetFx.spawn(fx2d, "heal", Vector2(lane_to_px(float(f["x"])), size.y - GROUND - 52), 76.0, 0.75)
 	Game.battle.floats.clear()
 
 
@@ -336,6 +340,8 @@ func _on_event(e: Dictionary) -> void:
 			_apply_stage()
 		"boss":
 			_show_banner("WARNING", "ボス出現！", Color("#ff6a5a"))
+		"aoe":
+			SpriteSheetFx.spawn(fx2d, "aoe", Vector2(lane_to_px(float(e["x"])), size.y - GROUND - 44), 128.0, 0.65)
 		"result":
 			if e["win"]:
 				var sub := "+%sG" % UIKit.fmt(int(e["gold"]))

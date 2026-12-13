@@ -13,7 +13,7 @@ func _initialize() -> void:
 		"test_master_loads", "test_master_counts", "test_all_ores_minable",
 		"test_gacha_rates", "test_golem_acquisition", "test_fusion_acyclic", "test_game_clock",
 		"test_rules_mining", "test_rules_stamina", "test_special_pickaxe", "test_mole_limits", "test_atomic_spend", "test_rest_stage",
-		"test_golem_sfx",
+		"test_battle_aoe_event", "test_golem_sfx",
 	]
 	for t in tests:
 		var before: int = _failures
@@ -154,6 +154,24 @@ func test_atomic_spend() -> void:
 	var eco := Economy.new(repo, rng)
 	s.gold = 500
 	check(eco.gacha(s, 1).is_empty() and s.gold == 500, "G不足のガチャは何も消費しない")
+
+
+func test_battle_aoe_event() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 1
+	var b := BattleSystem.new(repo, rng)
+	b.units = [
+		{"uid": 1, "side": "g", "id": "G03", "role": "メイジ", "hp": 100.0, "max": 100.0, "atk": 20.0, "speed": 0.0, "range": 100.0, "interval": 1.0, "timer": 0.0, "x": 500.0, "boss": false, "hit_t": -9.0},
+		{"uid": 2, "side": "e", "id": "E01", "role": "小型", "hp": 100.0, "max": 100.0, "atk": 5.0, "speed": 0.0, "range": 10.0, "interval": 1.0, "timer": 1.0, "x": 490.0, "boss": false, "hit_t": -9.0},
+		{"uid": 3, "side": "e", "id": "E01", "role": "小型", "hp": 100.0, "max": 100.0, "atk": 5.0, "speed": 0.0, "range": 10.0, "interval": 1.0, "timer": 1.0, "x": 460.0, "boss": false, "hit_t": -9.0},
+	]
+	b._tick_units(0.1)
+	var has_aoe := false
+	for e: Dictionary in b.events:
+		if e["type"] == "aoe" and is_equal_approx(float(e["x"]), 490.0):
+			has_aoe = true
+	check(has_aoe, "範囲攻撃はUI演出用のaoeイベントを出す")
+	check(float(b.units[1]["hp"]) == 80.0 and float(b.units[2]["hp"]) == 80.0, "範囲内の両方にダメージ")
 
 
 func test_rest_stage() -> void:

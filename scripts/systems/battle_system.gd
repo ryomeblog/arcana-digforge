@@ -176,6 +176,7 @@ func _tick_units(dt: float) -> void:
 					for o: Dictionary in units:
 						if o["side"] != u["side"] and absf(float(o["x"]) - float(t["x"])) <= AOE_RADIUS:
 							damage[o["uid"]] = float(damage.get(o["uid"], 0.0)) + float(u["atk"])
+					events.append({"type": "aoe", "x": t["x"]})
 				else:
 					damage[t["uid"]] = float(damage.get(t["uid"], 0.0)) + float(u["atk"])
 		elif absf(base_x - float(u["x"])) <= float(u["range"]):
