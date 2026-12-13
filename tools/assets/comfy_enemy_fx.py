@@ -25,7 +25,7 @@ STYLE_COMMON = (
     " clean colored outlines only where appropriate, polished commercial mobile-game quality,"
     " consistent with a fantasy mining game."
 )
-FX_NEGATIVE = NEGATIVE + ", visible anchor point, center marker, black dot, hole, character, creature, face, weapon, scenery, ground, floor, backdrop, cast shadow, drop shadow, reflection, grid lines, cell borders, labels"
+FX_NEGATIVE = NEGATIVE + ", visible anchor point, center marker, black dot, hole, character, creature, face, weapon, scenery, ground, floor, backdrop, cast shadow, drop shadow, reflection, grid lines, cell borders, labels, solid rectangular aura, colored energy field filling the cell, sky"
 COMMON = (
     " The image has an alpha channel and a transparent background."
     " Place the effect's invisible alignment center at the exact center of the square canvas, with transparent margin around it. Do not draw any marker, dot, object or hole at the center. Keep the effect large enough to read clearly at game size; do not make it tiny."
@@ -113,22 +113,39 @@ def clean_alpha(im: Image.Image) -> Image.Image:
     """Qwen が残す alpha 1〜数%の色付きヘイズを落とし、輪郭の半透明は残す。"""
     im = im.convert("RGBA")
     data = np.asarray(im).copy()
-    data[:, :, 3] = np.where(data[:, :, 3] < 24, 0, data[:, :, 3])
+    source_alpha = data[:, :, 3].copy()
+    alpha = np.power(source_alpha.astype(np.float32) / 255.0, 1.8) * 255.0
+    alpha[source_alpha < 24] = 0.0
+    alpha[alpha < 14.0] = 0.0
+    data[:, :, 3] = alpha.astype(np.uint8)
     return Image.fromarray(data, "RGBA")
 
 
-def center_effect(im: Image.Image) -> Image.Image:
-    alpha = np.asarray(im.getchannel("A"))
-    ys, xs = np.where(alpha > 24)
-    if len(xs) == 0:
+def shift_image(im: Image.Image, dx: int, dy: int) -> Image.Image:
+    if dx == 0 and dy == 0:
         return im
-    cx = (float(xs.min()) + float(xs.max())) * 0.5
-    cy = (float(ys.min()) + float(ys.max())) * 0.5
-    dx = int(round(im.width * 0.5 - cx))
-    dy = int(round(im.height * 0.5 - cy))
     out = Image.new("RGBA", im.size, (0, 0, 0, 0))
     out.paste(im, (dx, dy))
     return out
+
+
+def sequence_alignment(images: list[Image.Image]) -> tuple[int, int]:
+    min_x = min_y = 10**9
+    max_x = max_y = -1
+    for im in images:
+        alpha = np.asarray(im.getchannel("A"))
+        ys, xs = np.where(alpha > 24)
+        if len(xs) == 0:
+            continue
+        min_x = min(min_x, int(xs.min()))
+        min_y = min(min_y, int(ys.min()))
+        max_x = max(max_x, int(xs.max()))
+        max_y = max(max_y, int(ys.max()))
+    if max_x < 0:
+        return (0, 0)
+    cx = (float(min_x) + float(max_x)) * 0.5
+    cy = (float(min_y) + float(max_y)) * 0.5
+    return (int(round(images[0].width * 0.5 - cx)), int(round(images[0].height * 0.5 - cy)))
 
 
 def scale_about_center(im: Image.Image, scale: float) -> Image.Image:
@@ -143,13 +160,18 @@ def scale_about_center(im: Image.Image, scale: float) -> Image.Image:
 
 
 def normalize_scale(images: list[Image.Image]) -> list[Image.Image]:
-    max_dim = 1
+    min_x = min_y = 10**9
+    max_x = max_y = -1
     for im in images:
         alpha = np.asarray(im.getchannel("A"))
         ys, xs = np.where(alpha > 24)
         if len(xs) == 0:
             continue
-        max_dim = max(max_dim, int(xs.max() - xs.min() + 1), int(ys.max() - ys.min() + 1))
+        min_x = min(min_x, int(xs.min()))
+        min_y = min(min_y, int(ys.min()))
+        max_x = max(max_x, int(xs.max()))
+        max_y = max(max_y, int(ys.max()))
+    max_dim = max(1, max_x - min_x + 1, max_y - min_y + 1)
     scale = (images[0].width * 0.78) / float(max_dim)
     scale = min(scale, 1.8)
     return [scale_about_center(im, scale) for im in images]
@@ -162,13 +184,15 @@ def bake(enemy_id: str, effect: dict, count: int) -> Path:
         path = RAW / f"{prefix}_k{index}.png"
         if not valid_effect(path):
             raise FileNotFoundError(f"invalid or missing keyframe: {path}")
-        cleaned = center_effect(clean_alpha(Image.open(path)))
+        cleaned = clean_alpha(Image.open(path))
         if int((np.asarray(cleaned.getchannel("A")) > 24).sum()) < 20:
             raise ValueError(f"keyframe is empty after alpha cleanup: {path}")
         images.append(cleaned)
     size = images[0].size
     if any(im.size != size for im in images):
         raise ValueError("related effect frames must use the same source canvas")
+    dx, dy = sequence_alignment(images)
+    images = [shift_image(im, dx, dy) for im in images]
     images = normalize_scale(images)
     frames = [ImageOps.contain(im, (256, 256), method=Image.Resampling.LANCZOS) for im in images]
     output = OUT / f"{enemy_id}_{effect['id']}_sheet.png"
@@ -237,7 +261,9 @@ def grid_prompt(enemy: dict, effect: dict, count: int) -> str:
     if any(word in description.lower() for word in ["afterimage", "streak"]):
         clarity = "The afterimage is only abstract horizontal cyan light ribbons and smooth speed blur, tapered like a comet trail. It is not a creature, fish, arrow, projectile, weapon or solid object, and it has no shadow or reflection beneath it. "
     if any(word in description.lower() for word in ["breath", "beam", "ray", "stream"]):
-        clarity = "The effect is one continuous tapered horizontal stream of translucent magical energy with luminous edges, not separate blobs, spheres, creatures or solid objects. Dark parts remain translucent rather than opaque black. "
+        clarity = "The effect is one continuous narrow tapered horizontal stream of translucent magical energy with luminous edges, occupying at most half of the cell height. It is not separate blobs, spheres, creatures, solid objects, a rectangular fog bank, or a filled backdrop. Dark parts remain translucent rather than opaque black, and all space around the stream remains fully transparent. "
+    if any(word in description.lower() for word in ["pillar", "pillars"]):
+        clarity = "Only the bright vertical light pillars and their small impact flashes are visible. The pillars are narrow luminous columns surrounded by transparency. Do not fill the cell with a blue aura, night sky, rectangular energy field, cloud bank, backdrop or ground plane; every pixel outside the pillars and impact flash must be transparent. "
     if "starfall" in effect.get("id", "").lower() or "falling" in description.lower():
         clarity = "The effect is several small glowing star shapes falling vertically with thin light trails, with no sky, landscape, ground or background. "
     what = (
