@@ -718,9 +718,9 @@ gacha_reveal_UR,UI/ガチャ,reveal_UR,,"a transparent-edged prismatic rainbow a
 fx_hit,エフェクト,hit,,a punchy white-yellow impact spark burst,PNG スプライトシート,256x256 x 4フレーム,1回再生,ComfyUI/Qwen Image 2.1,assets/images/fx/hit_sheet.png,作成済み,ComfyUI/Qwen Image 2.1,fx_hit_f1 fx_hit_f2 fx_hit_f3 fx_hit_f4
 fx_aoe,エフェクト,aoe,,an orange explosive area blast ring,PNG スプライトシート,256x256 x 4フレーム,1回再生,ComfyUI/Qwen Image 2.1,assets/images/fx/aoe_sheet.png,作成済み,ComfyUI/Qwen Image 2.1,fx_aoe_f1 fx_aoe_f2 fx_aoe_f3 fx_aoe_f4
 fx_heal,エフェクト,heal,,soft green healing sparkles rising,PNG スプライトシート,256x256 x 4フレーム,1回再生,ComfyUI/Qwen Image 2.1,assets/images/fx/heal_sheet.png,作成済み,ComfyUI/Qwen Image 2.1,fx_heal_f1 fx_heal_f2 fx_heal_f3 fx_heal_f4
-fx_burn,エフェクト,burn,,flickering flames burning,PNG スプライトシート,256x256 x 4フレーム,1回再生,codex,assets/images/fx/burn_sheet.png,未着手,,fx_burn_f1 fx_burn_f2 fx_burn_f3 fx_burn_f4
-fx_freeze,エフェクト,freeze,,ice crystals forming a frost burst,PNG スプライトシート,256x256 x 4フレーム,1回再生,codex,assets/images/fx/freeze_sheet.png,未着手,,fx_freeze_f1 fx_freeze_f2 fx_freeze_f3 fx_freeze_f4
-fx_slow,エフェクト,slow,,purple sticky swirl slowing aura,PNG スプライトシート,256x256 x 4フレーム,1回再生,codex,assets/images/fx/slow_sheet.png,未着手,,fx_slow_f1 fx_slow_f2 fx_slow_f3 fx_slow_f4
+fx_burn,エフェクト,burn,,flickering flames burning,PNG スプライトシート,256x256 x 4フレーム,1回再生,ComfyUI/Qwen Image 2.1,assets/images/fx/burn_sheet.png,作成済み,ComfyUI/Qwen Image 2.1,fx_burn_f1 fx_burn_f2 fx_burn_f3 fx_burn_f4
+fx_freeze,エフェクト,freeze,,ice crystals forming a frost burst,PNG スプライトシート,256x256 x 4フレーム,1回再生,ComfyUI/Qwen Image 2.1,assets/images/fx/freeze_sheet.png,作成済み,ComfyUI/Qwen Image 2.1,fx_freeze_f1 fx_freeze_f2 fx_freeze_f3 fx_freeze_f4
+fx_slow,エフェクト,slow,,purple sticky swirl slowing aura,PNG スプライトシート,256x256 x 4フレーム,1回再生,ComfyUI/Qwen Image 2.1,assets/images/fx/slow_sheet.png,作成済み,ComfyUI/Qwen Image 2.1,fx_slow_f1 fx_slow_f2 fx_slow_f3 fx_slow_f4
 fx_barrier,エフェクト,barrier,,a translucent golden hexagon shield bubble,PNG スプライトシート,256x256 x 4フレーム,1回再生,codex,assets/images/fx/barrier_sheet.png,未着手,,fx_barrier_f1 fx_barrier_f2 fx_barrier_f3 fx_barrier_f4
 fx_lightning,エフェクト,lightning,,a blue lightning bolt strike,PNG スプライトシート,256x256 x 4フレーム,1回再生,codex,assets/images/fx/lightning_sheet.png,未着手,,fx_lightning_f1 fx_lightning_f2 fx_lightning_f3 fx_lightning_f4
 fx_revive,エフェクト,revive,,a column of holy light with feathers,PNG スプライトシート,256x256 x 4フレーム,1回再生,codex,assets/images/fx/revive_sheet.png,未着手,,fx_revive_f1 fx_revive_f2 fx_revive_f3 fx_revive_f4
