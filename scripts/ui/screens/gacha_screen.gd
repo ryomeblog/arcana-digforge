@@ -127,7 +127,7 @@ func _show_top() -> void:
 
 
 func _pull_button(label: String, cost: int, style: Dictionary) -> GameButton:
-	var b := GameButton.make("%s　%s" % [label, UIKit.fmt(cost)], style.merged({"radius": 16.0, "font_size": 22, "weight": 900, "lip": 6.0}), UIKit.tex("res://assets/images/ui/coin.png"), 30.0)
+	var b := GameButton.make("%s　%s" % [label, UIKit.fmt(cost)], style.merged({"radius": 16.0, "font_size": 22, "weight": 900, "lip": 6.0}), UIKit.gold_texture(), 30.0)
 	b.custom_minimum_size = Vector2(0, 64)
 	if Game.state.gold < cost:
 		b.modulate = Color(0.6, 0.6, 0.6)
@@ -480,7 +480,7 @@ func _grid(instant := false) -> void:
 	skip_btn.visible = false
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
-	var again := GameButton.make("もう一度10連　%s" % UIKit.fmt(int(Game.repo.gacha["ten_cost"])), {"top": Color("#ffe7a3"), "bottom": Color("#e0a23a"), "border": Color("#6e4a10"), "color": Color("#3a2405"), "radius": 14.0, "font_size": 16, "weight": 900}, UIKit.tex("res://assets/images/ui/coin.png"), 22.0)
+	var again := GameButton.make("もう一度10連　%s" % UIKit.fmt(int(Game.repo.gacha["ten_cost"])), {"top": Color("#ffe7a3"), "bottom": Color("#e0a23a"), "border": Color("#6e4a10"), "color": Color("#3a2405"), "radius": 14.0, "font_size": 16, "weight": 900}, UIKit.gold_texture(), 22.0)
 	again.custom_minimum_size = Vector2(0, 50)
 	again.pressed.connect(func() -> void:
 		_show_top()

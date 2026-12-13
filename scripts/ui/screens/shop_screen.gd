@@ -176,7 +176,7 @@ func _picks() -> void:
 		var price_style := UIKit.BTN_GOLD if sold and Game.state.gold >= int(pm["shop_price"]) else \
 			({"top": Color("#2b2016"), "bottom": Color("#2b2016"), "border": Color("#5a4430"), "color": UIKit.RED if sold else UIKit.MUTED})
 		var btn := GameButton.make(UIKit.fmt(int(pm["shop_price"])) if sold else ("製作所へ" if pm["recipe"] != null else "ドロップ限定"),
-			price_style.merged({"radius": 10.0, "font_size": 15, "weight": 900}), UIKit.tex("res://assets/images/ui/coin.png") if sold else null, 22.0)
+			price_style.merged({"radius": 10.0, "font_size": 15, "weight": 900}), UIKit.gold_texture() if sold else null, 22.0)
 		var pid := id
 		btn.pressed.connect(func() -> void:
 			if not sold:
@@ -310,7 +310,7 @@ func _pick_detail(id: String) -> void:
 		note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		note.custom_minimum_size = Vector2(250, 0)
 		detail.add_child(note)
-		var buy := GameButton.make("購入　%s" % UIKit.fmt(int(pm["shop_price"])), UIKit.BTN_GREEN.merged({"radius": 14.0, "font_size": 20, "weight": 900, "lip": 5.0, "shadow": Color("#24451b")}), UIKit.tex("res://assets/images/ui/coin.png"), 26.0)
+		var buy := GameButton.make("購入　%s" % UIKit.fmt(int(pm["shop_price"])), UIKit.BTN_GREEN.merged({"radius": 14.0, "font_size": 20, "weight": 900, "lip": 5.0, "shadow": Color("#24451b")}), UIKit.gold_texture(), 26.0)
 		buy.custom_minimum_size = Vector2(0, 54)
 		buy.glow_color = Color(0.56, 0.88, 0.48, 0.4)
 		buy.pressed.connect(func() -> void: _buy(id))
@@ -427,7 +427,7 @@ func _mole_detail(i: int) -> void:
 	var price := int(slot["price"])
 	var ok := met and s.gold >= price
 	var style := UIKit.BTN_GREEN if ok else {"top": Color("#2b2016"), "bottom": Color("#2b2016"), "border": Color("#5a4430"), "color": Color("#8c7b5e")}
-	var btn := GameButton.make(("仲間にする　%s" if met else "条件未達成　%s") % UIKit.fmt(price), style.merged({"radius": 14.0, "font_size": 17, "weight": 900, "lip": 5.0}), UIKit.tex("res://assets/images/ui/coin.png"), 24.0)
+	var btn := GameButton.make(("仲間にする　%s" if met else "条件未達成　%s") % UIKit.fmt(price), style.merged({"radius": 14.0, "font_size": 17, "weight": 900, "lip": 5.0}), UIKit.gold_texture(), 24.0)
 	btn.custom_minimum_size = Vector2(0, 54)
 	btn.pressed.connect(func() -> void:
 		var err := Game.buy_mole()

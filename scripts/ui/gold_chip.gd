@@ -8,7 +8,7 @@ var _label: Label
 func _init() -> void:
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
-	var coin := MenuScreen.image(UIKit.tex("res://assets/images/ui/coin.png"))
+	var coin := MenuScreen.image(UIKit.gold_texture())
 	coin.custom_minimum_size = Vector2(26, 26)
 	row.add_child(coin)
 	_label = UIKit.label("", 16, UIKit.GOLD, 900)

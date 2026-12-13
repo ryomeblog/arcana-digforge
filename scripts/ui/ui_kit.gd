@@ -53,6 +53,38 @@ static func tex(path: String) -> Texture2D:
 	return load(path) if ResourceLoader.exists(path) else null
 
 
+static func gold_texture() -> Texture2D:
+	var generated := tex("res://assets/images/ui/icons/gold.png")
+	return generated if generated != null else tex("res://assets/images/ui/coin.png")
+
+
+static func icon(path: String, size := 18.0) -> TextureRect:
+	var texture := tex(path)
+	if texture == null:
+		return null
+	var r := TextureRect.new()
+	r.texture = texture
+	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	r.custom_minimum_size = Vector2(size, size)
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return r
+
+
+static func stat_caption(icon_path: String, text: String, size := 13, color := MUTED, weight := 800) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 4)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var ic := icon(icon_path, float(size) + 5.0)
+	if ic:
+		ic.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(ic)
+	var l := label(text, size, color, weight)
+	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(l)
+	return row
+
+
 static func pill(bg := Color(0, 0, 0, 0.72), radius := 999.0) -> StyleBoxFlat:
 	var s := StyleBoxFlat.new()
 	s.bg_color = bg

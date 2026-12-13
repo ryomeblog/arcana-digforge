@@ -250,7 +250,7 @@ func _craft() -> void:
 	mats_row.add_theme_constant_override("separation", 8)
 	for k: String in r2["materials"]:
 		mats_row.add_child(_mat_box(Game.material_texture(k), Game.item_name(k), Game.state.mat(k), int(r2["materials"][k])))
-	mats_row.add_child(_mat_box(UIKit.tex("res://assets/images/ui/coin.png"), "ゴールド", Game.state.gold, int(r2["gold"])))
+	mats_row.add_child(_mat_box(UIKit.gold_texture(), "ゴールド", Game.state.gold, int(r2["gold"])))
 	info.add_child(mats_row)
 	var ok := Game.state.gold >= int(r2["gold"])
 	for k: String in r2["materials"]:
@@ -410,7 +410,7 @@ func _upgrade() -> void:
 	var mats := HBoxContainer.new()
 	mats.add_theme_constant_override("separation", 8)
 	mats.add_child(_mat_box(Game.material_texture(String(cost["shard"])), Game.item_name(String(cost["shard"])), s.mat(String(cost["shard"])), int(cost["count"])))
-	mats.add_child(_mat_box(UIKit.tex("res://assets/images/ui/coin.png"), "ゴールド", s.gold, int(cost["gold"])))
+	mats.add_child(_mat_box(UIKit.gold_texture(), "ゴールド", s.gold, int(cost["gold"])))
 	v.add_child(mats)
 	var spc := Control.new()
 	spc.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -532,7 +532,7 @@ func _fusion() -> void:
 	right.alignment = BoxContainer.ALIGNMENT_CENTER
 	var gold := HBoxContainer.new()
 	gold.alignment = BoxContainer.ALIGNMENT_CENTER
-	var coin := image(UIKit.tex("res://assets/images/ui/coin.png"))
+	var coin := image(UIKit.gold_texture())
 	coin.custom_minimum_size = Vector2(22, 22)
 	gold.add_child(coin)
 	gold.add_child(UIKit.label(UIKit.fmt(int(sel["gold"])), 14, UIKit.CREAM if s.gold >= int(sel["gold"]) else UIKit.RED, 900))

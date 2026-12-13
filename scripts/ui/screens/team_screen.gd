@@ -219,20 +219,21 @@ func _show_detail() -> void:
 	detail.add_child(info)
 	var role: Dictionary = Game.repo.roles[g["role"]]
 	var rows := [
-		["HP", Rules.golem_stat(int(g["hp"]), lv), 8000.0, Color("#c8f09a"), Color("#6fae45")],
-		["攻撃", Rules.golem_stat(int(g["atk"]), lv), 1300.0, Color("#ff9a8a"), Color("#c8453a")],
-		["射程", float(role["range"]), 150.0, Color("#ffe08a"), Color("#e0a23a")],
+		["HP", "hp", Rules.golem_stat(int(g["hp"]), lv), 8000.0, Color("#c8f09a"), Color("#6fae45")],
+		["攻撃", "atk", Rules.golem_stat(int(g["atk"]), lv), 1300.0, Color("#ff9a8a"), Color("#c8453a")],
+		["射程", "", float(role["range"]), 150.0, Color("#ffe08a"), Color("#e0a23a")],
 	]
 	for r: Array in rows:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 8)
-		var k := UIKit.label(r[0], 13, UIKit.MUTED, 800)
-		k.custom_minimum_size = Vector2(48, 0)
+		var icon_path := "res://assets/images/ui/icons/%s.png" % r[1] if String(r[1]) != "" else ""
+		var k: Control = UIKit.stat_caption(icon_path, r[0], 13, UIKit.MUTED, 800) if icon_path != "" else UIKit.label(r[0], 13, UIKit.MUTED, 800)
+		k.custom_minimum_size = Vector2(70, 0)
 		row.add_child(k)
-		var bar := UIKit.bar(150, 10, float(r[1]) / float(r[2]), r[3], r[4])
+		var bar := UIKit.bar(128.0, 10, float(r[2]) / float(r[3]), r[4], r[5])
 		bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(bar)
-		var v := UIKit.label(UIKit.fmt(int(r[1])), 13, UIKit.CREAM, 900)
+		var v := UIKit.label(UIKit.fmt(int(r[2])), 13, UIKit.CREAM, 900)
 		v.custom_minimum_size = Vector2(54, 0)
 		v.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		row.add_child(v)
@@ -240,8 +241,15 @@ func _show_detail() -> void:
 	var cost_parts: Array[String] = []
 	for oid: String in g["cost"]:
 		cost_parts.append("%s ×%d" % [Game.repo.ores[oid]["name"], int(g["cost"][oid])])
-	var cp := UIKit.label("生成：%s ／ 再生成 %d秒" % [" ".join(cost_parts), int(g["cooldown"])], 12, UIKit.CREAM, 800)
-	var cpp := UIKit.panel(cp, UIKit.pill(Color(0, 0, 0, 0.55)))
+	var cp_row := HBoxContainer.new()
+	cp_row.add_theme_constant_override("separation", 4)
+	cp_row.add_child(UIKit.label("生成：%s" % " ".join(cost_parts), 12, UIKit.CREAM, 800))
+	var ct := UIKit.icon("res://assets/images/ui/icons/gem_ct.png", 17.0)
+	if ct:
+		ct.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		cp_row.add_child(ct)
+	cp_row.add_child(UIKit.label("／ 再生成 %d秒" % int(g["cooldown"]), 12, UIKit.CREAM, 800))
+	var cpp := UIKit.panel(cp_row, UIKit.pill(Color(0, 0, 0, 0.55)))
 	cpp.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	detail.add_child(cpp)
 	var ab := UIKit.label(String(g["ability_text"]), 12, UIKit.CREAM, 800)

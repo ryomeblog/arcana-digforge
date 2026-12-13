@@ -106,7 +106,7 @@ func _header() -> Control:
 	var g := HBoxContainer.new()
 	g.add_theme_constant_override("separation", 6)
 	var coin := TextureRect.new()
-	coin.texture = UIKit.tex("res://assets/images/ui/coin.png")
+	coin.texture = UIKit.gold_texture()
 	coin.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	coin.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	coin.custom_minimum_size = Vector2(22, 22)

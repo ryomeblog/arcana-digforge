@@ -291,7 +291,11 @@ func _make_sprite(u: Dictionary) -> GolemRig:
 
 
 func _gate_flash() -> void:
-	## 出撃ゲートの光（ゲート画像の生成後に開閉アニメへ差し替え）
+	## 出撃ゲート：生成済みなら開閉シート、なければ従来の光だけ
+	var gate_pos := home_base.position + Vector2(home_base.size.x * 0.47, home_base.size.y * 0.78)
+	var gate := SpriteSheetFx.spawn_sheet(fx2d, "res://assets/images/bases/home_gate_sheet", gate_pos, 40.0, 0.9)
+	if gate != null:
+		return
 	var glow := GlowSpot.new()
 	glow.color = Color(1.0, 0.7, 0.3, 0.0)
 	glow.size = Vector2(110, 130)

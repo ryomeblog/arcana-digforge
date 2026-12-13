@@ -192,16 +192,16 @@ func _golem_detail(rect: Rect2) -> void:
 		c.custom_minimum_size = Vector2(rect.size.x - 24, 0)
 		v.add_child(c)
 	var lv := int(st["level"])
-	for r: Array in [["HP", Rules.golem_stat(int(g["hp"]), lv), 7700.0, Color("#c8f09a"), Color("#6fae45")], ["攻撃", Rules.golem_stat(int(g["atk"]), lv), 1200.0, Color("#ff9a8a"), Color("#c8453a")]]:
+	for r: Array in [["HP", "hp", Rules.golem_stat(int(g["hp"]), lv), 7700.0, Color("#c8f09a"), Color("#6fae45")], ["攻撃", "atk", Rules.golem_stat(int(g["atk"]), lv), 1200.0, Color("#ff9a8a"), Color("#c8453a")]]:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 8)
-		var k := UIKit.label(r[0], 12, UIKit.MUTED, 800)
-		k.custom_minimum_size = Vector2(40, 0)
+		var k := UIKit.stat_caption("res://assets/images/ui/icons/%s.png" % r[1], r[0], 12, UIKit.MUTED, 800)
+		k.custom_minimum_size = Vector2(62, 0)
 		row.add_child(k)
-		var bar := UIKit.bar(220, 9, float(r[1]) / float(r[2]), r[3], r[4])
+		var bar := UIKit.bar(198, 9, float(r[2]) / float(r[3]), r[4], r[5])
 		bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(bar)
-		var val := UIKit.label(UIKit.fmt(int(r[1])), 12, UIKit.CREAM, 900)
+		var val := UIKit.label(UIKit.fmt(int(r[2])), 12, UIKit.CREAM, 900)
 		val.custom_minimum_size = Vector2(50, 0)
 		val.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		row.add_child(val)
@@ -213,6 +213,9 @@ func _golem_detail(rect: Rect2) -> void:
 		oi.custom_minimum_size = Vector2(28, 28)
 		cost_row.add_child(oi)
 		cost_row.add_child(UIKit.label("%s ×%d" % [Game.repo.ores[oid]["name"], int(g["cost"][oid])], 12, UIKit.CREAM, 900))
+	var ct := UIKit.icon("res://assets/images/ui/icons/gem_ct.png", 18.0)
+	if ct:
+		cost_row.add_child(ct)
 	cost_row.add_child(UIKit.label("｜ 再生成 %d秒" % int(g["cooldown"]), 12, UIKit.MUTED, 800))
 	v.add_child(_pill_wrap(cost_row))
 	var ab := UIKit.label("能力：%s" % g["ability_text"], 12, UIKit.CREAM, 900)

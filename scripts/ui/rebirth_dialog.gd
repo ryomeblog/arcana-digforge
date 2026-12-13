@@ -118,7 +118,7 @@ func _build() -> void:
 	for k2: String in mats:
 		ok = ok and s.mat(k2) >= int(mats[k2])
 		need.add_child(_need(Game.material_texture(k2), Game.item_name(k2), s.mat(k2), int(mats[k2])))
-	need.add_child(_need(UIKit.tex("res://assets/images/ui/coin.png"), "ゴールド", s.gold, Rules.rebirth_gold(nrb)))
+	need.add_child(_need(UIKit.gold_texture(), "ゴールド", s.gold, Rules.rebirth_gold(nrb)))
 	v.add_child(need)
 	if lv < Rules.MAX_LEVEL:
 		v.add_child(UIKit.label("Lv.%d になると転生できます（いま Lv.%d）" % [Rules.MAX_LEVEL, lv], 13, UIKit.RED, 900))

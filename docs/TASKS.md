@@ -128,6 +128,7 @@
   - 2026-12-14：共通エフェクト dig_dust / ore_pop / levelup / base_hit を透過グリッド生成で追加。採掘の土煙・鉱石獲得・レベルアップ・拠点被弾へ組み込み、`--sheetfx` と採掘画面の連続撮影でシート再生を確認。
   - 2026-12-14：共通エフェクト gacha_radial / gacha_rays / gacha_sparkle / gacha_rainbow / gacha_confetti を透過グリッド生成で追加。ガチャ開封へ組み込み、虹リングは UR 合成の誕生演出にも使う。`--menu=gacha --pull=1` の連続撮影で開封の光・集中線・紙吹雪を確認。
   - 2026-12-14：共通エフェクト hit / aoe / heal を透過グリッド生成で追加。被ダメージと回復の数字に命中・回復シートを重ね、メイジ／ボスの範囲攻撃はロジックから `aoe` イベントを出して爆発シートを再生。`test_battle_aoe_event` を追加。
+  - 2026-12-14：残りの共通エフェクトと UI アイコンを ComfyUI/Qwen Image 2.1 で追加。burn / freeze / slow / barrier / lightning / revive は固有演出がない技へ共通シートで切り替わり、rebirth / tea_heal / spawn / boss_aura は転生・休憩・生成・ボスで再生。gold / gem_ct / hp / atk / exp / stamina / rebirth と素材 C28 をメニューへ組み込み、出撃ゲート開閉シートも生成時に再生。
   - 残：codex の部位分け（腕・武器を別パーツに）と、残りの演出キーフレーム画像への差し替え（生成しだい自動で切り替わる）。GolemRig のメッシュ部分と BattleFx の描画部分を差し替える作り。
   - 仕様メモ：13章「休憩から戦闘に戻ると全員採掘へ復帰」は、モグラ8体・穴4つの配置方式に合わせ「配置はそのまま」とした（要確認）。
 - [ ] 7-6 BGM・効果音の組み込み（音量設定、常駐向けの控えめな既定値、ループ設定）。

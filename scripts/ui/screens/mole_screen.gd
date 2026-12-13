@@ -189,21 +189,22 @@ func _build_right(m: Dictionary) -> void:
 	var speed := Game.mining.effective_speed(s, m)
 	right.add_child(_section("ステータス"))
 	var rows := [
-		["レベル", float(lv) / Rules.MAX_LEVEL, "%d / %d" % [lv, Rules.MAX_LEVEL], Color("#9fe0ff"), Color("#3a8fd0")],
-		["転生", float(rb) / Rules.MAX_REBIRTH, "%d / %d" % [rb, Rules.MAX_REBIRTH], Color("#ffe08a"), Color("#e0a23a")],
-		["体力", ratio, "%d%% %s" % [int(ratio * 100.0), Rules.fatigue_label(ratio)], Color("#c8f09a"), Color("#6fae45")],
-		["採掘速度", minf(speed / 1.2, 1.0), "%.2f 回/秒" % speed, Color("#ffe08a"), Color("#e0a23a")],
+		["レベル", "exp", float(lv) / Rules.MAX_LEVEL, "%d / %d" % [lv, Rules.MAX_LEVEL], Color("#9fe0ff"), Color("#3a8fd0")],
+		["転生", "rebirth", float(rb) / Rules.MAX_REBIRTH, "%d / %d" % [rb, Rules.MAX_REBIRTH], Color("#ffe08a"), Color("#e0a23a")],
+		["体力", "stamina", ratio, "%d%% %s" % [int(ratio * 100.0), Rules.fatigue_label(ratio)], Color("#c8f09a"), Color("#6fae45")],
+		["採掘速度", "", minf(speed / 1.2, 1.0), "%.2f 回/秒" % speed, Color("#ffe08a"), Color("#e0a23a")],
 	]
 	for r: Array in rows:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 8)
-		var k := UIKit.label(r[0], 13, UIKit.MUTED, 800)
+		var icon_path := "res://assets/images/ui/icons/%s.png" % r[1] if String(r[1]) != "" else ""
+		var k: Control = UIKit.stat_caption(icon_path, r[0], 13, UIKit.MUTED, 800) if icon_path != "" else UIKit.label(r[0], 13, UIKit.MUTED, 800)
 		k.custom_minimum_size = Vector2(70, 0)
 		row.add_child(k)
-		var bar := UIKit.bar(150, 10, r[1], r[3], r[4])
+		var bar := UIKit.bar(146, 10, r[2], r[4], r[5])
 		bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(bar)
-		var val := UIKit.label(r[2], 13, UIKit.CREAM, 900)
+		var val := UIKit.label(r[3], 13, UIKit.CREAM, 900)
 		val.custom_minimum_size = Vector2(92, 0)
 		val.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		row.add_child(val)

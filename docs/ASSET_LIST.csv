@@ -399,7 +399,7 @@ golem_G50_fx_overdrive_aura,エフェクト/ゴーレム,オメガ overdrive_aur
 golem_G50_fx_heat_vent,エフェクト/ゴーレム,オメガ heat_vent,G50,Shimmering heat haze and white steam venting from shoulder plates.,PNG スプライトシート＋JSON,256x256 x キー4枚 → 16f（エンジン補間・パーティクル・発光）,同期 attack_omega_cannon@61,codex,assets/images/fx/golems/G50_heat_vent_sheet.png,作成済み,layer=back anchor=self phase=linger,golemv2_G50_fx_heat_vent_k1 golemv2_G50_fx_heat_vent_k2 golemv2_G50_fx_heat_vent_k3 golemv2_G50_fx_heat_vent_k4
 golem_G50_fx_spawn_descend_column,エフェクト/ゴーレム,オメガ spawn_descend_column,G50,Column of white-gold light from the sky with a machine silhouette descending.,PNG スプライトシート＋JSON,256x256 x キー6枚 → 30f（エンジン補間・パーティクル・発光）,同期 spawn@0,codex,assets/images/fx/golems/G50_spawn_descend_column_sheet.png,作成済み,layer=sky anchor=self phase=main,golemv2_G50_fx_spawn_descend_column_k1 golemv2_G50_fx_spawn_descend_column_k2 golemv2_G50_fx_spawn_descend_column_k3 golemv2_G50_fx_spawn_descend_column_k4 golemv2_G50_fx_spawn_descend_column_k5 golemv2_G50_fx_spawn_descend_column_k6
 golem_tea_carry,キャラ/ゴーレム,お茶運びの小物,,休憩ステージでゴーレムが運ぶ盆,PNG,128x128,,codex,assets/images/golems/tea_carry.png,作成済み,,golem_tea_carry
-home_gate,拠点,自陣の出撃ゲート,HOME,ゴーレム出現時に開閉するゲート,PNG スプライトシート,256x256 x 4フレーム,生成時に開く→閉じる,codex,assets/images/bases/home_gate_sheet.png,未着手,,home_gate_f1 home_gate_f2 home_gate_f3 home_gate_f4
+home_gate,拠点,自陣の出撃ゲート,HOME,ゴーレム出現時に開閉するゲート,PNG スプライトシート,256x256 x 4フレーム,生成時に開く→閉じる,ComfyUI/Qwen Image 2.1,assets/images/bases/home_gate_sheet.png,作成済み,ComfyUI/Qwen Image 2.1,home_gate_f1 home_gate_f2 home_gate_f3 home_gate_f4
 home_house_a,拠点,自陣小物：house_a,HOME,"a small cozy miner's cottage with a round door, chimney and window light",PNG,256x256,揺れ・煙（エンジン側）,codex,assets/images/bases/props/house_a.png,作成済み,,home_house_a
 home_house_b,拠点,自陣小物：house_b,HOME,a little stone storehouse with ore sacks and a lantern,PNG,256x256,揺れ・煙（エンジン側）,codex,assets/images/bases/props/house_b.png,作成済み,,home_house_b
 home_minecart,拠点,自陣小物：minecart,HOME,a mine cart full of glittering ores on a short rail,PNG,256x256,揺れ・煙（エンジン側）,codex,assets/images/bases/props/minecart.png,作成済み,,home_minecart
@@ -625,7 +625,7 @@ mat_C24,アイコン/素材,サンドのコア C24,C24,ゴーレム育成素材,
 mat_C25,アイコン/素材,マグマのコア C25,C25,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C25.png,作成済み,,icon_C25
 mat_C26,アイコン/素材,ムーンのコア C26,C26,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C26.png,作成済み,,icon_C26
 mat_C27,アイコン/素材,サンのコア C27,C27,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C27.png,作成済み,,icon_C27
-mat_C28,アイコン/素材,スターのコア C28,C28,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C28.png,未着手,,icon_C28
+mat_C28,アイコン/素材,スターのコア C28,C28,ゴーレム育成素材,PNG,128x128,,ComfyUI/Qwen Image 2.1,assets/images/items/materials/C28.png,作成済み,ComfyUI/Qwen Image 2.1,icon_C28
 mat_C29,アイコン/素材,ヴォイドのコア C29,C29,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C29.png,作成済み,,icon_C29
 mat_C30,アイコン/素材,ドラゴンのコア C30,C30,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C30.png,作成済み,,icon_C30
 mat_C31,アイコン/素材,セレスティアルのコア C31,C31,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C31.png,作成済み,,icon_C31
@@ -648,13 +648,13 @@ mat_C47,アイコン/素材,ラグナロクのコア C47,C47,ゴーレム育成�
 mat_C48,アイコン/素材,ネビュラのコア C48,C48,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C48.png,作成済み,,icon_C48
 mat_C49,アイコン/素材,エターナルのコア C49,C49,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C49.png,作成済み,,icon_C49
 mat_C50,アイコン/素材,オメガのコア C50,C50,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C50.png,作成済み,,icon_C50
-icon_gold,アイコン/UI,gold,,"a shiny gold coin with a pickaxe emblem embossed, no letters",PNG,128x128,,codex,assets/images/ui/icons/gold.png,未着手,,icon_gold
-icon_gem_ct,アイコン/UI,gem_ct,,a small stopwatch made of brass (cooldown icon),PNG,128x128,,codex,assets/images/ui/icons/gem_ct.png,未着手,,icon_gem_ct
-icon_hp,アイコン/UI,hp,,a red heart-shaped crystal (HP icon),PNG,128x128,,codex,assets/images/ui/icons/hp.png,未着手,,icon_hp
-icon_atk,アイコン/UI,atk,,a crossed sword and pickaxe (attack icon),PNG,128x128,,codex,assets/images/ui/icons/atk.png,未着手,,icon_atk
-icon_exp,アイコン/UI,exp,,a glowing blue star (experience icon),PNG,128x128,,codex,assets/images/ui/icons/exp.png,未着手,,icon_exp
-icon_stamina,アイコン/UI,stamina,,a green leaf-shaped energy drop (stamina icon),PNG,128x128,,codex,assets/images/ui/icons/stamina.png,未着手,,icon_stamina
-icon_rebirth,アイコン/UI,rebirth,,a circular arrow made of light around a small mole silhouette (rebirth icon),PNG,128x128,,codex,assets/images/ui/icons/rebirth.png,未着手,,icon_rebirth
+icon_gold,アイコン/UI,gold,,"a shiny gold coin with a pickaxe emblem embossed, no letters",PNG,128x128,,ComfyUI/Qwen Image 2.1,assets/images/ui/icons/gold.png,作成済み,ComfyUI/Qwen Image 2.1,icon_gold
+icon_gem_ct,アイコン/UI,gem_ct,,a small stopwatch made of brass (cooldown icon),PNG,128x128,,ComfyUI/Qwen Image 2.1,assets/images/ui/icons/gem_ct.png,作成済み,ComfyUI/Qwen Image 2.1,icon_gem_ct
+icon_hp,アイコン/UI,hp,,a red heart-shaped crystal (HP icon),PNG,128x128,,ComfyUI/Qwen Image 2.1,assets/images/ui/icons/hp.png,作成済み,ComfyUI/Qwen Image 2.1,icon_hp
+icon_atk,アイコン/UI,atk,,a crossed sword and pickaxe (attack icon),PNG,128x128,,ComfyUI/Qwen Image 2.1,assets/images/ui/icons/atk.png,作成済み,ComfyUI/Qwen Image 2.1,icon_atk
+icon_exp,アイコン/UI,exp,,a glowing blue star (experience icon),PNG,128x128,,ComfyUI/Qwen Image 2.1,assets/images/ui/icons/exp.png,作成済み,ComfyUI/Qwen Image 2.1,icon_exp
+icon_stamina,アイコン/UI,stamina,,a green leaf-shaped energy drop (stamina icon),PNG,128x128,,ComfyUI/Qwen Image 2.1,assets/images/ui/icons/stamina.png,作成済み,ComfyUI/Qwen Image 2.1,icon_stamina
+icon_rebirth,アイコン/UI,rebirth,,a circular arrow made of light around a small mole silhouette (rebirth icon),PNG,128x128,,ComfyUI/Qwen Image 2.1,assets/images/ui/icons/rebirth.png,作成済み,ComfyUI/Qwen Image 2.1,icon_rebirth
 nav_mole,アイコン/UI,メニュー：mole,,a mole miner's helmet with lamp,PNG,128x128,,codex,assets/images/ui/nav/mole.png,作成済み,,nav_mole
 nav_mine,アイコン/UI,メニュー：mine,,a mine entrance with a cart,PNG,128x128,,codex,assets/images/ui/nav/mine.png,作成済み,,nav_mine
 nav_team,アイコン/UI,メニュー：team,,three small golems standing in a row,PNG,128x128,,codex,assets/images/ui/nav/team.png,作成済み,,nav_team
