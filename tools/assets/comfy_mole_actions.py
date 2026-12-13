@@ -107,11 +107,13 @@ def action_input_path(mole: int, action: str) -> Path:
     return work if work.exists() or not legacy.exists() else legacy
 
 
-def make(mole: int, action: str, *, force: bool = False, seed: int = 10200, attempts: int = 2, resolution: int = 1024) -> Path:
+def make(mole: int, action: str, *, force: bool = False, seed: int = 10200, attempts: int = 2, resolution: int = 0) -> Path:
     output = action_work_path(mole, action)
     if output.exists() and not force:
         print(f"skip {output}")
         return output
+    if resolution <= 0:
+        resolution = 512
     reference = OUT / f"mole{mole}_portrait.png"
     prefix = f"mole{mole}_{action}"
     grid_path = RAW / f"{prefix}_grid.png"
@@ -147,6 +149,77 @@ def make(mole: int, action: str, *, force: bool = False, seed: int = 10200, atte
             last_error = exc
             print(f"retry mole{mole} {action}: {exc}", flush=True)
     raise RuntimeError(str(last_error))
+
+
+def multi_prompt(mole: int) -> str:
+    rows = [
+        ("idle", ACTIONS["idle"]),
+        ("rest", ACTIONS["rest"]),
+        ("cheer", ACTIONS["cheer"]),
+        ("cheer variation", ACTIONS["cheer"] + " Make this variant visibly different while preserving identity."),
+    ]
+    row_text = "\n".join(f"Row {index} ({name}): {description}" for index, (name, description) in enumerate(rows, 1))
+    return f"""Create a single PNG image containing a precise 4x4 grid of sixteen animation keyframes. The four columns are frame 1, frame 2, frame 3, and frame 4. Each row is a separate motion for the same character. Use <image1> as the exact character reference: the same cute mole miner, {mole_appearance(mole)}, face, proportions, pickaxe design, line style, colors and lighting. Each cell has the full body centered at the same scale with the feet on the same baseline, on a fully transparent background. Do not crop the character. Do not draw grid lines, borders, ground, shadows, scenery, text, letters or numbers.
+{row_text}
+Hand-drawn 2D game art, thick warm brown outlines, cel shading, polished commercial mobile-game quality. Preserve character identity perfectly across all sixteen cells."""
+
+
+def split_multi_grid(mole: int, grid_path: Path, *, overwrite: bool = False) -> dict[str, Path]:
+    """4x4 まとめグリッドを row1=idle, row2=rest, row3/4=cheer の単独 strip へ分ける。"""
+    grid = Image.open(grid_path).convert("RGBA")
+    if grid.width != grid.height or grid.width < 512:
+        raise ValueError(f"unexpected mole multi-grid size: {grid.size}")
+    cell_size = grid.width // 4
+    row_frames: list[list[Image.Image]] = []
+    row_valid: list[bool] = []
+    for row in range(4):
+        frames: list[Image.Image] = []
+        valid = True
+        for col in range(4):
+            cell = grid.crop((col * cell_size, row * cell_size, (col + 1) * cell_size, (row + 1) * cell_size))
+            raw_cell = RAW / f"mole{mole}_multi_r{row + 1}_k{col + 1}.png"
+            cell.save(raw_cell)
+            if not valid_cell(raw_cell):
+                valid = False
+            frames.append(clean_character_alpha(cell).resize((256, 256), Image.Resampling.LANCZOS))
+        row_frames.append(frames)
+        row_valid.append(valid)
+    cheer_row = 2 if row_valid[2] or not row_valid[3] else 3
+    wanted = {"idle": 0, "rest": 1, "cheer": cheer_row, "cheer_alt": 3}
+    outputs: dict[str, Path] = {}
+    bad = []
+    for action, row in wanted.items():
+        output = WORK_OUT / f"mole{mole}_{action}_sheet.png"
+        outputs[action] = output
+        if output.exists() and not overwrite:
+            print(f"skip {output}", flush=True)
+            continue
+        if not row_valid[row] and action != "cheer_alt":
+            bad.append(action)
+            continue
+        write_sheet(output, (256, 256), {"default": {"frames": row_frames[row], "fps": ACTION_FPS["cheer"] if action == "cheer_alt" else ACTION_FPS[action]}},
+                    ground=estimate_ground(row_frames[row]))
+        print(f"sheet {output}", flush=True)
+    if bad:
+        raise RuntimeError("character validation failed: " + ", ".join(bad))
+    return outputs
+
+
+def make_multi(mole: int, *, force: bool = False, seed: int = 10200, resolution: int = 0) -> dict[str, Path]:
+    outputs = {action: action_work_path(mole, action) for action in ACTIONS}
+    if all(path.exists() for path in outputs.values()) and not force:
+        print("skip existing mole action sheets", flush=True)
+        return outputs
+    if resolution <= 0:
+        resolution = 1024
+    reference = OUT / f"mole{mole}_portrait.png"
+    grid_path = RAW / f"mole{mole}_multi_grid.png"
+    prompt = multi_prompt(mole)
+    print(f"[{time.strftime('%H:%M:%S')}] mole{mole} multi-action grid", flush=True)
+    generate(BASE, prompt, grid_path, negative=MOLE_NEGATIVE, seed=seed + mole * 131 + 17,
+             steps=8, reference_paths=[reference], resolution=resolution, force=True, use_lora=True,
+             lora_strength=0.7, cfg=1.0, timeout=7200, width=resolution, height=resolution)
+    return split_multi_grid(mole, grid_path, overwrite=force)
 
 
 
@@ -212,10 +285,13 @@ def main() -> int:
     parser.add_argument("action", nargs="?", choices=sorted(ACTIONS))
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--seed", type=int, default=10200)
-    parser.add_argument("--resolution", type=int, default=1024)
+    parser.add_argument("--resolution", type=int, default=0, help="0 uses the final cell size times the grid width")
     parser.add_argument("--combine", action="store_true", help="生成済みの3動作と採掘シートを統合シートへまとめる")
+    parser.add_argument("--multi", action="store_true", help="1枚の4x4グリッドから3動作をまとめて生成する")
     args = parser.parse_args()
-    if args.combine:
+    if args.multi:
+        make_multi(args.mole, force=args.force, seed=args.seed, resolution=args.resolution)
+    elif args.combine:
         combine(args.mole, force=args.force)
     elif args.action:
         make(args.mole, args.action, force=args.force, seed=args.seed, resolution=args.resolution)

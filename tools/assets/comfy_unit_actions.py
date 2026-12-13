@@ -95,12 +95,14 @@ def estimate_ground(frames: list[Image.Image], cell_size: int) -> tuple[float, f
     return round(x, 2), float(bottom)
 
 
-def make_motion(unit_id: str, motion_id: str, *, force: bool = False, seed: int = 16000, attempts: int = 2, resolution: int = 1024) -> Path:
+def make_motion(unit_id: str, motion_id: str, *, force: bool = False, seed: int = 16000, attempts: int = 2, resolution: int = 0) -> Path:
     design, folder = load_design(unit_id)
     motions = {m["id"]: m for m in design.get("motions", [])}
     if motion_id not in motions:
         raise KeyError(f"{unit_id} has no motion {motion_id}")
     motion = motions[motion_id]
+    if resolution <= 0:
+        resolution = cell_size_for(design) * 2
     output = motion_work_path(unit_id, motion_id)
     if output.exists() and not force:
         print(f"skip {output}")
@@ -155,6 +157,100 @@ def make_motion(unit_id: str, motion_id: str, *, force: bool = False, seed: int 
             last_error = exc
             print(f"retry {unit_id} {motion_id}: {exc}", flush=True)
     raise RuntimeError(str(last_error))
+
+
+def multi_motion_prompt(design: dict, motions: list[dict]) -> str:
+    row_texts = []
+    for index, motion in enumerate(motions, 1):
+        row_texts.append(f"Row {index} motion '{motion['id']}': {motion.get('description_en', '')}")
+    return f"""Create a single PNG image containing a precise 4x4 grid of sixteen animation keyframes. The four columns are frame 1, frame 2, frame 3, and frame 4. Each row is a separate motion for the same character. Use <image1> as the exact character reference: the same original character, silhouette, body parts, colors, outfit, face, proportions, line style, lighting and facing direction. Each cell has the full body centered at the same scale with its ground contact point on the same baseline, on a fully transparent background. Do not crop the character. Do not draw grid lines, borders, ground, shadows, scenery, text, letters or numbers.
+Character: {design.get('appearance_en', '')}
+{chr(10).join(row_texts)}
+For every row, frame 1 is the start pose, frame 2 is the anticipation or first major change, frame 3 is the impact / peak / most extreme pose, and frame 4 is the recovery or end pose. For a looping motion, frame 4 must connect smoothly back to frame 1. Keep the motions in their correct rows and do not mix them. Show only the character's body and permanent equipment. Do not draw separate visual effects, magic, projectiles, damage flashes, dust clouds or scenery; those are layered by the game engine. Preserve character identity perfectly across all sixteen cells. Hand-drawn 2D game art, thick warm brown outlines, cel shading, polished commercial mobile-game quality."""
+
+
+def write_unit_motion_strip(unit_id: str, motion: dict, frames: list[Image.Image], cell_size: int) -> Path:
+    output = motion_work_path(unit_id, motion["id"])
+    output.parent.mkdir(parents=True, exist_ok=True)
+    logical = int(motion.get("frames", 30))
+    hit = int(motion.get("hit_frame", round(logical * 0.6)))
+    write_sheet(output, (cell_size, cell_size), {"default": {"frames": frames, "fps": 30}}, ground=estimate_ground(frames, cell_size))
+    meta = json.loads(output.with_suffix(".json").read_text(encoding="utf-8"))
+    meta["logical_frames"] = logical
+    meta["hit_frame"] = hit
+    meta["loop"] = bool(motion.get("loop", False))
+    meta["times"] = key_times(logical, hit, bool(motion.get("loop", False)))
+    output.with_suffix(".json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+    print(f"sheet {output}", flush=True)
+    return output
+
+
+def split_unit_multi_grid(unit_id: str, motions: list[dict], grid_path: Path, *, overwrite: bool = False) -> list[Path]:
+    design, _folder = load_design(unit_id)
+    cell_size = cell_size_for(design)
+    grid = Image.open(grid_path).convert("RGBA")
+    if grid.width != grid.height or grid.width < 512:
+        raise ValueError(f"unexpected unit multi-grid size: {grid.size}")
+    grid_cell = grid.width // 4
+    rows: list[list[Image.Image]] = []
+    valid_rows: list[bool] = []
+    for row in range(4):
+        frames: list[Image.Image] = []
+        valid = True
+        for col in range(4):
+            cell = grid.crop((col * grid_cell, row * grid_cell, (col + 1) * grid_cell, (row + 1) * grid_cell))
+            raw_cell = RAW / f"unit_{unit_id}_multi_r{row + 1}_k{col + 1}.png"
+            cell.save(raw_cell)
+            if not valid_cell(raw_cell):
+                valid = False
+            frames.append(clean_character_alpha(cell).resize((cell_size, cell_size), Image.Resampling.LANCZOS))
+        rows.append(frames)
+        valid_rows.append(valid)
+    outputs: list[Path] = []
+    bad: list[str] = []
+    for row, motion in enumerate(motions):
+        if not valid_rows[row]:
+            # 余った行は最後のモーションの複製なので、その予備としてだけ使う。
+            backup = None
+            if row == len(motions) - 1:
+                backup = next((index for index in range(len(motions), 4) if valid_rows[index]), None)
+            if backup is None:
+                bad.append(motion["id"])
+                continue
+            row = backup
+        output = motion_work_path(unit_id, motion["id"])
+        if output.exists() and not overwrite:
+            print(f"skip {output}", flush=True)
+            outputs.append(output)
+            continue
+        outputs.append(write_unit_motion_strip(unit_id, motion, rows[row], cell_size))
+    if bad:
+        raise RuntimeError("character validation failed: " + ", ".join(bad))
+    return outputs
+
+
+def make_multi_motions(unit_id: str, *, force: bool = False, seed: int = 16000, resolution: int = 0) -> list[Path]:
+    design, _folder = load_design(unit_id)
+    cell_size = cell_size_for(design)
+    render_resolution = resolution or cell_size * 4
+    reference = ROOT / "assets" / "images" / ("golems" if unit_id.startswith("G") else "enemies") / f"{unit_id}_portrait.png"
+    motions = list(design.get("motions", []))
+    if not force:
+        motions = [motion for motion in motions if not motion_work_path(unit_id, motion["id"]).exists()]
+    outputs: list[Path] = []
+    for group_index in range(0, len(motions), 4):
+        group = motions[group_index:group_index + 4]
+        rows = list(group)
+        while len(rows) < 4:
+            rows.append(rows[-1])
+        grid_path = RAW / f"unit_{unit_id}_multi{group_index // 4 + 1}_grid.png"
+        prompt = multi_motion_prompt(design, rows)
+        print(f"[{time.strftime('%H:%M:%S')}] {unit_id} multi-motion grid {group_index // 4 + 1}: {[m['id'] for m in group]}", flush=True)
+        generate(BASE, prompt, grid_path, negative=NEG, seed=seed + int(unit_id[1:]) * 181 + group_index * 37,
+                 steps=8, reference_paths=[reference], resolution=render_resolution, force=True, use_lora=True,
+                 lora_strength=0.7, cfg=1.0, timeout=7200, width=render_resolution, height=render_resolution)
+        outputs.extend(split_unit_multi_grid(unit_id, group, grid_path, overwrite=force))
+    return outputs
 
 
 def translate_frame(frame: Image.Image, dx: float, dy: float) -> Image.Image:
@@ -225,11 +321,16 @@ def main() -> int:
     parser.add_argument("motion", nargs="?")
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--seed", type=int, default=16000)
-    parser.add_argument("--resolution", type=int, default=1024)
+    parser.add_argument("--resolution", type=int, default=0, help="0 uses the final cell size times the grid width")
     parser.add_argument("--combine", action="store_true")
     parser.add_argument("--all", action="store_true", help="generate every designed motion for the unit")
+    parser.add_argument("--multi", action="store_true", help="generate missing motions in batches of four rows")
     args = parser.parse_args()
-    if args.all:
+    if args.multi:
+        make_multi_motions(args.unit, force=args.force, seed=args.seed, resolution=args.resolution)
+        if args.combine:
+            combine(args.unit, force=args.force)
+    elif args.all:
         design, _folder = load_design(args.unit)
         for motion in design.get("motions", []):
             make_motion(args.unit, motion["id"], force=args.force, seed=args.seed, resolution=args.resolution)
