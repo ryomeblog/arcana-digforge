@@ -120,6 +120,8 @@ def clean_alpha(im: Image.Image) -> Image.Image:
     alpha[source_alpha < 24] = 0.0
     alpha[np.max(data[:, :, :3], axis=2) < 28] = 0.0
     alpha[alpha < 14.0] = 0.0
+    bright = (np.max(data[:, :, :3], axis=2) > 140) & (alpha > 0.0)
+    alpha[bright] = np.minimum(255.0, alpha[bright] * 1.35 + 8.0)
     data[:, :, 3] = alpha.astype(np.uint8)
     return Image.fromarray(data, "RGBA")
 
@@ -157,10 +159,27 @@ def remove_pure_blue_backdrop(im: Image.Image, effect: dict) -> Image.Image:
     return Image.fromarray(data, "RGBA")
 
 
+def soften_radial_edges(im: Image.Image, effect: dict) -> Image.Image:
+    text = (str(effect.get("id", "")) + " " + str(effect.get("description_en", ""))).lower()
+    if not any(word in text for word in ["barrier", "sphere", "dome", "aura", "burst", "explosion", "halo", "ring", "circle", "ward"]):
+        return im
+    data = np.asarray(im).copy()
+    h, w = data.shape[:2]
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    nx = np.abs(xx / float(max(1, w - 1)) * 2.0 - 1.0)
+    ny = np.abs(yy / float(max(1, h - 1)) * 2.0 - 1.0)
+    radius = np.sqrt(nx * nx + ny * ny)
+    t = np.clip((1.08 - radius) / 0.20, 0.0, 1.0)
+    feather = t * t * (3.0 - 2.0 * t)
+    data[:, :, 3] = (data[:, :, 3].astype(np.float32) * feather).astype(np.uint8)
+    return Image.fromarray(data, "RGBA")
+
+
 def clean_effect_frame(path: Path, effect: dict) -> Image.Image:
     cleaned = clean_alpha(Image.open(path))
     cleaned = remove_unlisted_cool_colors(cleaned, effect)
-    return remove_pure_blue_backdrop(cleaned, effect)
+    cleaned = remove_pure_blue_backdrop(cleaned, effect)
+    return soften_radial_edges(cleaned, effect)
 
 
 def shift_image(im: Image.Image, dx: int, dy: int) -> Image.Image:
