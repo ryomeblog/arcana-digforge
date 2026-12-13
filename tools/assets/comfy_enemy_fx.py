@@ -24,7 +24,7 @@ STYLE_COMMON = (
     " Hand-drawn anime game VFX, clean colored outlines only where appropriate, clean cel shading,"
     " polished commercial mobile-game quality, consistent with a fantasy mining game."
 )
-FX_NEGATIVE = NEGATIVE + ", visible anchor point, center marker, black dot, hole, character, creature, face, weapon, scenery, ground, floor, backdrop"
+FX_NEGATIVE = NEGATIVE + ", visible anchor point, center marker, black dot, hole, character, creature, face, weapon, scenery, ground, floor, backdrop, cast shadow, drop shadow, reflection"
 COMMON = (
     " Output an RGBA PNG with a real alpha channel and a fully transparent background."
     " Place the effect's invisible alignment center at the exact center of the square canvas, with transparent margin around it. Do not draw any marker, dot, object or hole at the center. Keep the effect large enough to read clearly at game size; do not make it tiny."
@@ -39,9 +39,9 @@ def keyframe_count(frames: int) -> int:
 
 def stage_label(index: int, count: int) -> str:
     if index == 1:
-        return "at its very start, small but clearly readable and just appearing"
+        return "at its start, already clearly visible at about 60 percent of full size"
     if index == count:
-        return "at its end, broken into sparse faint fragments or wisps and translucent mist, much weaker and mostly dissolved"
+        return "at its end, broken into sparse faint fragments or wisps and translucent mist, weaker and partly dissolved but still visible"
     if index <= count * 0.5:
         return "growing and travelling"
     return "at full strength"
@@ -170,6 +170,16 @@ def element_guard(description: str) -> str:
     return "Do not include " + ", ".join(forbidden) + ". "
 
 
+def orientation_text(effect: dict, description: str) -> str:
+    s = description.lower()
+    anchor = str(effect.get("anchor", ""))
+    if anchor == "sky_above_target" or any(word in s for word in ["falling", "striking down", "pillars", "rain"]):
+        return "The effect strikes or falls downward vertically; do not angle it sideways. "
+    if any(word in s for word in ["barrier", "sphere", "dome", "aura", "burst", "explosion", "halo", "ring", "circle", "ward"]):
+        return "The effect expands symmetrically outward in all directions around its invisible center. "
+    return "Directional motion points toward the right. "
+
+
 def grid_prompt(enemy: dict, effect: dict, count: int) -> str:
     cols, rows = grid_layout(count)
     description = str(effect["description_en"])
@@ -181,7 +191,15 @@ def grid_prompt(enemy: dict, effect: dict, count: int) -> str:
     if any(word in description.lower() for word in ["flame", "fire", "ember"]):
         clarity = "The flames are self-contained magical fire, continuous bright flame throughout the center, with no hole, no solid object and no source object. "
     if any(word in description.lower() for word in ["barrier", "sphere", "dome"]):
-        clarity = "The barrier is a hollow transparent dome or sphere with empty space inside for the unit, made of thin glowing magical surfaces and small decorations, with no solid crystal mass and no creature inside. "
+        clarity = "The barrier is only a hollow transparent spherical shell, with a completely empty transparent center. Do not draw any unit, object, core, creature, face or silhouette inside it. The shell is thin glowing magic with sparse star glints, not a solid crystal mass. "
+    if "slash" in description.lower():
+        clarity = "The slashes are exactly three distinct thin curved crescent blades of cyan light, separated by transparent gaps, never merged into one solid blob, arrow, projectile or creature silhouette. "
+    if any(word in description.lower() for word in ["afterimage", "streak"]):
+        clarity = "The afterimage is only abstract horizontal cyan light ribbons and smooth speed blur, tapered like a comet trail. It is not a creature, fish, arrow, projectile, weapon or solid object, and it has no shadow or reflection beneath it. "
+    if any(word in description.lower() for word in ["breath", "beam", "ray", "stream"]):
+        clarity = "The effect is one continuous tapered horizontal stream of translucent magical energy with luminous edges, not separate blobs, spheres, creatures or solid objects. Dark parts remain translucent rather than opaque black. "
+    if "starfall" in effect.get("id", "").lower() or "falling" in description.lower():
+        clarity = "The effect is several small glowing star shapes falling vertically with thin light trails, with no sky, landscape, ground or background. "
     what = (
         f"{description} (layer: {effect['layer']}, anchored at: {effect['anchor']}, "
         f"phase: {PHASE_EN.get(effect.get('phase', 'main'), 'main')})"
@@ -193,50 +211,61 @@ def grid_prompt(enemy: dict, effect: dict, count: int) -> str:
     for index in range(1, count + 1):
         cells.append(f"{positions[index - 1]} cell: keyframe {index}, {stage_label(index, count)}")
     return (
-        "This is an RGBA format image with real transparency. "
+        "This is an RGBA format image with real transparency. Treat the canvas as a transparent sticker sheet, not an illustrated scene. "
         f"Create one RGBA sprite-sheet image containing {count} keyframes of the SAME game visual effect "
-        f"for a fantasy mining game attack: {what}. Directional motion points toward the right. "
+        f"for a fantasy mining game attack: {what}. "
+        + orientation_text(effect, description)
         + clarity
         + f"Arrange the keyframes in a strict {cols} by {rows} grid of equal rectangular cells, in reading order. "
         + "; ".join(cells) + ". "
         "Every used cell must show the same effect identity with exactly consistent colors, outline style, lighting, alignment and canvas position. "
         + ("The bottom-right cell is unused and must remain completely transparent. " if count < cols * rows else "")
         + "Place the effect's invisible alignment center at the exact center of each used cell. Do not draw any marker, dot, object or hole at the center. Do not draw grid lines, cell borders, frames, numbers or labels. "
+        + "Even at maximum expansion, keep every part of the effect inside the central 82 percent of its cell, leaving a transparent margin on all four sides. "
         + "Do not let the effect cross into neighboring cells. "
         + element_guard(str(effect.get("description_en", "")))
-        + "Every pixel outside the effect itself must have alpha 0. Do not paint any background color, ground plane, floor, fog fill, haze, vignette, rectangular panel or backdrop, even faintly. "
+        + "Every pixel outside the effect itself must have alpha 0. Do not paint any background color, ground plane, floor, fog fill, haze, vignette, rectangular panel, backdrop, cast shadow, drop shadow or reflection, even faintly. "
         + "Output one RGBA PNG with a real alpha channel and a fully transparent background." + STYLE_COMMON
     )
 
 
-def generate_grid_effect(enemy_id: str, effect_id: str, *, base: str = BASE, force: bool = False, seed: int = 7300, cell_size: int = 512, update_csv: bool = True) -> Path:
+def generate_grid_effect(enemy_id: str, effect_id: str, *, base: str = BASE, force: bool = False, seed: int = 7300, cell_size: int = 512, update_csv: bool = True, attempts: int = 2) -> Path:
     enemy = load_design(enemy_id)
     effect = effect_design(enemy, effect_id)
     count = keyframe_count(int(effect["frames"]))
     cols, rows = grid_layout(count)
     prefix = f"enemyv2_{enemy_id}_fx_{effect_id}"
     grid_path = RAW / f"{prefix}_grid.png"
-    if force or not valid_effect(grid_path):
-        print(f"[{time.strftime('%H:%M:%S')}] {enemy_id} {effect_id} grid {count}f", flush=True)
-        generate(base, grid_prompt(enemy, effect, count), grid_path, negative=FX_NEGATIVE, seed=seed, steps=8,
-                 resolution=cell_size, force=True, use_lora=True, lora_strength=0.7, cfg=1.0,
-                 timeout=1800, need_alpha=False, width=cell_size * cols, height=cell_size * rows)
-    if not valid_effect(grid_path):
-        raise RuntimeError(f"transparent VFX grid validation failed: {grid_path}")
-    grid = Image.open(grid_path).convert("RGBA")
-    if grid.size != (cell_size * cols, cell_size * rows):
-        raise ValueError(f"unexpected grid size: {grid.size}")
-    for index in range(count):
-        x = (index % cols) * cell_size
-        y = (index // cols) * cell_size
-        grid.crop((x, y, x + cell_size, y + cell_size)).save(RAW / f"{prefix}_k{index + 1}.png")
-        if not valid_effect(RAW / f"{prefix}_k{index + 1}.png"):
-            raise RuntimeError(f"transparent VFX validation failed: grid cell {index + 1}")
-    output = bake(enemy_id, effect, count)
-    if update_csv:
-        update_asset_list(f"enemy_{enemy_id}_fx_{effect_id}")
-    print(f"sheet {output}", flush=True)
-    return output
+    last_error: Exception | None = None
+    for attempt in range(max(1, attempts)):
+        try:
+            if force or not valid_effect(grid_path):
+                print(f"[{time.strftime('%H:%M:%S')}] {enemy_id} {effect_id} grid {count}f attempt {attempt + 1}", flush=True)
+                generate(base, grid_prompt(enemy, effect, count), grid_path, negative=FX_NEGATIVE, seed=seed + attempt * 101, steps=8,
+                         resolution=cell_size, force=True, use_lora=True, lora_strength=0.7, cfg=1.0,
+                         timeout=1800, need_alpha=False, width=cell_size * cols, height=cell_size * rows)
+            if not valid_effect(grid_path):
+                raise RuntimeError(f"transparent VFX grid validation failed: {grid_path}")
+            grid = Image.open(grid_path).convert("RGBA")
+            if grid.size != (cell_size * cols, cell_size * rows):
+                raise ValueError(f"unexpected grid size: {grid.size}")
+            for index in range(count):
+                x = (index % cols) * cell_size
+                y = (index // cols) * cell_size
+                grid.crop((x, y, x + cell_size, y + cell_size)).save(RAW / f"{prefix}_k{index + 1}.png")
+                if not valid_effect(RAW / f"{prefix}_k{index + 1}.png"):
+                    raise RuntimeError(f"transparent VFX validation failed: grid cell {index + 1}")
+            output = bake(enemy_id, effect, count)
+            if update_csv:
+                update_asset_list(f"enemy_{enemy_id}_fx_{effect_id}")
+            print(f"sheet {output}", flush=True)
+            return output
+        except (RuntimeError, ValueError, FileNotFoundError) as e:
+            last_error = e
+            if attempt + 1 >= max(1, attempts):
+                raise
+            print(f"retry {enemy_id} {effect_id}: {e}", flush=True)
+    raise last_error or RuntimeError("generation failed")
 
 
 def generate_effect(enemy_id: str, effect_id: str, *, base: str = BASE, force: bool = False, seed: int = 7300, size: int = 1024, update_csv: bool = True) -> Path:
@@ -285,6 +314,7 @@ def main() -> int:
     parser.add_argument("--size", type=int, default=1024, help="生成キャンバスの一辺（最終セルは256px）")
     parser.add_argument("--next", action="store_true", help="未作成の先頭を生成")
     parser.add_argument("--grid", action="store_true", help="複数キーフレームを1枚のグリッドとして生成（--size は1セルの一辺）")
+    parser.add_argument("--attempts", type=int, default=2, help="グリッド生成の自動再試行回数")
     parser.add_argument("--no-csv", action="store_true", help="ASSET_LIST.csv を更新しない（コミット前に手動で更新する場合）")
     parser.add_argument("--list-missing", action="store_true")
     args = parser.parse_args()
@@ -302,7 +332,7 @@ def main() -> int:
     if not enemy_id or not effect_id:
         parser.error("enemy と effect id が必要です")
     if args.grid:
-        generate_grid_effect(enemy_id, effect_id, base=args.base, force=args.force, seed=args.seed, cell_size=args.size, update_csv=not args.no_csv)
+        generate_grid_effect(enemy_id, effect_id, base=args.base, force=args.force, seed=args.seed, cell_size=args.size, update_csv=not args.no_csv, attempts=args.attempts)
     else:
         generate_effect(enemy_id, effect_id, base=args.base, force=args.force, seed=args.seed, size=args.size, update_csv=not args.no_csv)
     return 0
