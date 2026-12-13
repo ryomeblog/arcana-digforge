@@ -19,12 +19,15 @@ from build_assets import write_sheet  # noqa: E402
 RAW = ROOT / "_work/raw"
 OUT = ROOT / "assets/images/fx/enemies"
 ASSET_LIST = ROOT / "docs/ASSET_LIST.csv"
-COMMON = (
-    " Output an RGBA PNG with a real alpha channel and a fully transparent background."
+STYLE_COMMON = (
     " The visual effect is isolated: no enemy, no character, no weapon, no ground, no scenery, no text."
-    " Center the effect's anchor point at the exact center of the square canvas, with transparent margin around it."
     " Hand-drawn anime game VFX, clean colored outlines only where appropriate, clean cel shading,"
     " polished commercial mobile-game quality, consistent with a fantasy mining game."
+)
+COMMON = (
+    " Output an RGBA PNG with a real alpha channel and a fully transparent background."
+    " Center the effect's anchor point at the exact center of the square canvas, with transparent margin around it. Keep the effect large enough to read clearly at game size; do not make it tiny."
+    + STYLE_COMMON
 )
 PHASE_EN = {"charge": "wind-up / charging", "main": "the main body of the move", "impact": "the moment of impact", "linger": "the lingering after-effect"}
 
@@ -35,7 +38,7 @@ def keyframe_count(frames: int) -> int:
 
 def stage_label(index: int, count: int) -> str:
     if index == 1:
-        return "at its very start, small and just appearing"
+        return "at its very start, small but clearly readable and just appearing"
     if index == count:
         return "fading and dissipating, much weaker and partly dissolved"
     if index <= count * 0.5:
@@ -80,10 +83,16 @@ def prompts(enemy: dict, effect: dict, count: int) -> list[str]:
     )
     result = [first + COMMON]
     for index in range(2, count + 1):
+        preserve = (
+            "Preserve the exact style, color palette, outline color, line weight, lighting, shape language, anchor point and canvas position of <image1>, "
+            "but allow the effect to become clearly smaller, broken apart and partly transparent as it dissipates. "
+            if index == count else
+            "Preserve the exact style, color palette, outline color, line weight, lighting, shape language, anchor point, canvas position and approximate scale of <image1>. "
+        )
         result.append(
             "Edit <image1>. Create keyframe "
             f"{index} of {count} of the SAME visual effect: {what}. The effect is now {stage_label(index, count)}. "
-            "Preserve the exact style, color palette, outline color, line weight, lighting, shape language, anchor point, canvas position and approximate scale of <image1>. "
+            + preserve +
             "Do not turn it into a different effect." + COMMON
         )
     return result
@@ -133,6 +142,63 @@ def update_asset_list(asset_id: str) -> None:
         writer.writerows(rows)
 
 
+def grid_layout(count: int) -> tuple[int, int]:
+    return (2, 2) if count <= 4 else (3, 2)
+
+
+def grid_prompt(enemy: dict, effect: dict, count: int) -> str:
+    cols, rows = grid_layout(count)
+    what = (
+        f"{effect['description_en']} (layer: {effect['layer']}, anchored at: {effect['anchor']}, "
+        f"phase: {PHASE_EN.get(effect.get('phase', 'main'), 'main')})"
+    )
+    positions = ["top-left", "top-middle", "top-right", "bottom-left", "bottom-middle", "bottom-right"]
+    if rows == 2 and cols == 2:
+        positions = ["top-left", "top-right", "bottom-left", "bottom-right"]
+    cells = []
+    for index in range(1, count + 1):
+        cells.append(f"{positions[index - 1]} cell: keyframe {index}, {stage_label(index, count)}")
+    return (
+        f"Create one RGBA sprite-sheet image containing {count} keyframes of the SAME game visual effect "
+        f"for the attack of the enemy '{enemy['name']}' (it faces right): {what}. "
+        f"Arrange the keyframes in a strict {cols} by {rows} grid of equal rectangular cells, in reading order. "
+        + "; ".join(cells) + ". "
+        "Every used cell must show the same effect identity with exactly consistent colors, outline style, lighting, anchor point and canvas position. "
+        + ("The bottom-right cell is unused and must remain completely transparent. " if count < cols * rows else "")
+        + "Center the effect's anchor point at the exact center of each used cell. Do not draw grid lines, cell borders, frames, numbers or labels. "
+        "Do not let the effect cross into neighboring cells. Output one RGBA PNG with a real alpha channel and a fully transparent background." + STYLE_COMMON
+    )
+
+
+def generate_grid_effect(enemy_id: str, effect_id: str, *, base: str = BASE, force: bool = False, seed: int = 7300, cell_size: int = 512) -> Path:
+    enemy = load_design(enemy_id)
+    effect = effect_design(enemy, effect_id)
+    count = keyframe_count(int(effect["frames"]))
+    cols, rows = grid_layout(count)
+    prefix = f"enemyv2_{enemy_id}_fx_{effect_id}"
+    grid_path = RAW / f"{prefix}_grid.png"
+    if force or not valid_effect(grid_path):
+        print(f"[{time.strftime('%H:%M:%S')}] {enemy_id} {effect_id} grid {count}f", flush=True)
+        generate(base, grid_prompt(enemy, effect, count), grid_path, seed=seed, steps=8,
+                 resolution=cell_size, force=True, use_lora=True, lora_strength=0.7, cfg=1.0,
+                 timeout=1800, need_alpha=False, width=cell_size * cols, height=cell_size * rows)
+    if not valid_effect(grid_path):
+        raise RuntimeError(f"transparent VFX grid validation failed: {grid_path}")
+    grid = Image.open(grid_path).convert("RGBA")
+    if grid.size != (cell_size * cols, cell_size * rows):
+        raise ValueError(f"unexpected grid size: {grid.size}")
+    for index in range(count):
+        x = (index % cols) * cell_size
+        y = (index // cols) * cell_size
+        grid.crop((x, y, x + cell_size, y + cell_size)).save(RAW / f"{prefix}_k{index + 1}.png")
+        if not valid_effect(RAW / f"{prefix}_k{index + 1}.png"):
+            raise RuntimeError(f"transparent VFX validation failed: grid cell {index + 1}")
+    output = bake(enemy_id, effect, count)
+    update_asset_list(f"enemy_{enemy_id}_fx_{effect_id}")
+    print(f"sheet {output}", flush=True)
+    return output
+
+
 def generate_effect(enemy_id: str, effect_id: str, *, base: str = BASE, force: bool = False, seed: int = 7300, size: int = 1024) -> Path:
     enemy = load_design(enemy_id)
     effect = effect_design(enemy, effect_id)
@@ -144,7 +210,7 @@ def generate_effect(enemy_id: str, effect_id: str, *, base: str = BASE, force: b
         if valid_effect(dst) and not force:
             print(f"skip {dst}", flush=True)
             continue
-        refs = [] if index == 1 else [RAW / f"{prefix}_k1.png"]
+        refs = [] if index == 1 else [RAW / f"{prefix}_k{index - 1}.png"]
         print(f"[{time.strftime('%H:%M:%S')}] {enemy_id} {effect_id} k{index}/{count}", flush=True)
         generate(base, prompt, dst, seed=seed, steps=8,
                  reference_paths=refs, resolution=size, force=True,
@@ -177,6 +243,7 @@ def main() -> int:
     parser.add_argument("--seed", type=int, default=7300)
     parser.add_argument("--size", type=int, default=1024, help="生成キャンバスの一辺（最終セルは256px）")
     parser.add_argument("--next", action="store_true", help="未作成の先頭を生成")
+    parser.add_argument("--grid", action="store_true", help="複数キーフレームを1枚のグリッドとして生成（--size は1セルの一辺）")
     parser.add_argument("--list-missing", action="store_true")
     args = parser.parse_args()
     if args.list_missing:
@@ -192,7 +259,10 @@ def main() -> int:
         enemy_id, effect_id = missing[0]
     if not enemy_id or not effect_id:
         parser.error("enemy と effect id が必要です")
-    generate_effect(enemy_id, effect_id, base=args.base, force=args.force, seed=args.seed, size=args.size)
+    if args.grid:
+        generate_grid_effect(enemy_id, effect_id, base=args.base, force=args.force, seed=args.seed, cell_size=args.size)
+    else:
+        generate_effect(enemy_id, effect_id, base=args.base, force=args.force, seed=args.seed, size=args.size)
     return 0
 
 

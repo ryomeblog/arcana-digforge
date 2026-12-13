@@ -183,6 +183,37 @@ func _process(_delta: float) -> void:
 	gold_label.text = UIKit.fmt(Game.state.gold)
 
 
+func _spawn_test_fx(spec: String) -> void:
+	## 撮影確認用：`--fx=E01:slime_splat` で指定した演出を戦線中央へ1回だけ出す。
+	var parts := spec.split(":", false, 1)
+	if parts.size() != 2:
+		push_warning("invalid --fx spec: " + spec)
+		return
+	var unit_id := parts[0]
+	var effect_id := parts[1]
+	var golem := unit_id.begins_with("G")
+	var tex: Texture2D = Game.golem_texture(unit_id) if golem else Game.enemy_texture(unit_id)
+	if tex == null:
+		push_warning("texture not found for --fx: " + unit_id)
+		return
+	var rig := GolemRig.new()
+	rig.setup(tex, 100.0, golem, unit_id, "近接", 1.5)
+	var ground := battle.size.y - BattleView.GROUND
+	rig.position = Vector2(battle.size.x * 0.5, ground)
+	rig.target_px = rig.position + Vector2(rig.dir * 120.0, 0.0)
+	var effect: Dictionary = {}
+	for e: Dictionary in rig.design.get("effects", []):
+		if String(e.get("id", "")) == effect_id:
+			effect = e
+			break
+	if effect.is_empty():
+		push_warning("effect not found for --fx: " + spec)
+		rig.free()
+		return
+	BattleFx.spawn(battle.fx2d, rig, effect)
+	rig.free()
+
+
 func _shot_mode() -> void:
 	## `-- --shot=<dir>` で数秒進めて画面を保存して終了（確認用、CLAUDE.md）
 	var shot := ""
@@ -191,6 +222,7 @@ func _shot_mode() -> void:
 	var seed := -1
 	var burst := 0
 	var wait := 6.0
+	var fx_spec := ""
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--shot="):
 			shot = a.substr(7)
@@ -237,9 +269,16 @@ func _shot_mode() -> void:
 			menu = a.substr(7)
 		elif a.begins_with("--speed="):
 			Game.state.settings["speed"] = int(a.substr(8))
+		elif a.begins_with("--fx="):
+			fx_spec = a.substr(5)
 	if shot == "":
 		return
-	await get_tree().create_timer(wait).timeout
+	if fx_spec == "":
+		await get_tree().create_timer(wait).timeout
+	else:
+		await get_tree().create_timer(maxf(wait - 0.18, 0.0)).timeout
+		_spawn_test_fx(fx_spec)
+		await get_tree().create_timer(0.18).timeout
 	DirAccess.make_dir_recursive_absolute(shot)
 	get_viewport().get_texture().get_image().save_png(shot.path_join("main.png"))
 	for k in burst:  # 連続撮影（モーション・演出の確認）
