@@ -1,0 +1,32 @@
+{
+  "cell_width": 256,
+  "cell_height": 256,
+  "columns": 8,
+  "animations": {
+    "idle": {
+      "start": 0,
+      "frames": 4,
+      "fps": 4
+    },
+    "dig": {
+      "start": 4,
+      "frames": 30,
+      "fps": 30,
+      "impact_frame": 14
+    },
+    "rest": {
+      "start": 34,
+      "frames": 4,
+      "fps": 4
+    },
+    "cheer": {
+      "start": 38,
+      "frames": 4,
+      "fps": 6
+    }
+  },
+  "ground": [
+    109.67,
+    202.17
+  ]
+}

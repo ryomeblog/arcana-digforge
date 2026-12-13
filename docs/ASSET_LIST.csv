@@ -44,7 +44,7 @@ base_enemy_S10,拠点,敵陣（終焉の聖域）,S10,"An enemy monster fortress
 base_lodge,拠点,モグラの休憩所（施設）,REST,敵陣の位置に置く休憩施設,PNG,512x768,湯気（エンジン側）,codex,assets/images/bases/lodge.png,作成済み,,base_lodge
 mole1_sheet,キャラ/モグラ,モグラ1 ゴンタ,MOLE1,採掘・待機・休憩・歓喜,PNG スプライトシート＋JSON,256x256 / 24〜30+フレーム/動作,待機・採掘・休憩・歓喜,ComfyUI/Qwen Image 2.1,assets/images/moles/mole1_sheet.png,作成済み,ツルハシは装備に応じて別レイヤー合成も検討; ComfyUI/Qwen Image 2.1,mole1_base
 mole1_portrait,キャラ/モグラ,モグラ1 ゴンタ（立ち絵）,MOLE1,図鑑・編成・ガチャ・合成用の立ち絵,PNG,512x512,,codex,assets/images/moles/mole1_portrait.png,作成済み,,mole1_base
-mole2_sheet,キャラ/モグラ,モグラ2 モモ,MOLE2,採掘・待機・休憩・歓喜,PNG スプライトシート＋JSON,256x256 / 24〜30+フレーム/動作,待機・採掘・休憩・歓喜,カットアウト,assets/images/moles/mole2_sheet.png,未着手,ツルハシは装備に応じて別レイヤー合成も検討,mole2_base
+mole2_sheet,キャラ/モグラ,モグラ2 モモ,MOLE2,採掘・待機・休憩・歓喜,PNG スプライトシート＋JSON,256x256 / 24〜30+フレーム/動作,待機・採掘・休憩・歓喜,ComfyUI/Qwen Image 2.1,assets/images/moles/mole2_sheet.png,作成済み,ツルハシは装備に応じて別レイヤー合成も検討; ComfyUI/Qwen Image 2.1,mole2_base
 mole2_portrait,キャラ/モグラ,モグラ2 モモ（立ち絵）,MOLE2,図鑑・編成・ガチャ・合成用の立ち絵,PNG,512x512,,codex,assets/images/moles/mole2_portrait.png,作成済み,,mole2_base
 mole3_sheet,キャラ/モグラ,モグラ3 テツ,MOLE3,採掘・待機・休憩・歓喜,PNG スプライトシート＋JSON,256x256 / 24〜30+フレーム/動作,待機・採掘・休憩・歓喜,カットアウト,assets/images/moles/mole3_sheet.png,未着手,ツルハシは装備に応じて別レイヤー合成も検討,mole3_base
 mole3_portrait,キャラ/モグラ,モグラ3 テツ（立ち絵）,MOLE3,図鑑・編成・ガチャ・合成用の立ち絵,PNG,512x512,,codex,assets/images/moles/mole3_portrait.png,作成済み,,mole3_base
