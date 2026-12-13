@@ -245,6 +245,11 @@ func _open(top: String) -> void:
 	lines.size = stage.size
 	lines.center = center
 	fx.add_child(lines)
+	var radial := SpriteSheetFx.spawn(fx, "gacha_radial", center, maxf(stage.size.x, stage.size.y) * 1.25, 1.4, true)
+	if radial:
+		radial.modulate.a = 0.45
+	SpriteSheetFx.spawn(fx, "gacha_rays", center, 480.0, 0.8)
+	SpriteSheetFx.spawn(fx, "gacha_sparkle", center, 420.0, 0.8)
 	Sfx.play("gacha_open_%s" % top)
 	if RANK.find(top) >= 2:
 		Sfx.play("jingle_gacha_rare", 1.0, 0.8)
@@ -260,6 +265,7 @@ func _open(top: String) -> void:
 			p.chain().tween_callback(c.queue_free)
 	if top == "UR":
 		Sfx.play("gacha_rainbow")
+		SpriteSheetFx.spawn(fx, "gacha_rainbow", center, 620.0, 1.1)
 	_flash(col)
 	_confetti(center, RANK.find(top) >= 3)
 	await _sleep(0.55)
@@ -282,6 +288,10 @@ func _flash(col: Color) -> void:
 
 
 func _confetti(center: Vector2, rich: bool) -> void:
+	for i in (3 if rich else 1):
+		var sheet := SpriteSheetFx.spawn(fx, "gacha_confetti", center + Vector2(randf_range(-40, 40), randf_range(-24, 24)), 430.0 if rich else 320.0, 1.2)
+		if sheet:
+			sheet.rotation = randf_range(-0.35, 0.35)
 	var cols := [Color("#ffd45c"), Color("#ff8ad0"), Color("#7af0ff"), Color("#a8f08a"), Color("#c79aff"), Color.WHITE]
 	for i in (60 if rich else 24):
 		var p := Polygon2D.new()

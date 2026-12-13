@@ -25,7 +25,7 @@ STYLE_COMMON = (
     " clean colored outlines only where appropriate, polished commercial mobile-game quality,"
     " consistent with a fantasy mining game."
 )
-FX_NEGATIVE = NEGATIVE + ", visible anchor point, center marker, black dot, hole, character, creature, face, weapon, scenery, ground, floor, backdrop, cast shadow, drop shadow, reflection, grid lines, cell borders, labels, solid rectangular aura, colored energy field filling the cell, sky"
+FX_NEGATIVE = NEGATIVE + ", visible anchor point, center marker, black dot, hole, character, creature, face, weapon, scenery, ground, floor, backdrop, cast shadow, drop shadow, reflection, grid lines, cell borders, labels, solid rectangular aura, colored energy field filling the cell, sky, noise, grain, grainy speckles, dense particle noise, chromatic aberration"
 COMMON = (
     " The image has an alpha channel and a transparent background."
     " Place the effect's invisible alignment center at the exact center of the square canvas, with transparent margin around it. Do not draw any marker, dot, object or hole at the center. Keep the effect large enough to read clearly at game size; do not make it tiny."
@@ -128,9 +128,9 @@ def clean_alpha(im: Image.Image) -> Image.Image:
 
 def remove_unlisted_cool_colors(im: Image.Image, effect: dict) -> Image.Image:
     description = str(effect.get("description_en", "")).lower()
-    if not any(word in description for word in ["golden", "yellow"]):
+    if not any(word in description for word in ["golden", "yellow", "brown", "dirt", "orange", "red", "flame", "fire", "ember", "rock", "dust", "debris"]):
         return im
-    if any(word in description for word in ["blue", "cyan", "violet", "purple"]):
+    if any(word in description for word in ["blue", "cyan", "violet", "purple", "rainbow", "prismatic"]):
         return im
     data = np.asarray(im).copy()
     rgb = data[:, :, :3].astype(np.float32)
@@ -159,6 +159,23 @@ def remove_pure_blue_backdrop(im: Image.Image, effect: dict) -> Image.Image:
     return Image.fromarray(data, "RGBA")
 
 
+def remove_unlisted_purple_haze(im: Image.Image, effect: dict) -> Image.Image:
+    description = str(effect.get("description_en", "")).lower()
+    if any(word in description for word in ["purple", "violet", "pink", "magenta", "rainbow", "prismatic"]):
+        return im
+    data = np.asarray(im).copy()
+    rgb = data[:, :, :3].astype(np.float32)
+    r = rgb[:, :, 0]
+    g = rgb[:, :, 1]
+    b = rgb[:, :, 2]
+    mx = np.maximum.reduce([r, g, b])
+    mn = np.minimum.reduce([r, g, b])
+    saturation = (mx - mn) / np.maximum(mx, 1.0)
+    purple_haze = (b > 70.0) & (r > 45.0) & (r > b * 0.45) & (g < b * 0.55) & (saturation > 0.20)
+    data[:, :, 3] = np.where(purple_haze, 0, data[:, :, 3])
+    return Image.fromarray(data, "RGBA")
+
+
 def soften_radial_edges(im: Image.Image, effect: dict) -> Image.Image:
     text = (str(effect.get("id", "")) + " " + str(effect.get("description_en", ""))).lower()
     if not any(word in text for word in ["barrier", "sphere", "dome", "aura", "burst", "explosion", "halo", "ring", "circle", "ward"]):
@@ -179,6 +196,7 @@ def clean_effect_frame(path: Path, effect: dict) -> Image.Image:
     cleaned = clean_alpha(Image.open(path))
     cleaned = remove_unlisted_cool_colors(cleaned, effect)
     cleaned = remove_pure_blue_backdrop(cleaned, effect)
+    cleaned = remove_unlisted_purple_haze(cleaned, effect)
     return soften_radial_edges(cleaned, effect)
 
 

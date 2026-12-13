@@ -275,9 +275,14 @@ func _make_sprite(u: Dictionary) -> GolemRig:
 	units_layer.add_child(sp)
 	if g:
 		_gate_flash()
+		SpriteSheetFx.spawn(fx2d, "spawn", sp.position + Vector2(0, -h * 0.45), h * 1.35, 0.65)
 		Sfx.play_throttled("gate_open", 0.3, 1.0, 0.35)
 	else:
 		Sfx.play_throttled("enemy_spawn", 0.3, 1.0, 0.3)
+	if bool(u.get("boss", false)):
+		var aura := SpriteSheetFx.spawn(sp, "boss_aura", Vector2(0, -h * 0.52), h * 1.8, -1.0, true)
+		if aura:
+			sp.move_child(aura, 0)
 	return sp
 
 

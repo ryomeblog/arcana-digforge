@@ -227,7 +227,7 @@ func _process(delta: float) -> void:
 			var f := int(float(h["t"]) * DIG_FRAMES) % DIG_FRAMES
 			var hit := int(h.get("impact", 14))
 			if f == hit and spr.frame != hit:  # ツルハシが当たるフレーム（moleN_dig.json の impact_frame）
-				Sfx.play_throttled("dig_hit_0%d" % randi_range(1, 5), 0.05, randf_range(0.95, 1.05), 0.22)
+				_dig_hit(h)
 			spr.frame = f
 			spr.rotation = 0.0
 		elif h.has("rig"):

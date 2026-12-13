@@ -1,15 +1,17 @@
 class_name SpriteSheetFx
 extends Node2D
-## assets/images/fx/<key>_sheet.png/json を1回だけ再生する汎用演出。
+## assets/images/fx/<key>_sheet.png/json を再生する汎用演出。
 
 var dur := 0.6
+var looping := false
+var life_limited := false
 var _t := 0.0
 var _count := 1
 var _a: Sprite2D
 var _b: Sprite2D
 
 
-static func spawn(parent: Node, key: String, pos: Vector2, size_px := 96.0, duration := -1.0) -> SpriteSheetFx:
+static func spawn(parent: Node, key: String, pos: Vector2, size_px := 96.0, duration := -1.0, loop := false) -> SpriteSheetFx:
 	var base := "res://assets/images/fx/%s_sheet" % key
 	if not ResourceLoader.exists(base + ".png") or not FileAccess.file_exists(base + ".json"):
 		return null
@@ -17,6 +19,7 @@ static func spawn(parent: Node, key: String, pos: Vector2, size_px := 96.0, dura
 	if not meta is Dictionary:
 		return null
 	var fx := SpriteSheetFx.new()
+	fx.looping = loop
 	if not fx.setup(base, meta, size_px, duration):
 		fx.queue_free()
 		return null
@@ -37,7 +40,8 @@ func setup(base: String, meta: Dictionary, size_px: float, duration: float) -> b
 	var anim: Dictionary = anims.values()[0]
 	_count = maxi(1, int(anim.get("frames", 1)))
 	var fps := maxf(1.0, float(anim.get("fps", 12)))
-	dur = duration if duration > 0.0 else float(_count) / fps
+	life_limited = duration > 0.0
+	dur = duration if life_limited else float(_count) / fps
 	var sc := size_px / cell
 	for i in 2:
 		var sp := Sprite2D.new()
@@ -55,10 +59,10 @@ func setup(base: String, meta: Dictionary, size_px: float, duration: float) -> b
 
 func _process(delta: float) -> void:
 	_t += delta
-	if _t >= dur:
+	if _t >= dur and (not looping or life_limited):
 		queue_free()
 		return
-	var p := clampf(_t / dur, 0.0, 1.0)
+	var p := fmod(_t / dur, 1.0) if looping else clampf(_t / dur, 0.0, 1.0)
 	var f := p * float(_count - 1)
 	var i0 := int(floor(f))
 	var i1 := mini(i0 + 1, _count - 1)

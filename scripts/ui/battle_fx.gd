@@ -56,7 +56,7 @@ static func spawn(layer: Node, rig: GolemRig, e: Dictionary) -> void:
 		fx.from_p = rig.anchor_point("sky_above_target")
 		fx.to_p = rig.anchor_point("ground_target")
 	fx.position = Vector2.ZERO
-	fx._try_sheet(rig, String(e.get("id", "")))
+	fx._try_sheet(rig, e)
 	layer.add_child(fx)
 	if String(e.get("layer", "front")) in ["back", "ground"]:
 		layer.move_child(fx, 0)
@@ -93,9 +93,39 @@ static func classify(e: Dictionary, attack_type: String) -> String:
 	return "burst" if attack_type == "melee" else "aura"
 
 
-func _try_sheet(rig: GolemRig, effect_id: String) -> void:
+func _common_sheet_id(e: Dictionary) -> String:
+	var s := (String(e.get("id", "")) + " " + String(e.get("description_en", ""))).to_lower()
+	if s.contains("revive"):
+		return "revive"
+	if s.contains("burn") or s.contains("ember"):
+		return "burn"
+	if s.contains("freeze") or s.contains("frost") or s.contains("ice"):
+		return "freeze"
+	if s.contains("slow"):
+		return "slow"
+	if s.contains("lightning") or s.contains("thunder") or s.contains("bolt"):
+		return "lightning"
+	if s.contains("barrier") or s.contains("shield"):
+		return "barrier"
+	match kind:
+		"burst":
+			return "hit"
+		"shock", "fall":
+			return "aoe"
+		"heal":
+			return "heal"
+	return ""
+
+
+func _try_sheet(rig: GolemRig, e: Dictionary) -> void:
 	var folder := "golems" if rig.is_golem else "enemies"
+	var effect_id := String(e.get("id", ""))
 	var base := "res://assets/images/fx/%s/%s_%s_sheet" % [folder, rig.gid, effect_id]
+	if not ResourceLoader.exists(base + ".png") or not FileAccess.file_exists(base + ".json"):
+		var common := _common_sheet_id(e)
+		if common == "":
+			return
+		base = "res://assets/images/fx/%s_sheet" % common
 	if not ResourceLoader.exists(base + ".png") or not FileAccess.file_exists(base + ".json"):
 		return
 	var meta: Variant = JSON.parse_string(FileAccess.get_file_as_string(base + ".json"))

@@ -223,6 +223,7 @@ func _shot_mode() -> void:
 	var burst := 0
 	var wait := 6.0
 	var fx_spec := ""
+	var sheet_fx := ""
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--shot="):
 			shot = a.substr(7)
@@ -271,6 +272,9 @@ func _shot_mode() -> void:
 			Game.state.settings["speed"] = int(a.substr(8))
 		elif a.begins_with("--fx="):
 			fx_spec = a.substr(5)
+		elif a.begins_with("--sheetfx="):
+			# assets/images/fx/<key>_sheet.png の見た目確認用（戦線中央へ出す）
+			sheet_fx = a.substr(10)
 	if shot == "":
 		return
 	if fx_spec == "":
@@ -279,6 +283,8 @@ func _shot_mode() -> void:
 		await get_tree().create_timer(maxf(wait - 0.05, 0.0)).timeout
 		_spawn_test_fx(fx_spec)
 		await get_tree().create_timer(0.05).timeout
+	if sheet_fx != "":
+		SpriteSheetFx.spawn(battle.fx2d, sheet_fx, Vector2(battle.size.x * 0.5, battle.size.y - BattleView.GROUND - 70.0), 140.0, 1.0)
 	DirAccess.make_dir_recursive_absolute(shot)
 	get_viewport().get_texture().get_image().save_png(shot.path_join("main.png"))
 	for k in burst:  # 連続撮影（モーション・演出の確認）

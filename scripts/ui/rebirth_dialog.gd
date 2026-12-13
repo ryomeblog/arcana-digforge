@@ -177,6 +177,7 @@ func _do(img: Control) -> void:
 		return
 	Sfx.play("rebirth")
 	Sfx.play("jingle_rebirth", 1.0, 0.8)
+	SpriteSheetFx.spawn(self, "rebirth", img.position + img.size * 0.5, 430.0, 1.2)
 	var pillar := ColorRect.new()
 	pillar.color = Color(1.0, 0.95, 0.75, 0.0)
 	pillar.position = Vector2(img.position.x + 95, 0)

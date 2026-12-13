@@ -223,6 +223,10 @@ func _sync() -> void:
 
 
 func _on_event(e: Dictionary) -> void:
+	if e["type"] == "spawn":
+		# 自陣からお茶役のゴーレムが出る瞬間の鍛造火フラッシュ
+		SpriteSheetFx.spawn(fx, "spawn", Vector2(lane_to_px(RestSystem.HOME_X - 10.0), size.y - GROUND - 52), 96.0, 0.65)
+		return
 	if e["type"] != "tea":
 		return
 	var sp: GolemRig = _sprites.get(int(e["uid"]))
@@ -234,6 +238,7 @@ func _on_event(e: Dictionary) -> void:
 	if i < 0 or not _moles.has(i):
 		return
 	var n: Node2D = _moles[i]["node"]
+	SpriteSheetFx.spawn(fx, "tea_heal", n.position + Vector2(0, -62), 96.0, 1.0)
 	var hmax := Rules.stamina_max(int(Game.state.moles[i]["level"]), int(Game.state.moles[i]["rebirth"]))
 	var pct := int(round(float(e["amount"]) / hmax * 100.0))
 	var l := UIKit.outlined(UIKit.label("+%d%%" % pct, 18, UIKit.GREEN, 900), Color.BLACK, 5)
