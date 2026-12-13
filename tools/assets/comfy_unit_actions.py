@@ -226,13 +226,20 @@ def main() -> int:
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--seed", type=int, default=16000)
     parser.add_argument("--combine", action="store_true")
+    parser.add_argument("--all", action="store_true", help="generate every designed motion for the unit")
     args = parser.parse_args()
-    if args.combine:
+    if args.all:
+        design, _folder = load_design(args.unit)
+        for motion in design.get("motions", []):
+            make_motion(args.unit, motion["id"], force=args.force, seed=args.seed)
+        if args.combine:
+            combine(args.unit, force=args.force)
+    elif args.combine:
         combine(args.unit, force=args.force)
     elif args.motion:
         make_motion(args.unit, args.motion, force=args.force, seed=args.seed)
     else:
-        parser.error("motion or --combine is required")
+        parser.error("motion, --all, or --combine is required")
     return 0
 
 
