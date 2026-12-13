@@ -3,6 +3,7 @@ extends Node2D
 ## assets/images/fx/<key>_sheet.png/json を再生する汎用演出。
 
 var dur := 0.6
+var cycle := 0.6
 var looping := false
 var life_limited := false
 var _t := 0.0
@@ -41,7 +42,8 @@ func setup(base: String, meta: Dictionary, size_px: float, duration: float) -> b
 	_count = maxi(1, int(anim.get("frames", 1)))
 	var fps := maxf(1.0, float(anim.get("fps", 12)))
 	life_limited = duration > 0.0
-	dur = duration if life_limited else float(_count) / fps
+	cycle = float(_count) / fps
+	dur = duration if life_limited else cycle
 	var sc := size_px / cell
 	for i in 2:
 		var sp := Sprite2D.new()
@@ -62,7 +64,8 @@ func _process(delta: float) -> void:
 	if _t >= dur and (not looping or life_limited):
 		queue_free()
 		return
-	var p := fmod(_t / dur, 1.0) if looping else clampf(_t / dur, 0.0, 1.0)
+	var span := cycle if looping else dur
+	var p := fmod(_t / span, 1.0) if looping else clampf(_t / span, 0.0, 1.0)
 	var f := p * float(_count - 1)
 	var i0 := int(floor(f))
 	var i1 := mini(i0 + 1, _count - 1)

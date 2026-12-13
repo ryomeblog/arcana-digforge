@@ -715,9 +715,9 @@ gacha_capsule_SSR,UI/ガチャ,capsule_SSR,,"a closed round capsule with a clear
 gacha_reveal_SSR,UI/ガチャ,reveal_SSR,,"a transparent-edged molten gold aura vignette with radial highlights, empty center behind the revealed character",PNG,768x512,,codex,assets/images/ui/gacha/reveal_SSR.png,作成済み,レア度別の表枠は frame_card を共用,gacha_reveal_SSR
 gacha_capsule_UR,UI/ガチャ,capsule_UR,,"a closed round capsule with a clear seam and a luminous prismatic rainbow core, clean outline",PNG,256x256,,codex,assets/images/ui/gacha/capsule_UR.png,作成済み,レア度別の表枠は frame_card を共用,gacha_capsule_UR
 gacha_reveal_UR,UI/ガチャ,reveal_UR,,"a transparent-edged prismatic rainbow aura vignette with radial highlights, empty center behind the revealed character",PNG,768x512,,codex,assets/images/ui/gacha/reveal_UR.png,作成済み,レア度別の表枠は frame_card を共用,gacha_reveal_UR
-fx_hit,エフェクト,hit,,a punchy white-yellow impact spark burst,PNG スプライトシート,256x256 x 4フレーム,1回再生,codex,assets/images/fx/hit_sheet.png,未着手,,fx_hit_f1 fx_hit_f2 fx_hit_f3 fx_hit_f4
-fx_aoe,エフェクト,aoe,,an orange explosive area blast ring,PNG スプライトシート,256x256 x 4フレーム,1回再生,codex,assets/images/fx/aoe_sheet.png,未着手,,fx_aoe_f1 fx_aoe_f2 fx_aoe_f3 fx_aoe_f4
-fx_heal,エフェクト,heal,,soft green healing sparkles rising,PNG スプライトシート,256x256 x 4フレーム,1回再生,codex,assets/images/fx/heal_sheet.png,未着手,,fx_heal_f1 fx_heal_f2 fx_heal_f3 fx_heal_f4
+fx_hit,エフェクト,hit,,a punchy white-yellow impact spark burst,PNG スプライトシート,256x256 x 4フレーム,1回再生,ComfyUI/Qwen Image 2.1,assets/images/fx/hit_sheet.png,作成済み,ComfyUI/Qwen Image 2.1,fx_hit_f1 fx_hit_f2 fx_hit_f3 fx_hit_f4
+fx_aoe,エフェクト,aoe,,an orange explosive area blast ring,PNG スプライトシート,256x256 x 4フレーム,1回再生,ComfyUI/Qwen Image 2.1,assets/images/fx/aoe_sheet.png,作成済み,ComfyUI/Qwen Image 2.1,fx_aoe_f1 fx_aoe_f2 fx_aoe_f3 fx_aoe_f4
+fx_heal,エフェクト,heal,,soft green healing sparkles rising,PNG スプライトシート,256x256 x 4フレーム,1回再生,ComfyUI/Qwen Image 2.1,assets/images/fx/heal_sheet.png,作成済み,ComfyUI/Qwen Image 2.1,fx_heal_f1 fx_heal_f2 fx_heal_f3 fx_heal_f4
 fx_burn,エフェクト,burn,,flickering flames burning,PNG スプライトシート,256x256 x 4フレーム,1回再生,codex,assets/images/fx/burn_sheet.png,未着手,,fx_burn_f1 fx_burn_f2 fx_burn_f3 fx_burn_f4
 fx_freeze,エフェクト,freeze,,ice crystals forming a frost burst,PNG スプライトシート,256x256 x 4フレーム,1回再生,codex,assets/images/fx/freeze_sheet.png,未着手,,fx_freeze_f1 fx_freeze_f2 fx_freeze_f3 fx_freeze_f4
 fx_slow,エフェクト,slow,,purple sticky swirl slowing aura,PNG スプライトシート,256x256 x 4フレーム,1回再生,codex,assets/images/fx/slow_sheet.png,未着手,,fx_slow_f1 fx_slow_f2 fx_slow_f3 fx_slow_f4
