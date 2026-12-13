@@ -118,6 +118,38 @@ def download(base: str, info: dict, dst: Path) -> None:
 	tmp.replace(dst)
 
 
+
+def force_edge_background_alpha(path: Path) -> bool:
+	## まれに透明化指示を無視して不透明背景が返る。端から連結した単色背景だけを透過へ救済する。
+	try:
+		import cv2
+		import numpy as np
+		from PIL import Image
+		im = Image.open(path).convert("RGBA")
+		data = np.asarray(im).copy()
+		rgb = data[:, :, :3].astype(np.int16)
+		alpha = data[:, :, 3]
+		if int(alpha.min()) < 8:
+			return False
+		h, w = alpha.shape
+		edge = np.concatenate([rgb[0, :, :], rgb[-1, :, :], rgb[:, 0, :], rgb[:, -1, :]], axis=0)
+		bg = np.median(edge, axis=0)
+		dist = np.sqrt(((rgb - bg) ** 2).sum(axis=2))
+		near = ((dist < 42.0) & (alpha > 180)).astype("uint8")
+		count, labels = cv2.connectedComponents(near, connectivity=4)
+		border_labels = set(np.unique(np.concatenate([labels[0, :], labels[-1, :], labels[:, 0], labels[:, -1]])).tolist())
+		border_labels.discard(0)
+		if not border_labels:
+			return False
+		bg_mask = np.isin(labels, list(border_labels))
+		if bg_mask.mean() < 0.03 or bg_mask.mean() > 0.96:
+			return False
+		data[:, :, 3] = np.where(bg_mask, 0, alpha)
+		Image.fromarray(data, "RGBA").save(path)
+		return True
+	except Exception:
+		return False
+
 def generate(base: str, prompt: str, dst: Path, *, negative: str = NEGATIVE, width: int = 1024, height: int = 1024,
              seed: int = 0, steps: int = 25, reference_paths: list[Path] | None = None, resolution: int = 1024,
              need_alpha: bool = True, timeout: int = 1800, force: bool = False, use_lora: bool = True,
@@ -155,6 +187,9 @@ def generate(base: str, prompt: str, dst: Path, *, negative: str = NEGATIVE, wid
 				raise RuntimeError("ComfyUI completed without output images")
 			download(base, images[0], dst)
 			if need_alpha and not valid_result(dst, True):
+				if force_edge_background_alpha(dst) and valid_result(dst, True):
+					print(f"ok {dst} (edge background removed)", flush=True)
+					return True
 				lo, hi, transparent = alpha_stats(dst)
 				raise RuntimeError(f"transparent PNG validation failed: alpha={lo}..{hi}, transparent={transparent:.1%}")
 			print(f"ok {dst}", flush=True)
