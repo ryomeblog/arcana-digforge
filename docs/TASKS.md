@@ -51,7 +51,7 @@
 - [ ] 2-3 全キャラ（モグラ 8、ゴーレム 50、敵 30）のパーツ分割と焼き出し。`rig_render.py` をキャラごとのパーツ構成（翼・尻尾・武器・マント等）に一般化する必要あり。
 - [ ] 2-4 Godot 側の再生：焼き出したシートを AnimatedSprite2D／AnimationPlayer で再生。攻撃演出はバイブルの `effects[].sync`（例 `attack_rollrock@24`）で同期し、`anchor`（self/weapon/projectile/target/ground_target/sky_above_target）の位置に出す。対象は被弾モーション。
   - 2026-12-10：モグラは mole1〜3 の採掘リグを焼き出し済み（`mole_parts.py request N`→`build N`）。
-  - 2026-12-14：mole4〜5 は ComfyUI / Qwen Image 2.1 で部品を生成し、`comfy_mole_build.py` で採掘リグを焼き出し済み。
+  - 2026-12-14：mole4〜6 は ComfyUI / Qwen Image 2.1 で部品を生成し、`comfy_mole_build.py` で採掘リグを焼き出し済み。
 
 ## 2.5 ゴーレムの再デザインと固有モーション・演出（2026-12-02 ユーザー指示）
 - レアリティが上がるほど、美少女（メイド・アイドル。モンスターにはしない）、かっこいい剣士、ドラゴン、悪魔など中二心をくすぐるかっこいい存在にする。

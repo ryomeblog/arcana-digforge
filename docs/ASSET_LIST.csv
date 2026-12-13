@@ -48,11 +48,11 @@ mole2_sheet,キャラ/モグラ,モグラ2 モモ,MOLE2,採掘・待機・休憩
 mole2_portrait,キャラ/モグラ,モグラ2 モモ（立ち絵）,MOLE2,図鑑・編成・ガチャ・合成用の立ち絵,PNG,512x512,,codex,assets/images/moles/mole2_portrait.png,作成済み,,mole2_base
 mole3_sheet,キャラ/モグラ,モグラ3 テツ,MOLE3,採掘・待機・休憩・歓喜,PNG スプライトシート＋JSON,256x256 / 24〜30+フレーム/動作,待機・採掘・休憩・歓喜,カットアウト,assets/images/moles/mole3_sheet.png,未着手,ツルハシは装備に応じて別レイヤー合成も検討,mole3_base
 mole3_portrait,キャラ/モグラ,モグラ3 テツ（立ち絵）,MOLE3,図鑑・編成・ガチャ・合成用の立ち絵,PNG,512x512,,codex,assets/images/moles/mole3_portrait.png,作成済み,,mole3_base
-mole4_sheet,キャラ/モグラ,モグラ4 ハナ,MOLE4,採掘・待機・休憩・歓喜,PNG スプライトシート＋JSON,256x256 / 24〜30+フレーム/動作,待機・採掘・休憩・歓喜,カットアウト,assets/images/moles/mole4_sheet.png,未着手,ツルハシは装備に応じて別レイヤー合成も検討,mole4_base
+mole4_sheet,キャラ/モグラ,モグラ4 ハナ,MOLE4,採掘・待機・休憩・歓喜,PNG スプライトシート＋JSON,256x256 / 24〜30+フレーム/動作,待機・採掘・休憩・歓喜,カットアウト,assets/images/moles/mole4_sheet.png,一部作成,採掘30fはComfyUI/Qwen Image 2.1で作成済み（moleN_dig_sheet.png）。待機・休憩・歓喜は未作成。,mole4_base
 mole4_portrait,キャラ/モグラ,モグラ4 ハナ（立ち絵）,MOLE4,図鑑・編成・ガチャ・合成用の立ち絵,PNG,512x512,,codex,assets/images/moles/mole4_portrait.png,作成済み,,mole4_base
-mole5_sheet,キャラ/モグラ,モグラ5 ジン,MOLE5,採掘・待機・休憩・歓喜,PNG スプライトシート＋JSON,256x256 / 24〜30+フレーム/動作,待機・採掘・休憩・歓喜,カットアウト,assets/images/moles/mole5_sheet.png,未着手,ツルハシは装備に応じて別レイヤー合成も検討,mole5_base
+mole5_sheet,キャラ/モグラ,モグラ5 ジン,MOLE5,採掘・待機・休憩・歓喜,PNG スプライトシート＋JSON,256x256 / 24〜30+フレーム/動作,待機・採掘・休憩・歓喜,カットアウト,assets/images/moles/mole5_sheet.png,一部作成,採掘30fはComfyUI/Qwen Image 2.1で作成済み（moleN_dig_sheet.png）。待機・休憩・歓喜は未作成。,mole5_base
 mole5_portrait,キャラ/モグラ,モグラ5 ジン（立ち絵）,MOLE5,図鑑・編成・ガチャ・合成用の立ち絵,PNG,512x512,,codex,assets/images/moles/mole5_portrait.png,作成済み,,mole5_base
-mole6_sheet,キャラ/モグラ,モグラ6 コハク,MOLE6,採掘・待機・休憩・歓喜,PNG スプライトシート＋JSON,256x256 / 24〜30+フレーム/動作,待機・採掘・休憩・歓喜,カットアウト,assets/images/moles/mole6_sheet.png,未着手,ツルハシは装備に応じて別レイヤー合成も検討,mole6_base
+mole6_sheet,キャラ/モグラ,モグラ6 コハク,MOLE6,採掘・待機・休憩・歓喜,PNG スプライトシート＋JSON,256x256 / 24〜30+フレーム/動作,待機・採掘・休憩・歓喜,カットアウト,assets/images/moles/mole6_sheet.png,一部作成,採掘30fはComfyUI/Qwen Image 2.1で作成済み（moleN_dig_sheet.png）。待機・休憩・歓喜は未作成。,mole6_base
 mole6_portrait,キャラ/モグラ,モグラ6 コハク（立ち絵）,MOLE6,図鑑・編成・ガチャ・合成用の立ち絵,PNG,512x512,,codex,assets/images/moles/mole6_portrait.png,作成済み,,mole6_base
 mole7_sheet,キャラ/モグラ,モグラ7 クロ,MOLE7,採掘・待機・休憩・歓喜,PNG スプライトシート＋JSON,256x256 / 24〜30+フレーム/動作,待機・採掘・休憩・歓喜,カットアウト,assets/images/moles/mole7_sheet.png,未着手,ツルハシは装備に応じて別レイヤー合成も検討,mole7_base
 mole7_portrait,キャラ/モグラ,モグラ7 クロ（立ち絵）,MOLE7,図鑑・編成・ガチャ・合成用の立ち絵,PNG,512x512,,codex,assets/images/moles/mole7_portrait.png,作成済み,,mole7_base
