@@ -10,7 +10,7 @@ import numpy as np
 from PIL import Image
 
 import comfy_enemy_fx
-from build_assets import write_sheet
+from build_assets import save as save_png, write_sheet
 from comfy_qwen import BASE, NEGATIVE, generate
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -211,7 +211,7 @@ def combine(unit_id: str, *, force: bool = False) -> Path:
     for frame_index, frame in enumerate(frames):
         sheet.alpha_composite(frame, (frame_index % columns * cell_size, frame_index // columns * cell_size))
     output.parent.mkdir(parents=True, exist_ok=True)
-    sheet.save(output)
+    save_png(sheet, output)
     meta = {"cell_width": cell_size, "cell_height": cell_size, "columns": columns, "animations": animations, "ground": ground}
     output.with_suffix(".json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
     comfy_enemy_fx.update_asset_list(("golem_" if unit_id.startswith("G") else "enemy_") + unit_id + "_sheet")
