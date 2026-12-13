@@ -170,7 +170,7 @@ def grid_prompt(enemy: dict, effect: dict, count: int) -> str:
     )
 
 
-def generate_grid_effect(enemy_id: str, effect_id: str, *, base: str = BASE, force: bool = False, seed: int = 7300, cell_size: int = 512) -> Path:
+def generate_grid_effect(enemy_id: str, effect_id: str, *, base: str = BASE, force: bool = False, seed: int = 7300, cell_size: int = 512, update_csv: bool = True) -> Path:
     enemy = load_design(enemy_id)
     effect = effect_design(enemy, effect_id)
     count = keyframe_count(int(effect["frames"]))
@@ -194,12 +194,13 @@ def generate_grid_effect(enemy_id: str, effect_id: str, *, base: str = BASE, for
         if not valid_effect(RAW / f"{prefix}_k{index + 1}.png"):
             raise RuntimeError(f"transparent VFX validation failed: grid cell {index + 1}")
     output = bake(enemy_id, effect, count)
-    update_asset_list(f"enemy_{enemy_id}_fx_{effect_id}")
+    if update_csv:
+        update_asset_list(f"enemy_{enemy_id}_fx_{effect_id}")
     print(f"sheet {output}", flush=True)
     return output
 
 
-def generate_effect(enemy_id: str, effect_id: str, *, base: str = BASE, force: bool = False, seed: int = 7300, size: int = 1024) -> Path:
+def generate_effect(enemy_id: str, effect_id: str, *, base: str = BASE, force: bool = False, seed: int = 7300, size: int = 1024, update_csv: bool = True) -> Path:
     enemy = load_design(enemy_id)
     effect = effect_design(enemy, effect_id)
     count = keyframe_count(int(effect["frames"]))
@@ -219,7 +220,8 @@ def generate_effect(enemy_id: str, effect_id: str, *, base: str = BASE, force: b
         if not valid_effect(dst):
             raise RuntimeError(f"transparent VFX validation failed: {dst}")
     output = bake(enemy_id, effect, count)
-    update_asset_list(f"enemy_{enemy_id}_fx_{effect_id}")
+    if update_csv:
+        update_asset_list(f"enemy_{enemy_id}_fx_{effect_id}")
     print(f"sheet {output}", flush=True)
     return output
 
@@ -244,6 +246,7 @@ def main() -> int:
     parser.add_argument("--size", type=int, default=1024, help="生成キャンバスの一辺（最終セルは256px）")
     parser.add_argument("--next", action="store_true", help="未作成の先頭を生成")
     parser.add_argument("--grid", action="store_true", help="複数キーフレームを1枚のグリッドとして生成（--size は1セルの一辺）")
+    parser.add_argument("--no-csv", action="store_true", help="ASSET_LIST.csv を更新しない（コミット前に手動で更新する場合）")
     parser.add_argument("--list-missing", action="store_true")
     args = parser.parse_args()
     if args.list_missing:
@@ -260,9 +263,9 @@ def main() -> int:
     if not enemy_id or not effect_id:
         parser.error("enemy と effect id が必要です")
     if args.grid:
-        generate_grid_effect(enemy_id, effect_id, base=args.base, force=args.force, seed=args.seed, cell_size=args.size)
+        generate_grid_effect(enemy_id, effect_id, base=args.base, force=args.force, seed=args.seed, cell_size=args.size, update_csv=not args.no_csv)
     else:
-        generate_effect(enemy_id, effect_id, base=args.base, force=args.force, seed=args.seed, size=args.size)
+        generate_effect(enemy_id, effect_id, base=args.base, force=args.force, seed=args.seed, size=args.size, update_csv=not args.no_csv)
     return 0
 
 
