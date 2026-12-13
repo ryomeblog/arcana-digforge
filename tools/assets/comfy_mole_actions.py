@@ -107,7 +107,7 @@ def action_input_path(mole: int, action: str) -> Path:
     return work if work.exists() or not legacy.exists() else legacy
 
 
-def make(mole: int, action: str, *, force: bool = False, seed: int = 10200, attempts: int = 2) -> Path:
+def make(mole: int, action: str, *, force: bool = False, seed: int = 10200, attempts: int = 2, resolution: int = 1024) -> Path:
     output = action_work_path(mole, action)
     if output.exists() and not force:
         print(f"skip {output}")
@@ -121,10 +121,10 @@ def make(mole: int, action: str, *, force: bool = False, seed: int = 10200, atte
         try:
             print(f"[{time.strftime('%H:%M:%S')}] mole{mole} {action} attempt {attempt + 1}", flush=True)
             generate(BASE, prompt, grid_path, negative=MOLE_NEGATIVE, seed=seed + mole * 131 + attempt * 101,
-                     steps=8, reference_paths=[reference], resolution=1024, force=True, use_lora=True,
+                     steps=8, reference_paths=[reference], resolution=resolution, force=True, use_lora=True,
                      lora_strength=0.7, cfg=1.0, timeout=7200, width=CELL * 2, height=CELL * 2)
             grid = Image.open(grid_path).convert("RGBA")
-            if grid.width != grid.height or grid.width < 768:
+            if grid.width != grid.height or grid.width < resolution * 0.75:
                 raise ValueError(f"unexpected mole grid size: {grid.size}")
             cell_size = grid.width // 2
             frames = []
@@ -212,12 +212,13 @@ def main() -> int:
     parser.add_argument("action", nargs="?", choices=sorted(ACTIONS))
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--seed", type=int, default=10200)
+    parser.add_argument("--resolution", type=int, default=1024)
     parser.add_argument("--combine", action="store_true", help="生成済みの3動作と採掘シートを統合シートへまとめる")
     args = parser.parse_args()
     if args.combine:
         combine(args.mole, force=args.force)
     elif args.action:
-        make(args.mole, args.action, force=args.force, seed=args.seed)
+        make(args.mole, args.action, force=args.force, seed=args.seed, resolution=args.resolution)
     else:
         parser.error("action or --combine is required")
     return 0

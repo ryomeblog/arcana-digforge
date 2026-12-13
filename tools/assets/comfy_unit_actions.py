@@ -95,7 +95,7 @@ def estimate_ground(frames: list[Image.Image], cell_size: int) -> tuple[float, f
     return round(x, 2), float(bottom)
 
 
-def make_motion(unit_id: str, motion_id: str, *, force: bool = False, seed: int = 16000, attempts: int = 2) -> Path:
+def make_motion(unit_id: str, motion_id: str, *, force: bool = False, seed: int = 16000, attempts: int = 2, resolution: int = 1024) -> Path:
     design, folder = load_design(unit_id)
     motions = {m["id"]: m for m in design.get("motions", [])}
     if motion_id not in motions:
@@ -115,10 +115,10 @@ def make_motion(unit_id: str, motion_id: str, *, force: bool = False, seed: int 
         try:
             print(f"[{time.strftime('%H:%M:%S')}] {unit_id} {motion_id} attempt {attempt + 1}", flush=True)
             generate(BASE, prompt, grid_path, negative=NEG, seed=seed + int(unit_id[1:]) * 181 + attempt * 107,
-                     steps=8, reference_paths=[reference], resolution=1024, force=True, use_lora=True,
+                     steps=8, reference_paths=[reference], resolution=resolution, force=True, use_lora=True,
                      lora_strength=0.7, cfg=1.0, timeout=7200, width=1024, height=1024)
             grid = Image.open(grid_path).convert("RGBA")
-            if abs(grid.width - grid.height) > 8 or grid.width < 768:
+            if abs(grid.width - grid.height) > 8 or grid.width < resolution * 0.75:
                 raise ValueError(f"unexpected unit grid size: {grid.size}")
             half_w = grid.width // 2
             half_h = grid.height // 2
@@ -225,19 +225,20 @@ def main() -> int:
     parser.add_argument("motion", nargs="?")
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--seed", type=int, default=16000)
+    parser.add_argument("--resolution", type=int, default=1024)
     parser.add_argument("--combine", action="store_true")
     parser.add_argument("--all", action="store_true", help="generate every designed motion for the unit")
     args = parser.parse_args()
     if args.all:
         design, _folder = load_design(args.unit)
         for motion in design.get("motions", []):
-            make_motion(args.unit, motion["id"], force=args.force, seed=args.seed)
+            make_motion(args.unit, motion["id"], force=args.force, seed=args.seed, resolution=args.resolution)
         if args.combine:
             combine(args.unit, force=args.force)
     elif args.combine:
         combine(args.unit, force=args.force)
     elif args.motion:
-        make_motion(args.unit, args.motion, force=args.force, seed=args.seed)
+        make_motion(args.unit, args.motion, force=args.force, seed=args.seed, resolution=args.resolution)
     else:
         parser.error("motion, --all, or --combine is required")
     return 0
