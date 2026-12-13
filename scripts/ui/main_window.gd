@@ -224,6 +224,7 @@ func _shot_mode() -> void:
 	var wait := 6.0
 	var fx_spec := ""
 	var sheet_fx := ""
+	var enemy_spec := ""
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--shot="):
 			shot = a.substr(7)
@@ -277,6 +278,20 @@ func _shot_mode() -> void:
 		elif a.begins_with("--sheetfx="):
 			# assets/images/fx/<key>_sheet.png の見た目確認用（戦線中央へ出す）
 			sheet_fx = a.substr(10)
+		elif a.begins_with("--enemy="):
+			# 確認用：通常敵の湧きを指定敵だけにする
+			enemy_spec = a.substr(8)
+	if enemy_spec != "":
+		var enemies: Array = []
+		for eid: String in enemy_spec.split(","):
+			if Game.repo.enemies.has(eid):
+				enemies.append(eid)
+		if not enemies.is_empty():
+			var st: Dictionary = Game.battle.stage(Game.state)
+			st["normal_enemies"] = enemies
+			st["spawn_interval"] = 2.0
+			st["boss_threshold"] = -1.0
+			Game.battle.start_round(Game.state)
 	if shot == "":
 		return
 	if fx_spec == "":
