@@ -40,7 +40,7 @@ def stage_label(index: int, count: int) -> str:
     if index == 1:
         return "at its very start, small but clearly readable and just appearing"
     if index == count:
-        return "fading and dissipating, much weaker and partly dissolved"
+        return "at its end, broken into sparse faint fragments or wisps and translucent mist, much weaker and mostly dissolved"
     if index <= count * 0.5:
         return "growing and travelling"
     return "at full strength"
@@ -66,10 +66,18 @@ def valid_effect(path: Path) -> bool:
         return False
     try:
         lo, hi, transparent = alpha_stats(path)
+        alpha = np.asarray(Image.open(path).convert("RGBA"))[:, :, 3]
     except Exception:
         return False
+    coverage = float((alpha >= 24).mean())
+    h, w = alpha.shape
+    edge = np.concatenate([
+        alpha[:max(2, h // 40), :].ravel(), alpha[-max(2, h // 40):, :].ravel(),
+        alpha[:, :max(2, w // 40)].ravel(), alpha[:, -max(2, w // 40):].ravel(),
+    ])
+    border_coverage = float((edge >= 24).mean())
     # VFXは小さな火花だけのフレームもある。不透明背景だけは厳しく弾き、薄い残滓は焼き出し時に落とす。
-    return lo == 0 and hi > 0 and 0.03 < transparent < 0.999
+    return lo == 0 and hi > 0 and 0.03 < transparent < 0.999 and coverage < 0.75 and border_coverage < 0.10
 
 
 def prompts(enemy: dict, effect: dict, count: int) -> list[str]:
@@ -78,7 +86,8 @@ def prompts(enemy: dict, effect: dict, count: int) -> list[str]:
         f"phase: {PHASE_EN.get(effect.get('phase', 'main'), 'main')})"
     )
     first = (
-        f"Game visual effect for the attack of the enemy '{enemy['name']}' (it faces right), keyframe 1 of {count}: "
+        "Game visual effect for a fantasy mining game attack; directional motion points toward the right, "
+        f"keyframe 1 of {count}: "
         f"{what}, {stage_label(1, count)}."
     )
     result = [first + COMMON]
@@ -146,6 +155,18 @@ def grid_layout(count: int) -> tuple[int, int]:
     return (2, 2) if count <= 4 else (3, 2)
 
 
+def element_guard(description: str) -> str:
+    s = description.lower()
+    forbidden = ["the enemy itself", "characters", "faces", "eyes", "mouths", "weapons", "props", "scenery", "text"]
+    if not any(word in s for word in ["rune", "glyph", "sigil"]):
+        forbidden.extend(["runes", "glyphs", "sigils"])
+    if not any(word in s for word in ["orb", "sphere", "ball"]):
+        forbidden.extend(["orbs", "solid cores"])
+    if "bone" in s and "skull" not in s:
+        forbidden.extend(["skulls", "creature silhouettes"])
+    return "Do not include " + ", ".join(forbidden) + ". "
+
+
 def grid_prompt(enemy: dict, effect: dict, count: int) -> str:
     cols, rows = grid_layout(count)
     what = (
@@ -159,14 +180,18 @@ def grid_prompt(enemy: dict, effect: dict, count: int) -> str:
     for index in range(1, count + 1):
         cells.append(f"{positions[index - 1]} cell: keyframe {index}, {stage_label(index, count)}")
     return (
+        "This is an RGBA format image with real transparency. "
         f"Create one RGBA sprite-sheet image containing {count} keyframes of the SAME game visual effect "
-        f"for the attack of the enemy '{enemy['name']}' (it faces right): {what}. "
+        f"for a fantasy mining game attack: {what}. Directional motion points toward the right. "
         f"Arrange the keyframes in a strict {cols} by {rows} grid of equal rectangular cells, in reading order. "
         + "; ".join(cells) + ". "
         "Every used cell must show the same effect identity with exactly consistent colors, outline style, lighting, anchor point and canvas position. "
         + ("The bottom-right cell is unused and must remain completely transparent. " if count < cols * rows else "")
         + "Center the effect's anchor point at the exact center of each used cell. Do not draw grid lines, cell borders, frames, numbers or labels. "
-        "Do not let the effect cross into neighboring cells. Output one RGBA PNG with a real alpha channel and a fully transparent background." + STYLE_COMMON
+        + "Do not let the effect cross into neighboring cells. "
+        + element_guard(str(effect.get("description_en", "")))
+        + "Every pixel outside the effect itself must have alpha 0. Do not paint any background color, ground plane, floor, fog fill, haze, vignette, rectangular panel or backdrop, even faintly. "
+        + "Output one RGBA PNG with a real alpha channel and a fully transparent background." + STYLE_COMMON
     )
 
 
