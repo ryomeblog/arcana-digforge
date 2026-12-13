@@ -15,15 +15,18 @@ from comfy_qwen import BASE, NEGATIVE, generate
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "_work" / "raw"
 OUT = ROOT / "assets" / "images" / "moles"
+WORK_OUT = ROOT / "_work" / "mole_actions"
 CELL = 512
 
 ACTIONS = {
     "idle": """the mole standing upright and holding its pickaxe, in a gentle idle breathing loop. Frame 1 neutral relaxed pose, frame 2 chest slightly raised and body a tiny bit taller, frame 3 neutral again, frame 4 a soft blink with relaxed shoulders. Only subtle changes; the pose, feet, pickaxe and silhouette must remain almost identical.""",
-    "rest": """the mole sitting peacefully and drinking tea. Frame 1 sitting with a small steaming teacup held low in both paws, frame 2 lifting the teacup toward its mouth, frame 3 sipping with closed happy eyes, frame 4 lowering the cup with a content smile. Keep the same sitting pose and placement. No table, no chair, no scenery.""",
+    "rest": """the mole sitting low on the ground and peacefully drinking tea, with bent legs and its feet forward. Its pickaxe rests across its lap. Frame 1 sitting with a small steaming teacup held low in both paws, frame 2 lifting the teacup toward its mouth, frame 3 sipping with closed happy eyes, frame 4 lowering the cup with a content smile. The teacup must remain visible in every frame. Keep the same sitting pose, scale and placement. No table, no chair, no scenery.""",
     "cheer": """the mole celebrating with joy. Frame 1 crouched slightly while gripping the pickaxe, frame 2 jumping upward with both arms and the pickaxe raised, frame 3 at the peak with a huge happy open-mouth smile, frame 4 landing softly while still smiling. Keep the same outfit, pickaxe, scale and horizontal position.""",
 }
 
 MOLE_NEGATIVE = NEGATIVE + ", grid lines, cell borders, labels, ground, floor, scenery, backdrop, cast shadow, drop shadow, reflection, table, chair, cropped feet, missing pickaxe"
+
+ACTION_FPS = {"idle": 4, "rest": 4, "cheer": 6}
 
 BASE_PROMPT = """Create a single PNG image containing a precise 2x2 grid of four animation keyframes, arranged left-to-right then top-to-bottom. Use <image1> as the exact character reference: the same cute mole miner, outfit, helmet, scarf, satchel, fur color, face, proportions, pickaxe design, line style, colors and lighting. Each cell has the full body centered at the same scale with the feet on the same baseline, on a fully transparent background. Do not crop the character. Do not draw grid lines, borders, ground, shadows, scenery, text, letters or numbers.
 Animation: {action}
@@ -79,8 +82,18 @@ def estimate_ground(frames: list[Image.Image]) -> tuple[float, float]:
     return round(x, 2), float(bottom)
 
 
+def action_work_path(mole: int, action: str) -> Path:
+    return WORK_OUT / f"mole{mole}_{action}_sheet.png"
+
+
+def action_input_path(mole: int, action: str) -> Path:
+    work = action_work_path(mole, action)
+    legacy = OUT / f"mole{mole}_{action}_sheet.png"
+    return work if work.exists() or not legacy.exists() else legacy
+
+
 def make(mole: int, action: str, *, force: bool = False, seed: int = 10200, attempts: int = 2) -> Path:
-    output = OUT / f"mole{mole}_{action}_sheet.png"
+    output = action_work_path(mole, action)
     if output.exists() and not force:
         print(f"skip {output}")
         return output
@@ -111,7 +124,8 @@ def make(mole: int, action: str, *, force: bool = False, seed: int = 10200, atte
                 if not valid_cell(raw_cell):
                     raise RuntimeError(f"character validation failed: cell {index + 1}")
                 frames.append(clean_character_alpha(cell).resize((256, 256), Image.Resampling.LANCZOS))
-            write_sheet(output, (256, 256), {"default": {"frames": frames, "fps": 8}}, ground=estimate_ground(frames))
+            output.parent.mkdir(parents=True, exist_ok=True)
+            write_sheet(output, (256, 256), {"default": {"frames": frames, "fps": ACTION_FPS[action]}}, ground=estimate_ground(frames))
             print(f"sheet {output}", flush=True)
             return output
         except Exception as exc:
@@ -149,7 +163,7 @@ def combine(mole: int, *, force: bool = False) -> Path:
         return output
     dig_sheet = OUT / f"mole{mole}_dig_sheet.png"
     dig_meta_path = OUT / f"mole{mole}_dig.json"
-    action_paths = {action: OUT / f"mole{mole}_{action}_sheet.png" for action in ACTIONS}
+    action_paths = {action: action_input_path(mole, action) for action in ACTIONS}
     missing = [str(p) for p in [dig_sheet, dig_meta_path, *action_paths.values()] if not p.exists()]
     if missing:
         raise FileNotFoundError("missing: " + ", ".join(missing))
@@ -164,7 +178,7 @@ def combine(mole: int, *, force: bool = False) -> Path:
         ground = tuple(meta.get("ground", [128.0, 202.0]))
         dx = float(dig_ground[0]) - float(ground[0])
         dy = float(dig_ground[1]) - float(ground[1])
-        action_clips[action] = {"frames": [translate_frame(frame, dx, dy) for frame in frames], "fps": 8}
+        action_clips[action] = {"frames": [translate_frame(frame, dx, dy) for frame in frames], "fps": ACTION_FPS[action]}
     dig_frames = split_sheet(dig_sheet, int(dig_meta.get("frames", 30)))
     clips = {
         "idle": action_clips["idle"],
