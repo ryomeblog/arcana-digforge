@@ -37,19 +37,21 @@ PROMPTS = {
     "arm_upper": (
         "Use <image1> only as the character design reference. Draw ONE isolated upper arm of this mole miner for cutout animation."
         " The upper arm lies HORIZONTALLY across the middle of the square canvas, shoulder end rounded on the LEFT and elbow end rounded on the RIGHT."
-        " It is detached from the body, straight enough to rotate at the shoulder and elbow, and about 40 percent of the canvas width."
-        " Include only fur and any sleeve belonging to the upper arm. Do not include the paw, torso, head or pickaxe."
+        " Make the detached piece about 420 pixels wide and 110 pixels tall: slim, gently tapered, straight enough to rotate at the shoulder and elbow."
+        " Include only fur and any sleeve belonging to the upper arm. Draw a thick warm brown outer contour, subtle fur tufts and flat cel shading;"
+        " do not make a featureless smooth plastic blob. Do not include the paw, torso, head or pickaxe."
     ),
     "arm_fore": (
         "Use <image1> only as the character design reference. Draw ONE isolated forearm with its paw for cutout animation."
         " The forearm lies HORIZONTALLY across the middle of the square canvas, elbow end rounded on the LEFT and paw on the RIGHT."
         " The paw is closed as if gripping a stick, seen from the side. The detached piece is straight enough to rotate at the elbow"
-        " and is about 45 percent of the canvas width. Do not include the upper arm, torso, head or pickaxe."
+        " and is about 460 pixels wide. Draw a thick warm brown outer contour, subtle fur texture and flat cel shading;"
+        " do not make a featureless smooth plastic blob. Do not include the upper arm, torso, head or pickaxe."
     ),
 }
 
 
-def generate_parts(mole: int, *, base: str = BASE, steps: int = 8, force: bool = False, seed: int = 4101) -> None:
+def generate_parts(mole: int, *, base: str = BASE, steps: int = 8, force: bool = False, seed: int = 4101, skip_pickaxe: bool = False) -> None:
     src = ROOT / "_work/parts" / f"mole{mole}" / "src"
     ref = src / "ref.png"
     if not ref.exists():
@@ -63,6 +65,8 @@ def generate_parts(mole: int, *, base: str = BASE, steps: int = 8, force: bool =
             im = im.resize((1024, 1024), Image.Resampling.LANCZOS)
         im.save(ref)
     for index, (name, prompt) in enumerate(PROMPTS.items()):
+        if skip_pickaxe and name == "part_pickaxe":
+            continue
         dst = src / f"{name}.png"
         print(f"[{time.strftime('%H:%M:%S')}] mole{mole} {name}", flush=True)
         generate(base, prompt + COMMON, dst, seed=seed + index * 17, steps=steps,
@@ -77,8 +81,9 @@ def main() -> int:
     parser.add_argument("--steps", type=int, default=8)
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--seed", type=int, default=4101)
+    parser.add_argument("--skip-pickaxe", action="store_true", help="ツルハシ部品を生成しない（既存アイコンを使う場合）")
     args = parser.parse_args()
-    generate_parts(args.mole, base=args.base, steps=args.steps, force=args.force, seed=args.seed)
+    generate_parts(args.mole, base=args.base, steps=args.steps, force=args.force, seed=args.seed, skip_pickaxe=args.skip_pickaxe)
     return 0
 
 

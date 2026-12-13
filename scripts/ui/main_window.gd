@@ -215,6 +215,12 @@ func _shot_mode() -> void:
 			for k in int(a.substr(8)) - Game.state.moles.size():
 				Game.state.add_mole(Game.repo, Game.state.add_pickaxe("P02"))
 			Game.state_changed.emit()
+		elif a.begins_with("--diglook="):
+			# 確認用：指定した見た目のモグラだけを採掘させる（look は 0 始まり）
+			var look := int(a.substr(10))
+			for mo: Dictionary in Game.state.moles:
+				mo["digging"] = int(mo["look"]) == look
+			Game.state_changed.emit()
 		elif a.begins_with("--stage="):
 			Game.state.stage_index = clampi(int(a.substr(8)) - 1, 0, 9)
 			Game.state.cleared = maxi(Game.state.cleared, Game.state.stage_index)

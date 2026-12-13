@@ -58,7 +58,21 @@ def translation_to_reference(part: Image.Image, reference: Image.Image, name: st
     templ = prgb[y0:y1, x0:x1]
     mask = (pa[y0:y1, x0:x1] > 30).astype(np.uint8) * 255
     result = cv2.matchTemplate(rrgb, templ, cv2.TM_SQDIFF_NORMED, mask=mask)
-    score, _, loc, _ = cv2.minMaxLoc(result)
+    # 生成ずれは平行移動のみ・ごく小さいので、別部位へ誤吸着しないよう探索範囲を絞る。
+    limits = {
+        "body": ((-100, 100), (-50, 180)),
+        "head": ((-80, 80), (-80, 80)),
+        "pickaxe": ((-150, 150), (-150, 150)),
+    }.get(name, ((-120, 120), (-120, 120)))
+    masked = np.full(result.shape, np.inf, dtype=np.float32)
+    yy, xx = np.indices(result.shape)
+    dxs, dys = xx - x0, yy - y0
+    ok = ((dxs >= limits[0][0]) & (dxs <= limits[0][1]) & (dys >= limits[1][0]) & (dys <= limits[1][1]))
+    masked[ok] = result[ok]
+    idx = int(np.argmin(masked))
+    ly, lx = np.unravel_index(idx, masked.shape)
+    score = float(masked[ly, lx])
+    loc = (lx, ly)
     dx, dy = int(loc[0] - x0), int(loc[1] - y0)
     print(f"{name}: registration shift=({dx},{dy}) score={score:.4f}")
     return dx, dy
@@ -129,7 +143,12 @@ def build(n: int, pickaxe_icon: str | None = None) -> None:
     dst = PARTS / f"mole{n}"
     tpl = json.loads(RIG.read_text(encoding="utf-8"))
     reference = load(src / "ref.png")
-    raw_parts = {name: load(src / f"part_{name}.png") for name in ("body", "head", "pickaxe")}
+    raw_parts = {name: load(src / f"part_{name}.png") for name in ("body", "head")}
+    pick_path = src / "part_pickaxe.png"
+    if pick_path.exists():
+        raw_parts["pickaxe"] = load(pick_path)
+    elif not pickaxe_icon:
+        raise FileNotFoundError(f"mole{n}: part_pickaxe.png がありません")
     for name, im in raw_parts.items():
         if im.size != (CANVAS, CANVAS):
             raise ValueError(f"mole{n} {name}: {CANVAS}×{CANVAS} が必要です")
@@ -196,7 +215,10 @@ def build(n: int, pickaxe_icon: str | None = None) -> None:
     motion.write_text(MOTION.read_text(encoding="utf-8"), encoding="utf-8")
     subprocess.run([sys.executable, "-X", "utf8", str(ROOT / "tools/assets/rig_render.py"), str(dst), str(motion), str(rig)], check=True)
     for suffix in ("_sheet.png", ".json"):
-        (OUT / f"mole{n}_dig{suffix}").write_bytes((rig / f"mole{n}_dig{suffix}").read_bytes())
+        data = (rig / f"mole{n}_dig{suffix}").read_bytes()
+        if suffix == ".json":
+            data = data.replace(bytes([13, 10]), bytes([10]))
+        (OUT / f"mole{n}_dig{suffix}").write_bytes(data)
     contact_sheet(rig / f"mole{n}_dig_sheet.png", dst / "contact.png")
     print(f"mole{n}: {OUT / f'mole{n}_dig_sheet.png'}")
 
