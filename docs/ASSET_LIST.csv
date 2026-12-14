@@ -625,7 +625,7 @@ mat_C24,アイコン/素材,サンドのコア C24,C24,ゴーレム育成素材,
 mat_C25,アイコン/素材,マグマのコア C25,C25,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C25.png,作成済み,,icon_C25
 mat_C26,アイコン/素材,ムーンのコア C26,C26,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C26.png,作成済み,,icon_C26
 mat_C27,アイコン/素材,サンのコア C27,C27,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C27.png,作成済み,,icon_C27
-mat_C28,アイコン/素材,スターのコア C28,C28,ゴーレム育成素材,PNG,128x128,,ComfyUI/Qwen Image 2.1,assets/images/items/materials/C28.png,作成済み,ComfyUI/Qwen Image 2.1,icon_C28
+mat_C28,アイコン/素材,スターのコア C28,C28,ゴーレム育成素材,PNG,128x128,,ComfyUI/Qwen Image 2.1,assets/images/items/materials/C28.png,作成済み,ComfyUI/Qwen Image 2.1; cel-shaded redraw,icon_C28
 mat_C29,アイコン/素材,ヴォイドのコア C29,C29,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C29.png,作成済み,,icon_C29
 mat_C30,アイコン/素材,ドラゴンのコア C30,C30,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C30.png,作成済み,,icon_C30
 mat_C31,アイコン/素材,セレスティアルのコア C31,C31,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C31.png,作成済み,,icon_C31
@@ -648,13 +648,13 @@ mat_C47,アイコン/素材,ラグナロクのコア C47,C47,ゴーレム育成�
 mat_C48,アイコン/素材,ネビュラのコア C48,C48,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C48.png,作成済み,,icon_C48
 mat_C49,アイコン/素材,エターナルのコア C49,C49,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C49.png,作成済み,,icon_C49
 mat_C50,アイコン/素材,オメガのコア C50,C50,ゴーレム育成素材,PNG,128x128,,codex,assets/images/items/materials/C50.png,作成済み,,icon_C50
-icon_gold,アイコン/UI,gold,,"a shiny gold coin with a pickaxe emblem embossed, no letters",PNG,128x128,,ComfyUI/Qwen Image 2.1,assets/images/ui/icons/gold.png,作成済み,ComfyUI/Qwen Image 2.1,icon_gold
-icon_gem_ct,アイコン/UI,gem_ct,,a small stopwatch made of brass (cooldown icon),PNG,128x128,,ComfyUI/Qwen Image 2.1,assets/images/ui/icons/gem_ct.png,作成済み,ComfyUI/Qwen Image 2.1,icon_gem_ct
-icon_hp,アイコン/UI,hp,,a red heart-shaped crystal (HP icon),PNG,128x128,,ComfyUI/Qwen Image 2.1,assets/images/ui/icons/hp.png,作成済み,ComfyUI/Qwen Image 2.1,icon_hp
-icon_atk,アイコン/UI,atk,,a crossed sword and pickaxe (attack icon),PNG,128x128,,ComfyUI/Qwen Image 2.1,assets/images/ui/icons/atk.png,作成済み,ComfyUI/Qwen Image 2.1,icon_atk
-icon_exp,アイコン/UI,exp,,a glowing blue star (experience icon),PNG,128x128,,ComfyUI/Qwen Image 2.1,assets/images/ui/icons/exp.png,作成済み,ComfyUI/Qwen Image 2.1,icon_exp
-icon_stamina,アイコン/UI,stamina,,a green leaf-shaped energy drop (stamina icon),PNG,128x128,,ComfyUI/Qwen Image 2.1,assets/images/ui/icons/stamina.png,作成済み,ComfyUI/Qwen Image 2.1,icon_stamina
-icon_rebirth,アイコン/UI,rebirth,,a circular arrow made of light around a small mole silhouette (rebirth icon),PNG,128x128,,ComfyUI/Qwen Image 2.1,assets/images/ui/icons/rebirth.png,作成済み,ComfyUI/Qwen Image 2.1,icon_rebirth
+icon_gold,アイコン/UI,gold,,"a shiny gold coin with a pickaxe emblem embossed, no letters",PNG,128x128,,ComfyUI/Qwen Image 2.1,assets/images/ui/icons/gold.png,作成済み,ComfyUI/Qwen Image 2.1; cel-shaded redraw,icon_gold
+icon_gem_ct,アイコン/UI,gem_ct,,a small stopwatch made of brass (cooldown icon),PNG,128x128,,ComfyUI/Qwen Image 2.1,assets/images/ui/icons/gem_ct.png,作成済み,ComfyUI/Qwen Image 2.1; cel-shaded redraw,icon_gem_ct
+icon_hp,アイコン/UI,hp,,a red heart-shaped crystal (HP icon),PNG,128x128,,ComfyUI/Qwen Image 2.1,assets/images/ui/icons/hp.png,作成済み,ComfyUI/Qwen Image 2.1; cel-shaded redraw,icon_hp
+icon_atk,アイコン/UI,atk,,a crossed sword and pickaxe (attack icon),PNG,128x128,,ComfyUI/Qwen Image 2.1,assets/images/ui/icons/atk.png,作成済み,ComfyUI/Qwen Image 2.1; cel-shaded redraw,icon_atk
+icon_exp,アイコン/UI,exp,,a glowing blue star (experience icon),PNG,128x128,,ComfyUI/Qwen Image 2.1,assets/images/ui/icons/exp.png,作成済み,ComfyUI/Qwen Image 2.1; cel-shaded redraw,icon_exp
+icon_stamina,アイコン/UI,stamina,,a green leaf-shaped energy drop (stamina icon),PNG,128x128,,ComfyUI/Qwen Image 2.1,assets/images/ui/icons/stamina.png,作成済み,ComfyUI/Qwen Image 2.1; cel-shaded redraw,icon_stamina
+icon_rebirth,アイコン/UI,rebirth,,a circular arrow made of light around a small mole silhouette (rebirth icon),PNG,128x128,,ComfyUI/Qwen Image 2.1,assets/images/ui/icons/rebirth.png,作成済み,ComfyUI/Qwen Image 2.1; cel-shaded redraw,icon_rebirth
 nav_mole,アイコン/UI,メニュー：mole,,a mole miner's helmet with lamp,PNG,128x128,,codex,assets/images/ui/nav/mole.png,作成済み,,nav_mole
 nav_mine,アイコン/UI,メニュー：mine,,a mine entrance with a cart,PNG,128x128,,codex,assets/images/ui/nav/mine.png,作成済み,,nav_mine
 nav_team,アイコン/UI,メニュー：team,,three small golems standing in a row,PNG,128x128,,codex,assets/images/ui/nav/team.png,作成済み,,nav_team
