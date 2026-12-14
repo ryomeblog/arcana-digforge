@@ -1,0 +1,110 @@
+{
+  "cell_width": 256,
+  "cell_height": 256,
+  "columns": 4,
+  "animations": {
+    "hover_idle": {
+      "start": 0,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 24,
+      "hit_frame": 14,
+      "loop": true,
+      "times": [
+        0,
+        6,
+        12,
+        18
+      ]
+    },
+    "hover_move": {
+      "start": 4,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 24,
+      "hit_frame": 14,
+      "loop": true,
+      "times": [
+        0,
+        6,
+        12,
+        18
+      ]
+    },
+    "attack_omega_cannon": {
+      "start": 8,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 72,
+      "hit_frame": 48,
+      "loop": false,
+      "times": [
+        0,
+        26,
+        48,
+        71
+      ]
+    },
+    "buff_overdrive": {
+      "start": 12,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 54,
+      "hit_frame": 32,
+      "loop": false,
+      "times": [
+        0,
+        18,
+        32,
+        53
+      ]
+    },
+    "hurt": {
+      "start": 16,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 14,
+      "hit_frame": 8,
+      "loop": false,
+      "times": [
+        0,
+        4,
+        8,
+        13
+      ]
+    },
+    "death": {
+      "start": 20,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 54,
+      "hit_frame": 32,
+      "loop": false,
+      "times": [
+        0,
+        18,
+        32,
+        53
+      ]
+    },
+    "spawn": {
+      "start": 24,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 60,
+      "hit_frame": 36,
+      "loop": false,
+      "times": [
+        0,
+        20,
+        36,
+        59
+      ]
+    }
+  },
+  "ground": [
+    106.21,
+    229.0
+  ],
+  "content_height": 207
+}
