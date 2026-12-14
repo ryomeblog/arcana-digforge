@@ -250,6 +250,21 @@ def prefer_terminal_death_frames(rows: list[list[Image.Image]], primary_row: int
     return frames
 
 
+def repair_terminal_hurt_frames(frames: list[Image.Image]) -> list[Image.Image]:
+    # death の予備行を併記したグリッドでは、hurt の最終列まで崩壊ポーズへ引っ張られることがある。
+    # 明らかに横向きへ潰れている場合だけ、直立の開始ポーズへ戻す。
+    first_box = alpha_bbox(frames[0])
+    last_box = alpha_bbox(frames[3])
+    first_aspect = max(1, first_box[2] - first_box[0]) / max(1, first_box[3] - first_box[1])
+    last_aspect = max(1, last_box[2] - last_box[0]) / max(1, last_box[3] - last_box[1])
+    first_height = max(1, first_box[3] - first_box[1])
+    last_height = max(1, last_box[3] - last_box[1])
+    repaired = list(frames)
+    if last_aspect > max(1.35, first_aspect * 1.55) and last_height < first_height * 0.65:
+        repaired[3] = frames[0].copy()
+    return repaired
+
+
 def write_unit_motion_strip(unit_id: str, motion: dict, frames: list[Image.Image], cell_size: int) -> Path:
     output = motion_work_path(unit_id, motion["id"])
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -326,6 +341,8 @@ def split_unit_multi_grid(unit_id: str, motions: list[dict], grid_path: Path, *,
             outputs.append(output)
             continue
         frames = prefer_terminal_death_frames(rows, row, valid_rows, len(motions)) if motion["id"] == "death" else rows[row]
+        if motion["id"] == "hurt":
+            frames = repair_terminal_hurt_frames(frames)
         outputs.append(write_unit_motion_strip(unit_id, motion, frames, cell_size))
     if bad:
         raise RuntimeError("character validation failed: " + ", ".join(bad))
