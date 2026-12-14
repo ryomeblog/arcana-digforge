@@ -1,0 +1,124 @@
+{
+  "cell_width": 384,
+  "cell_height": 384,
+  "columns": 4,
+  "animations": {
+    "idle": {
+      "start": 0,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 40,
+      "hit_frame": 24,
+      "loop": true,
+      "times": [
+        0,
+        10,
+        20,
+        30
+      ]
+    },
+    "float_move": {
+      "start": 4,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 30,
+      "hit_frame": 18,
+      "loop": true,
+      "times": [
+        0,
+        8,
+        15,
+        22
+      ]
+    },
+    "hurt": {
+      "start": 8,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 16,
+      "hit_frame": 10,
+      "loop": false,
+      "times": [
+        0,
+        6,
+        10,
+        15
+      ]
+    },
+    "death": {
+      "start": 12,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 60,
+      "hit_frame": 36,
+      "loop": false,
+      "times": [
+        0,
+        20,
+        36,
+        59
+      ]
+    },
+    "roar": {
+      "start": 16,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 48,
+      "hit_frame": 28,
+      "loop": false,
+      "times": [
+        0,
+        15,
+        28,
+        47
+      ]
+    },
+    "attack_end_ray": {
+      "start": 20,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 50,
+      "hit_frame": 32,
+      "loop": false,
+      "times": [
+        0,
+        18,
+        32,
+        49
+      ]
+    },
+    "attack_cataclysm": {
+      "start": 24,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 60,
+      "hit_frame": 40,
+      "loop": false,
+      "times": [
+        0,
+        22,
+        40,
+        59
+      ]
+    },
+    "barrier": {
+      "start": 28,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 30,
+      "hit_frame": 18,
+      "loop": false,
+      "times": [
+        0,
+        10,
+        18,
+        29
+      ]
+    }
+  },
+  "ground": [
+    182.2,
+    345.0
+  ],
+  "content_height": 315
+}
