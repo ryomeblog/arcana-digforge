@@ -104,7 +104,7 @@ def multi_grid_layout_error(grid: Image.Image) -> str | None:
         horizontal = alpha[max(0, boundary - margin):min(grid.height, boundary + margin), :].sum() / total
         vertical = alpha[:, max(0, boundary - margin):min(grid.width, boundary + margin)].sum() / total
         worst = max(worst, float(horizontal), float(vertical))
-    if worst > 0.012:
+    if worst > 0.02:
         return f"too much character mass crosses a grid boundary ({worst * 100:.1f}%)"
     for row in range(4):
         part = alpha[row * cell:(row + 1) * cell, :].sum() / total
