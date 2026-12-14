@@ -63,7 +63,7 @@ def clean_character_alpha(im: Image.Image) -> Image.Image:
                     continue
                 x, y, w, h, area = [int(v) for v in stats[label]]
                 touches_edge = y <= edge or x <= edge or x + w >= im.width - edge or y + h >= im.height - edge
-                if touches_edge and area < max(24, main_area * 0.1):
+                if touches_edge and area < max(24, main_area * 0.03):
                     alpha[labels == label] = 0
     except Exception:
         pass
