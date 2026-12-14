@@ -1,0 +1,82 @@
+{
+  "cell_width": 256,
+  "cell_height": 256,
+  "columns": 4,
+  "animations": {
+    "idle": {
+      "start": 0,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 24,
+      "hit_frame": 14,
+      "loop": true,
+      "times": [
+        0,
+        6,
+        12,
+        18
+      ]
+    },
+    "walk": {
+      "start": 4,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 24,
+      "hit_frame": 14,
+      "loop": true,
+      "times": [
+        0,
+        6,
+        12,
+        18
+      ]
+    },
+    "attack_scarlet_rain": {
+      "start": 8,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 60,
+      "hit_frame": 44,
+      "loop": false,
+      "times": [
+        0,
+        24,
+        44,
+        59
+      ]
+    },
+    "hurt": {
+      "start": 12,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 12,
+      "hit_frame": 7,
+      "loop": false,
+      "times": [
+        0,
+        4,
+        7,
+        11
+      ]
+    },
+    "death": {
+      "start": 16,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 36,
+      "hit_frame": 22,
+      "loop": false,
+      "times": [
+        0,
+        12,
+        22,
+        35
+      ]
+    }
+  },
+  "ground": [
+    109.63,
+    242.0
+  ],
+  "content_height": 235
+}
