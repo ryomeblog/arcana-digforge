@@ -1,0 +1,110 @@
+{
+  "cell_width": 384,
+  "cell_height": 384,
+  "columns": 4,
+  "animations": {
+    "idle": {
+      "start": 0,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 36,
+      "hit_frame": 22,
+      "loop": true,
+      "times": [
+        0,
+        9,
+        18,
+        27
+      ]
+    },
+    "walk": {
+      "start": 4,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 24,
+      "hit_frame": 14,
+      "loop": true,
+      "times": [
+        0,
+        6,
+        12,
+        18
+      ]
+    },
+    "hurt": {
+      "start": 8,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 14,
+      "hit_frame": 8,
+      "loop": false,
+      "times": [
+        0,
+        4,
+        8,
+        13
+      ]
+    },
+    "death": {
+      "start": 12,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 44,
+      "hit_frame": 26,
+      "loop": false,
+      "times": [
+        0,
+        14,
+        26,
+        43
+      ]
+    },
+    "roar": {
+      "start": 16,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 40,
+      "hit_frame": 22,
+      "loop": false,
+      "times": [
+        0,
+        12,
+        22,
+        39
+      ]
+    },
+    "attack_magma_slam": {
+      "start": 20,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 44,
+      "hit_frame": 28,
+      "loop": false,
+      "times": [
+        0,
+        15,
+        28,
+        43
+      ]
+    },
+    "attack_lava_boulder": {
+      "start": 24,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 46,
+      "hit_frame": 34,
+      "loop": false,
+      "times": [
+        0,
+        19,
+        34,
+        45
+      ]
+    }
+  },
+  "ground": [
+    185.5,
+    375.0
+  ],
+  "content_height": 343
+}
