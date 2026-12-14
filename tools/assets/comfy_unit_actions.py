@@ -267,9 +267,9 @@ def write_unit_motion_strip(unit_id: str, motion: dict, frames: list[Image.Image
 def arrange_motion_rows(group: list[dict]) -> list[dict]:
     # Qwen は行ラベルを完全には追跡せず、最も動きの大きいモーションをしばしば2行目へ置く。
     # その傾向に合わせ、先頭が idle/walk のグループでは主動作を2行目、walkを3行目へ配置する。
-    if len(group) < 3 or group[0]["id"] != "idle" or group[1]["id"] != "walk":
+    if len(group) < 3 or "idle" not in group[0]["id"] or "walk" not in group[1]["id"]:
         return group
-    action_index = next((index for index in range(2, len(group)) if group[index]["id"] not in ("hurt", "death")), None)
+    action_index = next((index for index in range(2, len(group)) if not any(key in group[index]["id"] for key in ("hurt", "death", "idle", "walk"))), None)
     if action_index is None:
         return group
     action = group[action_index]
