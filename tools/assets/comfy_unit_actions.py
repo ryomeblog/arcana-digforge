@@ -53,7 +53,7 @@ def clean_character_alpha(im: Image.Image) -> Image.Image:
     return Image.fromarray(data, "RGBA")
 
 
-def valid_cell(path: Path) -> bool:
+def valid_cell(path: Path, *, check_edges: bool = True) -> bool:
     try:
         im = Image.open(path).convert("RGBA")
         x0, y0, x1, y1 = alpha_bbox(im)
@@ -61,11 +61,37 @@ def valid_cell(path: Path) -> bool:
             return False
         # セル端へ達しているものは、行ずれ・サイズ超過で欠けている可能性が高い。
         inset = max(4, im.width // 42)
-        if x0 <= inset + 1 or y0 <= inset + 1 or x1 >= im.width - inset or y1 >= im.height - inset:
+        if check_edges and (x0 <= inset + 1 or y0 <= inset + 1 or x1 >= im.width - inset or y1 >= im.height - inset):
             return False
         return True
     except Exception:
         return False
+
+
+def multi_grid_layout_error(grid: Image.Image) -> str | None:
+    data = np.asarray(grid.convert("RGBA"))
+    alpha = data[:, :, 3] > 10
+    total = int(alpha.sum())
+    if total < grid.width * grid.height * 0.01:
+        return "grid is mostly empty"
+    outer = int(alpha[0, :].sum() + alpha[-1, :].sum() + alpha[:, 0].sum() + alpha[:, -1].sum()) / total
+    if outer > 0.005:
+        return f"character mass reaches the outer image edge ({outer * 100:.1f}%)"
+    cell = grid.width // 4
+    margin = max(6, cell // 32)
+    worst = 0.0
+    for boundary in (cell, cell * 2, cell * 3):
+        horizontal = alpha[max(0, boundary - margin):min(grid.height, boundary + margin), :].sum() / total
+        vertical = alpha[:, max(0, boundary - margin):min(grid.width, boundary + margin)].sum() / total
+        worst = max(worst, float(horizontal), float(vertical))
+    if worst > 0.025:
+        return f"too much character mass crosses a grid boundary ({worst * 100:.1f}%)"
+    for row in range(4):
+        for col in range(4):
+            part = alpha[row * cell:(row + 1) * cell, col * cell:(col + 1) * cell].sum() / total
+            if part < 0.02:
+                return f"cell r{row + 1}k{col + 1} is nearly empty"
+    return None
 
 
 def motion_work_path(unit_id: str, motion_id: str) -> Path:
@@ -141,7 +167,7 @@ def make_motion(unit_id: str, motion_id: str, *, force: bool = False, seed: int 
                 cell = cell.resize((half_w, half_h), Image.Resampling.LANCZOS)
                 raw_cell = RAW / f"{prefix}_k{index + 1}.png"
                 cell.save(raw_cell)
-                if not valid_cell(raw_cell):
+                if not valid_cell(raw_cell, check_edges=False):
                     raise RuntimeError(f"character validation failed: cell {index + 1}")
                 side = min(half_w, half_h)
                 square = Image.new("RGBA", (side, side), (0, 0, 0, 0))
@@ -222,6 +248,9 @@ def split_unit_multi_grid(unit_id: str, motions: list[dict], grid_path: Path, *,
     grid = Image.open(grid_path).convert("RGBA")
     if grid.width != grid.height or grid.width < 512:
         raise ValueError(f"unexpected unit multi-grid size: {grid.size}")
+    layout_error = multi_grid_layout_error(grid)
+    if layout_error:
+        raise RuntimeError("grid layout validation failed: " + layout_error)
     grid_cell = grid.width // 4
     rows: list[list[Image.Image]] = []
     valid_rows: list[bool] = []
@@ -237,7 +266,7 @@ def split_unit_multi_grid(unit_id: str, motions: list[dict], grid_path: Path, *,
             cell.alpha_composite(inner, (inset, inset))
             raw_cell = RAW / f"{grid_path.stem}_r{row + 1}_k{col + 1}.png"
             cell.save(raw_cell)
-            if not valid_cell(raw_cell):
+            if not valid_cell(raw_cell, check_edges=False):
                 valid = False
             frames.append(clean_character_alpha(cell).resize((cell_size, cell_size), Image.Resampling.LANCZOS))
         rows.append(frames)
