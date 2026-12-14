@@ -184,7 +184,7 @@ def make_motion(unit_id: str, motion_id: str, *, force: bool = False, seed: int 
                 cell = cell.resize((half_w, half_h), Image.Resampling.LANCZOS)
                 raw_cell = RAW / f"{prefix}_k{index + 1}.png"
                 cell.save(raw_cell)
-                if not valid_cell(raw_cell, check_edges=False):
+                if not valid_cell(raw_cell):
                     raise RuntimeError(f"character validation failed: cell {index + 1}")
                 side = min(half_w, half_h)
                 square = Image.new("RGBA", (side, side), (0, 0, 0, 0))
@@ -229,6 +229,8 @@ def prefer_terminal_death_frames(rows: list[list[Image.Image]], primary_row: int
 
     candidate_rows = {primary_row}
     candidate_rows.update(index for index in range(motion_count, 4) if valid_rows[index])
+    best_row = max(candidate_rows, key=lambda row: aspect(rows[row][3]) / max(aspect(rows[row][0]), 0.001))
+    frames = list(rows[best_row])
     best_score = aspect(frames[3]) / max(aspect(frames[0]), 0.001)
     best_frame = frames[3]
     for row in sorted(candidate_rows):
