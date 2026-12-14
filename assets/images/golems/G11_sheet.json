@@ -1,0 +1,82 @@
+{
+  "cell_width": 256,
+  "cell_height": 256,
+  "columns": 4,
+  "animations": {
+    "idle": {
+      "start": 0,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 24,
+      "hit_frame": 14,
+      "loop": true,
+      "times": [
+        0,
+        6,
+        12,
+        18
+      ]
+    },
+    "walk": {
+      "start": 4,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 24,
+      "hit_frame": 14,
+      "loop": true,
+      "times": [
+        0,
+        6,
+        12,
+        18
+      ]
+    },
+    "heal_rain_call": {
+      "start": 8,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 48,
+      "hit_frame": 32,
+      "loop": false,
+      "times": [
+        0,
+        18,
+        32,
+        47
+      ]
+    },
+    "hurt": {
+      "start": 12,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 12,
+      "hit_frame": 7,
+      "loop": false,
+      "times": [
+        0,
+        4,
+        7,
+        11
+      ]
+    },
+    "death": {
+      "start": 16,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 30,
+      "hit_frame": 18,
+      "loop": false,
+      "times": [
+        0,
+        10,
+        18,
+        29
+      ]
+    }
+  },
+  "ground": [
+    123.64,
+    250.0
+  ],
+  "content_height": 237
+}
