@@ -77,7 +77,10 @@ def clean_character_alpha(im: Image.Image) -> Image.Image:
 
 def valid_cell(path: Path, *, check_edges: bool = True) -> bool:
     try:
-        im = Image.open(path).convert("RGBA")
+        # 生成直後のセルには全面へ薄いノイズアルファが残ることがある。
+        # 生アルファを検証すると背景ノイズをセル端欠けと誤認するため、
+        # 本体抽出後のアルファで寸法・端接続を判定する。
+        im = clean_character_alpha(Image.open(path))
         x0, y0, x1, y1 = alpha_bbox(im)
         if (x1 - x0) <= im.width * 0.08 or (y1 - y0) <= im.height * 0.1:
             return False

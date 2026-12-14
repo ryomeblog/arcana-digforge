@@ -103,7 +103,10 @@ def valid_result(path: Path, need_alpha: bool) -> bool:
 		if not need_alpha:
 			return True
 		lo, hi, transparent = alpha_stats(path)
-		return lo == 0 and hi > 0 and 0.01 < transparent < 0.98
+		# Qwen は透明部分へ 1〜15 程度の薄いノイズアルファを残すことがある。
+		# 後段の抽出では 20 未満を透明として扱うため、ゼロ完全一致だけでなく
+		# 十分な面積の薄い透明ノイズがある結果も受け入れる。
+		return lo < 16 and hi > 0 and 0.01 < transparent < 0.98
 	except (OSError, ValueError):
 		return False
 
