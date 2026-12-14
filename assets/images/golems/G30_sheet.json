@@ -1,0 +1,152 @@
+{
+  "cell_width": 256,
+  "cell_height": 256,
+  "columns": 4,
+  "animations": {
+    "idle": {
+      "start": 0,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 30,
+      "hit_frame": 18,
+      "loop": true,
+      "times": [
+        0,
+        8,
+        15,
+        22
+      ]
+    },
+    "walk": {
+      "start": 4,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 24,
+      "hit_frame": 14,
+      "loop": true,
+      "times": [
+        0,
+        6,
+        12,
+        18
+      ]
+    },
+    "attack_crystal_claw": {
+      "start": 8,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 40,
+      "hit_frame": 22,
+      "loop": false,
+      "times": [
+        0,
+        12,
+        22,
+        39
+      ]
+    },
+    "takeoff": {
+      "start": 12,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 24,
+      "hit_frame": 14,
+      "loop": false,
+      "times": [
+        0,
+        8,
+        14,
+        23
+      ]
+    },
+    "fly_hover": {
+      "start": 16,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 24,
+      "hit_frame": 14,
+      "loop": true,
+      "times": [
+        0,
+        6,
+        12,
+        18
+      ]
+    },
+    "attack_sky_breath": {
+      "start": 20,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 60,
+      "hit_frame": 36,
+      "loop": false,
+      "times": [
+        0,
+        20,
+        36,
+        59
+      ]
+    },
+    "land": {
+      "start": 24,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 20,
+      "hit_frame": 12,
+      "loop": false,
+      "times": [
+        0,
+        7,
+        12,
+        19
+      ]
+    },
+    "hurt": {
+      "start": 28,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 16,
+      "hit_frame": 10,
+      "loop": false,
+      "times": [
+        0,
+        6,
+        10,
+        15
+      ]
+    },
+    "death": {
+      "start": 32,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 40,
+      "hit_frame": 24,
+      "loop": false,
+      "times": [
+        0,
+        13,
+        24,
+        39
+      ]
+    },
+    "spawn": {
+      "start": 36,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 45,
+      "hit_frame": 27,
+      "loop": false,
+      "times": [
+        0,
+        15,
+        27,
+        44
+      ]
+    }
+  },
+  "ground": [
+    91.54,
+    210.0
+  ],
+  "content_height": 179
+}

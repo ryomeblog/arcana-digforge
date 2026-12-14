@@ -586,6 +586,10 @@ def combine(unit_id: str, *, force: bool = False) -> Path:
             ground = part_ground
         dx = float(ground[0]) - float(part_ground[0])
         dy = float(ground[1]) - float(part_ground[1])
+        # 生成時点で同じ中心・基線へ揃っているため、翼尾や崩壊破片に偏った
+        # 推定groundへ過剰に引きずらない。大きな補正はセル端欠けの原因になる。
+        dx = max(-12.0, min(12.0, dx))
+        dy = max(-12.0, min(12.0, dy))
         frames.extend(translate_frame(frame, dx, dy) for frame in part)
         logical = int(motion.get("frames", 30))
         hit = int(motion.get("hit_frame", round(logical * 0.6)))
