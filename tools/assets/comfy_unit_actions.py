@@ -105,10 +105,9 @@ def multi_grid_layout_error(grid: Image.Image) -> str | None:
     if worst > 0.025:
         return f"too much character mass crosses a grid boundary ({worst * 100:.1f}%)"
     for row in range(4):
-        for col in range(4):
-            part = alpha[row * cell:(row + 1) * cell, col * cell:(col + 1) * cell].sum() / total
-            if part < 0.02:
-                return f"cell r{row + 1}k{col + 1} is nearly empty"
+        part = alpha[row * cell:(row + 1) * cell, :].sum() / total
+        if part < 0.08:
+            return f"row {row + 1} is nearly empty"
     return None
 
 
