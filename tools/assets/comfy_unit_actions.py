@@ -329,7 +329,8 @@ def make_multi_motions(unit_id: str, *, force: bool = False, seed: int = 16000, 
         rows = list(group)
         while len(rows) < 4:
             rows.append(rows[-1])
-        grid_path = RAW / f"unit_{unit_id}_multi{group_index // 4 + 1}_grid.png"
+        grid_label = str(group_index // 4 + 1) + ("_partial" if len(group) < 4 else "")
+        grid_path = RAW / f"unit_{unit_id}_multi{grid_label}_grid.png"
         prompt = multi_motion_prompt(design, rows)
         print(f"[{time.strftime('%H:%M:%S')}] {unit_id} multi-motion grid {group_index // 4 + 1}: {[m['id'] for m in group]}", flush=True)
         last_error: Exception | None = None
@@ -342,7 +343,7 @@ def make_multi_motions(unit_id: str, *, force: bool = False, seed: int = 16000, 
                 break
             except Exception as exc:
                 last_error = exc
-                print(f"retry {unit_id} grid {group_index // 4 + 1}: {exc}", flush=True)
+                print(f"retry {unit_id} grid {grid_label}: {exc}", flush=True)
         else:
             raise RuntimeError(str(last_error))
     return outputs
