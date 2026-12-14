@@ -75,6 +75,26 @@ def clean_character_alpha(im: Image.Image) -> Image.Image:
     return Image.fromarray(data, "RGBA")
 
 
+
+def split_bands_error(im: Image.Image) -> str | None:
+    """上下に分断された二重化・抽出ずれの検出。中央域に完全な空白行があり、
+    上下両側に十分な質量がある場合は分裂とみなす(death/spawn等の終端系では呼ばない)。"""
+    data = np.asarray(im.convert("RGBA"))
+    alpha = (data[:, :, 3] > 40).astype(np.uint8)
+    h = alpha.shape[0]
+    prof = alpha.sum(axis=1)
+    total = int(prof.sum())
+    if total == 0:
+        return None
+    for y in range(int(h * 0.22), int(h * 0.78)):
+        if prof[y] <= 1:
+            above = float(prof[:y].sum()) / total
+            below = float(prof[y + 1:].sum()) / total
+            if above > 0.18 and below > 0.18:
+                return f"split into horizontal bands at row {y} (above {above:.2f} / below {below:.2f})"
+    return None
+
+
 def valid_cell(path: Path, *, check_edges: bool = True) -> bool:
     try:
         # 生成直後のセルには全面へ薄いノイズアルファが残ることがある。
@@ -95,6 +115,11 @@ def valid_cell(path: Path, *, check_edges: bool = True) -> bool:
 
 def valid_motion_cell(path: Path, motion_id: str, index: int, *, check_edges: bool = True) -> bool:
     if valid_cell(path, check_edges=check_edges):
+        if not (motion_id == "death" or motion_id == "spawn" or "evade" in motion_id):
+            err = split_bands_error(clean_character_alpha(Image.open(path).convert("RGBA")))
+            if err:
+                print(f"reject split cell: {err}", flush=True)
+                return False
         return True
     if not (motion_id == "death" or motion_id == "spawn" or "evade" in motion_id):
         return False
@@ -580,6 +605,14 @@ def combine(unit_id: str, *, force: bool = False) -> Path:
         path = motion_work_path(unit_id, mid)
         meta = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
         part = split_motion_sheet(path, 4)
+        # 敵は進行方向(右)を向く必要があるが、生成は参照ポートレートの向きに
+        # 引きずられて混在する。flipマーカーがあるユニットは結合時に水平反転する。
+        flip_spec = motion_work_path(unit_id, mid).parent / "flip.txt"
+        if flip_spec.exists():
+            # "flip"単体=全モーション反転。モーション名の列挙なら該当のみ反転。
+            spec = flip_spec.read_text(encoding="utf-8").split()
+            if "flip" in spec or mid in spec:
+                part = [frame.transpose(Image.FLIP_LEFT_RIGHT) for frame in part]
         if is_locomotion_motion(mid):
             part = stabilize_locomotion_frames(part)
         if index == 0:
