@@ -57,7 +57,13 @@ def valid_cell(path: Path) -> bool:
     try:
         im = Image.open(path).convert("RGBA")
         x0, y0, x1, y1 = alpha_bbox(im)
-        return (x1 - x0) > im.width * 0.08 and (y1 - y0) > im.height * 0.1
+        if (x1 - x0) <= im.width * 0.08 or (y1 - y0) <= im.height * 0.1:
+            return False
+        # セル端へ達しているものは、行ずれ・サイズ超過で欠けている可能性が高い。
+        inset = max(4, im.width // 42)
+        if x0 <= inset + 1 or y0 <= inset + 1 or x1 >= im.width - inset or y1 >= im.height - inset:
+            return False
+        return True
     except Exception:
         return False
 
