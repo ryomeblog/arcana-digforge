@@ -49,9 +49,13 @@ def clean_character_alpha(im: Image.Image) -> Image.Image:
     data = np.asarray(im).copy()
     alpha = data[:, :, 3].copy()
     alpha[alpha < 24] = 0
-    # 行またぎで混ざった小さな欠片だけを落とす。death の破片など中央側の独立パーツは残す。
+    # Qwen の透明背景には全面へ薄いノイズアルファが残ることがある。
+    # 不透明な本体に接したアンチエイリアスだけ残し、背景ノイズは除去する。
     try:
         import cv2
+        core = (alpha >= 128).astype("uint8")
+        near_core = cv2.dilate(core, np.ones((3, 3), np.uint8), iterations=1).astype(bool)
+        alpha[(alpha < 128) & (~near_core)] = 0
         mask = (alpha > 0).astype("uint8")
         count, labels, stats, _centers = cv2.connectedComponentsWithStats(mask, connectivity=8)
         if count > 2:
