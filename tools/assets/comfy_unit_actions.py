@@ -88,7 +88,9 @@ def valid_cell(path: Path, *, check_edges: bool = True) -> bool:
 
 def multi_grid_layout_error(grid: Image.Image) -> str | None:
     data = np.asarray(grid.convert("RGBA"))
-    alpha = data[:, :, 3] > 10
+    # Qwen の透明背景には薄いノイズアルファが全面へ残ることがあるため、
+    # レイアウト検証では輪郭・本体が確実に含まれる実用アルファだけを見る。
+    alpha = data[:, :, 3] > 30
     total = int(alpha.sum())
     if total < grid.width * grid.height * 0.01:
         return "grid is mostly empty"
