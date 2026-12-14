@@ -273,18 +273,33 @@ def is_locomotion_motion(motion_id: str) -> bool:
     return motion_id == "walk" or motion_id.startswith(("walk", "fly", "float", "hover", "dash")) or motion_id.endswith("idle")
 
 
+def locomotion_measure(frame: Image.Image) -> tuple[float, float]:
+    # 薄いノイズや飛沫ではなく、不透明な本体の重心と下端を測る。
+    data = np.asarray(frame.convert("RGBA"))
+    alpha = data[:, :, 3].astype(np.float32)
+    mask = alpha >= 128
+    if int(mask.sum()) < 64:
+        mask = alpha >= 30
+    ys, xs = np.where(mask)
+    if len(xs) == 0:
+        box = alpha_bbox(frame)
+        return float(box[0] + box[2]) * 0.5, float(box[3])
+    weights = alpha[ys, xs]
+    return float(np.average(xs, weights=weights)), float(ys.max() + 1)
+
+
 def stabilize_locomotion_frames(frames: list[Image.Image]) -> list[Image.Image]:
-    # 生成キーフレームはセル内の中心・足元がわずかにずれやすい。
-    # 移動・待機系だけ身体の中心と下端をそろえ、クロスフェード中の瞬間移動を防ぐ。
-    boxes = [alpha_bbox(frame) for frame in frames]
-    centers = [float(box[0] + box[2]) * 0.5 for box in boxes]
-    bottoms = [float(box[3]) for box in boxes]
+    # 生成キーフレームはセル内の中心・足元がずれやすい。
+    # 移動・待機系だけ身体の重心と下端をそろえ、クロスフェード中の瞬間移動を防ぐ。
+    measures = [locomotion_measure(frame) for frame in frames]
+    centers = [measure[0] for measure in measures]
+    bottoms = [measure[1] for measure in measures]
     target_x = float(np.median(centers))
     target_bottom = float(np.median(bottoms))
     stabilized: list[Image.Image] = []
-    for frame, box in zip(frames, boxes, strict=True):
-        dx = target_x - float(box[0] + box[2]) * 0.5
-        dy = target_bottom - float(box[3])
+    for frame, measure in zip(frames, measures, strict=True):
+        dx = target_x - measure[0]
+        dy = target_bottom - measure[1]
         stabilized.append(translate_frame(frame, dx, dy))
     return stabilized
 
