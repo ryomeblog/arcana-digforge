@@ -1,0 +1,96 @@
+{
+  "cell_width": 384,
+  "cell_height": 384,
+  "columns": 4,
+  "animations": {
+    "fly_idle": {
+      "start": 0,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 30,
+      "hit_frame": 18,
+      "loop": true,
+      "times": [
+        0,
+        8,
+        15,
+        22
+      ]
+    },
+    "fly": {
+      "start": 4,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 30,
+      "hit_frame": 18,
+      "loop": true,
+      "times": [
+        0,
+        8,
+        15,
+        22
+      ]
+    },
+    "attack_nebula_mist": {
+      "start": 8,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 66,
+      "hit_frame": 42,
+      "loop": false,
+      "times": [
+        0,
+        23,
+        42,
+        65
+      ]
+    },
+    "hurt": {
+      "start": 12,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 14,
+      "hit_frame": 8,
+      "loop": false,
+      "times": [
+        0,
+        4,
+        8,
+        13
+      ]
+    },
+    "death": {
+      "start": 16,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 48,
+      "hit_frame": 29,
+      "loop": false,
+      "times": [
+        0,
+        16,
+        29,
+        47
+      ]
+    },
+    "spawn": {
+      "start": 20,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 60,
+      "hit_frame": 36,
+      "loop": false,
+      "times": [
+        0,
+        20,
+        36,
+        59
+      ]
+    }
+  },
+  "ground": [
+    160.45,
+    322.0
+  ],
+  "content_height": 291
+}
