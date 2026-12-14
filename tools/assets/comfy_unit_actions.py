@@ -90,6 +90,28 @@ def valid_cell(path: Path, *, check_edges: bool = True) -> bool:
         return False
 
 
+def valid_motion_cell(path: Path, motion_id: str, index: int, *, check_edges: bool = True) -> bool:
+    if valid_cell(path, check_edges=check_edges):
+        return True
+    if not (motion_id == "death" or motion_id == "spawn" or "evade" in motion_id):
+        return False
+    # 砂・瓦礫へ崩れる・そこから形成されるモーションでは、完全なキャラクターが
+    # 写らないフレームが正しい。ノイズだけは通さず、低い砂丘や散った破片は許可する。
+    try:
+        im = Image.open(path).convert("RGBA")
+        data = np.asarray(im)
+        alpha = data[:, :, 3]
+        area = float((alpha > 30).mean())
+        if area < 0.004:
+            return False
+        box = alpha_bbox(im)
+        width_ratio = (box[2] - box[0]) / im.width
+        height_ratio = (box[3] - box[1]) / im.height
+        return width_ratio > 0.16 or height_ratio > 0.035 or area > 0.025
+    except Exception:
+        return False
+
+
 def multi_grid_layout_error(grid: Image.Image) -> str | None:
     data = np.asarray(grid.convert("RGBA"))
     # Qwen の透明背景には薄いノイズアルファが全面へ残ることがあるため、
@@ -115,6 +137,56 @@ def multi_grid_layout_error(grid: Image.Image) -> str | None:
         if part < 0.08:
             return f"row {row + 1} is nearly empty"
     return None
+
+
+def detect_horizontal_row_bands(grid: Image.Image) -> list[tuple[int, int, float]]:
+    # 4行指定でも、Qwenが5〜6行へ詰めて描くことがある。
+    # 透過本体の水平投影から帯の数を数え、標準4行検証に失敗したときだけ使う。
+    data = np.asarray(grid.convert("RGBA"))
+    alpha = data[:, :, 3] > 30
+    projection = alpha.sum(axis=1).astype(np.float32)
+    if float(projection.max()) <= 0.0:
+        return []
+    kernel_size = max(15, grid.height // 40)
+    if kernel_size % 2 == 0:
+        kernel_size += 1
+    kernel = np.ones(kernel_size, dtype=np.float32) / float(kernel_size)
+    smooth = np.convolve(projection, kernel, mode="same")
+    threshold = float(smooth.max()) * 0.08
+    segments: list[tuple[int, int, float]] = []
+    start = None
+    for y, active in enumerate(smooth > threshold):
+        if active and start is None:
+            start = y
+        if start is not None and (not active or y == len(smooth) - 1):
+            end = y if not active else y + 1
+            mass = float(projection[start:end].sum()) if end > start else 0.0
+            if end - start > max(12, grid.height // 64) and mass > float(projection.sum()) * 0.03:
+                segments.append((start, end, mass))
+            start = None
+    return segments
+
+
+def detect_horizontal_row_count(grid: Image.Image) -> int | None:
+    segments = detect_horizontal_row_bands(grid)
+    if 5 <= len(segments) <= 7:
+        return len(segments)
+    return None
+
+
+def scaled_compressed_cell(cell: Image.Image, grid_cell: int, scale: float) -> Image.Image:
+    scaled_width = max(1, round(cell.width * scale))
+    scaled_height = max(1, round(cell.height * scale))
+    resized = cell.resize((scaled_width, scaled_height), Image.Resampling.LANCZOS)
+    output = Image.new("RGBA", (grid_cell, grid_cell), (0, 0, 0, 0))
+    if scaled_width > grid_cell:
+        x_crop = (scaled_width - grid_cell) // 2
+        resized = resized.crop((x_crop, 0, x_crop + grid_cell, scaled_height))
+        scaled_width = grid_cell
+    x0 = max(0, (grid_cell - scaled_width) // 2)
+    y0 = max(0, grid_cell - scaled_height - max(2, grid_cell // 64))
+    output.alpha_composite(resized, (x0, y0))
+    return output
 
 
 def motion_work_path(unit_id: str, motion_id: str) -> Path:
@@ -190,7 +262,7 @@ def make_motion(unit_id: str, motion_id: str, *, force: bool = False, seed: int 
                 cell = cell.resize((half_w, half_h), Image.Resampling.LANCZOS)
                 raw_cell = RAW / f"{prefix}_k{index + 1}.png"
                 cell.save(raw_cell)
-                if not valid_cell(raw_cell):
+                if not valid_motion_cell(raw_cell, motion_id, index):
                     raise RuntimeError(f"character validation failed: cell {index + 1}")
                 side = min(half_w, half_h)
                 square = Image.new("RGBA", (side, side), (0, 0, 0, 0))
@@ -342,24 +414,70 @@ def split_unit_multi_grid(unit_id: str, motions: list[dict], grid_path: Path, *,
     if grid.width != grid.height or grid.width < 512:
         raise ValueError(f"unexpected unit multi-grid size: {grid.size}")
     layout_error = multi_grid_layout_error(grid)
+    row_count = 4
     if layout_error:
-        raise RuntimeError("grid layout validation failed: " + layout_error)
+        row_bands = detect_horizontal_row_bands(grid)
+        detected_rows = len(row_bands) if 5 <= len(row_bands) <= 7 else None
+        if detected_rows is None:
+            raise RuntimeError("grid layout validation failed: " + layout_error)
+        row_count = detected_rows
+        print(f"{unit_id}: use adaptive {row_count}-row grid split after layout error: {layout_error}", flush=True)
+    else:
+        row_bands = []
     grid_cell = grid.width // 4
+    row_bounds: list[tuple[int, int]] = []
+    if row_count == 4:
+        row_bounds = [(row * grid_cell, (row + 1) * grid_cell) for row in range(4)]
+    else:
+        for row in range(4):
+            start_band = row_bands[row]
+            # 上下の帯の隙間の中点を境界にすると、次行の欠片を拾わない。
+            previous_end = row_bands[row - 1][1] if row > 0 else 0
+            y0 = 0 if row == 0 else (previous_end + start_band[0]) // 2
+            next_start = row_bands[row + 1][0] if row + 1 < len(row_bands) else grid.height
+            y1 = grid.height if row + 1 == len(row_bands) else (start_band[1] + next_start) // 2
+            row_bounds.append((y0, y1))
     rows: list[list[Image.Image]] = []
     valid_rows: list[bool] = []
     for row in range(4):
         frames: list[Image.Image] = []
         valid = True
+        raw_cells: list[Image.Image] = []
         for col in range(4):
             inset = max(4, grid_cell // 42)
             x0 = col * grid_cell
-            y0 = row * grid_cell
-            inner = grid.crop((x0 + inset, y0 + inset, x0 + grid_cell - inset, y0 + grid_cell - inset))
-            cell = Image.new("RGBA", (grid_cell, grid_cell), (0, 0, 0, 0))
-            cell.alpha_composite(inner, (inset, inset))
+            if row_count == 4:
+                y0 = row * grid_cell
+                inner = grid.crop((x0 + inset, y0 + inset, x0 + grid_cell - inset, y0 + grid_cell - inset))
+                cell = Image.new("RGBA", (grid_cell, grid_cell), (0, 0, 0, 0))
+                cell.alpha_composite(inner, (inset, inset))
+            else:
+                y0, y1 = row_bounds[row]
+                cell = grid.crop((x0, y0, x0 + grid_cell, y1))
+            raw_cells.append(cell)
+        if row_count != 4:
+            # 余分な行へ詰められたグリッドでは、セル高さが4行想定より低い。
+            # 同じ行の4フレームへ同じ倍率を掛け、横にはみ出しすぎる場合だけ倍率を下げる。
+            scale = grid_cell / max(1.0, float(row_bounds[row][1] - row_bounds[row][0]))
+            widths = []
+            for cell in raw_cells:
+                try:
+                    box = alpha_bbox(cell)
+                    widths.append(box[2] - box[0])
+                except ValueError:
+                    pass
+            if widths:
+                limit = grid_cell * 0.92
+                widest = max(widths) * scale
+                if widest > limit:
+                    scale *= limit / widest
+            raw_cells = [scaled_compressed_cell(cell, grid_cell, scale) for cell in raw_cells]
+        for col, cell in enumerate(raw_cells):
             raw_cell = RAW / f"{grid_path.stem}_r{row + 1}_k{col + 1}.png"
             cell.save(raw_cell)
-            if not valid_cell(raw_cell, check_edges=False):
+            if row < len(motions) and not valid_motion_cell(raw_cell, motions[row]["id"], col, check_edges=False):
+                valid = False
+            elif row >= len(motions) and not valid_cell(raw_cell, check_edges=False):
                 valid = False
             frames.append(clean_character_alpha(cell).resize((cell_size, cell_size), Image.Resampling.LANCZOS))
         rows.append(frames)
@@ -368,7 +486,7 @@ def split_unit_multi_grid(unit_id: str, motions: list[dict], grid_path: Path, *,
     bad: list[str] = []
     for row, motion in enumerate(motions):
         if not valid_rows[row]:
-            # 余った行は最後のモーションの複製なので、その予備としてだけ使う。
+            # 余った行は最後のモーションの予備なので、その予備としてだけ使う。
             backup = None
             if row == len(motions) - 1:
                 backup = next((index for index in range(len(motions), 4) if valid_rows[index]), None)

@@ -120,18 +120,58 @@ def download(base: str, info: dict, dst: Path) -> None:
 
 
 def force_edge_background_alpha(path: Path) -> bool:
-	## まれに透明化指示を無視して不透明背景が返る。端から連結した単色背景だけを透過へ救済する。
+	## 不透明な背景を透過へ救済する。単色端だけでなく、輝度・彩度の異なる複数候補を作り、
+	## 大きくまとまった前景を残せた候補を選ぶ。暗い装甲や黒い輪郭を削りすぎないことが目的。
 	try:
 		import cv2
 		import numpy as np
 		from PIL import Image
 		im = Image.open(path).convert("RGBA")
 		data = np.asarray(im).copy()
-		rgb = data[:, :, :3].astype(np.int16)
+		rgb_u8 = data[:, :, :3]
+		rgb = rgb_u8.astype(np.int16)
 		alpha = data[:, :, 3]
 		if int(alpha.min()) < 8:
 			return False
 		h, w = alpha.shape
+		total_pixels = h * w
+
+		def postprocess(mask: np.ndarray, *, fill_holes: bool) -> tuple[np.ndarray, list[int]]:
+			fg = mask.astype("uint8")
+			if fill_holes:
+				fg = cv2.morphologyEx(fg, cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8), iterations=1)
+				inverse = (1 - fg).astype("uint8")
+				flood = inverse.copy()
+				flood_mask = np.zeros((h + 2, w + 2), np.uint8)
+				cv2.floodFill(flood, flood_mask, (0, 0), 2)
+				fg = np.clip(fg + (flood == 1).astype("uint8"), 0, 1)
+			count, labels, stats, _centers = cv2.connectedComponentsWithStats(fg, connectivity=8)
+			keep = np.zeros_like(fg)
+			border_labels = set(np.unique(np.concatenate([labels[0, :], labels[-1, :], labels[:, 0], labels[:, -1]])).tolist())
+			areas: list[int] = []
+			for label in range(1, count):
+				area = int(stats[label, cv2.CC_STAT_AREA])
+				if label not in border_labels and area > 100:
+					keep[labels == label] = 1
+					areas.append(area)
+			return keep, areas
+
+		def candidate_score(mask: np.ndarray, areas: list[int]) -> float:
+			fraction = float(mask.mean())
+			if fraction < 0.015 or fraction > 0.75 or not areas:
+				return -1.0
+			normalized = np.asarray(areas, dtype=np.float32) / float(total_pixels)
+			# キャラクター部位が大きな連結成分として残るほど高評価にし、
+			# 背景模様や微小な破片の多い候補を下げる。
+			return float(np.mean(normalized) * 20.0 + min(fraction, 0.4) - len(areas) * 0.002)
+
+		candidates: list[tuple[float, str, np.ndarray]] = []
+
+		def add_candidate(name: str, mask: np.ndarray, *, fill_holes: bool = False) -> None:
+			keep, areas = postprocess(mask, fill_holes=fill_holes)
+			candidates.append((candidate_score(keep, areas), name, keep))
+
+		# 既存方式: 端の中央色に近い領域を背景とみなす。平坦な背景では最も輪郭を保てる。
 		edge = np.concatenate([rgb[0, :, :], rgb[-1, :, :], rgb[:, 0, :], rgb[:, -1, :]], axis=0)
 		bg = np.median(edge, axis=0)
 		dist = np.sqrt(((rgb - bg) ** 2).sum(axis=2))
@@ -139,13 +179,36 @@ def force_edge_background_alpha(path: Path) -> bool:
 		count, labels = cv2.connectedComponents(near, connectivity=4)
 		border_labels = set(np.unique(np.concatenate([labels[0, :], labels[-1, :], labels[:, 0], labels[:, -1]])).tolist())
 		border_labels.discard(0)
-		if not border_labels:
+		if border_labels:
+			edge_bg = np.isin(labels, list(border_labels))
+			add_candidate("edge-color", (edge_bg == 0) & (alpha > 0), fill_holes=False)
+
+		hsv = cv2.cvtColor(rgb_u8, cv2.COLOR_RGB2HSV)
+		sat = hsv[:, :, 1]
+		val = hsv[:, :, 2]
+		core = (((sat > 45) & (val > 85)) | (val > 145)).astype("uint8")
+		near_core = cv2.dilate(core, np.ones((5, 5), np.uint8), iterations=2).astype(bool)
+		# 明るい本体を種に、接続した暗い輪郭だけを残す。赤黒い背景や影を広げすぎない。
+		add_candidate("bright-core", (core.astype(bool) | ((val > 18) & near_core)), fill_holes=False)
+		# 黒背景の暗色キャラクター向け。輝度だけでは背景模様も拾うことがあるため候補制にする。
+		add_candidate("bright20", val > 20, fill_holes=True)
+		add_candidate("bright35", val > 35, fill_holes=True)
+		add_candidate("bright50", val > 50, fill_holes=True)
+
+		score, name, foreground = max(candidates, key=lambda item: item[0])
+		if score < 0.0:
 			return False
-		bg_mask = np.isin(labels, list(border_labels))
-		if bg_mask.mean() < 0.03 or bg_mask.mean() > 0.96:
+		fraction = float(foreground.mean())
+		if fraction < 0.03 or fraction > 0.96:
 			return False
-		data[:, :, 3] = np.where(bg_mask, 0, alpha)
+		# 1px内側の境界だけを半透明にし、背景色のにじみを残しすぎないようにする。
+		soft = foreground.astype("uint8") * 255
+		eroded = cv2.erode(foreground, np.ones((3, 3), np.uint8), iterations=1)
+		edge_pixels = (foreground.astype(bool) & (eroded == 0))
+		soft[edge_pixels] = 192
+		data[:, :, 3] = soft
 		Image.fromarray(data, "RGBA").save(path)
+		print(f"background removal candidate: {name} score={score:.3f} foreground={fraction:.1%}", flush=True)
 		return True
 	except Exception:
 		return False
