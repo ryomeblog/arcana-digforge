@@ -1,0 +1,110 @@
+{
+  "cell_width": 384,
+  "cell_height": 384,
+  "columns": 4,
+  "animations": {
+    "idle": {
+      "start": 0,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 36,
+      "hit_frame": 22,
+      "loop": true,
+      "times": [
+        0,
+        9,
+        18,
+        27
+      ]
+    },
+    "walk": {
+      "start": 4,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 36,
+      "hit_frame": 22,
+      "loop": true,
+      "times": [
+        0,
+        9,
+        18,
+        27
+      ]
+    },
+    "attack_titan_slam": {
+      "start": 8,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 54,
+      "hit_frame": 34,
+      "loop": false,
+      "times": [
+        0,
+        19,
+        34,
+        53
+      ]
+    },
+    "giant_barrier_deploy": {
+      "start": 12,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 72,
+      "hit_frame": 43,
+      "loop": false,
+      "times": [
+        0,
+        24,
+        43,
+        71
+      ]
+    },
+    "hurt": {
+      "start": 16,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 16,
+      "hit_frame": 10,
+      "loop": false,
+      "times": [
+        0,
+        6,
+        10,
+        15
+      ]
+    },
+    "death": {
+      "start": 20,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 60,
+      "hit_frame": 36,
+      "loop": false,
+      "times": [
+        0,
+        20,
+        36,
+        59
+      ]
+    },
+    "spawn": {
+      "start": 24,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 60,
+      "hit_frame": 36,
+      "loop": false,
+      "times": [
+        0,
+        20,
+        36,
+        59
+      ]
+    }
+  },
+  "ground": [
+    176.82,
+    362.0
+  ],
+  "content_height": 332
+}
