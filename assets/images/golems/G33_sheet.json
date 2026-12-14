@@ -1,0 +1,96 @@
+{
+  "cell_width": 256,
+  "cell_height": 256,
+  "columns": 4,
+  "animations": {
+    "idle": {
+      "start": 0,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 24,
+      "hit_frame": 14,
+      "loop": true,
+      "times": [
+        0,
+        6,
+        12,
+        18
+      ]
+    },
+    "walk": {
+      "start": 4,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 24,
+      "hit_frame": 14,
+      "loop": true,
+      "times": [
+        0,
+        6,
+        12,
+        18
+      ]
+    },
+    "attack_chain_lightning": {
+      "start": 8,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 45,
+      "hit_frame": 28,
+      "loop": false,
+      "times": [
+        0,
+        15,
+        28,
+        44
+      ]
+    },
+    "hurt": {
+      "start": 12,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 12,
+      "hit_frame": 7,
+      "loop": false,
+      "times": [
+        0,
+        4,
+        7,
+        11
+      ]
+    },
+    "death": {
+      "start": 16,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 36,
+      "hit_frame": 22,
+      "loop": false,
+      "times": [
+        0,
+        12,
+        22,
+        35
+      ]
+    },
+    "spawn": {
+      "start": 20,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 30,
+      "hit_frame": 18,
+      "loop": false,
+      "times": [
+        0,
+        10,
+        18,
+        29
+      ]
+    }
+  },
+  "ground": [
+    111.88,
+    249.0
+  ],
+  "content_height": 241
+}
