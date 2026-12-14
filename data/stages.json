@@ -27,7 +27,7 @@
 		"boss": "E06",
 		"spawn_interval": 10.0,
 		"boss_threshold": 0.5,
-		"gold": 400
+		"gold": 500
 	},
 	{
 		"id": "S03",
@@ -42,7 +42,7 @@
 		"boss": "E09",
 		"spawn_interval": 9.0,
 		"boss_threshold": 0.5,
-		"gold": 900
+		"gold": 1350
 	},
 	{
 		"id": "S04",
@@ -57,7 +57,7 @@
 		"boss": "E12",
 		"spawn_interval": 8.0,
 		"boss_threshold": 0.5,
-		"gold": 1600
+		"gold": 2300
 	},
 	{
 		"id": "S05",
@@ -72,7 +72,7 @@
 		"boss": "E15",
 		"spawn_interval": 7.0,
 		"boss_threshold": 0.5,
-		"gold": 2500
+		"gold": 3400
 	},
 	{
 		"id": "S06",
