@@ -1,0 +1,110 @@
+{
+  "cell_width": 256,
+  "cell_height": 256,
+  "columns": 4,
+  "animations": {
+    "idle": {
+      "start": 0,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 30,
+      "hit_frame": 18,
+      "loop": true,
+      "times": [
+        0,
+        8,
+        15,
+        22
+      ]
+    },
+    "walk": {
+      "start": 4,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 30,
+      "hit_frame": 18,
+      "loop": true,
+      "times": [
+        0,
+        8,
+        15,
+        22
+      ]
+    },
+    "attack_twilight_cleave": {
+      "start": 8,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 48,
+      "hit_frame": 28,
+      "loop": false,
+      "times": [
+        0,
+        15,
+        28,
+        47
+      ]
+    },
+    "attack_ragnarok_siege": {
+      "start": 12,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 84,
+      "hit_frame": 60,
+      "loop": false,
+      "times": [
+        0,
+        33,
+        60,
+        83
+      ]
+    },
+    "hurt": {
+      "start": 16,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 14,
+      "hit_frame": 8,
+      "loop": false,
+      "times": [
+        0,
+        4,
+        8,
+        13
+      ]
+    },
+    "death": {
+      "start": 20,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 48,
+      "hit_frame": 29,
+      "loop": false,
+      "times": [
+        0,
+        16,
+        29,
+        47
+      ]
+    },
+    "spawn": {
+      "start": 24,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 60,
+      "hit_frame": 36,
+      "loop": false,
+      "times": [
+        0,
+        20,
+        36,
+        59
+      ]
+    }
+  },
+  "ground": [
+    108.68,
+    227.0
+  ],
+  "content_height": 210
+}
