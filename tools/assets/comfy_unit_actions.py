@@ -266,7 +266,7 @@ def split_unit_multi_grid(unit_id: str, motions: list[dict], grid_path: Path, *,
     return outputs
 
 
-def make_multi_motions(unit_id: str, *, force: bool = False, seed: int = 16000, resolution: int = 0) -> list[Path]:
+def make_multi_motions(unit_id: str, *, force: bool = False, seed: int = 16000, resolution: int = 0, attempts: int = 2) -> list[Path]:
     design, _folder = load_design(unit_id)
     cell_size = cell_size_for(design)
     render_resolution = resolution or cell_size * 4
@@ -285,10 +285,19 @@ def make_multi_motions(unit_id: str, *, force: bool = False, seed: int = 16000, 
         grid_path = RAW / f"unit_{unit_id}_multi{group_index // 4 + 1}_grid.png"
         prompt = multi_motion_prompt(design, rows)
         print(f"[{time.strftime('%H:%M:%S')}] {unit_id} multi-motion grid {group_index // 4 + 1}: {[m['id'] for m in group]}", flush=True)
-        generate(BASE, prompt, grid_path, negative=NEG, seed=seed + int(unit_id[1:]) * 181 + group_index * 37,
-                 steps=8, reference_paths=[reference], resolution=render_resolution, force=True, use_lora=True,
-                 lora_strength=0.7, cfg=1.0, timeout=7200, width=render_resolution, height=render_resolution)
-        outputs.extend(split_unit_multi_grid(unit_id, group, grid_path, overwrite=force))
+        last_error: Exception | None = None
+        for attempt in range(max(1, attempts)):
+            try:
+                generate(BASE, prompt, grid_path, negative=NEG, seed=seed + int(unit_id[1:]) * 181 + group_index * 37 + attempt * 9973,
+                         steps=8, reference_paths=[reference], resolution=render_resolution, force=True, use_lora=True,
+                         lora_strength=0.7, cfg=1.0, timeout=7200, width=render_resolution, height=render_resolution)
+                outputs.extend(split_unit_multi_grid(unit_id, group, grid_path, overwrite=force))
+                break
+            except Exception as exc:
+                last_error = exc
+                print(f"retry {unit_id} grid {group_index // 4 + 1}: {exc}", flush=True)
+        else:
+            raise RuntimeError(str(last_error))
     return outputs
 
 
