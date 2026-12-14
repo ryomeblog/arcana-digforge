@@ -247,7 +247,7 @@ func _open(top: String) -> void:
 	fx.add_child(lines)
 	var radial := SpriteSheetFx.spawn(fx, "gacha_radial", center, maxf(stage.size.x, stage.size.y) * 1.25, 1.4, true)
 	if radial:
-		radial.modulate.a = 0.45
+		radial.modulate.a = 0.8
 	SpriteSheetFx.spawn(fx, "gacha_rays", center, 480.0, 0.8)
 	SpriteSheetFx.spawn(fx, "gacha_sparkle", center, 420.0, 0.8)
 	Sfx.play("gacha_open_%s" % top)

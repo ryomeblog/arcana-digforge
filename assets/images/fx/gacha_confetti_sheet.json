@@ -12,12 +12,12 @@
   "display": {
     "version": 1,
     "kind": "burst",
-    "measured_max_occupancy": 0.05035,
-    "measured_mean_alpha": 118.99,
+    "measured_max_occupancy": 0.17043,
+    "measured_mean_alpha": 141.69,
     "target_max_occupancy": 0.12,
-    "scale": 1.216,
+    "scale": 0.8391,
     "alpha_scale": 1.18,
-    "edge_cap": 1.216,
-    "occupancy_cv": 0.7228
+    "edge_cap": 1.1922,
+    "occupancy_cv": 0.6831
   }
 }
