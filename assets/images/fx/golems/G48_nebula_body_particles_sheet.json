@@ -8,5 +8,16 @@
       "frames": 5,
       "fps": 12
     }
+  },
+  "display": {
+    "version": 1,
+    "kind": "aura",
+    "measured_max_occupancy": 0.02405,
+    "measured_mean_alpha": 153.26,
+    "target_max_occupancy": 0.115,
+    "scale": 1.32,
+    "alpha_scale": 1.18,
+    "edge_cap": 1.559,
+    "occupancy_cv": 0.5296
   }
 }

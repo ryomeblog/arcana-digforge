@@ -8,5 +8,16 @@
       "frames": 4,
       "fps": 12
     }
+  },
+  "display": {
+    "version": 1,
+    "kind": "burst",
+    "measured_max_occupancy": 0.1548,
+    "measured_mean_alpha": 243.54,
+    "target_max_occupancy": 0.12,
+    "scale": 0.8805,
+    "alpha_scale": 0.92,
+    "edge_cap": 1.4306,
+    "occupancy_cv": 0.0938
   }
 }

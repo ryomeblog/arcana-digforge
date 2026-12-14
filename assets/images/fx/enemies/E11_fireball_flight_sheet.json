@@ -8,5 +8,16 @@
       "frames": 4,
       "fps": 12
     }
+  },
+  "display": {
+    "version": 1,
+    "kind": "projectile",
+    "measured_max_occupancy": 0.15697,
+    "measured_mean_alpha": 242.4,
+    "target_max_occupancy": 0.105,
+    "scale": 0.8179,
+    "alpha_scale": 0.92,
+    "edge_cap": 1.4651,
+    "occupancy_cv": 0.3804
   }
 }

@@ -8,5 +8,16 @@
       "frames": 4,
       "fps": 12
     }
+  },
+  "display": {
+    "version": 1,
+    "kind": "beam",
+    "measured_max_occupancy": 0.04077,
+    "measured_mean_alpha": 198.88,
+    "target_max_occupancy": 0.08,
+    "scale": 1.2,
+    "alpha_scale": 0.9805,
+    "edge_cap": 2.6435,
+    "occupancy_cv": 0.4759
   }
 }

@@ -1,13 +1,16 @@
 class_name SpriteSheetFx
 extends Node2D
+
 ## assets/images/fx/<key>_sheet.png/json を再生する汎用演出。
 
+const SheetDisplay = preload("res://scripts/ui/sheet_display.gd")
 var dur := 0.6
 var cycle := 0.6
 var looping := false
 var life_limited := false
 var _t := 0.0
 var _count := 1
+var _alpha_scale := 1.0
 var _a: Sprite2D
 var _b: Sprite2D
 
@@ -49,7 +52,8 @@ func setup(base: String, meta: Dictionary, size_px: float, duration: float) -> b
 	if looping:
 		cycle = float(maxi(1, _count * 2 - 2)) / fps  # 行き帰りで繋げ、1回再生用シートの終端ジャンプを防ぐ
 	dur = duration if life_limited else cycle
-	var sc := size_px / cell
+	var sc := size_px / cell * SheetDisplay.scale_factor(meta)
+	_alpha_scale = SheetDisplay.alpha_factor(meta)
 	for i in 2:
 		var sp := Sprite2D.new()
 		sp.texture = tex
@@ -83,5 +87,5 @@ func _process(delta: float) -> void:
 	var w := f - float(i0)
 	_a.frame = i0
 	_b.frame = i1
-	_a.modulate.a = 1.0 - w
-	_b.modulate.a = w
+	_a.modulate.a = (1.0 - w) * _alpha_scale
+	_b.modulate.a = w * _alpha_scale

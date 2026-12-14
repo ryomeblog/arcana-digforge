@@ -14,6 +14,7 @@ Godot 4.7 / GDScript / GL Compatibility レンダラー / Jolt Physics。デス�
 - 画像資材は codex で作成。BGM は music-composer MCP（MIDI → fluidsynth + `C:/tools/soundfonts/FluidR3_GM.sf2` でWAV化）、効果音は game-sfx MCP で作成。
 - 配置先は `assets/images/`（bg, bases, moles, pickaxes, golems, enemies, items, ui, fx）と `assets/audio/`（bgm, sfx）。
 - ゴーレム・敵のアニメーションシートを追加・差し替えたら、`python tools/assets/unit_sheet_qa.py <unit> --out _work/qa/<purpose>` で全フレームのコンタクトシートを残して目視確認する。
+- FXシートを追加・差し替えたら、`python tools/assets/normalize_fx_display.py --out _work/qa/fx_scale_normalization.json` で表示スケール・alpha補正メタデータを再生成する。
 
 ## 構成（DESIGN 3章）
 - `scenes/` main.tscn（左70%戦線・右30%採掘）、battle / rest / mining / ui
@@ -37,6 +38,7 @@ Godot 4.7.1 console 版で実行（`G=/c/Users/homeb/Downloads/Godot_v4.7.1-stab
 "$G" --headless --path . -s res://tests/run_tests.gd    # マスター検証・受け入れテスト（シート構造と軽量品質警告を含む）
 "$G" --headless --path . -s res://tests/sim_opening.gd  # 序盤60分の自動周回シミュレーション
 python tools/assets/sheet_quality.py --out _work/qa/sheet_quality.json  # 存在・占有率・alpha・フレーム差分の詳細レポート
+python tools/assets/normalize_fx_display.py --out _work/qa/fx_scale_normalization.json  # FX表示スケール正規化メタデータの再生成
 "$G" --path .                                           # ゲーム起動（画面下端に常駐）
 "$G" --path . -- --shot=<dir> --menu=mole [--tab=..]    # 画面を PNG 保存して終了（確認用）
 ```

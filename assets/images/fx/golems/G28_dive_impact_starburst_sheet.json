@@ -8,5 +8,16 @@
       "frames": 5,
       "fps": 12
     }
+  },
+  "display": {
+    "version": 1,
+    "kind": "heal",
+    "measured_max_occupancy": 0.19676,
+    "measured_mean_alpha": 216.84,
+    "target_max_occupancy": 0.085,
+    "scale": 0.68,
+    "alpha_scale": 0.92,
+    "edge_cap": 1.3075,
+    "occupancy_cv": 0.4282
   }
 }

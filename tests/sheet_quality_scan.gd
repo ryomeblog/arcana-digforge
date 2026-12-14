@@ -175,6 +175,20 @@ func scan_asset_sheets() -> Dictionary:
 			errors.append("シートアニメーション定義なし: " + path)
 			continue
 		var category := sheet_category(path)
+		if category.begins_with("fx"):
+			var display: Variant = meta_dict.get("display", {})
+			if not display is Dictionary:
+				errors.append("FXシート表示正規化メタデータなし: " + path)
+			else:
+				var display_dict: Dictionary = display
+				var display_scale := float(display_dict.get("scale", 0.0))
+				var alpha_scale := float(display_dict.get("alpha_scale", 0.0))
+				var target_occupancy := float(display_dict.get("target_max_occupancy", 0.0))
+				var measured_occupancy := float(display_dict.get("measured_max_occupancy", 0.0))
+				if String(display_dict.get("kind", "")) == "" or target_occupancy <= 0.0 or measured_occupancy <= 0.0:
+					errors.append("FXシート表示正規化メタデータ不正: " + path)
+				elif display_scale < 0.2 or display_scale > 3.0 or alpha_scale < 0.2 or alpha_scale > 1.5:
+					errors.append("FXシート表示補正値が範囲外: " + path)
 		var stem_key := path.get_file().get_basename()
 		var kind := sheet_kind(stem_key, config)
 		var thresholds := quality_thresholds(category, kind, path, config)

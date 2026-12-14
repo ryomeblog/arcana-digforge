@@ -1,10 +1,12 @@
 class_name BattleFx
 extends Node2D
+
 ## 技の演出（手続き描画）。golem_designs.json の effects 1件＝1演出。
 ## 種類は id・説明文・anchor・phase から決める：斬撃の弧／着弾の破裂／魔法陣／飛び道具／ブレス・光線／回復の光／
 ## 衝撃波／上空からの落下／オーラ。色はゴーレムの palette。長さは frames / 30 秒。
 ## codex の演出キーフレーム（golemv2_<id>_fx_<effect>_k1..kn）が揃ったら、同じ入口でスプライト再生に差し替える。
 
+const SheetDisplay = preload("res://scripts/ui/sheet_display.gd")
 var kind := "glow"
 var from_p := Vector2.ZERO
 var to_p := Vector2.ZERO
@@ -19,6 +21,7 @@ var _sheet: Texture2D
 var _cols := 1
 var _count := 0
 var _cell := 256.0
+var _alpha_scale := 1.0
 var _a: Sprite2D
 var _b: Sprite2D
 
@@ -136,7 +139,8 @@ func _try_sheet(rig: GolemRig, e: Dictionary) -> void:
 	_cell = float(meta.get("cell_width", 256))
 	var anims: Dictionary = meta.get("animations", {})
 	_count = int((anims.values()[0] as Dictionary).get("frames", 1)) if not anims.is_empty() else 1
-	var sc := size_px * (1.9 if kind == "slash" else 1.5) / _cell  # ユニットの大きさに合わせる。斬撃は透過マージン分だけ大きめに
+	var sc := size_px * (1.9 if kind == "slash" else 1.5) / _cell * SheetDisplay.scale_factor(meta)  # ユニットの大きさに合わせ、シート占有率を正規化する。斬撃は透過マージン分だけ大きめに
+	_alpha_scale = SheetDisplay.alpha_factor(meta)
 	for i in 2:
 		var sp := Sprite2D.new()
 		sp.texture = _sheet
@@ -171,8 +175,8 @@ func _play_sheet() -> void:
 	var w := f - float(i0)
 	_a.frame = i0
 	_b.frame = i1
-	_a.modulate.a = 1.0 - w
-	_b.modulate.a = w
+	_a.modulate.a = (1.0 - w) * _alpha_scale
+	_b.modulate.a = w * _alpha_scale
 	var pos := to_p
 	if kind == "projectile":
 		var q := _ease_in(minf(p * 1.25, 1.0))

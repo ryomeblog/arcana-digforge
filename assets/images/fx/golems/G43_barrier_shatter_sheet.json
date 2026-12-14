@@ -8,5 +8,16 @@
       "frames": 5,
       "fps": 12
     }
+  },
+  "display": {
+    "version": 1,
+    "kind": "shock",
+    "measured_max_occupancy": 0.36748,
+    "measured_mean_alpha": 193.86,
+    "target_max_occupancy": 0.11,
+    "scale": 0.68,
+    "alpha_scale": 1.0059,
+    "edge_cap": 0.9886,
+    "occupancy_cv": 0.4018
   }
 }

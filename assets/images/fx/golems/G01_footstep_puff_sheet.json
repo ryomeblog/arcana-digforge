@@ -8,5 +8,16 @@
       "frames": 4,
       "fps": 12
     }
+  },
+  "display": {
+    "version": 1,
+    "kind": "dust",
+    "measured_max_occupancy": 0.03711,
+    "measured_mean_alpha": 207.01,
+    "target_max_occupancy": 0.1,
+    "scale": 1.28,
+    "alpha_scale": 0.942,
+    "edge_cap": 3.04,
+    "occupancy_cv": 0.4893
   }
 }

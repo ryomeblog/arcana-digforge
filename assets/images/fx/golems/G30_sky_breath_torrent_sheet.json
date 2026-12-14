@@ -8,5 +8,16 @@
       "frames": 5,
       "fps": 12
     }
+  },
+  "display": {
+    "version": 1,
+    "kind": "fall",
+    "measured_max_occupancy": 0.41615,
+    "measured_mean_alpha": 225.94,
+    "target_max_occupancy": 0.115,
+    "scale": 0.7,
+    "alpha_scale": 0.92,
+    "edge_cap": 0.95,
+    "occupancy_cv": 0.348
   }
 }
