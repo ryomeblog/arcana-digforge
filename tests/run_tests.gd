@@ -31,9 +31,16 @@ func check(cond: bool, msg: String) -> void:
 
 
 func test_master_loads() -> void:
+	var scanner: RefCounted = preload("res://tests/sheet_quality_scan.gd").new()
+	var sheet_scan: Dictionary = scanner.call("scan_asset_sheets")
+	for e: String in sheet_scan["errors"]:
+		repo.errors.append(e)
+	print("sheet QA: %d sheets, %d structural errors, %d sampled warnings" % [sheet_scan["scanned"], (sheet_scan["errors"] as Array).size(), (sheet_scan["warnings"] as Array).size()])
+	for warning: String in (sheet_scan["warnings"] as Array).slice(0, 8):
+		print("sheet QA warning: " + warning)
 	for e in repo.errors:
 		check(false, e)
-	check(repo.errors.is_empty(), "マスター検証エラーなし")
+	check(repo.errors.is_empty(), "マスター検証・シート構造エラーなし")
 
 
 func test_master_counts() -> void:

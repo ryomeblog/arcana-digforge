@@ -34,8 +34,9 @@ Godot 4.7 / GDScript / GL Compatibility レンダラー / Jolt Physics。デス�
 Godot 4.7.1 console 版で実行（`G=/c/Users/homeb/Downloads/Godot_v4.7.1-stable_win64.exe/Godot_v4.7.1-stable_win64_console.exe`）。
 ```sh
 "$G" --headless --path . --import                       # 初回・アセット追加後
-"$G" --headless --path . -s res://tests/run_tests.gd    # マスター検証・受け入れテスト
+"$G" --headless --path . -s res://tests/run_tests.gd    # マスター検証・受け入れテスト（シート構造と軽量品質警告を含む）
 "$G" --headless --path . -s res://tests/sim_opening.gd  # 序盤60分の自動周回シミュレーション
+python tools/assets/sheet_quality.py --out _work/qa/sheet_quality.json  # 占有率・alpha・フレーム差分の詳細レポート
 "$G" --path .                                           # ゲーム起動（画面下端に常駐）
 "$G" --path . -- --shot=<dir> --menu=mole [--tab=..]    # 画面を PNG 保存して終了（確認用）
 ```

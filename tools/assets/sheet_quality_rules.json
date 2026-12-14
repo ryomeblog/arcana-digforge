@@ -1,0 +1,122 @@
+{
+  "categories": {
+    "fx_common": {
+      "min_max_occupancy": 0.025,
+      "min_mean_alpha": 115.0,
+      "min_mean_frame_delta": 0.006,
+      "max_occupancy_cv": 0.85,
+      "max_final_color_delta": 0.42,
+      "max_edge_occupancy": 0.18
+    },
+    "fx_enemy": {
+      "min_max_occupancy": 0.018,
+      "min_mean_alpha": 115.0,
+      "min_mean_frame_delta": 0.005,
+      "max_occupancy_cv": 0.9,
+      "max_final_color_delta": 0.45,
+      "max_edge_occupancy": 0.2
+    },
+    "fx_golem": {
+      "min_max_occupancy": 0.018,
+      "min_mean_alpha": 115.0,
+      "min_mean_frame_delta": 0.005,
+      "max_occupancy_cv": 0.9,
+      "max_final_color_delta": 0.45,
+      "max_edge_occupancy": 0.2
+    },
+    "unit_golem": {
+      "min_max_occupancy": 0.035,
+      "min_mean_alpha": 100.0,
+      "min_mean_frame_delta": 0.002,
+      "max_occupancy_cv": 1.1,
+      "max_final_color_delta": 0.5,
+      "max_edge_occupancy": 0.12
+    },
+    "unit_enemy": {
+      "min_max_occupancy": 0.035,
+      "min_mean_alpha": 100.0,
+      "min_mean_frame_delta": 0.002,
+      "max_occupancy_cv": 1.1,
+      "max_final_color_delta": 0.5,
+      "max_edge_occupancy": 0.12
+    },
+    "unit_mole": {
+      "min_max_occupancy": 0.025,
+      "min_mean_alpha": 100.0,
+      "min_mean_frame_delta": 0.001,
+      "max_occupancy_cv": 1.2,
+      "max_final_color_delta": 0.55,
+      "max_edge_occupancy": 0.12
+    },
+    "base_sheet": {
+      "min_max_occupancy": 0.02,
+      "min_mean_alpha": 100.0,
+      "min_mean_frame_delta": 0.001,
+      "max_occupancy_cv": 1.2,
+      "max_final_color_delta": 0.55,
+      "max_edge_occupancy": 0.15
+    }
+  },
+  "key_rules": {
+    "fx/heal_sheet.png": {"min_max_occupancy": 0.06, "min_mean_alpha": 140.0},
+    "fx/gacha_sparkle_sheet.png": {"min_max_occupancy": 0.05, "min_mean_alpha": 140.0},
+    "fx/gacha_confetti_sheet.png": {"min_max_occupancy": 0.07, "min_mean_alpha": 130.0},
+    "fx/gacha_radial_sheet.png": {"min_max_occupancy": 0.04, "min_mean_alpha": 100.0},
+    "fx/lightning_sheet.png": {"min_mean_alpha": 150.0, "max_occupancy_cv": 0.8},
+    "fx/enemies/E27_starfall_sheet.png": {"min_max_occupancy": 0.06, "min_mean_alpha": 140.0},
+    "fx/enemies/E26_flurry_slashes_sheet.png": {"min_max_occupancy": 0.06, "min_mean_alpha": 160.0},
+    "fx/enemies/E30_end_ray_sheet.png": {"min_max_occupancy": 0.07, "min_mean_alpha": 170.0},
+    "fx/enemies/E25_star_barrier_sheet.png": {"min_max_occupancy": 0.07, "min_mean_alpha": 90.0},
+    "fx/enemies/E30_god_barrier_sheet.png": {"min_max_occupancy": 0.07, "min_mean_alpha": 100.0}
+  },
+  "kinds": [
+    {
+      "name": "small_particle",
+      "patterns": ["glint", "spark", "mote", "motes", "trail", "afterimage"],
+      "rules": {
+        "min_max_occupancy": 0.004,
+        "min_mean_alpha": 145.0,
+        "min_mean_frame_delta": 0.003,
+        "max_occupancy_cv": 1.15
+      }
+    },
+    {
+      "name": "thin_line",
+      "patterns": ["line", "slash", "arc", "beam", "ray", "thrust", "pierce"],
+      "rules": {
+        "min_max_occupancy": 0.006,
+        "min_mean_alpha": 135.0,
+        "min_mean_frame_delta": 0.004,
+        "max_edge_occupancy": 0.28
+      }
+    },
+    {
+      "name": "wide_translucent",
+      "patterns": ["aura", "vignette", "barrier", "shield", "field", "mist", "haze"],
+      "rules": {
+        "min_max_occupancy": 0.025,
+        "min_mean_alpha": 70.0,
+        "max_occupancy_cv": 1.0,
+        "max_edge_occupancy": 0.3
+      }
+    },
+    {
+      "name": "dissipating",
+      "patterns": ["death", "spawn", "explosion", "burst", "impact", "hit", "pop", "dissolve", "vanish"],
+      "rules": {
+        "max_occupancy_cv": 1.6,
+        "max_final_color_delta": 0.62
+      }
+    }
+  ],
+  "exceptions": {
+    "fx/golems/G31_holy_thrust_line_sheet.png": {
+      "rules": {"min_max_occupancy": 0.0035},
+      "reason": "holy thrust line is intentionally a very thin piercing line; visibility is still tracked by the DF-FX tasks"
+    },
+    "fx/golems/G06_first_strike_ready_glint_sheet.png": {
+      "rules": {"min_max_occupancy": 0.0035},
+      "reason": "small ready glint with high alpha"
+    }
+  }
+}
