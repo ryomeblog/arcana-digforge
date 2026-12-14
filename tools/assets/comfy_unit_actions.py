@@ -269,9 +269,31 @@ def repair_terminal_hurt_frames(frames: list[Image.Image]) -> list[Image.Image]:
     return repaired
 
 
+def is_locomotion_motion(motion_id: str) -> bool:
+    return motion_id == "walk" or motion_id.startswith(("walk", "fly", "float", "hover", "dash")) or motion_id.endswith("idle")
+
+
+def stabilize_locomotion_frames(frames: list[Image.Image]) -> list[Image.Image]:
+    # 生成キーフレームはセル内の中心・足元がわずかにずれやすい。
+    # 移動・待機系だけ身体の中心と下端をそろえ、クロスフェード中の瞬間移動を防ぐ。
+    boxes = [alpha_bbox(frame) for frame in frames]
+    centers = [float(box[0] + box[2]) * 0.5 for box in boxes]
+    bottoms = [float(box[3]) for box in boxes]
+    target_x = float(np.median(centers))
+    target_bottom = float(np.median(bottoms))
+    stabilized: list[Image.Image] = []
+    for frame, box in zip(frames, boxes, strict=True):
+        dx = target_x - float(box[0] + box[2]) * 0.5
+        dy = target_bottom - float(box[3])
+        stabilized.append(translate_frame(frame, dx, dy))
+    return stabilized
+
+
 def write_unit_motion_strip(unit_id: str, motion: dict, frames: list[Image.Image], cell_size: int) -> Path:
     output = motion_work_path(unit_id, motion["id"])
     output.parent.mkdir(parents=True, exist_ok=True)
+    if is_locomotion_motion(motion["id"]):
+        frames = stabilize_locomotion_frames(frames)
     logical = int(motion.get("frames", 30))
     hit = int(motion.get("hit_frame", round(logical * 0.6)))
     write_sheet(output, (cell_size, cell_size), {"default": {"frames": frames, "fps": 30}}, ground=estimate_ground(frames, cell_size))
@@ -422,9 +444,11 @@ def combine(unit_id: str, *, force: bool = False) -> Path:
         path = motion_work_path(unit_id, mid)
         meta = json.loads(path.with_suffix(".json").read_text(encoding="utf-8"))
         part = split_motion_sheet(path, 4)
+        if is_locomotion_motion(mid):
+            part = stabilize_locomotion_frames(part)
         if index == 0:
             content_height = max(alpha_bbox(frame)[3] - alpha_bbox(frame)[1] for frame in part)
-        part_ground = tuple(meta.get("ground", [cell_size * 0.5, cell_size * 0.9]))
+        part_ground = estimate_ground(part, cell_size)
         if ground is None:
             ground = part_ground
         dx = float(ground[0]) - float(part_ground[0])
