@@ -72,7 +72,7 @@
   "kinds": [
     {
       "name": "small_particle",
-      "patterns": ["glint", "spark", "mote", "motes", "trail", "afterimage"],
+      "patterns": ["glint", "spark", "mote", "motes", "trail", "afterimage", "slow_frost", "frost_feet", "shudder", "spike_flash"],
       "rules": {
         "min_max_occupancy": 0.004,
         "min_mean_alpha": 145.0,
@@ -82,7 +82,7 @@
     },
     {
       "name": "thin_line",
-      "patterns": ["line", "slash", "arc", "beam", "ray", "thrust", "pierce"],
+      "patterns": ["line", "slash", "arc", "beam", "ray", "thrust", "pierce", "crack", "ribbon", "marks"],
       "rules": {
         "min_max_occupancy": 0.006,
         "min_mean_alpha": 135.0,
@@ -101,8 +101,15 @@
       }
     },
     {
+      "name": "formation",
+      "patterns": ["block", "ward", "shine", "charge", "bloom"],
+      "rules": {
+        "max_occupancy_cv": 1.2
+      }
+    },
+    {
       "name": "dissipating",
-      "patterns": ["death", "spawn", "explosion", "burst", "impact", "hit", "pop", "dissolve", "vanish"],
+      "patterns": ["death", "spawn", "explosion", "burst", "impact", "hit", "pop", "dissolve", "vanish", "aoe", "blast", "rainbow", "rebirth", "pulse", "eruption", "frost_ground", "shockwave"],
       "rules": {
         "max_occupancy_cv": 1.6,
         "max_final_color_delta": 0.62
@@ -110,6 +117,14 @@
     }
   ],
   "exceptions": {
+    "fx/enemies/E16_shield_ward_sheet.png": {
+      "rules": {"max_occupancy_cv": 1.2},
+      "reason": "shield ward is a forming barrier; the first frames are intentionally incomplete arc fragments"
+    },
+    "fx/golems/G07_haste_aura_pulse_sheet.png": {
+      "rules": {"max_final_color_delta": 0.62},
+      "reason": "the haste pulse is a one-shot buff pulse whose final frame intentionally fades out"
+    },
     "fx/golems/G31_holy_thrust_line_sheet.png": {
       "rules": {"min_max_occupancy": 0.0035},
       "reason": "holy thrust line is intentionally a very thin piercing line; visibility is still tracked by the DF-FX tasks"

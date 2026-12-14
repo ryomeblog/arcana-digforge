@@ -11,13 +11,13 @@
   },
   "display": {
     "version": 1,
-    "kind": "burst",
-    "measured_max_occupancy": 0.21268,
-    "measured_mean_alpha": 131.99,
-    "target_max_occupancy": 0.12,
-    "scale": 0.7512,
+    "kind": "circle",
+    "measured_max_occupancy": 0.18272,
+    "measured_mean_alpha": 139.73,
+    "target_max_occupancy": 0.095,
+    "scale": 0.7211,
     "alpha_scale": 1.18,
-    "edge_cap": 1.216,
-    "occupancy_cv": 0.0657
+    "edge_cap": 1.0761,
+    "occupancy_cv": 0.0504
   }
 }

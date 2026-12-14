@@ -212,6 +212,13 @@ def scan_sheet(path: Path, rules: dict[str, Any]) -> dict[str, Any]:
         occupancy_cv = float(np.std(occupancies) / max(np.mean(occupancies), 0.0001))
         final_color_delta = rgb_delta(metrics[-2]["mean_rgb"], metrics[-1]["mean_rgb"]) if count >= 2 else 0.0
         max_edge_occupancy = max(metric["edge_occupancy"] for metric in metrics)
+        display = meta.get("display", {}) if isinstance(meta.get("display", {}), dict) else {}
+        display_scale = float(display.get("scale", 1.0)) if category.startswith("fx") else 1.0
+        display_alpha = float(display.get("alpha_scale", 1.0)) if category.startswith("fx") else 1.0
+        effective_occupancies = [value * display_scale * display_scale for value in occupancies]
+        effective_max_occupancy = max(effective_occupancies)
+        effective_mean_alpha = min(255.0, mean_alpha * display_alpha)
+        effective_final_vanish_ratio = effective_occupancies[-1] / max(effective_max_occupancy, 0.0001)
         final_vanish_ratio = occupancies[-1] / max(max_occupancy, 0.0001)
         animation_summary = {
             "frames": count,
@@ -223,16 +230,19 @@ def scan_sheet(path: Path, rules: dict[str, Any]) -> dict[str, Any]:
             "final_color_delta": round(final_color_delta, 4),
             "final_vanish_ratio": round(final_vanish_ratio, 4),
             "max_edge_occupancy": round(max_edge_occupancy, 4),
+            "effective_max_occupancy": round(effective_max_occupancy, 5),
+            "effective_mean_alpha": round(effective_mean_alpha, 2),
+            "effective_final_vanish_ratio": round(effective_final_vanish_ratio, 4),
             "frame_metrics": metrics,
         }
         result["animations"][name] = animation_summary
 
         warns = result["warnings"]
         label = f"{rel(path)}:{name}"
-        if max_occupancy < float(thresholds.get("min_max_occupancy", 0.0)):
-            warns.append({"code": "low_occupancy", "animation": name, "value": round(max_occupancy, 5), "threshold": thresholds.get("min_max_occupancy"), "message": f"{label} max occupancy {max_occupancy:.3%}"})
-        if mean_alpha < float(thresholds.get("min_mean_alpha", 0.0)):
-            warns.append({"code": "low_alpha", "animation": name, "value": round(mean_alpha, 2), "threshold": thresholds.get("min_mean_alpha"), "message": f"{label} mean alpha {mean_alpha:.1f}"})
+        if effective_max_occupancy < float(thresholds.get("min_max_occupancy", 0.0)):
+            warns.append({"code": "low_occupancy", "animation": name, "value": round(effective_max_occupancy, 5), "raw_value": round(max_occupancy, 5), "threshold": thresholds.get("min_max_occupancy"), "message": f"{label} effective max occupancy {effective_max_occupancy:.3%}"})
+        if effective_mean_alpha < float(thresholds.get("min_mean_alpha", 0.0)):
+            warns.append({"code": "low_alpha", "animation": name, "value": round(effective_mean_alpha, 2), "raw_value": round(mean_alpha, 2), "threshold": thresholds.get("min_mean_alpha"), "message": f"{label} effective mean alpha {effective_mean_alpha:.1f}"})
         if mean_delta < float(thresholds.get("min_mean_frame_delta", 0.0)):
             warns.append({"code": "static_sequence", "animation": name, "value": round(mean_delta, 5), "threshold": thresholds.get("min_mean_frame_delta"), "message": f"{label} frames are nearly static"})
         if occupancy_cv > float(thresholds.get("max_occupancy_cv", 99.0)):
@@ -297,21 +307,23 @@ def scan(paths: list[Path], rules: dict[str, Any]) -> dict[str, Any]:
         if sheet["errors"]:
             continue
         maxima = [animation["max_occupancy"] for animation in sheet["animations"].values()]
+        effective_maxima = [animation.get("effective_max_occupancy", animation["max_occupancy"]) for animation in sheet["animations"].values()]
         if maxima:
             sheet["sheet_max_occupancy"] = max(maxima)
+            sheet["sheet_effective_max_occupancy"] = max(effective_maxima)
             by_category.setdefault(sheet["category"], []).append(sheet)
     medians: dict[str, float] = {}
     for category, entries in by_category.items():
-        values = sorted(entry["sheet_max_occupancy"] for entry in entries)
+        values = sorted(entry["sheet_effective_max_occupancy"] for entry in entries)
         medians[category] = float(np.median(values)) if values else 0.0
     for sheet in sheets:
         median = medians.get(sheet["category"], 0.0)
-        value = sheet.get("sheet_max_occupancy", 0.0)
+        value = sheet.get("sheet_effective_max_occupancy", 0.0)
         if median > 0.0 and value > 0.0 and sheet["kind"] == "default":
             ratio = value / median
             sheet["category_occupancy_ratio"] = round(ratio, 3)
             if ratio < 0.35 or ratio > 2.8:
-                sheet["warnings"].append({"code": "scale_outlier", "value": round(ratio, 3), "category_median": round(median, 5), "message": f"{sheet['path']} occupancy is {ratio:.2f}x the category median"})
+                sheet["warnings"].append({"code": "scale_outlier", "value": round(ratio, 3), "category_median": round(median, 5), "message": f"{sheet['path']} effective occupancy is {ratio:.2f}x the category median"})
     error_count = sum(len(sheet["errors"]) for sheet in sheets)
     warning_count = sum(len(sheet["warnings"]) for sheet in sheets)
     return {

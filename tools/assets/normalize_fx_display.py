@@ -53,7 +53,7 @@ COMMON_KINDS = {
     "levelup": "heal",
     "rebirth": "heal",
     "tea_heal": "heal",
-    "spawn": "burst",
+    "spawn": "circle",
     "boss_aura": "aura",
     "gacha_rays": "beam",
     "gacha_radial": "burst",
