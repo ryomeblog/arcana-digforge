@@ -1,0 +1,96 @@
+{
+  "cell_width": 256,
+  "cell_height": 256,
+  "columns": 4,
+  "animations": {
+    "idle": {
+      "start": 0,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 32,
+      "hit_frame": 19,
+      "loop": true,
+      "times": [
+        0,
+        8,
+        16,
+        24
+      ]
+    },
+    "walk": {
+      "start": 4,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 24,
+      "hit_frame": 14,
+      "loop": true,
+      "times": [
+        0,
+        6,
+        12,
+        18
+      ]
+    },
+    "hurt": {
+      "start": 8,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 14,
+      "hit_frame": 8,
+      "loop": false,
+      "times": [
+        0,
+        4,
+        8,
+        13
+      ]
+    },
+    "death": {
+      "start": 12,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 30,
+      "hit_frame": 18,
+      "loop": false,
+      "times": [
+        0,
+        10,
+        18,
+        29
+      ]
+    },
+    "attack_holy_thrust": {
+      "start": 16,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 36,
+      "hit_frame": 22,
+      "loop": false,
+      "times": [
+        0,
+        12,
+        22,
+        35
+      ]
+    },
+    "guard": {
+      "start": 20,
+      "frames": 4,
+      "fps": 30,
+      "logical_frames": 24,
+      "hit_frame": 14,
+      "loop": false,
+      "times": [
+        0,
+        8,
+        14,
+        23
+      ]
+    }
+  },
+  "ground": [
+    124.69,
+    243.0
+  ],
+  "content_height": 229
+}
