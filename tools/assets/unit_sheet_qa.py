@@ -37,10 +37,17 @@ def frame_at(sheet: Image.Image, meta: dict, index: int) -> Image.Image:
 
 def alpha_stats(frame: Image.Image) -> dict:
     alpha = np.asarray(frame.convert("RGBA"))[:, :, 3]
-    visible = alpha[alpha > 30]
+    visible_mask = alpha > 30
+    visible = alpha[visible_mask]
     return {
-        "occupancy": round(float((alpha > 30).mean()), 4),
+        "occupancy": round(float(visible_mask.mean()), 4),
         "mean_alpha": round(float(visible.mean()), 1) if len(visible) else 0.0,
+        "edge_contact": {
+            "top": int(visible_mask[0, :].sum()),
+            "bottom": int(visible_mask[-1, :].sum()),
+            "left": int(visible_mask[:, 0].sum()),
+            "right": int(visible_mask[:, -1].sum()),
+        },
     }
 
 

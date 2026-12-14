@@ -61,6 +61,12 @@ def rotated(frame: Image.Image, angle: float) -> Image.Image:
     return frame.rotate(angle, resample=Image.Resampling.BICUBIC, center=(CENTER_X, 178))
 
 
+def erase_mouth_drips(frame: Image.Image) -> Image.Image:
+    data = np.asarray(frame.convert("RGBA")).copy()
+    data[181:225, :58, 3] = 0
+    return Image.fromarray(data, "RGBA")
+
+
 def frames_for_motion(motion_id: str, custom: Image.Image, partial: Image.Image) -> list[Image.Image]:
     if motion_id == "idle":
         return [extract(custom, grid_cell(col, 0)) for col in range(4)]
@@ -72,7 +78,7 @@ def frames_for_motion(motion_id: str, custom: Image.Image, partial: Image.Image)
         return [
             extract(custom, (0, 250, 256, 360), largest=True, scale=1.16),
             extract(custom, (768, 250, 1024, 360), largest=True, scale=1.16),
-            extract(custom, (512, 350, 768, 480), cut_top=25, largest=True, scale=1.16),
+            extract(custom, (532, 356, 742, 486), cut_top=10, scale=1.16),
             extract(custom, (256, 350, 512, 480), cut_top=12, largest=True, scale=1.16),
         ]
     if motion_id == "hurt":
@@ -89,13 +95,13 @@ def frames_for_motion(motion_id: str, custom: Image.Image, partial: Image.Image)
             extract(partial, grid_cell(3, 1)),
             extract(partial, grid_cell(1, 1)),
             extract(partial, grid_cell(2, 1)),
-            extract(partial, grid_cell(0, 1)),
+            extract(custom, grid_cell(3, 0)),
         ]
     if motion_id == "death":
         return [
             extract(custom, grid_cell(0, 0)),
-            extract(custom, (768, 250, 1024, 360), largest=True, scale=1.16),
-            extract(partial, (512, 500, 768, 760)),
+            extract(partial, grid_cell(1, 3)),
+            extract(partial, grid_cell(2, 3)),
             extract(partial, grid_cell(3, 1)),
         ]
     raise KeyError(motion_id)
@@ -108,6 +114,15 @@ def rebuild() -> list[Path]:
     outputs = []
     for motion in design.get("motions", []):
         frames = frames_for_motion(motion["id"], custom, partial)
+        if motion["id"] in {"idle", "walk", "hurt"}:
+            frames = [erase_mouth_drips(frame) for frame in frames]
+        elif motion["id"] == "death":
+            frames[0] = erase_mouth_drips(frames[0])
+        elif motion["id"] == "spawn":
+            frames[3] = erase_mouth_drips(frames[3])
+        elif motion["id"] == "evade_sandshift":
+            frames[0] = erase_mouth_drips(frames[0])
+            frames[3] = erase_mouth_drips(frames[3])
         outputs.append(unit.write_unit_motion_strip("G24", motion, frames, CELL))
     return outputs
 
