@@ -49,6 +49,24 @@ def clean_character_alpha(im: Image.Image) -> Image.Image:
     data = np.asarray(im).copy()
     alpha = data[:, :, 3].copy()
     alpha[alpha < 24] = 0
+    # 行またぎで混ざった小さな欠片だけを落とす。death の破片など中央側の独立パーツは残す。
+    try:
+        import cv2
+        mask = (alpha > 0).astype("uint8")
+        count, labels, stats, _centers = cv2.connectedComponentsWithStats(mask, connectivity=8)
+        if count > 2:
+            main_label = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
+            main_area = int(stats[main_label, cv2.CC_STAT_AREA])
+            edge = max(5, im.width // 36)
+            for label in range(1, count):
+                if label == main_label:
+                    continue
+                x, y, w, h, area = [int(v) for v in stats[label]]
+                touches_edge = y <= edge or x <= edge or x + w >= im.width - edge or y + h >= im.height - edge
+                if touches_edge and area < max(24, main_area * 0.1):
+                    alpha[labels == label] = 0
+    except Exception:
+        pass
     data[:, :, 3] = alpha
     return Image.fromarray(data, "RGBA")
 
