@@ -261,6 +261,19 @@ def write_unit_motion_strip(unit_id: str, motion: dict, frames: list[Image.Image
     return output
 
 
+def arrange_motion_rows(group: list[dict]) -> list[dict]:
+    # Qwen は行ラベルを完全には追跡せず、最も動きの大きいモーションをしばしば2行目へ置く。
+    # その傾向に合わせ、先頭が idle/walk のグループでは主動作を2行目、walkを3行目へ配置する。
+    if len(group) < 3 or group[0]["id"] != "idle" or group[1]["id"] != "walk":
+        return group
+    action_index = next((index for index in range(2, len(group)) if group[index]["id"] not in ("hurt", "death")), None)
+    if action_index is None:
+        return group
+    action = group[action_index]
+    rest = [motion for index, motion in enumerate(group[2:], 2) if index != action_index]
+    return [group[0], action, group[1]] + rest
+
+
 def split_unit_multi_grid(unit_id: str, motions: list[dict], grid_path: Path, *, overwrite: bool = False) -> list[Path]:
     design, _folder = load_design(unit_id)
     cell_size = cell_size_for(design)
@@ -332,6 +345,7 @@ def make_multi_motions(unit_id: str, *, force: bool = False, seed: int = 16000, 
             rows.append(rows[-1])
         grid_label = str(group_index // 4 + 1) + ("_partial" if len(group) < 4 else "")
         grid_path = RAW / f"unit_{unit_id}_multi{grid_label}_grid.png"
+        rows = arrange_motion_rows(rows)
         prompt = multi_motion_prompt(design, rows)
         print(f"[{time.strftime('%H:%M:%S')}] {unit_id} multi-motion grid {group_index // 4 + 1}: {[m['id'] for m in group]}", flush=True)
         last_error: Exception | None = None
