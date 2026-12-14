@@ -24,6 +24,18 @@ COUNT = 4
 
 def clarity_for(description: str) -> str:
     s = description.lower()
+    if "dark red menacing aura flame" in s:
+        return "The aura is a hollow ring of dark red and black flame around an empty transparent center, with clearly separated flame tongues and visible negative space inside. It must never become a filled circular red blob or solid object. "
+    if "sticky swirl" in s:
+        return "The slow effect is a thick violet spiral vortex with three distinct spiral ribbons, transparent gaps between the ribbons, and a few heavy dripping goo strands. It must not merge into one filled circular mass. "
+    if "forge-fire flash" in s:
+        return "The spawn effect is a vertical magical forge-summoning flash: a bright upward doorway of orange light with a thin circular summoning ring at its base and small embers rising. It is not an explosion, fireball, spreading fire or burning object; keep the center open and luminous. "
+    if "column of holy light" in s:
+        return "The revive effect is a wide translucent vertical beam of warm white-gold light with many separate small feathers drifting around it. The feathers are sparse, distinct and clearly feather-shaped; the light column is soft and hollow, never a dense white plant, spine, rope or solid pillar. "
+    if "rising golden ring" in s:
+        return "The level-up effect is a thin golden circular ring seen at a slight upward angle, with three clear upward chevron arrow shapes above it and small sparkles. It is not a donut, solid disc, halo over a face, text or number. "
+    if "sparkling pop of glitter" in s:
+        return "The ore pickup effect is a compact golden-white starburst with several distinct tiny ore or crystal chunks and star sparkles flying outward. Keep it small and crisp; do not create a large opaque white flash that covers a character. "
     if any(word in s for word in ["flame", "fire", "burning", "ember"]):
         return "The flames are self-contained magical fire, continuous bright flame throughout the center, with no hole, no solid object and no source object. "
     if any(word in s for word in ["barrier", "shield", "bubble"]):

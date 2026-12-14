@@ -279,7 +279,8 @@ func _make_sprite(u: Dictionary) -> GolemRig:
 	units_layer.add_child(sp)
 	if g:
 		_gate_flash()
-		SpriteSheetFx.spawn(fx2d, "spawn", sp.position + Vector2(0, -h * 0.45), h * 1.35, 0.65)
+		if not _has_spawn_sheet(sp):
+			SpriteSheetFx.spawn(fx2d, "spawn", sp.position + Vector2(0, -h * 0.45), h * 1.35, 0.65)
 		Sfx.play_throttled("gate_open", 0.3, 1.0, 0.35)
 	else:
 		Sfx.play_throttled("enemy_spawn", 0.3, 1.0, 0.3)
@@ -288,6 +289,18 @@ func _make_sprite(u: Dictionary) -> GolemRig:
 		if aura:
 			sp.move_child(aura, 0)
 	return sp
+
+
+func _has_spawn_sheet(sp: GolemRig) -> bool:
+	var folder := "golems" if sp.is_golem else "enemies"
+	for e: Dictionary in sp.design.get("effects", []):
+		var effect_id := String(e.get("id", ""))
+		if not effect_id.begins_with("spawn"):
+			continue
+		var base := "res://assets/images/fx/%s/%s_%s_sheet" % [folder, sp.gid, effect_id]
+		if ResourceLoader.exists(base + ".png") and FileAccess.file_exists(base + ".json"):
+			return true
+	return false
 
 
 func _gate_flash() -> void:

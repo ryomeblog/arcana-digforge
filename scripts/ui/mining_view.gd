@@ -303,8 +303,8 @@ func _on_ore(mole: int, oid: String) -> void:
 		if int(h["mole"]) != mole:
 			continue
 		var stage: Control = h["stage"]
-		var p := stage.global_position - global_position + Vector2(0, -70)
-		SpriteSheetFx.spawn(fx, "ore_pop", p + Vector2(0, 18), 66.0, 0.65)
+		var p := stage.global_position - global_position + Vector2(0, -102)
+		SpriteSheetFx.spawn(fx, "ore_pop", stage.global_position - global_position + Vector2(32, -84), 44.0, 0.65)
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 2)
 		var t: Texture2D = Game.ore_texture(oid)
@@ -329,9 +329,9 @@ func _on_level(mole: int, level: int) -> void:
 	for h: Dictionary in holes:
 		if int(h["mole"]) == mole:
 			var stage: Control = h["stage"]
-			SpriteSheetFx.spawn(fx, "levelup", stage.global_position - global_position + Vector2(0, -72), 92.0, 1.0)
+			SpriteSheetFx.spawn(fx, "levelup", stage.global_position - global_position + Vector2(0, -108), 58.0, 1.0)
 			var l := UIKit.outlined(UIKit.label("Lv.%d!" % level, 15, Color("#9fe0ff"), 900), Color("#0a2a40"), 5)
-			l.position = stage.global_position - global_position + Vector2(-28, -110)
+			l.position = stage.global_position - global_position + Vector2(-28, -140)
 			fx.add_child(l)
 			var tw := l.create_tween().set_parallel()
 			tw.tween_property(l, "position:y", l.position.y - 24, 1.2)

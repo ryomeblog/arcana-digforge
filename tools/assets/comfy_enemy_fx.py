@@ -343,7 +343,7 @@ def grid_prompt(enemy: dict, effect: dict, count: int) -> str:
     if "slash" in description.lower():
         clarity = "The slashes are exactly three distinct thin curved crescent blades of cyan light, separated by transparent gaps, never merged into one solid blob, arrow, projectile or creature silhouette. "
     if any(word in description.lower() for word in ["afterimage", "streak"]):
-        clarity = "The afterimage is only abstract horizontal cyan light ribbons and smooth speed blur, tapered like a comet trail. It is not a creature, fish, arrow, projectile, weapon or solid object, and it has no shadow or reflection beneath it. "
+        clarity = "The afterimage is exactly three or four separate thin horizontal cyan light ribbons with transparent gaps between them, smooth speed blur and tapered comet-trail ends pointing right. It is never one filled oval, creature, fish, arrow, projectile, weapon or solid object, and it has no shadow or reflection beneath it. "
     if any(word in description.lower() for word in ["breath", "beam", "ray", "stream"]):
         clarity = "The effect is one continuous narrow tapered horizontal stream of translucent magical energy with luminous edges, occupying at most half of the cell height. It is not separate blobs, spheres, creatures, solid objects, a rectangular fog bank, or a filled backdrop. Dark parts remain translucent rather than opaque black, and all space around the stream remains fully transparent. "
     if any(word in description.lower() for word in ["pillar", "pillars"]):
