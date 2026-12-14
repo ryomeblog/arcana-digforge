@@ -354,7 +354,7 @@ def make_multi_motions(unit_id: str, *, force: bool = False, seed: int = 16000, 
                 generate(BASE, prompt, grid_path, negative=NEG, seed=seed + int(unit_id[1:]) * 181 + group_index * 37 + attempt * 9973,
                          steps=8, reference_paths=[reference], resolution=render_resolution, force=True, use_lora=True,
                          lora_strength=0.7, cfg=1.0, timeout=7200, width=render_resolution, height=render_resolution)
-                outputs.extend(split_unit_multi_grid(unit_id, group, grid_path, overwrite=force))
+                outputs.extend(split_unit_multi_grid(unit_id, rows[:len(group)], grid_path, overwrite=force))
                 break
             except Exception as exc:
                 last_error = exc
