@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import math
 import sys
@@ -243,13 +244,54 @@ def scan_sheet(path: Path, rules: dict[str, Any]) -> dict[str, Any]:
             warns.append({"code": "final_vanishes", "animation": name, "value": round(final_vanish_ratio, 4), "message": f"{label} final frame nearly disappears"})
         if final_color_delta > float(thresholds.get("max_final_color_delta", 99.0)) and not allows_vanish:
             warns.append({"code": "final_color_jump", "animation": name, "value": round(final_color_delta, 4), "threshold": thresholds.get("max_final_color_delta"), "message": f"{label} final frame color changes sharply"})
+        if category.startswith("unit") and "spawn" in lower_name and count >= 2:
+            previous_bbox = metrics[-2]["bbox"]
+            final_bbox = metrics[-1]["bbox"]
+            previous_height = max(1, previous_bbox[3] - previous_bbox[1])
+            final_height = max(0, final_bbox[3] - final_bbox[1])
+            height_ratio = final_height / float(previous_height)
+            centroid_distance = math.dist(metrics[-2]["centroid"], metrics[-1]["centroid"])
+            occupancy_ratio = occupancies[-1] / max(occupancies[-2], 0.0001)
+            if height_ratio < 0.55 or centroid_distance > 0.18 or occupancy_ratio < 0.55:
+                warns.append({"code": "final_shape_jump", "animation": name, "value": round(min(height_ratio, occupancy_ratio), 4), "centroid_distance": round(centroid_distance, 4), "message": f"{label} final spawn frame shape or position changes sharply"})
         if max_edge_occupancy > float(thresholds.get("max_edge_occupancy", 99.0)):
             warns.append({"code": "edge_overflow", "animation": name, "value": round(max_edge_occupancy, 4), "threshold": thresholds.get("max_edge_occupancy"), "message": f"{label} reaches the cell edge"})
     return result
 
 
+def missing_asset_list_sheets() -> list[dict[str, Any]]:
+    asset_list = ROOT / "docs/ASSET_LIST.csv"
+    if not asset_list.exists():
+        return []
+    missing: list[dict[str, Any]] = []
+    with asset_list.open(encoding="utf-8-sig", newline="") as handle:
+        for row in csv.DictReader(handle):
+            raw_path = str(row.get("path", "")).strip()
+            status = str(row.get("status", "")).strip()
+            if not raw_path.endswith("_sheet.png") or not status or "未着手" in status:
+                continue
+            path = ROOT / raw_path
+            if path.exists():
+                continue
+            try:
+                display_path = path.relative_to(ROOT / "assets/images").as_posix()
+            except ValueError:
+                display_path = raw_path
+            missing.append({
+                "path": display_path,
+                "category": "asset_list",
+                "kind": "default",
+                "exception_reason": "",
+                "errors": [{"code": "missing_asset_list_sheet", "message": f"ASSET_LIST marks {row.get('asset_id', display_path)} as created, but {raw_path} is missing"}],
+                "warnings": [],
+                "animations": {},
+            })
+    return missing
+
+
 def scan(paths: list[Path], rules: dict[str, Any]) -> dict[str, Any]:
     sheets = [scan_sheet(path, rules) for path in paths]
+    sheets.extend(missing_asset_list_sheets())
     by_category: dict[str, list[dict[str, Any]]] = {}
     for sheet in sheets:
         if sheet["errors"]:

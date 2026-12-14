@@ -164,7 +164,7 @@ Godot エディタでプロジェクトを開いて実行（F5）しても構い
 ```sh
 "$G" --headless --path . -s res://tests/run_tests.gd    # マスター参照・受け入れ・シート構造の検証（400 チェック）
 "$G" --headless --path . -s res://tests/sim_opening.gd  # 序盤 60 分の自動周回シミュレーション
-python tools/assets/sheet_quality.py --out _work/qa/sheet_quality.json  # 占有率・alpha・フレーム差分の詳細レポート
+python tools/assets/sheet_quality.py --out _work/qa/sheet_quality.json  # 存在・占有率・alpha・フレーム差分の詳細レポート
 ```
 
 ゲームのロジック（採掘・戦闘・休憩・経済・保存）は UI から独立していて、ヘッドレスで検証できます。乱数はシード付きの `RandomNumberGenerator` を注入して再現できるようにし、G・鉱石・素材の増減は「足りなければ何も消費しない」原子的な処理にしています。`run_tests.gd` はシートの構造不正を失敗として扱い、占有率・alpha・フレーム差分の閾値超過は調整中の警告として表示します。詳細な機械測定と kind 別・例外ルールは `tools/assets/sheet_quality.py` と `tools/assets/sheet_quality_rules.json` にあります。

@@ -78,6 +78,11 @@ func sample_frame(img: Image, x0: int, y0: int, cell_w: int, cell_h: int) -> Dic
 	var alpha_sum := 0.0
 	var weight_sum := 0.0
 	var rgb := Vector3.ZERO
+	var min_x := cell_w
+	var max_x := -1
+	var min_y := cell_h
+	var max_y := -1
+	var centroid := Vector2.ZERO
 	for yy in range(y0 + stride / 2, y0 + cell_h, stride):
 		for xx in range(x0 + stride / 2, x0 + cell_w, stride):
 			var color := img.get_pixel(xx, yy)
@@ -86,12 +91,19 @@ func sample_frame(img: Image, x0: int, y0: int, cell_w: int, cell_h: int) -> Dic
 			if color.a * 255.0 > 30.0:
 				visible += 1
 				alpha_sum += color.a * 255.0
+				min_x = mini(min_x, xx - x0)
+				max_x = maxi(max_x, xx - x0)
+				min_y = mini(min_y, yy - y0)
+				max_y = maxi(max_y, yy - y0)
+				centroid += Vector2(float(xx - x0) / cell_w, float(yy - y0) / cell_h)
 			weight_sum += color.a
 			rgb += Vector3(color.r, color.g, color.b) * color.a
 	return {
 		"occupancy": float(visible) / max(1.0, float(total)),
 		"mean_alpha": alpha_sum / max(1.0, float(visible)),
 		"mean_rgb": rgb / max(0.0001, weight_sum),
+		"bbox_height": float(maxi(0, max_y - min_y + stride)) / max(1.0, float(cell_h)),
+		"centroid": centroid / max(1.0, float(visible)),
 		"samples": samples,
 	}
 
@@ -198,5 +210,15 @@ func scan_asset_sheets() -> Dictionary:
 				warnings.append("%s:%s mean alpha %.1f" % [path, anim_name, mean_alpha])
 			if mean_delta < float(thresholds["min_mean_frame_delta"]):
 				warnings.append("%s:%s nearly static" % [path, anim_name])
+			if category.begins_with("unit") and anim_name.contains("spawn") and frames.size() >= 2:
+				var previous_frame: Dictionary = frames[frames.size() - 2]
+				var final_frame: Dictionary = frames[frames.size() - 1]
+				var height_ratio: float = float(final_frame["bbox_height"]) / max(0.0001, float(previous_frame["bbox_height"]))
+				var occupancy_ratio: float = float(final_frame["occupancy"]) / max(0.0001, float(previous_frame["occupancy"]))
+				var final_centroid: Vector2 = final_frame["centroid"]
+				var previous_centroid: Vector2 = previous_frame["centroid"]
+				var centroid_distance := final_centroid.distance_to(previous_centroid)
+				if height_ratio < 0.55 or occupancy_ratio < 0.55 or centroid_distance > 0.18:
+					warnings.append("%s:%s final spawn frame shape jump" % [path, anim_name])
 		scanned += 1
 	return {"errors": errors, "warnings": warnings, "scanned": scanned}
