@@ -61,7 +61,9 @@ def clean_cell(cell: Image.Image) -> tuple[Image.Image, int]:
         # 離れ部品を消さないよう幅対高さ比2以上を条件とする
         bw = xs.max() - xs.min() + 1
         bh = ys.max() - ys.min() + 1
-        wide_slice = bw >= bh * 2 and bw >= 24
+        # 下端に接する断片は行切断由来の可能性が高いため比条件を緩める
+        ratio_need = 1.5 if touches_bottom else 2.0
+        wide_slice = bw >= bh * ratio_need and bw >= 24
         if (touches_top or touches_bottom) and wide_slice:
             remove |= comp
             removed += 1
