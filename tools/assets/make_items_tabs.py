@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-ROOT = Path(r"C:\Users\homeb\godot\arcana-digforge")
+ROOT = Path(__file__).resolve().parents[2]
 import os
 P = Path(os.environ.get("CANVAS_DIR", Path(__file__).resolve().parents[2] / "_work" / "canvas")) / "project"  # 公開用フォルダ（環境変数 CANVAS_DIR）
 ores = json.loads((ROOT / "data/ores.json").read_text(encoding="utf-8"))

@@ -244,7 +244,7 @@ func test_golem_sfx() -> void:
 		var ms: Array = designs[gid]["motions"].map(func(m: Dictionary) -> String: return m["id"])
 		var es: Array = designs[gid]["effects"].map(func(e: Dictionary) -> String: return e["id"])
 		for r: Dictionary in sfx[gid]:
-			check(ResourceLoader.exists("res://assets/audio/sfx/%s.wav" % r["sfx"]), "%s の音がある" % r["sfx"])
+			check(ResourceLoader.exists("res://assets/audio/sfx/%s.ogg" % r["sfx"]) or ResourceLoader.exists("res://assets/audio/sfx/%s.wav" % r["sfx"]), "%s の音がある" % r["sfx"])
 			check(r["motions"].size() + r["effects"].size() > 0, "%s が鳴る場面がある" % r["sfx"])
 			for mid: String in r["motions"]:
 				check(ms.has(mid), "%s のモーション %s がバイブルにある" % [r["sfx"], mid])

@@ -1,14 +1,15 @@
 # -*- coding: utf-8 -*-
+from pathlib import Path
 import json, os, re, sys, collections
 sys.path.insert(0, os.path.dirname(__file__))
 from common import STYLE_SUFFIX
 import part1, part2, part3, part4, part5
 
-ROOT = "C:/Users/homeb/godot/arcana-digforge"
+ROOT = str(Path(__file__).resolve().parents[2])
 masters = {g["id"]: g for g in json.load(open(f"{ROOT}/data/golems.json", encoding="utf-8"))}
 visuals = json.load(open(f"{ROOT}/data/visuals.json", encoding="utf-8"))
 ORE_NAMES = dict(zip([f"O{i:02d}" for i in range(1, 31)], "石ころ 砂岩 石炭 銅鉱石 錫鉱石 鉄鉱石 銀鉱石 金鉱石 黒曜石 水晶 紅玉 蒼玉 翠玉 魔晶石 ミスリル ハイミスリル 精霊石 竜晶石 アダマンタイト オリハルコン ヒヒイロカネ 星鉄 月光石 太陽石 深淵晶 天界晶 虚空鉱 時空晶 神鋼 創世晶".split()))
-SFX = {os.path.splitext(f)[0] for f in os.listdir(f"{ROOT}/assets/audio/sfx") if f.endswith(".wav")}
+SFX = {os.path.splitext(f)[0] for f in os.listdir(f"{ROOT}/assets/audio/sfx") if f.endswith((".wav", ".ogg"))}
 
 designs = part1.G + part2.G + part3.G + part4.G + part5.G
 errors = []

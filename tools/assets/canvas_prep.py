@@ -7,7 +7,7 @@ from PIL import Image
 # CANVAS_DIR：Claude Design の公開用フォルダ（project/ に *.dc.html）。既定はリポジトリの控え docs/design を project とみなす
 CANVAS = Path(os.environ.get("CANVAS_DIR", Path(__file__).resolve().parents[2] / "_work" / "canvas"))
 PROJ = CANVAS / "project" if (CANVAS / "project").exists() else Path(__file__).resolve().parents[2] / "docs" / "design"
-RAW = Path(r"C:\Users\homeb\godot\arcana-digforge\_work\raw")
+RAW = Path(__file__).resolve().parents[2] / "_work" / "raw"
 UP = CANVAS / "up3"
 MAP = CANVAS / "blobmap.json"
 EXTRA = {"coin": CANVAS / "coin.png"}  # coin.png は過去にカンプ用に用意したもの

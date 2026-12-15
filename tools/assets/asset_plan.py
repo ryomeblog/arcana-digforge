@@ -380,7 +380,7 @@ for k, d in [("dig_hit", "ツルハシが土を叩く"), ("ore_get", "鉱石獲�
              ("boss_appear", "ボス出現"), ("enemy_spawn", "敵出現"), ("tea_deliver", "差し入れ"), ("mole_levelup", "Lvアップ"), ("ui_click", "ボタン"), ("ui_open", "画面を開く"),
              ("ui_close", "画面を閉じる"), ("ui_error", "不可"), ("purchase", "購入"), ("craft", "製作"), ("upgrade", "強化"), ("gacha_roll", "ガチャ回転"),
              ("gacha_reveal", "ガチャ結果"), ("fusion", "合成"), ("equip", "装備変更"), ("mine_switch", "採掘所切替"), ("victory_cheer", "勝利の歓声")]:
-    asset(f"sfx_{k}", "効果音", d, "", d, "WAV", "0.1〜1.5秒", "", "game-sfx MCP", f"assets/audio/sfx/{k}.wav")
+    asset(f"sfx_{k}", "効果音", d, "", d, "OGG", "0.1〜1.5秒", "", "game-sfx MCP", f"assets/audio/sfx/{k}.ogg")
 
 with (ROOT / "tools/audio/sfx_manifest.csv").open(encoding="utf-8-sig", newline="") as manifest:
     for row in csv.DictReader(manifest):

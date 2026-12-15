@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import mimetypes
+import os
 import time
 import urllib.error
 import urllib.parse
@@ -17,7 +18,19 @@ ROOT = Path(__file__).resolve().parents[2]
 WORK = ROOT / "_work"
 OUT = WORK / "comfy"
 LOGS = WORK / "logs"
-BASE = "http://192.168.0.209:8188"
+# ComfyUIサーバーのアドレスは環境依存のため直書きしない。
+# 優先順位: 環境変数COMFYUI_HOST > _work/comfy_host.txt(git管理外) > localhost
+def _default_base() -> str:
+	env = os.environ.get("COMFYUI_HOST")
+	if env:
+		return env.rstrip("/")
+	host_file = WORK / "comfy_host.txt"
+	if host_file.exists():
+		return host_file.read_text(encoding="utf-8").strip().rstrip("/")
+	return "http://localhost:8188"
+
+
+BASE = _default_base()
 UNET = "qwen_image_2.1_int8_convrot.safetensors"
 CLIP = "qwen3vl_8b_int8_convrot.safetensors"
 VAE = "qwen_image_2.1_vae_bf16.safetensors"

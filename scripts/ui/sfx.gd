@@ -1,7 +1,7 @@
 class_name Sfx
 extends RefCounted
 ## 効果音・ジングルの再生（設定の音量を反映。最小化中の消音設定にも従う）。
-## 名前は assets/audio/sfx/<name>.wav、"jingle_*" は assets/audio/bgm/<name>.ogg。
+## 名前は assets/audio/sfx/<name>.ogg（なければ .wav にフォールバック）、"jingle_*" は assets/audio/bgm/<name>.ogg。
 
 const POOL := 8
 static var _players: Array = []
@@ -10,6 +10,20 @@ static var _next := 0
 
 static var _last: Dictionary = {}   # name -> 最後に鳴らした時刻（同じ音の鳴りすぎを防ぐ）
 static var _loops: Dictionary = {}  # name -> {player, until}（鳴っているループ音）
+
+
+## 効果音ファイルのパスを解決（OGG優先、WAVは互換フォールバック）
+static func _resolve_path(name: String) -> String:
+	if name.begins_with("jingle_"):
+		var bgm := "res://assets/audio/bgm/%s.ogg" % name
+		return bgm if ResourceLoader.exists(bgm) else ""
+	var ogg := "res://assets/audio/sfx/%s.ogg" % name
+	if ResourceLoader.exists(ogg):
+		return ogg
+	var wav := "res://assets/audio/sfx/%s.wav" % name
+	if ResourceLoader.exists(wav):
+		return wav
+	return ""
 
 
 ## 同じ音を min_gap 秒以内に重ねない（戦闘・採掘など頻繁に起きる音用）
@@ -27,8 +41,8 @@ static func play(name: String, pitch := 1.0, volume_scale := 1.0) -> void:
 		return
 	if bool(Game.state.settings.get("mute_minimized", true)) and tree.root.mode == Window.MODE_MINIMIZED:
 		return
-	var path := ("res://assets/audio/bgm/%s.ogg" if name.begins_with("jingle_") else "res://assets/audio/sfx/%s.wav") % name
-	if not ResourceLoader.exists(path):
+	var path := _resolve_path(name)
+	if path == "":
 		return
 	if _players.is_empty():
 		for i in POOL:
@@ -59,17 +73,23 @@ static func play_loop(name: String, seconds: float, volume_scale := 1.0) -> void
 	if _loops.has(name) and is_instance_valid(_loops[name]["player"]):
 		_loops[name]["until"] = maxf(float(_loops[name]["until"]), now + seconds)
 		return
-	var path := "res://assets/audio/sfx/%s.wav" % name
-	if not ResourceLoader.exists(path):
+	var path := _resolve_path(name)
+	if path == "":
 		return
 	var src: Resource = load(path)
-	if not src is AudioStreamWAV:
+	var st: Resource
+	if src is AudioStreamWAV:
+		st = (src as AudioStreamWAV).duplicate()
+		(st as AudioStreamWAV).loop_mode = AudioStreamWAV.LOOP_FORWARD
+		(st as AudioStreamWAV).loop_begin = 0
+		(st as AudioStreamWAV).loop_end = int(st.get_length() * (st as AudioStreamWAV).mix_rate)
+	elif src is AudioStreamOggVorbis:
+		st = (src as AudioStreamOggVorbis).duplicate()
+		(st as AudioStreamOggVorbis).loop = true
+		(st as AudioStreamOggVorbis).loop_offset = 0.0
+	else:
 		play(name, 1.0, volume_scale)
 		return
-	var st := (src as AudioStreamWAV).duplicate() as AudioStreamWAV
-	st.loop_mode = AudioStreamWAV.LOOP_FORWARD
-	st.loop_begin = 0
-	st.loop_end = int(st.get_length() * st.mix_rate)
 	var pl := AudioStreamPlayer.new()
 	pl.stream = st
 	var vol := float(Game.state.settings.get("se", 50)) / 100.0 * volume_scale

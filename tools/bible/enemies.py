@@ -4,11 +4,12 @@
 E01〜E08 は生成済みの立ち絵に合わせて見た目を記述。ボスは登場（roar）と、3回に1回の大技を持つ。
 実行: python -X utf8 tools/bible/enemies.py
 """
+from pathlib import Path
 import json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from common import M, E, A
 
-ROOT = "C:/Users/homeb/godot/arcana-digforge"
+ROOT = str(Path(__file__).resolve().parents[2])
 STYLE_R = (" Original monster design. Hand-drawn 2D cartoon game art, polished commercial mobile-game quality, bold clean "
            "dark-brown outlines (not black), soft cel shading with one gentle highlight, saturated colors, lighting from top-left, "
            "side view FACING RIGHT, full body, centered, transparent background, no ground shadow, no text, no letters, no logo. "
