@@ -528,7 +528,7 @@
 				"id": "hurt",
 				"frames": 14,
 				"loop": false,
-				"description_en": "Recoils away from the hit with a squint."
+				"description_en": "Violent hit reaction. Frame 1: neutral stance. Frame 2: the skeleton is jerked backward by the impact, skull tilted far back, both arms flailing upward, cape swinging. Frame 3: maximum recoil, body bent far backward nearly toppling, ribs wide, one foot lifting off the ground. Frame 4: recovering upright. The recoil must be a large unmistakable backward jerk, not a subtle lean."
 			},
 			{
 				"id": "death",
@@ -541,7 +541,7 @@
 				"frames": 32,
 				"loop": false,
 				"hit_frame": 18,
-				"description_en": "Rattles and pulls an arm back (0-14), swipes at 18, bones clatter (19-32)."
+				"description_en": "Dramatic wide swinging attack. Frame 1: the skeleton raises its bone arm high overhead in a huge windup, torso twisted backward, skull looking up at the raised hand. Frame 2: the arm sweeps horizontally forward in a wide arc, the whole torso rotating into the swing, cape flaring behind. Frame 3: maximum extension, arm stretched far forward at the end of the swipe, body lurched forward, nearly losing balance. Frame 4: recovering back to upright stance. Every frame must have a clearly different silhouette; the raised arm and the follow-through must be unmistakable."
 			}
 		],
 		"effects": [
