@@ -852,3 +852,12 @@ sfx_gacha_open_SSR,効果音,ガチャ：カプセル開封（SSR・オーケス
 sfx_gacha_open_UR,効果音,ガチャ：カプセル開封（UR・最上級：重低音・合唱・鐘の滝）,,ガチャ：カプセル開封（UR・最上級：重低音・合唱・鐘の滝）,WAV,,,game-sfx MCP / Python,assets/audio/sfx/gacha_open_UR.ogg,作成済み,,
 sfx_gacha_card_flip,効果音,ガチャ：カードをめくる,,ガチャ：カードをめくる,WAV,,,game-sfx MCP / Python,assets/audio/sfx/gacha_card_flip.ogg,作成済み,,
 sfx_gacha_rainbow,効果音,ガチャ：最高レア確定の虹演出,,ガチャ：最高レア確定の虹演出,WAV,,,game-sfx MCP / Python,assets/audio/sfx/gacha_rainbow.ogg,作成済み,,
+mole1_dig_sheet,キャラ/モグラ,モグラ1 採掘アニメ,MOLE1,採掘・待機・休憩・歓喜,PNG スプライトシート＋JSON,256x256 / 24〜30+フレーム/動作,採掘,ComfyUI/Qwen Image 2.1,assets/images/moles/mole1_dig_sheet.png,作成済み,ツルハシは装備に応じて別レイヤー合成も検討; ComfyUI/Qwen Image 2.1,mole1_base
+mole2_dig_sheet,キャラ/モグラ,モグラ2 採掘アニメ,MOLE1,採掘・待機・休憩・歓喜,PNG スプライトシート＋JSON,256x256 / 24〜30+フレーム/動作,採掘,ComfyUI/Qwen Image 2.1,assets/images/moles/mole2_dig_sheet.png,作成済み,ツルハシは装備に応じて別レイヤー合成も検討; ComfyUI/Qwen Image 2.1,mole1_base
+mole3_dig_sheet,キャラ/モグラ,モグラ3 採掘アニメ,MOLE1,採掘・待機・休憩・歓喜,PNG スプライトシート＋JSON,256x256 / 24〜30+フレーム/動作,採掘,ComfyUI/Qwen Image 2.1,assets/images/moles/mole3_dig_sheet.png,作成済み,ツルハシは装備に応じて別レイヤー合成も検討; ComfyUI/Qwen Image 2.1,mole1_base
+mole4_dig_sheet,キャラ/モグラ,モグラ4 採掘アニメ,MOLE1,採掘・待機・休憩・歓喜,PNG スプライトシート＋JSON,256x256 / 24〜30+フレーム/動作,採掘,ComfyUI/Qwen Image 2.1,assets/images/moles/mole4_dig_sheet.png,作成済み,ツルハシは装備に応じて別レイヤー合成も検討; ComfyUI/Qwen Image 2.1,mole1_base
+mole5_dig_sheet,キャラ/モグラ,モグラ5 採掘アニメ,MOLE1,採掘・待機・休憩・歓喜,PNG スプライトシート＋JSON,256x256 / 24〜30+フレーム/動作,採掘,ComfyUI/Qwen Image 2.1,assets/images/moles/mole5_dig_sheet.png,作成済み,ツルハシは装備に応じて別レイヤー合成も検討; ComfyUI/Qwen Image 2.1,mole1_base
+mole6_dig_sheet,キャラ/モグラ,モグラ6 採掘アニメ,MOLE1,採掘・待機・休憩・歓喜,PNG スプライトシート＋JSON,256x256 / 24〜30+フレーム/動作,採掘,ComfyUI/Qwen Image 2.1,assets/images/moles/mole6_dig_sheet.png,作成済み,ツルハシは装備に応じて別レイヤー合成も検討; ComfyUI/Qwen Image 2.1,mole1_base
+mole7_dig_sheet,キャラ/モグラ,モグラ7 採掘アニメ,MOLE1,採掘・待機・休憩・歓喜,PNG スプライトシート＋JSON,256x256 / 24〜30+フレーム/動作,採掘,ComfyUI/Qwen Image 2.1,assets/images/moles/mole7_dig_sheet.png,作成済み,ツルハシは装備に応じて別レイヤー合成も検討; ComfyUI/Qwen Image 2.1,mole1_base
+mole8_dig_sheet,キャラ/モグラ,モグラ8 採掘アニメ,MOLE1,採掘・待機・休憩・歓喜,PNG スプライトシート＋JSON,256x256 / 24〜30+フレーム/動作,採掘,ComfyUI/Qwen Image 2.1,assets/images/moles/mole8_dig_sheet.png,作成済み,ツルハシは装備に応じて別レイヤー合成も検討; ComfyUI/Qwen Image 2.1,mole1_base
+ui_coin,アイコン/UI,コイン,,"a shiny gold coin with a pickaxe emblem embossed, no letters",PNG,128x128,,ComfyUI/Qwen Image 2.1,assets/images/ui/coin.png,作成済み,ComfyUI/Qwen Image 2.1; cel-shaded redraw,icon_gold
