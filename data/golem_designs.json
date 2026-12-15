@@ -7199,7 +7199,7 @@
 				"frames": 45,
 				"loop": false,
 				"hit_frame": 28,
-				"description_en": "Sings with the staff-mic held up (0-18), a light note descends onto an ally at 28 with feathers raining, she spins gently (29-45)."
+				"description_en": "Frame 1: she holds the staff-mic up and begins singing, standing at full normal size facing three-quarter right. Frame 2: she sings with the mic raised high, same body size and same facing as frame 1. Frame 3: feathers rain gently as she sings, same size, same facing. Frame 4: she spins gently and finishes, same size throughout. Her body size and facing direction must stay consistent in all four frames; never shrink in the first frame."
 			},
 			{
 				"id": "resurrection_aria",
