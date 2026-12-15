@@ -5326,7 +5326,7 @@
 				"id": "death",
 				"frames": 30,
 				"loop": false,
-				"description_en": "Waves goodbye to the audience, then bursts softly into rainbow sparkles."
+				"description_en": "Idol's final curtain. Frame 1: waving goodbye to the audience. Frame 2: body beginning to sparkle and dissolve at the edges. Frame 3: half dissolved into rainbow sparkles, torso fragmenting. Frame 4: only a cloud of rainbow sparkles remaining, no standing figure. The sequence must end fully dispersed; never return to a normal standing pose in frame 4."
 			},
 			{
 				"id": "spawn",
@@ -6474,13 +6474,13 @@
 				"frames": 30,
 				"loop": false,
 				"hit_frame": 14,
-				"description_en": "Quick horizontal violet draw-slash hitting at 14, resheathes."
+				"description_en": "Iai draw-slash. Frame 1: crouched low iai stance, hand gripping the hilt, sword sheathed. Frame 2: the blade half-drawn, torso twisting into the draw. Frame 3: the blade fully extended in a wide horizontal slash, body rotated forward with the arm stretched, the long sword clearly visible. Frame 4: standing recovered, blade resheathed. Every frame must have a clearly different silhouette showing the drawing and swinging of the sword."
 			},
 			{
 				"id": "hurt",
 				"frames": 12,
 				"loop": false,
-				"description_en": "Barely moves, coat whips, eye narrows."
+				"description_en": "Sharp hit reaction. Frame 1: neutral stance. Frame 2: jerked sideways by the impact, coat whipping violently, body twisted. Frame 3: maximum recoil bent away, one foot sliding back. Frame 4: recovering upright, narrowing eyes. The recoil must be a large unmistakable motion, not a subtle shift."
 			},
 			{
 				"id": "death",
@@ -6864,7 +6864,7 @@
 				"id": "death",
 				"frames": 40,
 				"loop": false,
-				"description_en": "Time freezes around her (she stops mid-motion, colors desaturate), then her figure crumbles into small gears and glittering sand that falls like an hourglass."
+				"description_en": "Time-stop dissolution. Frame 1: frozen mid-motion standing, colors desaturating. Frame 2: cracks spreading across the body, pieces beginning to flake off. Frame 3: the body breaking apart, torso half-collapsed into gears. Frame 4: only a scattered pile of small gears and glittering sand on the ground, no standing figure remains. The sequence must end fully disassembled; never return to a standing pose in frame 4."
 			},
 			{
 				"id": "spawn",
@@ -7024,13 +7024,13 @@
 				"frames": 66,
 				"loop": false,
 				"hit_frame": 44,
-				"description_en": "Raises the scepter high, darkness gathering into the orb while wings spread (0-28), brings it down at 36 opening an abyss gate under the enemies, miasma erupts at 44, shadow chains bind them (44-56), throws his head back in a triumphant laugh (57-66)."
+				"description_en": "Abyss gate summon. Frame 1: raising the scepter high overhead, wings folded. Frame 2: wings spread wide, a dark orb gathering at the scepter tip. Frame 3: slamming the scepter downward, body leaning into the strike. Frame 4: standing recovered, scepter held upright in hand. The scepter must remain visibly in his hand in all four frames and the body scale must stay consistent across frames."
 			},
 			{
 				"id": "hurt",
 				"frames": 14,
 				"loop": false,
-				"description_en": "Mantle bursts into shadow wisps, he scowls, wings flare."
+				"description_en": "Heavy hit reaction of the demon lord. Frame 1: neutral. Frame 2: violently recoiling backward, wings flaring wide, mantle bursting into shadow wisps, face scowling. Frame 3: maximum backward bend nearly toppling. Frame 4: recovering upright. The character design, face and colors must match the reference exactly in every frame."
 			},
 			{
 				"id": "death",
@@ -7551,13 +7551,13 @@
 				"id": "fly_idle",
 				"frames": 30,
 				"loop": true,
-				"description_en": "Floats in the air, the long body undulating in a slow wave from head to tail, nebula inside drifting, whiskers flowing."
+				"description_en": "Hovering in the air. Frame 1: floating horizontal, body in a gentle wave. Frame 2: fin-wings raised mid-flap. Frame 3: fin-wings swept down in the flap. Frame 4: returning to neutral float. The dragon must look airborne, not standing on the ground."
 			},
 			{
 				"id": "fly",
 				"frames": 30,
 				"loop": true,
-				"description_en": "Swims forward through the air in a smooth sine motion, fin-wings rippling."
+				"description_en": "Flying forward through the air. Frame 1: body fully airborne, undulating in a wave, legs tucked. Frame 2: mid sine-wave undulation, fin-wings rippling upward. Frame 3: diving swoop with fins spread. Frame 4: swooping back up. The dragon must be clearly airborne with no ground contact posture; legs tucked, body horizontal and floating."
 			},
 			{
 				"id": "attack_nebula_mist",
