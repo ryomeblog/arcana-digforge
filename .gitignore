@@ -25,3 +25,6 @@ Thumbs.db
 # 資材生成の作業領域（codex の生出力。大容量のため管理しない）
 /_work/
 *.stackdump
+
+# FX brightening backups (local regeneration artifacts)
+*.fxbak
