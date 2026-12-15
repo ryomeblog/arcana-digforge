@@ -139,7 +139,12 @@ func _try_sheet(rig: GolemRig, e: Dictionary) -> void:
 	_cell = float(meta.get("cell_width", 256))
 	var anims: Dictionary = meta.get("animations", {})
 	_count = int((anims.values()[0] as Dictionary).get("frames", 1)) if not anims.is_empty() else 1
-	var sc := size_px * (1.9 if kind == "slash" else 1.5) / _cell * SheetDisplay.scale_factor(meta)  # ユニットの大きさに合わせ、シート占有率を正規化する。斬撃は透過マージン分だけ大きめに
+	var kind_scale := 1.5
+	if kind == "slash":
+		kind_scale = 1.9  # 斬撃は透過マージン分だけ大きめに
+	elif kind in ["beam", "fall", "burst", "projectile"]:
+		kind_scale = 2.2  # 必殺演出として読める太さ・大きさに（ブレス・落下・爆発・飛び道具）
+	var sc := size_px * kind_scale / _cell * SheetDisplay.scale_factor(meta)  # ユニットの大きさに合わせ、シート占有率を正規化する
 	_alpha_scale = SheetDisplay.alpha_factor(meta)
 	for i in 2:
 		var sp := Sprite2D.new()
