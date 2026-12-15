@@ -613,6 +613,11 @@ def combine(unit_id: str, *, force: bool = False) -> Path:
             spec = flip_spec.read_text(encoding="utf-8").split()
             if "flip" in spec or mid in spec:
                 part = [frame.transpose(Image.FLIP_LEFT_RIGHT) for frame in part]
+        # 生成が逆順で出力されることがある(deathが復活に見える等)ため、
+        # reverseマーカーに列挙されたモーションはフレーム順を逆転する。
+        rev_spec = motion_work_path(unit_id, mid).parent / "reverse.txt"
+        if rev_spec.exists() and mid in rev_spec.read_text(encoding="utf-8").split():
+            part = list(reversed(part))
         if is_locomotion_motion(mid):
             part = stabilize_locomotion_frames(part)
         if index == 0:
