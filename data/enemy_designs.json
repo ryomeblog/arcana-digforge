@@ -943,7 +943,7 @@
 				"id": "death",
 				"frames": 44,
 				"loop": false,
-				"description_en": "Cools to grey, cracks and crumbles into rubble."
+				"description_en": "Death by cooling and collapse. Frame 1: alive and upright, lava glowing. Frame 2: lava veins dimming to grey, body slumping forward, one knee dropping. Frame 3: torso breaking apart, arms crumbling, body falling to the ground in pieces. Frame 4: only a low pile of grey-black rubble with faint embers on the ground, no upright body at all; never a standing or small full body in frame 4."
 			},
 			{
 				"id": "roar",
@@ -2286,7 +2286,7 @@
 				"id": "death",
 				"frames": 48,
 				"loop": false,
-				"description_en": "Collapses into a swirl of stars that fades."
+				"description_en": "Death by dispersing into stardust. Frame 1: alive, wings spread. Frame 2: body convulsing, edges of wings and tail dissolving into glowing star particles. Frame 3: body half-dissolved, breaking into a swirling cloud of stars while falling. Frame 4: only a fading swirl of star particles and a faint outline low to the ground, no solid body; never a darkened compressed body in frame 4."
 			},
 			{
 				"id": "roar",
