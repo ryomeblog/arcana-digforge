@@ -725,7 +725,7 @@
 				"layer": "front",
 				"anchor": "sky_above_target",
 				"sync": "attack_soul_meteor@26",
-				"description_en": "Green soul fire meteors streaking down and bursting."
+				"description_en": "Large green soul-fire meteors with long bright flame trails streaking down, bursting into a wide eruption of green flames and embers on impact."
 			},
 			{
 				"id": "lich_aura",
@@ -2319,7 +2319,7 @@
 				"layer": "front",
 				"anchor": "weapon",
 				"sync": "attack_void_breath@28",
-				"description_en": "A dark void stream with cyan star sparkles."
+				"description_en": "A wide cone-shaped void breath stream, deep violet-blue with cyan star sparkles, flowing like a liquid flame jet, thick at the base and tapering forward, with swirling particles and glowing mist at its edges."
 			},
 			{
 				"id": "void_burst",

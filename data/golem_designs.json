@@ -5344,7 +5344,7 @@
 				"layer": "front",
 				"anchor": "weapon",
 				"sync": "attack_prism_beam@18",
-				"description_en": "Thin straight beam of light in rainbow bands, with a bright white core and sparkles."
+				"description_en": "A thick powerful beam of rainbow-banded light with a brilliant white-hot core, prismatic color fringes, glowing particles and luminous mist billowing around it. The beam is wide and intense like a ultimate attack, not a thin line."
 			},
 			{
 				"id": "prism_beam_hit",
@@ -6324,7 +6324,7 @@
 				"id": "death",
 				"frames": 40,
 				"loop": false,
-				"description_en": "The mask cracks down the middle, the robe collapses empty to the ground and starlight streams out of it, dispersing upward."
+				"description_en": "Death by emptying into starlight, in four gradual stages. Frame 1: alive and upright, holding the staff. Frame 2: the mask cracks down the middle, the body slumping forward, edges of the robe starting to dissolve into starlight particles. Frame 3: the robe half-collapsed, clearly shorter and losing humanoid shape, starlight streaming out, no upright figure. Frame 4: only the empty collapsed robe lying flat on the ground with starlight dispersing upward, no standing figure at all; never return to an upright standing pose in any later frame."
 			},
 			{
 				"id": "spawn",
@@ -6902,7 +6902,7 @@
 				"layer": "back",
 				"anchor": "self",
 				"sync": "buff_time_accel@24",
-				"description_en": "Large translucent ornate clock face (Roman-numeral-free, use simple tick marks) appearing behind a figure with hands spinning rapidly."
+				"description_en": "A huge ornate golden clock face floating upright and facing the viewer directly (never tilted or foreshortened into an ellipse), with simple tick marks, two ornate hands spinning rapidly, glowing translucent gold light and sparkles around its rim."
 			},
 			{
 				"id": "time_accel_aura",
@@ -7461,7 +7461,7 @@
 				"layer": "front",
 				"anchor": "target",
 				"sync": "attack_ragnarok_siege@60",
-				"description_en": "Massive vertical explosion of fire against a fortress wall with stone debris flying and a burning shock ring."
+				"description_en": "Massive vertical explosion of fire against a fortress wall with stone debris flying, glowing embers and billowing flame. Only fire, debris, sparks and dust; no black spheres, no solid red rings, no circular objects."
 			},
 			{
 				"id": "burning_debris_linger",

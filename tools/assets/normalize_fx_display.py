@@ -25,7 +25,7 @@ EDGE_LIMIT = 0.95
 # 揃える範囲に clamp する。
 KIND_RULES: dict[str, dict[str, float]] = {
     "aura": {"target": 0.115, "min_scale": 0.68, "max_scale": 1.32},
-    "beam": {"target": 0.080, "min_scale": 0.70, "max_scale": 1.20},
+    "beam": {"target": 0.120, "min_scale": 0.70, "max_scale": 1.20},
     "burst": {"target": 0.120, "min_scale": 0.68, "max_scale": 1.32},
     "circle": {"target": 0.095, "min_scale": 0.70, "max_scale": 1.28},
     "dust": {"target": 0.100, "min_scale": 0.70, "max_scale": 1.28},
