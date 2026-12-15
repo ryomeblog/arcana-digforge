@@ -6852,7 +6852,7 @@
 				"id": "buff_time_accel",
 				"frames": 60,
 				"loop": false,
-				"description_en": "Raises the pocket watch and turns its crown (0-20), a giant clock face appears behind her and its hands spin rapidly (24-44), she snaps the watch shut at 40 and curtsies (44-60)."
+				"description_en": "Frame 1: she raises her pocket watch high, standing at normal size. Frame 2: she turns the watch crown at the same normal body size, a faint glowing clock face shimmering behind her. Frame 3: clock hands spin rapidly behind her, she stands at the same normal size. Frame 4: she snaps the watch shut and curtsies, still the same size. Her body size and scale must stay identical in all four frames; never shrink or grow between frames."
 			},
 			{
 				"id": "hurt",
@@ -6864,7 +6864,7 @@
 				"id": "death",
 				"frames": 40,
 				"loop": false,
-				"description_en": "Time-stop dissolution. Frame 1: frozen mid-motion standing, colors desaturating. Frame 2: cracks spreading across the body, pieces beginning to flake off. Frame 3: the body breaking apart, torso half-collapsed into gears. Frame 4: only a scattered pile of small gears and glittering sand on the ground, no standing figure remains. The sequence must end fully disassembled; never return to a standing pose in frame 4."
+				"description_en": "Time-stop dissolution in four gradual stages. Frame 1: she stands frozen mid-motion, colors desaturating, small cracks appearing on her arms. Frame 2: cracks spread across her whole body, small pieces flaking off her shoulders and skirt, her pose slumping slightly forward. Frame 3: her torso half-collapsed into floating gears and clock parts, head bowed down, body clearly shorter than frame 1. Frame 4: only a low scattered pile of gears, springs and clock hands on the ground, no standing figure at all. Each frame must be visibly more collapsed than the previous one; never jump directly from standing to rubble."
 			},
 			{
 				"id": "spawn",
@@ -7030,7 +7030,7 @@
 				"id": "hurt",
 				"frames": 14,
 				"loop": false,
-				"description_en": "Heavy hit reaction of the demon lord. Frame 1: neutral. Frame 2: violently recoiling backward, wings flaring wide, mantle bursting into shadow wisps, face scowling. Frame 3: maximum backward bend nearly toppling. Frame 4: recovering upright. The character design, face and colors must match the reference exactly in every frame."
+				"description_en": "Frame 1: neutral battle stance. Frame 2: recoiling backward from a heavy hit, wings flaring, face scowling, armor pieces staying firmly attached to his body. Frame 3: maximum backward bend, mantle whipping, all armor plates and the staff remaining connected to his silhouette. Frame 4: recovering his stance, armor intact. Every piece of armor and the staff must stay physically attached to his body in all frames; never any floating detached fragments; the full body stays inside the cell with empty margins at every edge."
 			},
 			{
 				"id": "death",
@@ -7206,7 +7206,7 @@
 				"frames": 90,
 				"loop": false,
 				"hit_frame": 64,
-				"description_en": "Spreads all six wings fully and rises higher (0-30), sings a soaring note calling a pillar of light down onto the fallen ally (36), the halo ring spreads (48), the ally re-forms in the light (64), she lowers with a relieved smile (65-90)."
+				"description_en": "Frame 1: she spreads her six wings wide, facing three-quarter right. Frame 2: she rises slightly, wings fully open in the same three-quarter right facing. Frame 3: she sings a soaring note facing the same direction, wings in the same spread position, same body size as frame 1. Frame 4: she lowers gently with a relieved smile, same facing and size. Her facing direction and body size must stay consistent in all four frames; never turn her back to the viewer; wings never flip to a rear view."
 			},
 			{
 				"id": "hurt",
@@ -7391,7 +7391,7 @@
 				"frames": 84,
 				"loop": false,
 				"hit_frame": 60,
-				"description_en": "Against the enemy fortress: raises the greatsword to the sky as the sky turns to twilight (0-24), leaps high while the blade extends into a giant sword of flame (30-44), brings it down vertically onto the fortress at 60, lands amid explosions and burning debris (61-84)."
+				"description_en": "Frame 1: he raises the greatsword to the sky, flames gathering. Frame 2: he leaps high, the blade extending into a giant sword of flame. Frame 3: he brings the flaming sword down in a massive vertical swing, body clearly visible mid-strike. Frame 4: he lands firmly in a strong standing follow-through pose, sword embedded forward, fully readable as a character standing. The final frame must always show his complete standing figure; never collapse into a shapeless mountain of rubble or fire."
 			},
 			{
 				"id": "hurt",

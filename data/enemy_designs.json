@@ -672,7 +672,7 @@
 				"id": "death",
 				"frames": 44,
 				"loop": false,
-				"description_en": "Bones collapse inside the robe, the crown falls, soul flame drifts away."
+				"description_en": "Frame 1: he staggers, robe flaring, crown tilting. Frame 2: his skeletal body collapsing inside the robe, knees hitting the ground. Frame 3: the robe crumpling into a heap, crown rolling off, soul flame weakening. Frame 4: only the empty robe heap, fallen crown and a faint wisp of soul flame on the ground, no upright figure. The collapse must progress gradually; the full figure stays inside the cell with margins at the top edge in every frame."
 			},
 			{
 				"id": "roar",
@@ -693,7 +693,7 @@
 				"frames": 50,
 				"loop": false,
 				"hit_frame": 34,
-				"description_en": "Lifts both arms (0-22), green soul meteors fall onto the targets at 34."
+				"description_en": "Frame 1: he lifts both arms, robe sleeves rising, fully inside the cell with feet visible. Frame 2: arms raised high, green soul flames gathering above his staff. Frame 3: he swings both arms downward hurling the soul fire forward. Frame 4: recovering his stance, staff lowered, feet fully visible inside the cell. His whole body including feet must stay inside the cell with empty margins in all frames; never crop his feet at the bottom edge."
 			}
 		],
 		"effects": [
