@@ -5161,7 +5161,7 @@
 				"id": "death",
 				"frames": 30,
 				"loop": false,
-				"description_en": "Drops to one knee using the sabre as support, then dissolves into a swirl of tiny ruby-red bat silhouettes that fly off."
+				"description_en": "Frame 1: he drops to one knee using the sabre as support, weakened. Frame 2: his body begins dissolving into small ruby-red bat silhouettes, lower half already scattered. Frame 3: only his head and shoulders remain, the rest a swirling cloud of bats. Frame 4: only a swirl of tiny ruby bats flying away, no human body parts remaining at all."
 			},
 			{
 				"id": "spawn",
@@ -5308,13 +5308,13 @@
 				"frames": 36,
 				"loop": false,
 				"hit_frame": 20,
-				"description_en": "Step and spin (0-12), points the penlight forward firing a thin rainbow beam that hits at 20, winks and poses (21-36)."
+				"description_en": "Frame 1: she spins once and raises the penlight. Frame 2: she points the penlight forward, a wide rainbow beam blast erupting from its tip toward the right, beam edges soft and glowing, fading gently into transparency with no hard edges. Frame 3: the rainbow beam at full power, a bright cone of soft light streaming rightward, she braces with both hands on the penlight. Frame 4: beam gone, she winks and strikes a cute ending pose. The beam is always soft-edged glowing light, never a solid opaque shape."
 			},
 			{
 				"id": "buff_spotlight",
 				"frames": 48,
 				"loop": false,
-				"description_en": "Twirls (0-20), points the penlight up to the sky at 24 calling rainbow spotlights down on allies (28-44), finishing pose with a heart-shaped hand gesture (44-48)."
+				"description_en": "Frame 1: she twirls and points the penlight to the sky. Frame 2: a soft cone of golden-white light shines down on her from above like a stage spotlight, its edges faint and diffuse, blending smoothly into the background, sparkling dust motes inside the light. Frame 3: she poses happily inside the gentle spotlight glow, light soft and semi-transparent, no hard edges, no panel shape. Frame 4: the light fades out completely, she finishes with a heart-shaped hand gesture. The spotlight is always a faint diffuse glow, never an opaque trapezoid panel."
 			},
 			{
 				"id": "hurt",
@@ -5332,7 +5332,7 @@
 				"id": "spawn",
 				"frames": 36,
 				"loop": false,
-				"description_en": "A prism flash splits into rainbow beams and she pops out in a jumping pose (0-36)."
+				"description_en": "Frame 1: a burst of rainbow sparkles with no character yet. Frame 2: she materializes inside the sparkles in a crouched compact pose, semi-transparent. Frame 3: she stands fully formed at normal size, sparkles dissipating around her. Frame 4: she hops once in place at the same normal size, landing in her idol pose. Her body size stays consistent across all frames, no jumping scale changes."
 			}
 		],
 		"effects": [

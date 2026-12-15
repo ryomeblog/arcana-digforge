@@ -359,7 +359,7 @@
 				"frames": 32,
 				"loop": false,
 				"hit_frame": 18,
-				"description_en": "Nocks an arrow and draws the bow (0-16), releases at 18 with string recoil, lowers the bow (19-32)."
+				"description_en": "Bow shot. Frame 1: reaching back for an arrow. Frame 2: bow raised and string drawn fully back, aiming forward. Frame 3: the moment of release, string snapped forward, arms extended with the bow. Frame 4: recovering, bow lowered. Exactly one complete goblin fully inside each cell; never any second partial head or body fragment."
 			}
 		],
 		"effects": [
@@ -1186,13 +1186,13 @@
 				"id": "fly_idle",
 				"frames": 36,
 				"loop": true,
-				"description_en": "Hovers with slow wingbeats, breathing frost mist."
+				"description_en": "Hovering in place. Frame 1: airborne with wings raised. Frame 2: wings mid-downstroke. Frame 3: wings fully down. Frame 4: wings rising. Never standing on legs; wing flap positions must differ in every frame."
 			},
 			{
 				"id": "fly",
 				"frames": 30,
 				"loop": true,
-				"description_en": "Flies low over the ground with slow powerful wingbeats, tail trailing."
+				"description_en": "Flying forward through the air. Frame 1: fully airborne, wings raised, legs tucked. Frame 2: wings sweeping down in a flap. Frame 3: gliding with wings spread, body horizontal. Frame 4: wings rising again. The dragon must be clearly airborne with no standing posture; wing positions must differ clearly in every frame."
 			},
 			{
 				"id": "hurt",
@@ -1204,7 +1204,7 @@
 				"id": "death",
 				"frames": 48,
 				"loop": false,
-				"description_en": "Crashes down and shatters into ice shards."
+				"description_en": "Frozen shattering. Frame 1: rearing in pain as frost covers the body. Frame 2: ice crystals growing over the torso. Frame 3: the frozen body cracking and breaking apart. Frame 4: only scattered ice shards and frost mist on the ground, no standing figure. The sequence must end destroyed; never return to a standing pose in frame 4."
 			},
 			{
 				"id": "roar",
@@ -1579,7 +1579,7 @@
 				"id": "walk",
 				"frames": 24,
 				"loop": true,
-				"description_en": "Mechanical stomping march with puffs of steam."
+				"description_en": "Clanking heavy walk. Frame 1: mid-stride with left leg forward, body leaning ahead. Frame 2: both feet passing under the body, wind-up key spinning. Frame 3: right leg forward mid-stride. Frame 4: feet passing again. Exactly one complete robot fully inside each cell; never any second partial robot or detached body parts in the frame."
 			},
 			{
 				"id": "hurt",
@@ -1602,7 +1602,7 @@
 					16,
 					22
 				],
-				"description_en": "Vents steam (0-12), punches at 16 and again at 22, pistons reset (23-36)."
+				"description_en": "Piston punch combo. Frame 1: right arm pulled back coiled, steam building. Frame 2: right fist punching far forward with the arm piston-extended, body rotating into the blow. Frame 3: left fist punching forward, right arm retracted. Frame 4: both arms back, steam venting. Exactly one complete robot fully inside each cell; never any second partial robot or detached parts."
 			}
 		],
 		"effects": [
@@ -2268,13 +2268,13 @@
 				"id": "fly_idle",
 				"frames": 36,
 				"loop": true,
-				"description_en": "Hovers with slow wingbeats, stars twinkling inside its body."
+				"description_en": "Hovering in place. Frame 1: airborne with wings raised. Frame 2: wings mid-downstroke. Frame 3: wings fully down, body slightly lifted. Frame 4: wings rising. The dragon must look airborne with folded legs, never standing on legs; wing flap positions must differ in every frame."
 			},
 			{
 				"id": "fly",
 				"frames": 30,
 				"loop": true,
-				"description_en": "Glides forward on shimmering nebula wings."
+				"description_en": "Flying forward through the air. Frame 1: fully airborne, wings raised high above the body, legs tucked. Frame 2: wings sweeping downward in a powerful flap. Frame 3: gliding with wings spread wide, body horizontal. Frame 4: wings rising again. The dragon must be clearly flying with legs tucked and no ground-contact standing posture; the wing positions must differ clearly in every frame."
 			},
 			{
 				"id": "hurt",
@@ -2293,7 +2293,7 @@
 				"frames": 40,
 				"loop": false,
 				"hit_frame": 24,
-				"description_en": "Boss entrance: unfolds nebula wings and roars."
+				"description_en": "Mighty void roar. Frame 1: inhaling, chest swelling, wings spreading. Frame 2: head rearing back. Frame 3: head thrust forward and up, jaws wide open in a full roar, wings spread at maximum. Frame 4: settling back with wings partially folded, mouth closing. The dragon must keep the same size and wings in every frame; never shrink, never lose the wings."
 			},
 			{
 				"id": "attack_void_breath",
