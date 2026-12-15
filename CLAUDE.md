@@ -32,7 +32,7 @@ Godot 4.7 / GDScript / GL Compatibility レンダラー / Jolt Physics。デス�
 - 在庫・G・素材の増減は原子的に（不足時は何も消費しない）。
 
 ## テスト
-Godot 4.7.1 console 版で実行（`G=/c/Users/homeb/Downloads/Godot_v4.7.1-stable_win64.exe/Godot_v4.7.1-stable_win64_console.exe`）。
+Godot 4.7.1 console 版で実行。バイナリのパスは環境変数 `GODOT` または `_work/godot471/` 配置を前提とし、ドキュメント中の `G` は読み替えること。
 ```sh
 "$G" --headless --path . --import                       # 初回・アセット追加後
 "$G" --headless --path . -s res://tests/run_tests.gd    # マスター検証・受け入れテスト（シート構造と軽量品質警告を含む）

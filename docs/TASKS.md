@@ -24,7 +24,7 @@
 - 旧実装（Godot のコード描画の仮絵版）とワイヤーフレームはユーザー判断で破棄済み。**ワイヤーフレームの見た目を再現しない。コードで描いた仮絵で実装しない。** 実画像で作る。画面の見本は Claude Design のカンプ（4章）。
 - 画面はゲームとして作り込む：フォーム部品（チェックボックス・セレクト）で操作を作らない。数値だけを並べず必ず画像を見せる。
 - 既存作品（にゃんこ大戦争など）の素材・キャラ・名称は流用しない（ジャンルの仕組みのみ参考）。
-- Godot 4.7.1：`G=/c/Users/homeb/Downloads/Godot_v4.7.1-stable_win64.exe/Godot_v4.7.1-stable_win64_console.exe`
+- Godot 4.7.1：console 版を使用。パスは環境変数 `GODOT` または `_work/godot471/` を参照
 - マスターデータ：`data/*.json`（`python tools/gen_masters.py` が仕様書の表から生成。`roles.json`・`visuals.json`・`golem_designs.json` は手書き／別スクリプト）。
 
 ## 1. 画像素材（codex で生成）

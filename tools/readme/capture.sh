@@ -3,7 +3,7 @@
 # 使い方: bash tools/readme/capture.sh <作業ディレクトリ>
 # すべて --fresh で起動するので、本来のセーブデータには触れない。Python + Pillow が必要。
 set -eu
-G="${G:-/c/Users/homeb/Downloads/Godot_v4.7.1-stable_win64.exe/Godot_v4.7.1-stable_win64_console.exe}"
+G="${G:-${GODOT:-godot}}"
 W="${1:?作業ディレクトリを指定}"
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 OUT="$ROOT/docs/readme"
