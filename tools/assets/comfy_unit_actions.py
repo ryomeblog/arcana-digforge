@@ -618,6 +618,17 @@ def combine(unit_id: str, *, force: bool = False) -> Path:
         rev_spec = motion_work_path(unit_id, mid).parent / "reverse.txt"
         if rev_spec.exists() and mid in rev_spec.read_text(encoding="utf-8").split():
             part = list(reversed(part))
+        # フレーム単位の並べ替え。reorder.txtに「<motion> <i0> <i1> <i2> <i3>」と
+        # 書くと、その順にフレームを並べ替える(death終端が中立立ちに戻る等、
+        # 再生成でも崩壊終端が得られない場合の最終手段)。
+        reo_spec = motion_work_path(unit_id, mid).parent / "reorder.txt"
+        if reo_spec.exists():
+            for line in reo_spec.read_text(encoding="utf-8").splitlines():
+                tokens = line.split()
+                if len(tokens) == 5 and tokens[0] == mid:
+                    order = [int(x) for x in tokens[1:]]
+                    if sorted(order) == [0, 1, 2, 3]:
+                        part = [part[i] for i in order]
         if is_locomotion_motion(mid):
             part = stabilize_locomotion_frames(part)
         if index == 0:
@@ -652,6 +663,14 @@ def combine(unit_id: str, *, force: bool = False) -> Path:
     save_png(sheet, output)
     meta = {"cell_width": cell_size, "cell_height": cell_size, "columns": columns, "animations": animations, "ground": ground,
             "content_height": content_height}
+    # 幅の広い大型シート(竜等)は高さ正規化だけでは過剰に大きく見えるため、
+    # display_scale.txtに倍率を書くとjsonへ引き継ぐ(例: 0.6)。
+    scale_spec = motion_work_path(unit_id, motions[0]["id"]).parent / "display_scale.txt"
+    if scale_spec.exists():
+        try:
+            meta["display_scale"] = float(scale_spec.read_text(encoding="utf-8").strip())
+        except ValueError:
+            pass
     output.with_suffix(".json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
     comfy_enemy_fx.update_asset_list(("golem_" if unit_id.startswith("G") else "enemy_") + unit_id + "_sheet")
     print(f"sheet {output}", flush=True)

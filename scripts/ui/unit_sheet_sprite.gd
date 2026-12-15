@@ -41,7 +41,9 @@ func setup(base: String, meta: Dictionary, height: float) -> bool:
 	if meta.has("ground"):
 		ground = Vector2(float(meta["ground"][0]), float(meta["ground"][1]))
 	var content_h := maxf(1.0, float(meta.get("content_height", cell_h * 0.78)))
-	var sc := height / content_h
+	# 幅の広い大型シート(竜等)は高さ正規化だけでは過剰に大きく見えるため、
+	# シート側のdisplay_scaleで表示を調整する(既定1.0)。
+	var sc := height / content_h * maxf(0.01, float(meta.get("display_scale", 1.0)))
 	for i in 2:
 		var sp := Sprite2D.new()
 		sp.texture = texture
