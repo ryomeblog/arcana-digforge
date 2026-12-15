@@ -57,7 +57,12 @@ def clean_cell(cell: Image.Image) -> tuple[Image.Image, int]:
         ys, xs = np.nonzero(comp)
         touches_top = ys.min() < EDGE_BAND
         touches_bottom = ys.max() >= h - EDGE_BAND
-        if touches_top or touches_bottom:
+        # セル跨ぎ断片は水平切断されるため横長帯状。オーブ等の正当な
+        # 離れ部品を消さないよう幅対高さ比2以上を条件とする
+        bw = xs.max() - xs.min() + 1
+        bh = ys.max() - ys.min() + 1
+        wide_slice = bw >= bh * 2 and bw >= 24
+        if (touches_top or touches_bottom) and wide_slice:
             remove |= comp
             removed += 1
     if not remove.any():

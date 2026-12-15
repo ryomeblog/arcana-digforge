@@ -266,6 +266,47 @@ def scan_sheet(path: Path, rules: dict[str, Any]) -> dict[str, Any]:
                 warns.append({"code": "final_shape_jump", "animation": name, "value": round(min(height_ratio, occupancy_ratio), 4), "centroid_distance": round(centroid_distance, 4), "message": f"{label} final spawn frame shape or position changes sharply"})
         if max_edge_occupancy > float(thresholds.get("max_edge_occupancy", 99.0)):
             warns.append({"code": "edge_overflow", "animation": name, "value": round(max_edge_occupancy, 4), "threshold": thresholds.get("max_edge_occupancy"), "message": f"{label} reaches the cell edge"})
+        # セル跨ぎ断片の検出: 主成分と接続していない小さなアルファ成分が
+        # セル上下端に接している場合、隣接行のキャラクター断片の混入とみなす。
+        # 武器やオーブ等の正当な離れ部品を誤検出しないよう、ユニット系かつ
+        # 主成分比15%以下・端24px以内に接するものだけを対象とする。
+        if category.startswith("unit") and not any(word in lower_name for word in ("death", "spawn", "evade", "hide", "teleport")):
+            try:
+                from scipy import ndimage
+                bleed_frames = 0
+                for frame in frames:
+                    alpha = frame[:, :, 3]
+                    mask = alpha > 40
+                    if not mask.any():
+                        continue
+                    labels, count_labels = ndimage.label(mask, structure=np.ones((3, 3)))
+                    if count_labels <= 1:
+                        continue
+                    sizes = ndimage.sum(mask, labels, range(1, count_labels + 1))
+                    main_label = int(np.argmax(sizes)) + 1
+                    main_size = float(sizes[main_label - 1])
+                    fh = mask.shape[0]
+                    for comp_label in range(1, count_labels + 1):
+                        if comp_label == main_label or sizes[comp_label - 1] > main_size * 0.15:
+                            continue
+                        comp = labels == comp_label
+                        ys, xs = np.nonzero(comp)
+                        if len(ys) == 0:
+                            continue
+                        if not (ys.min() < 24 or ys.max() >= fh - 24):
+                            continue
+                        # セル跨ぎ断片は水平に切断されるため横長の帯状になる。
+                        # オーブ等の正当な離れ部品(コンパクトな形)と区別するため
+                        # 幅対高さ比2以上を条件とする。
+                        bw = xs.max() - xs.min() + 1
+                        bh = ys.max() - ys.min() + 1
+                        if bw >= bh * 2 and bw >= 24:
+                            bleed_frames += 1
+                            break
+                if bleed_frames:
+                    warns.append({"code": "cell_bleed_fragment", "animation": name, "value": bleed_frames, "message": f"{label} has disconnected fragments touching the cell edge in {bleed_frames} frame(s)"})
+            except ImportError:
+                pass
     return result
 
 
