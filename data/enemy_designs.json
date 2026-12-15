@@ -194,7 +194,7 @@
 				"frames": 40,
 				"loop": false,
 				"hit_frame": 24,
-				"description_en": "Stretches tall (0-18), leaps, crashes down at 24 spreading outward, wobbles (25-40)."
+				"description_en": "Royal body slam. Frame 1: the slime stretches tall and upward like a rising tower, crown steady on top, body narrow and vertical. Frame 2: crouched compression gathering power, wide and low. Frame 3: mid-leap airborne with the body rounded. Frame 4: crashed down splat wide and flat, spreading outward with the impact, crown tilted but attached. Every frame must be a clearly different silhouette. The crown must stay attached to the body in all frames; no detached fragments."
 			},
 			{
 				"id": "attack_slime_rain",
