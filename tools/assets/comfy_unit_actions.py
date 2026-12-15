@@ -443,19 +443,30 @@ def split_unit_multi_grid(unit_id: str, motions: list[dict], grid_path: Path, *,
         raise ValueError(f"unexpected unit multi-grid size: {grid.size}")
     layout_error = multi_grid_layout_error(grid)
     row_count = 4
+    uniform_fallback = False
     if layout_error:
         row_bands = detect_horizontal_row_bands(grid)
         detected_rows = len(row_bands) if 5 <= len(row_bands) <= 7 else None
         if detected_rows is None:
-            raise RuntimeError("grid layout validation failed: " + layout_error)
-        row_count = detected_rows
-        print(f"{unit_id}: use adaptive {row_count}-row grid split after layout error: {layout_error}", flush=True)
+            # 帯が癒合して検出できない場合は、Qwen が等間隔へ詰めて描くことが多いので
+            # 5行の等分分割を試す。行が無効なら従来通り下流の検証で弾かれる。
+            row_count = 5
+            uniform_fallback = True
+            row_bands = []
+            print(f"{unit_id}: try uniform 5-row grid split after layout error: {layout_error}", flush=True)
+        else:
+            row_count = detected_rows
+            print(f"{unit_id}: use adaptive {row_count}-row grid split after layout error: {layout_error}", flush=True)
     else:
         row_bands = []
     grid_cell = grid.width // 4
     row_bounds: list[tuple[int, int]] = []
     if row_count == 4:
         row_bounds = [(row * grid_cell, (row + 1) * grid_cell) for row in range(4)]
+    elif uniform_fallback:
+        band_h = grid.height // row_count
+        for row in range(4):
+            row_bounds.append((row * band_h, (row + 1) * band_h))
     else:
         for row in range(4):
             start_band = row_bands[row]
