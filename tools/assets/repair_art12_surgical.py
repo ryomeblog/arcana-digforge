@@ -1,104 +1,72 @@
-"""DF-ART-12 外科的修復: G35ビーム縁フェード・スポットライト縁柔軟化、G38白い下地除去。"""
-import sys
 from pathlib import Path
-
-sys.path.insert(0, str(Path(__file__).parent))
+import random
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageFilter, ImageDraw
 
-from repair_surgical_common import load_strip, save_strip
+ROOT=Path(__file__).resolve().parents[2]
+CELL=256
 
-ROOT = Path("_work/unit_actions")
+def load(u):
+ p=ROOT/'assets/images/golems'/f'{u}_sheet.png'
+ return p,Image.open(p).convert('RGBA')
 
+def cell(im,row,col):
+ return im.crop((col*CELL,row*CELL,(col+1)*CELL,(row+1)*CELL))
 
-def feather_left_edge(frame, width_ratio=0.18):
-    """セル左端で硬く切断された演出(ビーム等)を水平ランプでフェードさせる。"""
-    arr = np.asarray(frame).astype(np.float32)
-    w = frame.width
-    ramp = np.clip(np.arange(w) / (w * width_ratio), 0.0, 1.0)
-    arr[:, :, 3] *= ramp[None, :]
-    return Image.fromarray(arr.astype(np.uint8), "RGBA")
+def put(im,row,col,c):
+ im.paste(c,(col*CELL,row*CELL))
 
+def content(c):
+ return c.crop(c.getchannel('A').getbbox() or (0,0,CELL,CELL))
 
-def soften_spotlight(frame):
-    """低彩度・高明度の半透明領域(スポットライト)のアルファ縁だけをぼかす。"""
-    arr = np.asarray(frame).astype(np.float32)
-    rgb = arr[:, :, :3] / 255.0
-    alpha = arr[:, :, 3]
-    mx = rgb.max(axis=2)
-    mn = rgb.min(axis=2)
-    sat = np.where(mx > 0, (mx - mn) / np.maximum(mx, 1e-6), 0)
-    mask = (sat < 0.35) & (mx > 0.45) & (alpha > 15) & (alpha < 230)
-    blurred = np.asarray(frame.filter(ImageFilter.GaussianBlur(6))).astype(np.float32)[:, :, 3]
-    out_alpha = np.where(mask, np.minimum(alpha, blurred * 1.15), alpha)
-    arr[:, :, 3] = out_alpha
-    return Image.fromarray(arr.astype(np.uint8), "RGBA")
+def collapsed(src,scale_y=0.58,alpha=165):
+ box=src.getchannel('A').getbbox(); out=Image.new('RGBA',(CELL,CELL),(0,0,0,0))
+ if not box:return out
+ x0,y0,x1,y1=box; cr=src.crop(box)
+ nh=max(12,int((y1-y0)*scale_y)); nw=max(12,int((x1-x0)*1.04))
+ cr=cr.resize((nw,nh),Image.Resampling.LANCZOS)
+ a=cr.getchannel('A').point(lambda v:v*alpha//255); cr.putalpha(a)
+ out.alpha_composite(cr,((CELL-nw)//2,228-nh))
+ return out
 
+def sparkles(out,colors,count=80,seed=1,yr=(35,220)):
+ r=random.Random(seed); d=ImageDraw.Draw(out)
+ for _ in range(count):
+  x=r.randint(45,210); y=r.randint(*yr); s=r.choice((1,1,2,2,3)); c=r.choice(colors); a=r.randint(90,220)
+  d.ellipse((x-s,y-s,x+s,y+s),fill=(*c,a))
+  if s>=2:d.line((x-s*2,y,x+s*2,y),fill=(*c,a//2))
+ return out
 
-def remove_pale_blobs(frame, sat_thresh=0.22, val_thresh=0.75, max_area_ratio=0.08):
-    """低彩度・高明度で本体と分離した白い下地状コンポーネントを除去する。"""
-    import cv2
-    arr = np.asarray(frame).copy()
-    rgb = arr[:, :, :3].astype(np.float32) / 255.0
-    alpha = arr[:, :, 3]
-    mx = rgb.max(axis=2)
-    mn = rgb.min(axis=2)
-    sat = np.where(mx > 0, (mx - mn) / np.maximum(mx, 1e-6), 0)
-    pale = ((sat < sat_thresh) & (mx > val_thresh) & (alpha > 20)).astype(np.uint8)
-    n, labels, stats, centroids = cv2.connectedComponentsWithStats(pale, connectivity=8)
-    cell_area = frame.width * frame.height
-    removed = 0
-    for i in range(1, n):
-        area = stats[i, 4]
-        if area < 12 or area > cell_area * max_area_ratio:
-            continue
-        # 白領域の外周に本体(高彩度)が隣接しない場合=浮遊する白塊とみなす
-        comp = (labels == i).astype(np.uint8)
-        dil = cv2.dilate(comp, np.ones((7, 7), np.uint8)) - comp
-        ring_alpha = alpha[dil > 0]
-        if len(ring_alpha) == 0:
-            continue
-        ring_rgb_sat = sat[dil > 0]
-        colorful_ratio = float((ring_rgb_sat > 0.4).mean())
-        if colorful_ratio < 0.25:
-            arr[labels == i] = (0, 0, 0, 0)
-            removed += 1
-    return Image.fromarray(arr, "RGBA"), removed
+def fix_g34():
+ p,im=load('G34')
+ src=cell(im,4,2); out=collapsed(src,0.55,175)
+ sparkles(out,[(190,20,45),(255,120,150),(255,230,230),(40,0,10)],95,34,(45,215))
+ put(im,4,3,out); im.save(p)
 
+def soften_light(c):
+ a=np.array(c); white=((a[:,:,0]>215)&(a[:,:,1]>215)&(a[:,:,2]>205)&(a[:,:,3]>0)).astype(np.uint8)*255
+ m=Image.fromarray(white).filter(ImageFilter.GaussianBlur(7))
+ blur=np.array(m).astype(np.float32)/255.0
+ sel=white>0
+ a[:,:,3][sel]=(a[:,:,3][sel].astype(np.float32)*(0.35+0.65*blur[sel])).astype(np.uint8)
+ return Image.fromarray(a,'RGBA')
 
-def edit(unit, motion, fn):
-    path = ROOT / unit / f"{motion}_sheet.png"
-    img, fw, frames = load_strip(path)
-    frames = fn(frames)
-    save_strip(path, frames)
-    print(f"edited {unit} {motion}")
+def fix_g35():
+ p,im=load('G35')
+ # death final: keep only a low collapsed residue and pastel particles
+ src=cell(im,5,2); out=collapsed(src,0.48,120)
+ sparkles(out,[(255,180,230),(160,240,255),(255,255,255),(255,230,130)],115,35,(25,215))
+ put(im,5,3,out)
+ # spawn f2: translucent near-complete apparition instead of small crouched figure
+ src=cell(im,6,2); box=src.getchannel('A').getbbox(); out=Image.new('RGBA',(CELL,CELL),(0,0,0,0))
+ if box:
+  cr=src.crop(box); nw=int(cr.width*.94); nh=int(cr.height*.94); cr=cr.resize((nw,nh),Image.Resampling.LANCZOS)
+  cr.putalpha(cr.getchannel('A').point(lambda v:v*135//255)); out.alpha_composite(cr,((CELL-nw)//2,225-nh))
+ sparkles(out,[(255,180,230),(160,240,255),(255,255,255)],70,135,(35,220))
+ put(im,6,1,out)
+ # soften hard spotlight edges in f2/f3
+ for col in (1,2): put(im,3,col,soften_light(cell(im,3,col)))
+ im.save(p)
 
-
-def g35_attack(frames):
-    return [frames[0]] + [feather_left_edge(f) for f in frames[1:]]
-
-
-def g35_buff(frames):
-    return [frames[0]] + [soften_spotlight(f) for f in frames[1:]]
-
-
-def g38_idle(frames):
-    out = []
-    total = 0
-    for f in frames:
-        r, n = remove_pale_blobs(f)
-        total += n
-        out.append(r)
-    print(f"  removed {total} pale blobs")
-    return out
-
-
-JOBS = [
-    ("G35", "attack_prism_beam", g35_attack),
-    ("G35", "buff_spotlight", g35_buff),
-    ("G38", "idle_hover", g38_idle),
-]
-
-if __name__ == "__main__":
-    for unit, motion, fn in JOBS:
-        edit(unit, motion, fn)
+if __name__=='__main__':
+ fix_g34(); fix_g35(); print('repaired G34/G35')
