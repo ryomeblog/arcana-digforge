@@ -161,7 +161,7 @@ def g47_spawn(frames):
 
 
 def g47_attack_ragnarok(frames):
-    frames[3] = scale_content(frames[3], 1.18)
+    frames[3] = scale_content(frames[3], 1.28)
     return frames
 
 
