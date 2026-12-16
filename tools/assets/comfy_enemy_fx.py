@@ -347,7 +347,7 @@ def grid_prompt(enemy: dict, effect: dict, count: int) -> str:
     if any(word in description.lower() for word in ["afterimage", "streak"]):
         clarity = "The afterimage is exactly three or four separate thin horizontal cyan light ribbons with transparent gaps between them, smooth speed blur and tapered comet-trail ends pointing right. It is never one filled oval, creature, fish, arrow, projectile, weapon or solid object, and it has no shadow or reflection beneath it. "
     if any(word in description.lower() for word in ["breath", "beam", "ray", "stream"]):
-        clarity = "The effect is one continuous thick tapered horizontal stream of translucent magical energy with luminous edges, a bright intense core, and swirling particles and mist trailing around it, widening slightly like a horizontal cone pointing right and occupying up to 70 percent of the cell height. It reads as a powerful ultimate attack breath or beam, never a thin line. It is not separate blobs, spheres, creatures, solid objects, a rectangular fog bank, or a filled backdrop. Dark parts remain translucent rather than opaque black, and all space around the stream remains fully transparent. "
+        clarity = "The effect is one continuous thick tapered horizontal stream of translucent magical energy with luminous edges, a bright intense core, and swirling particles and mist trailing around it, widening slightly like a horizontal cone pointing right and occupying up to 70 percent of the cell height. It reads as a powerful ultimate attack breath or beam, never a thin line. Its edges are irregular and wispy with individual smoke or flame filaments and small transparent gaps breaking the silhouette, never a smooth rounded rectangle, uniform solid mass, separate blobs, spheres, creatures, solid objects, a rectangular fog bank, or a filled backdrop. Dark parts remain translucent rather than opaque black, and all space around the stream remains fully transparent. "
     if any(word in description.lower() for word in ["pillar", "pillars"]):
         clarity = "Only the bright vertical light pillars and their small impact flashes are visible. The pillars are narrow luminous columns surrounded by transparency. Do not fill the cell with a blue aura, night sky, rectangular energy field, cloud bank, backdrop or ground plane; every pixel outside the pillars and impact flash must be transparent. "
     if "starfall" in effect.get("id", "").lower() or "falling" in description.lower():
@@ -360,8 +360,10 @@ def grid_prompt(enemy: dict, effect: dict, count: int) -> str:
     if rows == 2 and cols == 2:
         positions = ["top-left", "top-right", "bottom-left", "bottom-right"]
     cells = []
+    frame_labels = effect.get("frame_labels_en", [])
     for index in range(1, count + 1):
-        cells.append(f"{positions[index - 1]} cell: keyframe {index}, {stage_label(index, count)}")
+        label = frame_labels[index - 1] if len(frame_labels) >= index else stage_label(index, count)
+        cells.append(f"{positions[index - 1]} cell: keyframe {index}, {label}")
     return (
         "This is an RGBA format image with transparency. Treat the canvas as a transparent sticker sheet, not an illustrated scene. "
         f"Create one RGBA sprite-sheet image containing {count} keyframes of the SAME game visual effect "

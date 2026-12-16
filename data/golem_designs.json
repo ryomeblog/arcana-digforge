@@ -5344,7 +5344,13 @@
         "layer": "front",
         "anchor": "weapon",
         "sync": "attack_prism_beam@18",
-        "description_en": "A thick powerful beam of rainbow-banded light with a brilliant white-hot core, prismatic color fringes, glowing particles and luminous mist billowing around it. The beam is wide and intense like a ultimate attack, not a thin line."
+        "description_en": "A thick powerful horizontal beam of light with clearly separated parallel rainbow bands (red, orange, yellow, green, blue, violet stripes visibly layered along the beam) around a brilliant white-hot core, prismatic sparkles and luminous mist trailing around it. The rainbow stripes must be visibly distinct, never a uniform pink-white mass.",
+        "frame_labels_en": [
+          "at ignition, the beam already formed at about 60 percent length",
+          "at full length and full brightness, rainbow bands clearly separated",
+          "at full strength, the core flaring brighter with prismatic sparkles scattering",
+          "dissipating into breaking bands of colored light and sparse glints"
+        ]
       },
       {
         "id": "prism_beam_hit",
@@ -6324,7 +6330,7 @@
         "id": "death",
         "frames": 40,
         "loop": false,
-        "description_en": "Death by emptying into starlight, in four gradual stages. Frame 1: alive and upright, holding the staff. Frame 2: the mask cracks down the middle, the body slumping forward, edges of the robe starting to dissolve into starlight particles. Frame 3: the robe half-collapsed, clearly shorter and losing humanoid shape, starlight streaming out, no upright figure. Frame 4: only the empty collapsed robe lying flat on the ground with starlight dispersing upward, no standing figure at all; never return to an upright standing pose in any later frame."
+        "description_en": "Stardust dissolution in four gradual stages with clearly shrinking silhouette height. Frame 1: she stands at full height, dimming, small cracks of starlight appearing across her body. Frame 2: her upper body begins dissolving into drifting stardust particles, she slumps forward to a clearly lower bowing pose, edges turning translucent. Frame 3: only her lower half remains solid at half height, the torso fully scattered into a cloud of stardust above it. Frame 4: only her empty robe and a few faint star sparks lie flat on the ground, no standing figure at all. Each frame must be visibly shorter and more dissolved than the previous one: full height, bowing, half-dissolved, empty robe. Never jump directly from standing to the robe pile."
       },
       {
         "id": "spawn",
@@ -6902,7 +6908,15 @@
         "layer": "back",
         "anchor": "self",
         "sync": "buff_time_accel@24",
-        "description_en": "A huge ornate golden clock face floating upright and facing the viewer directly (never tilted or foreshortened into an ellipse), with simple tick marks, two ornate hands spinning rapidly, glowing translucent gold light and sparkles around its rim."
+        "description_en": "A huge ornate golden clock face floating upright and facing the viewer directly (never tilted or foreshortened into an ellipse), with simple tick marks, two ornate hands spinning rapidly, glowing translucent gold light and sparkles around its rim.",
+        "frame_labels_en": [
+          "the clock face materializing faintly, both hands pointing straight up to 12",
+          "the clock face fully opaque, the minute hand rotated to point at 2 and the hour hand at 10",
+          "the minute hand rotated further to point at 4 and the hour hand at 8, glowing brighter",
+          "the minute hand at 6 and the hour hand at 6, hands spinning fast with slight motion blur",
+          "the minute hand at 8 and the hour hand at 4, the clock face beginning to fade translucent",
+          "the clock face almost dissolved, faint outline with hands at 10 and 2"
+        ]
       },
       {
         "id": "time_accel_aura",
@@ -7030,7 +7044,7 @@
         "id": "hurt",
         "frames": 14,
         "loop": false,
-        "description_en": "Frame 1: neutral battle stance. Frame 2: recoiling backward from a heavy hit, wings flaring wide, face scowling, armor pieces staying firmly attached to his body, wing membranes fully opaque and solid with no holes, tears or gaps. Frame 3: maximum backward bend, mantle whipping, all armor plates, wing membranes and the staff remaining connected and solid. Frame 4: recovering his stance upright, wings folded back. The wing membranes must stay solid and unbroken in every frame; never draw holes or missing patches in the wings."
+        "description_en": "A heavy recoil reaction in four frames. Frame 1: neutral battle stance. Frame 2: thrown visibly backward by the hit, body tilted back at a clear angle, one leg stepping back, wings flared wide, face scowling in pain, armor pieces firmly attached, wing membranes fully opaque and solid with no holes, tears, gaps or white patches. Frame 3: maximum backward bend, almost losing balance, mantle whipping, staff still gripped, all armor and wing membranes solid and connected. Frame 4: recovering upright into his stance. The wing membranes must stay solid dark purple in every frame with no white or transparent patches; the recoil must read as a strong backward stagger, not a small flinch."
       },
       {
         "id": "death",
@@ -7461,7 +7475,15 @@
         "layer": "front",
         "anchor": "target",
         "sync": "attack_ragnarok_siege@60",
-        "description_en": "Massive vertical explosion of fire against a fortress wall with stone debris flying, glowing embers and billowing flame. Only fire, debris, sparks and dust; no black spheres, no solid red rings, no circular objects."
+        "description_en": "Massive vertical explosion of fire against a fortress wall with stone debris flying, glowing embers and billowing flame. Only fire, debris, sparks and dust; no black spheres, no solid red rings, no circular objects.",
+        "frame_labels_en": [
+          "a small bright ignition flash with the first stones lifting off, no large fireball yet",
+          "the fireball expanding to half size, debris flying outward",
+          "the explosion at full width, a massive fireball with stone debris and embers scattering in all directions",
+          "the fireball breaking apart into rolling flame billows and smoke, embers still bright",
+          "the flames dying down into sparse separate tongue flames and drifting embers",
+          "the aftermath, faint smoke wisps and a few glowing embers fading out"
+        ]
       },
       {
         "id": "burning_debris_linger",
