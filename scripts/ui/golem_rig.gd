@@ -626,7 +626,9 @@ func die() -> void:
 		else:
 			_apply_pose(_pose())
 		var visual := _visual()
-		visual.modulate = Color(1.0 + (1.0 - f / frames) * 0.6, 1.0, 1.0, clampf(1.6 - f / frames * 1.6, 0.0, 1.0)), 0.0, frames, frames / FPS)
+		var death_p := clampf(f / frames, 0.0, 1.0)
+		var fade := smoothstep(0.86, 1.0, death_p)
+		visual.modulate = Color(1.0 + (1.0 - death_p) * 0.6, 1.0, 1.0, 1.0 - fade), 0.0, frames, frames / FPS)
 	tw.parallel().tween_property(_shadow, "modulate:a", 0.0, frames / FPS)
 	tw.tween_callback(queue_free)
 	_dead = true
