@@ -12,12 +12,12 @@
   "display": {
     "version": 1,
     "kind": "beam",
-    "measured_max_occupancy": 0.35674,
-    "measured_mean_alpha": 214.11,
+    "measured_max_occupancy": 0.40541,
+    "measured_mean_alpha": 154.07,
     "target_max_occupancy": 0.12,
     "scale": 0.7,
-    "alpha_scale": 0.92,
+    "alpha_scale": 1.18,
     "edge_cap": 1.216,
-    "occupancy_cv": 0.3191
+    "occupancy_cv": 0.3776
   }
 }
