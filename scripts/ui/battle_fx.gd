@@ -14,6 +14,8 @@ var dir := -1.0
 var cols: Array = []
 var dur := 0.5
 var size_px := 84.0
+var scale_mult := 1.0
+var elevate_px := 0.0
 var _t := 0.0
 var _seed := 0
 ## キーフレーム画像（codex 製）があれば、それを再生する（なければ手続き描画）
@@ -39,6 +41,8 @@ static func spawn(layer: Node, rig: GolemRig, e: Dictionary) -> void:
 		e["anchor"] = "self" if String(e.get("anchor", "self")) not in ["self", "weapon"] else e["anchor"]
 	fx.dir = rig.dir
 	fx.size_px = rig.height()
+	fx.scale_mult = float(e.get("scale_mult", 1.0))
+	fx.elevate_px = float(e.get("elevate_px", 0.0))
 	fx.dur = maxf(0.25, float(e.get("frames", 14)) / 30.0)
 	fx._seed = randi()
 	for c in rig.palette:
@@ -73,9 +77,13 @@ static func classify(e: Dictionary, attack_type: String) -> String:
 			if s.contains(w):
 				return true
 		return false
+	# "rain"は単語境界で判定する（rainbow/drain/grain等の部分文字列で落下誤判定しない）
+	var rain_re := RegEx.new()
+	rain_re.compile("\brain\b")
+	var has_rain := rain_re.search(s) != null
 	if has.call(["footstep", "step", "puff", "skid", "landing dust"]) and anchor in ["self", ""]:
 		return "dust"
-	if anchor == "sky_above_target" or has.call(["meteor", "falling", "rain", "drop from", "star fall", "comet"]):
+	if anchor == "sky_above_target" or has.call(["meteor", "falling", "drop from", "star fall", "comet"]) or has_rain:
 		return "fall"
 	if anchor == "projectile" or has.call(["projectile", "orb", "bolt", "fireball", "arrow", "needle", "bullet", "shot", "missile", "throw", "rolling", "boulder"]):
 		return "projectile"
@@ -144,7 +152,7 @@ func _try_sheet(rig: GolemRig, e: Dictionary) -> void:
 		kind_scale = 1.9  # 斬撃は透過マージン分だけ大きめに
 	elif kind in ["beam", "fall", "burst", "projectile"]:
 		kind_scale = 2.2  # 必殺演出として読める太さ・大きさに（ブレス・落下・爆発・飛び道具）
-	var sc := size_px * kind_scale / _cell * SheetDisplay.scale_factor(meta)  # ユニットの大きさに合わせ、シート占有率を正規化する
+	var sc := size_px * kind_scale / _cell * SheetDisplay.scale_factor(meta) * scale_mult  # ユニットの大きさに合わせ、シート占有率を正規化する
 	_alpha_scale = SheetDisplay.alpha_factor(meta)
 	var scx := sc
 	var scy := sc
@@ -196,8 +204,8 @@ func _play_sheet() -> void:
 		pos = from_p.lerp(to_p, _ease_in(minf(p * 1.6, 1.0)))
 	elif kind in ["slash", "beam"]:
 		pos = from_p.lerp(to_p, 0.5) if kind == "beam" else from_p
-	_a.position = pos
-	_b.position = pos
+	_a.position = pos + Vector2(0, -elevate_px)
+	_b.position = pos + Vector2(0, -elevate_px)
 
 
 func _draw() -> void:

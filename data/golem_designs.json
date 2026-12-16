@@ -6916,7 +6916,9 @@
           "the minute hand at 6 and the hour hand at 6, hands spinning fast with slight motion blur",
           "the minute hand at 8 and the hour hand at 4, the clock face beginning to fade translucent",
           "the clock face almost dissolved, faint outline with hands at 10 and 2"
-        ]
+        ],
+        "scale_mult": 2.2,
+        "elevate_px": 55.0
       },
       {
         "id": "time_accel_aura",

@@ -4,6 +4,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import re
 import statistics
 import sys
 from pathlib import Path
@@ -70,10 +71,11 @@ def has_any(text: str, words: list[str]) -> bool:
 def classify_effect(effect: dict[str, Any], attack_type: str) -> str:
     """BattleFx.classify と、非攻撃 sync の種別置き換えを踏襲する。"""
     text = (str(effect.get("id", "")) + " " + str(effect.get("description_en", ""))).lower()
+
     anchor = str(effect.get("anchor", ""))
     if has_any(text, ["footstep", "step", "puff", "skid", "landing dust"]) and anchor in ["self", ""]:
         kind = "dust"
-    elif anchor == "sky_above_target" or has_any(text, ["meteor", "falling", "rain", "drop from", "star fall", "comet"]):
+    elif anchor == "sky_above_target" or has_any(text, ["meteor", "falling", "drop from", "star fall", "comet"]) or re.search(r"\brain\b", text):
         kind = "fall"
     elif anchor == "projectile" or has_any(text, ["projectile", "orb", "bolt", "fireball", "arrow", "needle", "bullet", "shot", "missile", "throw", "rolling", "boulder"]):
         kind = "projectile"
