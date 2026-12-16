@@ -35,6 +35,9 @@ static func _description_word_match(description: String, word: String) -> bool:
 
 
 static func classify(e: Dictionary, attack_type: String) -> String:
+	var explicit := String(e.get("kind", ""))
+	if explicit in ["aura", "beam", "burst", "circle", "dust", "fall", "heal", "projectile", "shock", "slash"]:
+		return explicit  # バイブルで明示した演出種別は語句推測より優先する
 	var id_text := String(e.get("id", "")).to_lower()
 	var description := String(e.get("description_en", "")).to_lower()
 	var anchor := String(e.get("anchor", ""))
@@ -70,3 +73,16 @@ static func classify(e: Dictionary, attack_type: String) -> String:
 	if has.call(["aura", "shield", "barrier", "glow", "chain", "link"]):
 		return "aura"
 	return "burst" if attack_type == "melee" else "aura"
+
+
+static func effective_kind(e: Dictionary, attack_type: String) -> String:
+	## 実行時・表示正規化で使う種別。攻撃に同期しない演出は、推測で移動系になった場合だけ
+	## 目標へ飛ばさないよう静止系へ落とす。明示 kind は作者意図なので置き換えない。
+	var result := classify(e, attack_type)
+	if String(e.get("kind", "")) != "":
+		return result
+	var sync := String(e.get("sync", ""))
+	var on_attack := sync.begins_with("attack") or sync.begins_with("heal") or sync.begins_with("buff")
+	if not on_attack and result in ["projectile", "beam", "fall", "slash"]:
+		return "aura" if result != "slash" else "burst"
+	return result

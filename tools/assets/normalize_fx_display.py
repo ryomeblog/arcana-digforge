@@ -88,7 +88,10 @@ def has_any_effect(id_text: str, description: str, words: list[str]) -> bool:
 
 
 def classify_effect(effect: dict[str, Any], attack_type: str) -> str:
-    """BattleFx.classify と、非攻撃 sync の種別置き換えを踏襲する。"""
+    """FxClassification.effective_kind と同じ、実行時の表示種別を返す。"""
+    explicit = str(effect.get("kind", ""))
+    if explicit in KIND_RULES:
+        return explicit
     id_text = str(effect.get("id", "")).lower()
     description = str(effect.get("description_en", "")).lower()
 
@@ -254,7 +257,7 @@ def main() -> int:
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
         meta["display"] = display
         if not args.dry_run:
-            meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")
         measured = float(display["measured_max_occupancy"])
         scale = float(display["scale"])
         rows.append({

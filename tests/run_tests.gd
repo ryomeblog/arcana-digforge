@@ -13,7 +13,7 @@ func _initialize() -> void:
 		"test_master_loads", "test_master_counts", "test_all_ores_minable",
 		"test_gacha_rates", "test_golem_acquisition", "test_fusion_acyclic", "test_game_clock",
 		"test_rules_mining", "test_rules_stamina", "test_special_pickaxe", "test_mole_limits", "test_atomic_spend", "test_rest_stage",
-		"test_battle_aoe_event", "test_battle_fx_classification", "test_golem_sfx",
+		"test_battle_aoe_event", "test_battle_fx_classification", "test_fx_classification_snapshot", "test_golem_sfx",
 	]
 	for t in tests:
 		var before: int = _failures
@@ -214,6 +214,46 @@ func test_battle_fx_classification() -> void:
 	check(not sun_disk.is_empty() and FxClassification.classify(sun_disk, "beam") == "aura", "装飾の rays だけでは背景円盤を beam 化しない")
 	check(not arrow_hit.is_empty() and FxClassification.classify(arrow_hit, "projectile") == "burst", "arrow_hit は着弾バーストで飛翔体へ戻さない")
 	check(not sweep_explosions.is_empty() and FxClassification.classify(sweep_explosions, "beam") == "burst", "beam sweep の地面爆発は術者へ戻さず着弾扱い")
+	var crystal_charge: Dictionary = find_effect.call(golem_designs, "G09", "crystal_orb_charge")
+	var spawn_column: Dictionary = find_effect.call(golem_designs, "G50", "spawn_descend_column")
+	check(FxClassification.effective_kind(crystal_charge, "projectile") == "aura" and is_equal_approx(float(crystal_charge.get("scale_mult", 1.0)), 1.5), "G09 charge は明示 aura と拡大倍率を持つ")
+	check(FxClassification.effective_kind(spawn_column, "beam") == "aura" and is_equal_approx(float(spawn_column.get("scale_mult", 1.0)), 1.8), "G50 spawn column は明示 aura と拡大倍率を持つ")
+
+
+func test_fx_classification_snapshot() -> void:
+	## 全FXの実行時kindを固定する。語句推測の変更で大量にkindが動いた場合は、
+	## tests/fx_classification_snapshot.json の差分としてレビューできるようにする。
+	var snapshot: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://tests/fx_classification_snapshot.json"))
+	check(snapshot is Dictionary and (snapshot as Dictionary).has("effects"), "FX分類スナップショットを読める")
+	if not snapshot is Dictionary:
+		return
+	var find_unit := func(designs: Array, unit_id: String) -> Dictionary:
+		for unit: Dictionary in designs:
+			if unit["id"] == unit_id:
+				return unit
+		return {}
+	var golem_designs: Array = JSON.parse_string(FileAccess.get_file_as_string("res://data/golem_designs.json"))
+	var enemy_designs: Array = JSON.parse_string(FileAccess.get_file_as_string("res://data/enemy_designs.json"))
+	var mismatches: Array[String] = []
+	for key: String in (snapshot as Dictionary)["effects"]:
+		var parts := key.split(":", false, 1)
+		if parts.size() != 2:
+			mismatches.append(key + "=invalid-key")
+			continue
+		var unit: Dictionary = find_unit.call(golem_designs if String(parts[0]).begins_with("G") else enemy_designs, parts[0])
+		var effect: Dictionary = {}
+		for e: Dictionary in unit.get("effects", []):
+			if String(e.get("id", "")) == parts[1]:
+				effect = e
+				break
+		if effect.is_empty():
+			mismatches.append(key + "=missing")
+			continue
+		var attack_type := String(unit.get("attack", {}).get("type", "melee"))
+		var actual := FxClassification.effective_kind(effect, attack_type)
+		if actual != String((snapshot as Dictionary)["effects"][key]):
+			mismatches.append("%s:%s→%s" % [key, String((snapshot as Dictionary)["effects"][key]), actual])
+	check(mismatches.is_empty(), "FX分類スナップショット一致（不一致: %s）" % ", ".join(mismatches.slice(0, 8)))
 
 func test_rest_stage() -> void:
 	## SPEC 4.5・13章：休憩所では敵が出ず、差し入れは到着時に1回だけ最も体力割合の低い休憩個体を回復し、

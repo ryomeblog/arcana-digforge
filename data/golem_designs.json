@@ -290,7 +290,9 @@
         "layer": "front",
         "anchor": "weapon",
         "sync": "attack_uppercut@0",
-        "description_en": "Copper fist heating up: red-orange glow intensifying, heat shimmer and tiny rising embers around the fist."
+        "description_en": "Copper fist heating up: red-orange glow intensifying, heat shimmer and tiny rising embers around the fist.",
+        "kind": "aura",
+        "scale_mult": 1.3
       },
       {
         "id": "uppercut_impact_burst",
@@ -1249,7 +1251,9 @@
         "layer": "front",
         "anchor": "weapon",
         "sync": "attack_crystal_rain@0",
-        "description_en": "Faceted crystal orb spinning with pale-blue light gathering into it, small snowflake sparkles drawn inward."
+        "description_en": "Faceted crystal orb spinning with pale-blue light gathering into it, small snowflake sparkles drawn inward.",
+        "kind": "aura",
+        "scale_mult": 1.5
       },
       {
         "id": "crystal_shard_volley",
@@ -1526,7 +1530,9 @@
         "layer": "front",
         "anchor": "weapon",
         "sync": "heal_rain_call@18",
-        "description_en": "Clear blue water pouring from an urn and spiraling upward in a glittering ribbon."
+        "description_en": "Clear blue water pouring from an urn and spiraling upward in a glittering ribbon.",
+        "kind": "aura",
+        "scale_mult": 1.2
       },
       {
         "id": "healing_raincloud",
@@ -1831,7 +1837,8 @@
         "layer": "front",
         "anchor": "target",
         "sync": "attack_rune_bolt@32",
-        "description_en": "Violet magical burst with glyph fragments scattering."
+        "description_en": "Violet magical burst with glyph fragments scattering.",
+        "kind": "burst"
       },
       {
         "id": "mana_crack_debuff",
@@ -2510,7 +2517,9 @@
         "layer": "back",
         "anchor": "self",
         "sync": "attack_siege_ram@12",
-        "description_en": "Thick white steam building around pipes that glow red-orange, pressure shimmer."
+        "description_en": "Thick white steam building around pipes that glow red-orange, pressure shimmer.",
+        "kind": "aura",
+        "scale_mult": 1.45
       },
       {
         "id": "siege_ram_shockwave",
@@ -2837,7 +2846,9 @@
         "layer": "front",
         "anchor": "self",
         "sync": "attack_genesis_breath@0",
-        "description_en": "Rainbow light gathering into a dragon's chest core and throat, prismatic sparks spiraling inward."
+        "description_en": "Rainbow light gathering into a dragon's chest core and throat, prismatic sparks spiraling inward.",
+        "kind": "aura",
+        "scale_mult": 1.5
       },
       {
         "id": "genesis_breath_torrent_sky",
@@ -2877,7 +2888,9 @@
         "layer": "ground",
         "anchor": "ground_target",
         "sync": "attack_genesis_breath@64",
-        "description_en": "Small glowing rainbow crystals left on the ground sparkling and fading."
+        "description_en": "Small glowing rainbow crystals left on the ground sparkling and fading.",
+        "kind": "aura",
+        "scale_mult": 1.3
       },
       {
         "id": "emperor_roar_rings",
@@ -3824,7 +3837,8 @@
         "layer": "ground",
         "anchor": "target",
         "sync": "heal_lullaby@36",
-        "description_en": "A crescent-shaped ring of soft moonlight slowly rotating at an ally's feet with tiny stars rising."
+        "description_en": "A crescent-shaped ring of soft moonlight slowly rotating at an ally's feet with tiny stars rising.",
+        "kind": "aura"
       },
       {
         "id": "spawn_moonbeam",
@@ -3991,7 +4005,9 @@
         "layer": "back",
         "anchor": "self",
         "sync": "buff_anthem@20",
-        "description_en": "A large radiant sun disk with rotating rays rising behind a performer, glowing gold edges."
+        "description_en": "A large radiant sun disk with rotating rays rising behind a performer, glowing gold edges.",
+        "kind": "aura",
+        "scale_mult": 1.8
       },
       {
         "id": "sunbeam_flood",
@@ -4290,7 +4306,9 @@
         "layer": "front",
         "anchor": "weapon",
         "sync": "attack_void_singularity@0",
-        "description_en": "Small black sphere growing between two hands with violet light streaks being sucked into it."
+        "description_en": "Small black sphere growing between two hands with violet light streaks being sucked into it.",
+        "kind": "aura",
+        "scale_mult": 1.5
       },
       {
         "id": "void_orb_projectile",
@@ -4527,7 +4545,9 @@
         "layer": "front",
         "anchor": "self",
         "sync": "attack_sky_breath@0",
-        "description_en": "Glowing amber light building in a dragon's throat and chest with sparks drawn into its mouth."
+        "description_en": "Glowing amber light building in a dragon's throat and chest with sparks drawn into its mouth.",
+        "kind": "aura",
+        "scale_mult": 1.5
       },
       {
         "id": "sky_breath_torrent",
@@ -4547,7 +4567,8 @@
         "layer": "ground",
         "anchor": "ground_target",
         "sync": "attack_sky_breath@36",
-        "description_en": "Flames spreading outward left and right along the ground from the impact point (about 120px wide), then flickering and dying down."
+        "description_en": "Flames spreading outward left and right along the ground from the impact point (about 120px wide), then flickering and dying down.",
+        "kind": "aura"
       },
       {
         "id": "breath_impact_explosion",
@@ -5873,7 +5894,9 @@
         "layer": "ground",
         "anchor": "self",
         "sync": "death_to_ashes@30",
-        "description_en": "Pile of grey ash with a glowing orange crystal core pulsing inside."
+        "description_en": "Pile of grey ash with a glowing orange crystal core pulsing inside.",
+        "kind": "aura",
+        "scale_mult": 1.2
       },
       {
         "id": "rebirth_flame_pillar",
@@ -5903,7 +5926,9 @@
         "layer": "back",
         "anchor": "self",
         "sync": "idle_hover@0",
-        "description_en": "Small glowing feathers and embers drifting down."
+        "description_en": "Small glowing feathers and embers drifting down.",
+        "kind": "aura",
+        "scale_mult": 1.2
       }
     ],
     "sfx": [
@@ -6055,7 +6080,8 @@
         "layer": "front",
         "anchor": "target",
         "sync": "heal_moon_sanctum@36",
-        "description_en": "Gentle lavender outline glow around an ally with a small crescent spark above."
+        "description_en": "Gentle lavender outline glow around an ally with a small crescent spark above.",
+        "kind": "aura"
       },
       {
         "id": "spawn_moon_door",
@@ -6065,7 +6091,9 @@
         "layer": "front",
         "anchor": "self",
         "sync": "spawn@0",
-        "description_en": "Arched doorway of moonlight opening, then fading."
+        "description_en": "Arched doorway of moonlight opening, then fading.",
+        "kind": "aura",
+        "scale_mult": 1.5
       }
     ],
     "sfx": [
@@ -6379,7 +6407,9 @@
         "layer": "ground",
         "anchor": "ground_target",
         "sync": "attack_star_fall@48",
-        "description_en": "Small glittering star shards scattered on the ground twinkling and fading."
+        "description_en": "Small glittering star shards scattered on the ground twinkling and fading.",
+        "kind": "aura",
+        "scale_mult": 1.2
       },
       {
         "id": "spawn_constellation",
@@ -6389,7 +6419,9 @@
         "layer": "front",
         "anchor": "self",
         "sync": "spawn@0",
-        "description_en": "Stars appearing and connecting with thin light lines into a humanoid outline."
+        "description_en": "Stars appearing and connecting with thin light lines into a humanoid outline.",
+        "kind": "aura",
+        "scale_mult": 1.2
       }
     ],
     "sfx": [
@@ -6710,7 +6742,9 @@
         "layer": "front",
         "anchor": "self",
         "sync": "giant_barrier_deploy@44",
-        "description_en": "Huge translucent azure hemisphere dome covering a wide area, faint hexagon and temple-ornament patterns drifting across its surface."
+        "description_en": "Huge translucent azure hemisphere dome covering a wide area, faint hexagon and temple-ornament patterns drifting across its surface.",
+        "kind": "aura",
+        "scale_mult": 1.2
       },
       {
         "id": "barrier_hit_ripple",
@@ -7071,7 +7105,9 @@
         "layer": "front",
         "anchor": "weapon",
         "sync": "attack_abyss_gate@0",
-        "description_en": "Swirling black and magenta energy spiraling into a crystal orb on a scepter."
+        "description_en": "Swirling black and magenta energy spiraling into a crystal orb on a scepter.",
+        "kind": "aura",
+        "scale_mult": 1.5
       },
       {
         "id": "abyss_gate_portal",
@@ -7293,7 +7329,9 @@
         "layer": "front",
         "anchor": "target",
         "sync": "resurrection_aria@64",
-        "description_en": "Light particles gathering into a silhouette that solidifies, with a radiant white-gold outline glow."
+        "description_en": "Light particles gathering into a silhouette that solidifies, with a radiant white-gold outline glow.",
+        "kind": "heal",
+        "scale_mult": 1.2
       },
       {
         "id": "spawn_heaven_light",
@@ -7497,7 +7535,8 @@
         "layer": "ground",
         "anchor": "target",
         "sync": "attack_ragnarok_siege@62",
-        "description_en": "Burning rubble and embers smoldering on the ground."
+        "description_en": "Burning rubble and embers smoldering on the ground.",
+        "kind": "aura"
       },
       {
         "id": "spawn_landing_crater",
@@ -7640,7 +7679,9 @@
         "layer": "ground",
         "anchor": "ground_target",
         "sync": "attack_nebula_mist@42",
-        "description_en": "Low violet fog filled with twinkling stars spreading across a very wide strip of ground (about 180px), slowly churning."
+        "description_en": "Low violet fog filled with twinkling stars spreading across a very wide strip of ground (about 180px), slowly churning.",
+        "kind": "aura",
+        "scale_mult": 1.2
       },
       {
         "id": "slowed_stardust_debuff",
@@ -7650,7 +7691,8 @@
         "layer": "front",
         "anchor": "target",
         "sync": "attack_nebula_mist@44",
-        "description_en": "Heavy glittering stardust clinging to an enemy and dripping down, with a faint downward pull effect."
+        "description_en": "Heavy glittering stardust clinging to an enemy and dripping down, with a faint downward pull effect.",
+        "kind": "aura"
       },
       {
         "id": "nebula_body_particles",
@@ -7836,7 +7878,9 @@
         "layer": "front",
         "anchor": "self",
         "sync": "regen_bloom@20",
-        "description_en": "Small crystal tree pulsing with rainbow-white light."
+        "description_en": "Small crystal tree pulsing with rainbow-white light.",
+        "kind": "aura",
+        "scale_mult": 1.5
       },
       {
         "id": "spawn_hill_rise",
@@ -8022,7 +8066,8 @@
         "layer": "front",
         "anchor": "target",
         "sync": "buff_overdrive@36",
-        "description_en": "White-gold and cyan electric aura flickering around an ally."
+        "description_en": "White-gold and cyan electric aura flickering around an ally.",
+        "kind": "aura"
       },
       {
         "id": "heat_vent",
@@ -8032,7 +8077,8 @@
         "layer": "back",
         "anchor": "self",
         "sync": "attack_omega_cannon@61",
-        "description_en": "Shimmering heat haze and white steam venting from shoulder plates."
+        "description_en": "Shimmering heat haze and white steam venting from shoulder plates.",
+        "kind": "aura"
       },
       {
         "id": "spawn_descend_column",
@@ -8042,7 +8088,9 @@
         "layer": "sky",
         "anchor": "self",
         "sync": "spawn@0",
-        "description_en": "Column of white-gold light from the sky with a machine silhouette descending."
+        "description_en": "Column of white-gold light from the sky with a machine silhouette descending.",
+        "kind": "aura",
+        "scale_mult": 1.8
       }
     ],
     "sfx": [

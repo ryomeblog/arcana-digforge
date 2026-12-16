@@ -2,7 +2,7 @@
 from pathlib import Path
 import json, os, re, sys, collections
 sys.path.insert(0, os.path.dirname(__file__))
-from common import STYLE_SUFFIX
+from common import STYLE_SUFFIX, apply_fx_overrides
 import part1, part2, part3, part4, part5
 
 ROOT = str(Path(__file__).resolve().parents[2])
@@ -16,6 +16,7 @@ errors = []
 out = []
 MOVE_IDS = {"walk", "walk_carry", "dash_run", "float_walk", "float_move", "hover_move", "fly"}
 for d in designs:
+	apply_fx_overrides(d["id"], d["effects"])
 	m = masters[d["id"]]
 	mids = {x["id"]: x for x in d["motions"]}
 	if not (MOVE_IDS & mids.keys()):
@@ -73,7 +74,7 @@ if errors:
 out.sort(key=lambda r: r["id"])
 
 with open(f"{ROOT}/data/golem_designs.json", "w", encoding="utf-8", newline="\n") as f:
-	json.dump(out, f, ensure_ascii=False, indent="\t")
+	json.dump(out, f, ensure_ascii=False, indent=2)
 	f.write("\n")
 
 # ------------------------------------------------------------------ markdown

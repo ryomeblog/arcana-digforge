@@ -822,7 +822,9 @@
         "layer": "front",
         "anchor": "target",
         "sync": "attack_flame_bite@19",
-        "description_en": "Lingering embers and small flames (burn)."
+        "description_en": "Lingering embers and small flames (burn).",
+        "kind": "aura",
+        "scale_mult": 1.2
       }
     ],
     "boss": false,
@@ -1804,7 +1806,9 @@
         "layer": "front",
         "anchor": "self",
         "sync": "attack_core_beam@0",
-        "description_en": "Cyan energy gathering into the chest core."
+        "description_en": "Cyan energy gathering into the chest core.",
+        "kind": "aura",
+        "scale_mult": 1.25
       },
       {
         "id": "core_beam",
@@ -1972,7 +1976,9 @@
         "layer": "front",
         "anchor": "self",
         "sync": "attack_hex_field@0",
-        "description_en": "Violet orbs swirling and gathering."
+        "description_en": "Violet orbs swirling and gathering.",
+        "kind": "aura",
+        "scale_mult": 1.5
       }
     ],
     "boss": false,

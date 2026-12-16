@@ -7,7 +7,7 @@ E01〜E08 は生成済みの立ち絵に合わせて見た目を記述。ボス�
 from pathlib import Path
 import json, os, sys
 sys.path.insert(0, os.path.dirname(__file__))
-from common import M, E, A
+from common import M, E, A, apply_fx_overrides
 
 ROOT = str(Path(__file__).resolve().parents[2])
 STYLE_R = (" Original monster design. Hand-drawn 2D cartoon game art, polished commercial mobile-game quality, bold clean "
@@ -342,6 +342,7 @@ def main() -> None:
 	masters = {e["id"]: e for e in json.load(open(f"{ROOT}/data/enemies.json", encoding="utf-8"))}
 	errors = []
 	for d in D:
+		apply_fx_overrides(d["id"], d["effects"])
 		m = masters[d["id"]]
 		if m["name"] != d["name"]:
 			errors.append(f"{d['id']} name {d['name']} != {m['name']}")
@@ -371,7 +372,9 @@ def main() -> None:
 	if errors:
 		print("\n".join(errors))
 		sys.exit(1)
-	json.dump(D, open(f"{ROOT}/data/enemy_designs.json", "w", encoding="utf-8"), ensure_ascii=False, indent="\t")
+	with open(f"{ROOT}/data/enemy_designs.json", "w", encoding="utf-8", newline="\n") as f:
+		json.dump(D, f, ensure_ascii=False, indent=2)
+		f.write("\n")
 	lines = ["# 敵のデザインバイブル（30体）", "", "`tools/bible/enemies.py` から生成（data/enemy_designs.json と同じ内容）。敵は右向き。ボスは登場の咆哮と、3回に1回の大技を持つ。", ""]
 	for d in D:
 		lines.append(f"## {d['id']} {d['name']}（{d['role']}・{d['ability']}{'・ボス' if d['boss'] else ''}）")
@@ -383,7 +386,8 @@ def main() -> None:
 		lines.append("- モーション：" + "、".join(f"{m['id']} {m['frames']}f" + (f"（命中 {m['hit_frame']}f）" if "hit_frame" in m else "") for m in d["motions"]))
 		lines.append("- 演出：" + "、".join(f"{e['id']}（{e['anchor']}・{e['sync']}）" for e in d["effects"]))
 		lines.append("")
-	open(f"{ROOT}/docs/ENEMY_BIBLE.md", "w", encoding="utf-8").write("\n".join(lines))
+	with open(f"{ROOT}/docs/ENEMY_BIBLE.md", "w", encoding="utf-8", newline="\n") as f:
+		f.write("\n".join(lines).rstrip() + "\n")
 	print(f"ok: {len(D)} enemies, motions {sum(len(d['motions']) for d in D)}, effects {sum(len(d['effects']) for d in D)}")
 
 

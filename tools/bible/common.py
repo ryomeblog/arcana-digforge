@@ -14,6 +14,51 @@ VFX_SUFFIX = (
 )
 
 
+# 重要な演出の明示種別・表示倍率。語句推測だけに依存すると、charge/spawn/backdrop が
+# hit 系語や装飾語によって不意に移動系・小枠系へ再分類されるため、意味が強いものはここで固定する。
+# scale_mult は BattleFx 側の最終表示倍率で、kind 変更による縮小だけを埋める用途に使う。
+FX_OVERRIDES = {
+	("E10", "burn_embers"): {"kind": "aura", "scale_mult": 1.2},
+	("E21", "core_charge"): {"kind": "aura", "scale_mult": 1.25},
+	("E23", "hex_orbs"): {"kind": "aura", "scale_mult": 1.5},
+	("G02", "uppercut_heat_charge"): {"kind": "aura", "scale_mult": 1.3},
+	("G09", "crystal_orb_charge"): {"kind": "aura", "scale_mult": 1.5},
+	("G11", "urn_water_spiral"): {"kind": "aura", "scale_mult": 1.2},
+	("G13", "rune_bolt_impact"): {"kind": "burst"},
+	("G18", "siege_steam_charge"): {"kind": "aura", "scale_mult": 1.45},
+	("G20", "genesis_breath_charge"): {"kind": "aura", "scale_mult": 1.5},
+	("G20", "genesis_light_crystals"): {"kind": "aura", "scale_mult": 1.3},
+	("G26", "regen_moon_aura"): {"kind": "aura"},
+	("G27", "sun_disk_backdrop"): {"kind": "aura", "scale_mult": 1.8},
+	("G29", "void_orb_charge"): {"kind": "aura", "scale_mult": 1.5},
+	("G30", "breath_charge_glow"): {"kind": "aura", "scale_mult": 1.5},
+	("G30", "ground_fire_spread"): {"kind": "aura"},
+	("G38", "ash_pile_ember"): {"kind": "aura", "scale_mult": 1.2},
+	("G38", "ember_feather_particles"): {"kind": "aura", "scale_mult": 1.2},
+	("G39", "regen_ally_glow"): {"kind": "aura"},
+	("G39", "spawn_moon_door"): {"kind": "aura", "scale_mult": 1.5},
+	("G41", "spawn_constellation"): {"kind": "aura", "scale_mult": 1.2},
+	("G41", "star_shard_scatter"): {"kind": "aura", "scale_mult": 1.2},
+	("G43", "giant_barrier_dome"): {"kind": "aura", "scale_mult": 1.2},
+	("G45", "scepter_dark_charge"): {"kind": "aura", "scale_mult": 1.5},
+	("G46", "revived_ally_glow"): {"kind": "heal", "scale_mult": 1.2},
+	("G47", "burning_debris_linger"): {"kind": "aura"},
+	("G48", "slowed_stardust_debuff"): {"kind": "aura"},
+	("G48", "stardust_fog_field"): {"kind": "aura", "scale_mult": 1.2},
+	("G49", "crystal_tree_glow"): {"kind": "aura", "scale_mult": 1.5},
+	("G50", "heat_vent"): {"kind": "aura"},
+	("G50", "overdrive_aura"): {"kind": "aura"},
+	("G50", "spawn_descend_column"): {"kind": "aura", "scale_mult": 1.8},
+}
+
+
+def apply_fx_overrides(unit_id, effects):
+	for effect in effects:
+		override = FX_OVERRIDES.get((unit_id, effect.get("id")))
+		if override:
+			effect.update(override)
+
+
 def M(id, frames, desc, loop=False, hit=None, hits=None):
 	m = {"id": id, "frames": frames, "loop": loop}
 	if hit is not None:
