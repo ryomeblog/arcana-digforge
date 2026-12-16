@@ -13,7 +13,7 @@ func _initialize() -> void:
 		"test_master_loads", "test_master_counts", "test_all_ores_minable",
 		"test_gacha_rates", "test_golem_acquisition", "test_fusion_acyclic", "test_game_clock",
 		"test_rules_mining", "test_rules_stamina", "test_special_pickaxe", "test_mole_limits", "test_atomic_spend", "test_rest_stage",
-		"test_battle_aoe_event", "test_golem_sfx",
+		"test_battle_aoe_event", "test_battle_fx_classification", "test_golem_sfx",
 	]
 	for t in tests:
 		var before: int = _failures
@@ -180,6 +180,40 @@ func test_battle_aoe_event() -> void:
 	check(has_aoe, "範囲攻撃はUI演出用のaoeイベントを出す")
 	check(float(b.units[1]["hp"]) == 80.0 and float(b.units[2]["hp"]) == 80.0, "範囲内の両方にダメージ")
 
+
+func test_battle_fx_classification() -> void:
+	## 語の一部分に別語が含まれるだけでは移動系エフェクトへ分類しない。
+	## narrow→arrow、uppercut→cut、rainbow→rain を防ぎ、地面の着弾痕は空から落とさない。
+	var enemy_designs: Array = JSON.parse_string(FileAccess.get_file_as_string("res://data/enemy_designs.json"))
+	var golem_designs: Array = JSON.parse_string(FileAccess.get_file_as_string("res://data/golem_designs.json"))
+	var find_effect := func(designs: Array, unit_id: String, effect_id: String) -> Dictionary:
+		for unit: Dictionary in designs:
+			if unit["id"] != unit_id:
+				continue
+			for effect: Dictionary in unit.get("effects", []):
+				if effect["id"] == effect_id:
+					return effect
+		return {}
+	var void_breath: Dictionary = find_effect.call(enemy_designs, "E27", "void_breath")
+	var prism_beam: Dictionary = find_effect.call(golem_designs, "G35", "prism_beam")
+	var heat_charge: Dictionary = find_effect.call(golem_designs, "G02", "uppercut_heat_charge")
+	var genesis_charge: Dictionary = find_effect.call(golem_designs, "G20", "genesis_breath_charge")
+	var rain_impacts: Dictionary = find_effect.call(golem_designs, "G19", "fire_rain_impacts")
+	var meteor_crater: Dictionary = find_effect.call(golem_designs, "G41", "meteor_impact_crater")
+	var prism_hit: Dictionary = find_effect.call(golem_designs, "G35", "prism_beam_hit")
+	var sun_disk: Dictionary = find_effect.call(golem_designs, "G27", "sun_disk_backdrop")
+	var arrow_hit: Dictionary = find_effect.call(enemy_designs, "E05", "arrow_hit")
+	var sweep_explosions: Dictionary = find_effect.call(golem_designs, "G50", "beam_sweep_explosions")
+	check(not void_breath.is_empty() and FxClassification.classify(void_breath, "breath") == "beam", "void_breath は narrow の埋め込み arrow で飛び道具化しない")
+	check(not prism_beam.is_empty() and FxClassification.classify(prism_beam, "beam") == "beam", "prism_beam は beam")
+	check(not heat_charge.is_empty() and FxClassification.classify(heat_charge, "melee") == "aura", "uppercut の埋め込み cut で斬撃化しない")
+	check(not genesis_charge.is_empty() and FxClassification.classify(genesis_charge, "breath") != "fall", "rainbow の埋め込み rain で落下化しない")
+	check(not rain_impacts.is_empty() and FxClassification.classify(rain_impacts, "aoe") == "burst", "rain の地面着弾痕は落下ではなく着弾扱い")
+	check(not meteor_crater.is_empty() and FxClassification.classify(meteor_crater, "aoe") != "fall", "meteor impact crater は落下ではなく地面の着弾扱い")
+	check(not prism_hit.is_empty() and FxClassification.classify(prism_hit, "beam") == "burst", "beam_hit は着弾バーストで光束を伸ばさない")
+	check(not sun_disk.is_empty() and FxClassification.classify(sun_disk, "beam") == "aura", "装飾の rays だけでは背景円盤を beam 化しない")
+	check(not arrow_hit.is_empty() and FxClassification.classify(arrow_hit, "projectile") == "burst", "arrow_hit は着弾バーストで飛翔体へ戻さない")
+	check(not sweep_explosions.is_empty() and FxClassification.classify(sweep_explosions, "beam") == "burst", "beam sweep の地面爆発は術者へ戻さず着弾扱い")
 
 func test_rest_stage() -> void:
 	## SPEC 4.5・13章：休憩所では敵が出ず、差し入れは到着時に1回だけ最も体力割合の低い休憩個体を回復し、

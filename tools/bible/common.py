@@ -24,11 +24,18 @@ def M(id, frames, desc, loop=False, hit=None, hits=None):
 	return m
 
 
-def E(id, frames, phase, layer, anchor, sync, desc, loop=False):
-	return {
+def E(id, frames, phase, layer, anchor, sync, desc, loop=False, frame_labels_en=None, scale_mult=None, elevate_px=None):
+	effect = {
 		"id": id, "frames": frames, "loop": loop, "phase": phase, "layer": layer,
 		"anchor": anchor, "sync": sync, "description_en": desc,
 	}
+	if frame_labels_en is not None:
+		effect["frame_labels_en"] = frame_labels_en
+	if scale_mult is not None:
+		effect["scale_mult"] = scale_mult
+	if elevate_px is not None:
+		effect["elevate_px"] = elevate_px
+	return effect
 
 
 def A(type, target, origin, range_feel, desc, timing):

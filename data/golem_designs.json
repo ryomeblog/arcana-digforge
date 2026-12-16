@@ -5338,7 +5338,7 @@
     "effects": [
       {
         "id": "prism_beam",
-        "frames": 10,
+        "frames": 16,
         "loop": false,
         "phase": "main",
         "layer": "front",
@@ -5350,7 +5350,8 @@
           "at full length and full brightness, rainbow bands clearly separated",
           "at full strength, the core flaring brighter with prismatic sparkles scattering",
           "dissipating into breaking bands of colored light and sparse glints"
-        ]
+        ],
+        "scale_mult": 1.8
       },
       {
         "id": "prism_beam_hit",
@@ -6902,7 +6903,7 @@
       },
       {
         "id": "giant_clock_face",
-        "frames": 36,
+        "frames": 44,
         "loop": false,
         "phase": "main",
         "layer": "back",
@@ -7471,7 +7472,7 @@
       },
       {
         "id": "siege_impact_explosion",
-        "frames": 30,
+        "frames": 40,
         "loop": false,
         "phase": "impact",
         "layer": "front",
@@ -7485,7 +7486,8 @@
           "the fireball breaking apart into rolling flame billows and smoke, embers still bright",
           "the flames dying down into sparse separate tongue flames and drifting embers",
           "the aftermath, faint smoke wisps and a few glowing embers fading out"
-        ]
+        ],
+        "scale_mult": 2.0
       },
       {
         "id": "burning_debris_linger",

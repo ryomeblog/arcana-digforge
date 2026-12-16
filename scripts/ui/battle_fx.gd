@@ -70,38 +70,7 @@ static func spawn(layer: Node, rig: GolemRig, e: Dictionary) -> void:
 
 
 static func classify(e: Dictionary, attack_type: String) -> String:
-	var s := (String(e.get("id", "")) + " " + String(e.get("description_en", ""))).to_lower()
-	var anchor := String(e.get("anchor", ""))
-	var has := func(words: Array) -> bool:
-		for w: String in words:
-			if s.contains(w):
-				return true
-		return false
-	# "rain"は単語境界で判定する（rainbow/drain/grain等の部分文字列で落下誤判定しない）
-	var rain_re := RegEx.new()
-	rain_re.compile("\brain\b")
-	var has_rain := rain_re.search(s) != null
-	if has.call(["footstep", "step", "puff", "skid", "landing dust"]) and anchor in ["self", ""]:
-		return "dust"
-	if anchor == "sky_above_target" or has.call(["meteor", "falling", "drop from", "star fall", "comet"]) or has_rain:
-		return "fall"
-	if anchor == "projectile" or has.call(["projectile", "orb", "bolt", "fireball", "arrow", "needle", "bullet", "shot", "missile", "throw", "rolling", "boulder"]):
-		return "projectile"
-	if has.call(["breath", "beam", "ray", "laser", "stream", "torrent", "jet"]):
-		return "beam"
-	if has.call(["circle", "rune", "sigil", "glyph", "seal"]):
-		return "circle"
-	if has.call(["heal", "sparkle", "leaf", "petal", "note", "blessing", "restore", "revive"]):
-		return "heal"
-	if has.call(["slash", "arc", "claw", "blade", "cut", "rake", "swing", "sweep", "crescent"]):
-		return "slash"
-	if has.call(["shockwave", "quake", "ring", "wave", "crack", "dust", "stomp", "slam"]):
-		return "shock"
-	if has.call(["impact", "hit", "burst", "shard", "spark", "explosion", "flash"]) or String(e.get("phase", "")) == "impact":
-		return "burst"
-	if has.call(["aura", "shield", "barrier", "glow", "chain", "link"]):
-		return "aura"
-	return "burst" if attack_type == "melee" else "aura"
+	return FxClassification.classify(e, attack_type)
 
 
 func _common_sheet_id(e: Dictionary) -> String:
@@ -158,7 +127,8 @@ func _try_sheet(rig: GolemRig, e: Dictionary) -> void:
 	var scy := sc
 	if kind == "beam":
 		var reach := maxf(from_p.distance_to(to_p), size_px * 2.0)
-		scx = reach / (_cell * 0.55)  # ビーム・ブレスは術者から対象まで伸ばす（シートの光束は幅の55%程度を占有）
+		var width_ratio := SheetDisplay.beam_width_factor(meta)
+		scx = reach / (_cell * width_ratio)  # ビーム・ブレスは術者から対象まで伸ばす（実測の光束幅を端点に合わせる）
 		scy = maxf(sc, scx * 0.22)  # 太さも射程に比例させ、必殺技として読める光束にする
 	for i in 2:
 		var sp := Sprite2D.new()

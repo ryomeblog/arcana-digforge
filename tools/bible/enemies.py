@@ -110,7 +110,15 @@ D = [
 	       M("attack_soul_meteor", 50, "Lifts both arms (0-22), green soul meteors fall onto the targets at 34.", hit=34)],
 	      [E("curse_circle", 20, "main", "ground", "ground_target", "attack_curse_circle@24", "A sickly green rune circle with skull glyphs on the ground."),
 	       E("soul_fire_eruption", 16, "impact", "front", "target", "attack_curse_circle@30", "Green ghostly flames erupting upward."),
-	       E("soul_meteor", 18, "impact", "front", "sky_above_target", "attack_soul_meteor@26", "Green soul fire meteors streaking down and bursting."),
+	       E("soul_meteor", 28, "impact", "front", "sky_above_target", "attack_soul_meteor@26",
+	       "Large green soul-fire meteors with long bright flame trails streaking down, bursting into a wide eruption of green flames and embers on impact.",
+	       frame_labels_en=[
+	        "a single small green meteor with a long flame trail entering from the top, no ground fire yet",
+	        "several meteors streaking down, the first small impact flash appearing at the bottom",
+	        "the main impact, a wide eruption of green flames bursting outward at the bottom with embers flying up",
+	        "the eruption at full width, flames curling upward with drifting embers",
+	        "the aftermath, low dying green flames and floating ember sparks fading out",
+	       ], scale_mult=1.6),
 	       E("lich_aura", 24, "main", "back", "self", "roar@10", "Dark purple aura with green motes around the lich.")], boss=True),
 	# ---------- S4 溶岩要塞 ----------
 	enemy("E10", "火蜥蜴", "medium", ["#ff7a2c", "#a8301a", "#ffd24a", "#ffffff"],
@@ -283,7 +291,15 @@ D = [
 	       M("roar", 40, "Boss entrance: unfolds nebula wings and roars.", hit=24),
 	       M("attack_void_breath", 50, "Inhales starlight (0-24), breathes a void stream at 28, hits at 34, closes (35-50).", hit=34),
 	       M("attack_starfall", 54, "Opens a rift in the sky (0-24), stars fall onto the targets at 38.", hit=38)],
-	      [E("void_breath", 18, "main", "front", "weapon", "attack_void_breath@28", "A dark void stream with cyan star sparkles."),
+	      [E("void_breath", 24, "main", "front", "weapon", "attack_void_breath@28",
+	       "A cone of void dragon breath: deep violet-blue liquid flame streaming horizontally to the right, narrow at the left origin and widening toward the right, its body made of swirling smoke filaments and cyan star sparkles with an irregular wispy silhouette and small transparent gaps between the filaments, a bright violet core line running through the middle. Never a solid filled rectangle or uniform blob.",
+	       frame_labels_en=[
+	        "at ignition, a short narrow jet just leaving the origin point at the left",
+	        "extending rightward, the cone half-extended with visible swirling filaments",
+	        "at full extension, the wide cone filling the stream with billowing wisps at its edges",
+	        "beginning to dissipate, the far end breaking into separate curling wisps",
+	        "almost dissipated, only sparse faint violet mist and a few star sparkles drifting",
+	       ], scale_mult=1.5),
 	       E("void_burst", 16, "impact", "front", "target", "attack_void_breath@34", "Implosion burst of dark energy."),
 	       E("starfall", 20, "impact", "front", "sky_above_target", "attack_starfall@30", "Glowing stars falling and exploding.")], boss=True),
 	# ---------- S10 終焉の聖域 ----------

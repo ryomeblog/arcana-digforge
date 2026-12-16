@@ -1268,7 +1268,7 @@
 
 |ID|段階|f|レイヤー|アンカー|同期|内容|
 |---|---|---:|---|---|---|---|
-|`prism_beam`|main|10|front|weapon|attack_prism_beam@18|Thin straight beam of light in rainbow bands, with a bright white core and sparkles.|
+|`prism_beam`|main|16|front|weapon|attack_prism_beam@18|A thick powerful horizontal beam of light with clearly separated parallel rainbow bands (red, orange, yellow, green, blue, violet stripes visibly layered along the beam) around a brilliant white-hot core, prismatic sparkles and luminous mist trailing around it. The rainbow stripes must be visibly distinct, never a uniform pink-white mass.|
 |`prism_beam_hit`|impact|12|front|target|attack_prism_beam@20|Small rainbow starburst with prism shards.|
 |`rainbow_spotlight`|main|24|sky|sky_above_target|buff_spotlight@28|A cone of rainbow stage spotlight shining down from above onto an ally, sparkles floating in the light.|
 |`resist_film_aura`|linger（ループ）|24|front|target|buff_spotlight@36|Thin iridescent soap-bubble-like film shimmering around an ally.|
@@ -1591,7 +1591,7 @@
 |---|---|---:|---|---|---|---|
 |`clockhand_blade_projectile`|main（ループ）|10|front|projectile|attack_clockhand_throw@24|Three golden clock-hand shaped blades spinning clockwise as they fly, cyan light trails.|
 |`clockhand_hit`|impact|14|front|target|attack_clockhand_throw@24|Clock hands sticking into the target with a small cyan clock-dial flash.|
-|`giant_clock_face`|main|36|back|self|buff_time_accel@24|Large translucent ornate clock face (Roman-numeral-free, use simple tick marks) appearing behind a figure with hands spinning rapidly.|
+|`giant_clock_face`|main|44|back|self|buff_time_accel@24|A huge ornate golden clock face floating upright and facing the viewer directly (never tilted or foreshortened into an ellipse), with simple tick marks, two ornate hands spinning rapidly, glowing translucent gold light and sparkles around its rim.|
 |`time_accel_aura`|linger（ループ）|24|ground|target|buff_time_accel@40|Cyan clock-dial ring with tick marks rotating quickly at an ally's feet.|
 |`gear_particles`|linger（ループ）|24|front|self|idle@0|Small brass gears floating and turning around a figure.|
 |`spawn_clock_gate`|main|30|front|self|spawn@0|Clock face hands spinning to the top and the dial opening like a door.|
@@ -1701,7 +1701,7 @@
 |`cleave_ground_burst`|impact|18|ground|target|attack_twilight_cleave@28|Flame and rock burst from where the blade hits the ground.|
 |`dusk_sky_overlay`|main|60|sky|sky_above_target|attack_ragnarok_siege@0|Twilight sky overlay: orange-to-purple gradient sweeping over the battlefield with dark drifting clouds (semi-transparent).|
 |`ragnarok_flame_blade`|main|30|front|weapon|attack_ragnarok_siege@30|Greatsword extending into an enormous blade of scarlet fire towering into the sky.|
-|`siege_impact_explosion`|impact|30|front|target|attack_ragnarok_siege@60|Massive vertical explosion of fire against a fortress wall with stone debris flying and a burning shock ring.|
+|`siege_impact_explosion`|impact|40|front|target|attack_ragnarok_siege@60|A massive staged vertical explosion of fire and stone debris against a fortress wall: small ignition, expanding fireball, full-width blast with stones flying, then rolling smoke, sparse flames and glowing embers. It must read as a huge siege impact, not a small fireball.|
 |`burning_debris_linger`|linger（ループ）|40|ground|target|attack_ragnarok_siege@62|Burning rubble and embers smoldering on the ground.|
 |`spawn_landing_crater`|impact|24|ground|self|spawn@32|Burning crater with flame ring and rocks blasting outward.|
 

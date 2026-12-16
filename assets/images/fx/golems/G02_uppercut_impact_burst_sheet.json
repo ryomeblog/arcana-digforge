@@ -11,11 +11,11 @@
   },
   "display": {
     "version": 1,
-    "kind": "slash",
+    "kind": "shock",
     "measured_max_occupancy": 0.19328,
     "measured_mean_alpha": 211.99,
-    "target_max_occupancy": 0.09,
-    "scale": 0.7,
+    "target_max_occupancy": 0.11,
+    "scale": 0.7544,
     "alpha_scale": 0.92,
     "edge_cap": 1.0761,
     "occupancy_cv": 0.4221

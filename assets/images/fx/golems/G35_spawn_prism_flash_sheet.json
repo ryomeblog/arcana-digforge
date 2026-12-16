@@ -11,11 +11,11 @@
   },
   "display": {
     "version": 1,
-    "kind": "aura",
+    "kind": "burst",
     "measured_max_occupancy": 0.1008,
     "measured_mean_alpha": 187.95,
-    "target_max_occupancy": 0.115,
-    "scale": 1.0681,
+    "target_max_occupancy": 0.12,
+    "scale": 1.0911,
     "alpha_scale": 1.0375,
     "edge_cap": 1.7882,
     "occupancy_cv": 0.47

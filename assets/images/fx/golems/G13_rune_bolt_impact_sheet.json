@@ -11,11 +11,11 @@
   },
   "display": {
     "version": 1,
-    "kind": "projectile",
+    "kind": "circle",
     "measured_max_occupancy": 0.06871,
     "measured_mean_alpha": 197.45,
-    "target_max_occupancy": 0.105,
-    "scale": 1.2362,
+    "target_max_occupancy": 0.095,
+    "scale": 1.1758,
     "alpha_scale": 0.9876,
     "edge_cap": 1.9934,
     "occupancy_cv": 0.4961

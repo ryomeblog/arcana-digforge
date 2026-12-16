@@ -719,7 +719,7 @@
       },
       {
         "id": "soul_meteor",
-        "frames": 18,
+        "frames": 28,
         "loop": false,
         "phase": "impact",
         "layer": "front",
@@ -732,7 +732,8 @@
           "the main impact, a wide eruption of green flames bursting outward at the bottom with embers flying up",
           "the eruption at full width, flames curling upward with drifting embers",
           "the aftermath, low dying green flames and floating ember sparks fading out"
-        ]
+        ],
+        "scale_mult": 1.6
       },
       {
         "id": "lich_aura",
@@ -2320,7 +2321,7 @@
     "effects": [
       {
         "id": "void_breath",
-        "frames": 18,
+        "frames": 24,
         "loop": false,
         "phase": "main",
         "layer": "front",
@@ -2333,7 +2334,8 @@
           "at full extension, the wide cone filling the stream with billowing wisps at its edges",
           "beginning to dissipate, the far end breaking into separate curling wisps",
           "almost dissipated, only sparse faint violet mist and a few star sparkles drifting"
-        ]
+        ],
+        "scale_mult": 1.5
       },
       {
         "id": "void_burst",

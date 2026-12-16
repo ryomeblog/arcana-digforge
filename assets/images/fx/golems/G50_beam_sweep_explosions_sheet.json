@@ -11,7 +11,7 @@
   },
   "display": {
     "version": 1,
-    "kind": "beam",
+    "kind": "burst",
     "measured_max_occupancy": 0.02835,
     "measured_mean_alpha": 201.71,
     "target_max_occupancy": 0.12,

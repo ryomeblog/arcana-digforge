@@ -225,6 +225,8 @@ func _shot_mode() -> void:
 	var fx_spec := ""
 	var sheet_fx := ""
 	var enemy_spec := ""
+	var clash_distance := 0.0
+	var clash_big := false
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--shot="):
 			shot = a.substr(7)
@@ -281,6 +283,12 @@ func _shot_mode() -> void:
 		elif a.begins_with("--enemy="):
 			# 確認用：通常敵の湧きを指定敵だけにする
 			enemy_spec = a.substr(8)
+		elif a.begins_with("--clash="):
+			# 確認用：最初のゴーレムと敵を指定距離へ近接させ、実戦闘の攻撃演出を即座に撮る
+			clash_distance = float(a.substr(8))
+		elif a == "--clashbig":
+			# 確認用：近接後の初撃を大技側（3回目扱い）にする
+			clash_big = true
 	if enemy_spec != "":
 		var enemies: Array = []
 		for eid: String in enemy_spec.split(","):
@@ -300,6 +308,24 @@ func _shot_mode() -> void:
 		await get_tree().create_timer(maxf(wait - 0.05, 0.0)).timeout
 		_spawn_test_fx(fx_spec)
 		await get_tree().create_timer(0.05).timeout
+	if clash_distance > 0.0:
+		var first_g: Dictionary = {}
+		var first_e: Dictionary = {}
+		for u: Dictionary in Game.battle.units:
+			if first_g.is_empty() and String(u.get("side", "")) == "g":
+				first_g = u
+			if first_e.is_empty() and String(u.get("side", "")) == "e":
+				first_e = u
+		if not first_g.is_empty() and not first_e.is_empty():
+			first_g["x"] = 500.0 + clash_distance * 0.5
+			first_e["x"] = 500.0 - clash_distance * 0.5
+			for u: Dictionary in Game.battle.units:
+				u["timer"] = 0.0
+			if clash_big:
+				for rig: GolemRig in battle._sprites.values():
+					rig._attack_count = 2
+			# 画面側へ位置が反映され、初撃モーションが始まる直前〜直後を連続撮影できる幅を残す
+			await get_tree().create_timer(0.18).timeout
 	if sheet_fx != "":
 		SpriteSheetFx.spawn(battle.fx2d, sheet_fx, Vector2(battle.size.x * 0.5, battle.size.y - BattleView.GROUND - 70.0), 140.0, 1.0)
 	DirAccess.make_dir_recursive_absolute(shot)

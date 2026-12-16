@@ -11,10 +11,10 @@
   },
   "display": {
     "version": 1,
-    "kind": "shock",
+    "kind": "aura",
     "measured_max_occupancy": 0.06732,
     "measured_mean_alpha": 197.54,
-    "target_max_occupancy": 0.11,
+    "target_max_occupancy": 0.115,
     "scale": 1.1472,
     "alpha_scale": 0.9871,
     "edge_cap": 1.1472,

@@ -13,11 +13,11 @@
     "version": 1,
     "kind": "shock",
     "measured_max_occupancy": 0.36028,
-    "measured_mean_alpha": 187.3,
+    "measured_mean_alpha": 168.58,
     "target_max_occupancy": 0.11,
     "scale": 0.68,
-    "alpha_scale": 1.0411,
+    "alpha_scale": 1.1567,
     "edge_cap": 1.216,
-    "occupancy_cv": 1.0537
+    "occupancy_cv": 0.6113
   }
 }

@@ -64,34 +64,63 @@ COMMON_KINDS = {
 }
 
 
-def has_any(text: str, words: list[str]) -> bool:
-    return any(word in text for word in words)
+def _word_forms(word: str) -> list[str]:
+    # 語幹変化までは推測しない。circling→circle / sparkling→sparkle のような
+    # 分類済み演出の意図しない再分類を避け、単語と単純な複数形だけを見る。
+    return [word, word + "s", word + "es"]
+
+
+def id_token_match(id_text: str, word: str) -> bool:
+    """snake_case id を意味単位で見る（uppercut→cut、rainbow→rainを防ぐ）。"""
+    tokens = [token for token in id_text.split("_") if token]
+    return any(token in _word_forms(word) or (word == "beam" and token.endswith("beam")) for token in tokens)
+
+
+def description_word_match(description: str, word: str) -> bool:
+    """説明文を英単語境界で見る。spraying→ray / narrow→arrow を防ぐ。"""
+    if " " in word:
+        return word in description
+    return any(re.search(r"(^|[^A-Za-z0-9])" + re.escape(form) + r"([^A-Za-z0-9]|$)", description) for form in _word_forms(word))
+
+
+def has_any_effect(id_text: str, description: str, words: list[str]) -> bool:
+    return any(id_token_match(id_text, word) or description_word_match(description, word) for word in words)
 
 
 def classify_effect(effect: dict[str, Any], attack_type: str) -> str:
     """BattleFx.classify と、非攻撃 sync の種別置き換えを踏襲する。"""
-    text = (str(effect.get("id", "")) + " " + str(effect.get("description_en", ""))).lower()
+    id_text = str(effect.get("id", "")).lower()
+    description = str(effect.get("description_en", "")).lower()
+
+    def has_any(words: list[str]) -> bool:
+        return has_any_effect(id_text, description, words)
 
     anchor = str(effect.get("anchor", ""))
-    if has_any(text, ["footstep", "step", "puff", "skid", "landing dust"]) and anchor in ["self", ""]:
+    phase = str(effect.get("phase", ""))
+    ground_impact = anchor in ["ground_target", "target"] and phase in ["impact", "linger"]
+    falls_from_sky = has_any(["meteor", "falling", "drop from", "star fall", "comet"]) or (id_token_match(id_text, "rain") or description_word_match(description, "rain"))
+    traveling_phase = phase in ["main", ""]
+    if has_any(["footstep", "step", "puff", "skid", "landing dust"]) and anchor in ["self", ""]:
         kind = "dust"
-    elif anchor == "sky_above_target" or has_any(text, ["meteor", "falling", "drop from", "star fall", "comet"]) or re.search(r"\brain\b", text):
+    elif anchor == "sky_above_target" or (falls_from_sky and not ground_impact):
         kind = "fall"
-    elif anchor == "projectile" or has_any(text, ["projectile", "orb", "bolt", "fireball", "arrow", "needle", "bullet", "shot", "missile", "throw", "rolling", "boulder"]):
+    elif anchor == "projectile" or (traveling_phase and has_any(["projectile", "orb", "bolt", "fireball", "arrow", "needle", "bullet", "shot", "missile", "throw", "rolling", "boulder"])):
         kind = "projectile"
-    elif has_any(text, ["breath", "beam", "ray", "laser", "stream", "torrent", "jet"]):
+    elif traveling_phase and any(id_token_match(id_text, word) for word in ["breath", "beam", "ray", "laser", "stream", "torrent", "jet"]):
+        # beam化は演出の主属性なので id 主体で決める。説明文の sun-ray / light rays 等の装飾語では伸ばさない。
         kind = "beam"
-    elif has_any(text, ["circle", "rune", "sigil", "glyph", "seal"]):
+    elif has_any(["circle", "rune", "sigil", "glyph", "seal"]):
         kind = "circle"
-    elif has_any(text, ["heal", "sparkle", "leaf", "petal", "note", "blessing", "restore", "revive"]):
+    elif has_any(["heal", "sparkle", "leaf", "petal", "note", "blessing", "restore", "revive"]):
         kind = "heal"
-    elif has_any(text, ["slash", "arc", "claw", "blade", "cut", "rake", "swing", "sweep", "crescent"]):
+    elif has_any(["slash", "arc", "claw", "blade", "cut", "rake", "swing", "sweep", "crescent"]) and not (anchor in ["target", "ground_target"] and phase in ["impact", "linger"]):
+        # 斬撃シートは術者位置に描くため、着弾点の爆発・火花を術者へ戻さない。
         kind = "slash"
-    elif has_any(text, ["shockwave", "quake", "ring", "wave", "crack", "dust", "stomp", "slam"]):
+    elif has_any(["shockwave", "quake", "ring", "wave", "crack", "dust", "stomp", "slam"]):
         kind = "shock"
-    elif has_any(text, ["impact", "hit", "burst", "shard", "spark", "explosion", "flash"]) or str(effect.get("phase", "")) == "impact":
+    elif has_any(["impact", "hit", "burst", "shard", "spark", "explosion", "flash"]) or str(effect.get("phase", "")) == "impact":
         kind = "burst"
-    elif has_any(text, ["aura", "shield", "barrier", "glow", "chain", "link"]):
+    elif has_any(["aura", "shield", "barrier", "glow", "chain", "link"]):
         kind = "aura"
     else:
         kind = "burst" if attack_type == "melee" else "aura"
@@ -152,6 +181,16 @@ def edge_cap(scan: dict[str, Any], cell_w: int, cell_h: int) -> float:
     return EDGE_LIMIT / max_ratio
 
 
+def beam_width_ratio(scan: dict[str, Any], cell_w: int) -> float:
+    """beamシート内で実際に光線が占有する幅比率。術者→対象への伸長量を実幅基準にする。"""
+    max_width = 0.0
+    for animation in scan.get("animations", {}).values():
+        for metric in animation.get("frame_metrics", []):
+            x0, _y0, x1, _y1 = metric.get("bbox", [0, 0, 0, 0])
+            max_width = max(max_width, float(x1 - x0))
+    return min(max(max_width / max(1.0, float(cell_w)), 0.25), 1.0)
+
+
 def normalization_for(path: Path, scan: dict[str, Any], kind: str) -> dict[str, Any] | None:
     if scan.get("errors") or not scan.get("animations"):
         return None
@@ -171,7 +210,7 @@ def normalization_for(path: Path, scan: dict[str, Any], kind: str) -> dict[str, 
         scale = min(scale, cap)
     alpha_scale = ALPHA_TARGET / max(mean_alpha, 1.0)
     alpha_scale = min(max(alpha_scale, ALPHA_SCALE_MIN), ALPHA_SCALE_MAX)
-    return {
+    display = {
         "version": VERSION,
         "kind": kind,
         "measured_max_occupancy": round(measured, 5),
@@ -182,6 +221,9 @@ def normalization_for(path: Path, scan: dict[str, Any], kind: str) -> dict[str, 
         "edge_cap": round(cap, 4),
         "occupancy_cv": round(float(animation.get("occupancy_cv", 0.0)), 4),
     }
+    if kind == "beam":
+        display["beam_width_ratio"] = round(beam_width_ratio(scan, cell_w), 4)
+    return display
 
 
 def scan_all() -> dict[Path, dict[str, Any]]:

@@ -252,7 +252,14 @@ G.append(dict(
 		M("spawn", 36, "A prism flash splits into rainbow beams and she pops out in a jumping pose (0-36)."),
 	],
 	effects=[
-		E("prism_beam", 10, "main", "front", "weapon", "attack_prism_beam@18", "Thin straight beam of light in rainbow bands, with a bright white core and sparkles."),
+		E("prism_beam", 16, "main", "front", "weapon", "attack_prism_beam@18",
+			"A thick powerful horizontal beam of light with clearly separated parallel rainbow bands (red, orange, yellow, green, blue, violet stripes visibly layered along the beam) around a brilliant white-hot core, prismatic sparkles and luminous mist trailing around it. The rainbow stripes must be visibly distinct, never a uniform pink-white mass.",
+			frame_labels_en=[
+				"at ignition, the beam already formed at about 60 percent length",
+				"at full length and full brightness, rainbow bands clearly separated",
+				"at full strength, the core flaring brighter with prismatic sparkles scattering",
+				"dissipating into breaking bands of colored light and sparse glints",
+			], scale_mult=1.8),
 		E("prism_beam_hit", 12, "impact", "front", "target", "attack_prism_beam@20", "Small rainbow starburst with prism shards."),
 		E("rainbow_spotlight", 24, "main", "sky", "sky_above_target", "buff_spotlight@28", "A cone of rainbow stage spotlight shining down from above onto an ally, sparkles floating in the light."),
 		E("resist_film_aura", 24, "linger", "front", "target", "buff_spotlight@36", "Thin iridescent soap-bubble-like film shimmering around an ally.", loop=True),
