@@ -15,6 +15,7 @@ Godot 4.7 / GDScript / GL Compatibility レンダラー / Jolt Physics。デス�
 - 配置先は `assets/images/`（bg, bases, moles, pickaxes, golems, enemies, items, ui, fx）と `assets/audio/`（bgm, sfx）。
 - ゴーレム・敵のアニメーションシートを追加・差し替えたら、`python tools/assets/unit_sheet_qa.py <unit> --out _work/qa/<purpose>` で全フレームのコンタクトシートを残して目視確認する。
 - FXシートを追加・差し替えたら、`python tools/assets/normalize_fx_display.py --out _work/qa/fx_scale_normalization.json` で表示スケール・alpha補正メタデータを再生成する。
+- 画像確認でGIFを直接 `read` に渡さない。GIFを作った場合は代表フレームPNGまたはPNG/WebPコンタクトシートに変換してから視覚確認する（モデルAPIがGIFを受け付けず、会話履歴に入ると以後の要求が失敗するため）。
 
 ## 構成（DESIGN 3章）
 - `scenes/` main.tscn（左70%戦線・右30%採掘）、battle / rest / mining / ui
