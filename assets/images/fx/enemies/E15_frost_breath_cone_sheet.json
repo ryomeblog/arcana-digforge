@@ -14,8 +14,8 @@
     "kind": "beam",
     "measured_max_occupancy": 0.24425,
     "measured_mean_alpha": 213.3,
-    "target_max_occupancy": 0.08,
-    "scale": 0.7,
+    "target_max_occupancy": 0.12,
+    "scale": 0.7009,
     "alpha_scale": 0.92,
     "edge_cap": 1.0761,
     "occupancy_cv": 0.8

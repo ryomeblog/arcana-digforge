@@ -321,8 +321,10 @@ def element_guard(description: str) -> str:
 def orientation_text(effect: dict, description: str) -> str:
     s = description.lower()
     anchor = str(effect.get("anchor", ""))
-    if anchor == "sky_above_target" or any(word in s for word in ["falling", "striking down", "pillars", "rain"]):
+    if anchor == "sky_above_target" or any(word in s for word in ["falling", "striking down", "pillars", "rain "]) or s.endswith("rain") or " rain" in s.replace("rainbow", ""):
         return "The effect strikes or falls downward vertically; do not angle it sideways. "
+    if any(word in s for word in ["beam", "breath", "stream", "ray", "laser", "jet"]):
+        return "The effect is a horizontal stream pointing toward the right, strictly parallel to the ground; never vertical, never falling downward, never angled steeply. "
     if any(word in s for word in ["barrier", "sphere", "dome", "aura", "burst", "explosion", "halo", "ring", "circle", "ward"]):
         return "The effect expands symmetrically outward in all directions around its invisible center. "
     return "Directional motion points toward the right. "
@@ -345,7 +347,7 @@ def grid_prompt(enemy: dict, effect: dict, count: int) -> str:
     if any(word in description.lower() for word in ["afterimage", "streak"]):
         clarity = "The afterimage is exactly three or four separate thin horizontal cyan light ribbons with transparent gaps between them, smooth speed blur and tapered comet-trail ends pointing right. It is never one filled oval, creature, fish, arrow, projectile, weapon or solid object, and it has no shadow or reflection beneath it. "
     if any(word in description.lower() for word in ["breath", "beam", "ray", "stream"]):
-        clarity = "The effect is one continuous thick tapered horizontal stream of translucent magical energy with luminous edges, a bright intense core, and swirling particles and mist trailing around it, widening slightly like a cone and occupying up to 70 percent of the cell height. It reads as a powerful ultimate attack breath or beam, never a thin line. It is not separate blobs, spheres, creatures, solid objects, a rectangular fog bank, or a filled backdrop. Dark parts remain translucent rather than opaque black, and all space around the stream remains fully transparent. "
+        clarity = "The effect is one continuous thick tapered horizontal stream of translucent magical energy with luminous edges, a bright intense core, and swirling particles and mist trailing around it, widening slightly like a horizontal cone pointing right and occupying up to 70 percent of the cell height. It reads as a powerful ultimate attack breath or beam, never a thin line. It is not separate blobs, spheres, creatures, solid objects, a rectangular fog bank, or a filled backdrop. Dark parts remain translucent rather than opaque black, and all space around the stream remains fully transparent. "
     if any(word in description.lower() for word in ["pillar", "pillars"]):
         clarity = "Only the bright vertical light pillars and their small impact flashes are visible. The pillars are narrow luminous columns surrounded by transparency. Do not fill the cell with a blue aura, night sky, rectangular energy field, cloud bank, backdrop or ground plane; every pixel outside the pillars and impact flash must be transparent. "
     if "starfall" in effect.get("id", "").lower() or "falling" in description.lower():
