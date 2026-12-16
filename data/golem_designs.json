@@ -7446,7 +7446,7 @@
         "frames": 84,
         "loop": false,
         "hit_frame": 60,
-        "description_en": "Frame 1: he raises the greatsword to the sky, flames gathering. Frame 2: he leaps high, the blade extending into a giant sword of flame. Frame 3: he brings the flaming sword down in a massive vertical swing, body clearly visible mid-strike. Frame 4: he lands firmly in a strong standing follow-through pose, sword embedded forward, fully readable as a character standing. The final frame must always show his complete standing figure; never collapse into a shapeless mountain of rubble or fire."
+        "description_en": "Fortress-breaking ragnarok strike in four clear key poses. Frame 1: front three-quarter view, standing at full height while raising the scarlet greatsword overhead as its edge ignites. Frame 2: leaping upward with knees bent, body still large and readable, the greatsword extended into a giant vertical blade of scarlet flame. Frame 3: at the downward impact, front three-quarter view, both hands driving the huge flaming sword vertically downward, cloak swept back. Frame 4: after landing, upright at the same full height and scale as frame 1, front three-quarter view with the visor and flame crown visible, feet planted apart, shoulders squared, holding the still-flaming greatsword low in a clear follow-through pose. Frame 4 must not be a small crouch, not a back view, not a collapsed silhouette, and the greatsword must remain visible."
       },
       {
         "id": "hurt",
@@ -7516,7 +7516,7 @@
         "layer": "front",
         "anchor": "target",
         "sync": "attack_ragnarok_siege@60",
-        "description_en": "Massive vertical explosion of fire against a fortress wall with stone debris flying, glowing embers and billowing flame. Only fire, debris, sparks and dust; no black spheres, no solid red rings, no circular objects.",
+        "description_en": "A massive staged vertical explosion of fire and stone debris against a fortress wall: small ignition, expanding fireball, full-width blast with stones flying, then rolling smoke, sparse flames and glowing embers. It must read as a huge siege impact, not a small fireball.",
         "frame_labels_en": [
           "a small bright ignition flash with the first stones lifting off, no large fireball yet",
           "the fireball expanding to half size, debris flying outward",
@@ -7525,7 +7525,8 @@
           "the flames dying down into sparse separate tongue flames and drifting embers",
           "the aftermath, faint smoke wisps and a few glowing embers fading out"
         ],
-        "scale_mult": 2.0
+        "scale_mult": 2.0,
+        "kind": "shock"
       },
       {
         "id": "burning_debris_linger",
@@ -7616,13 +7617,13 @@
         "id": "fly_idle",
         "frames": 30,
         "loop": true,
-        "description_en": "Hovering in the air. Frame 1: floating horizontal, body in a gentle wave. Frame 2: fin-wings raised mid-flap. Frame 3: fin-wings swept down in the flap. Frame 4: returning to neutral float. The dragon must look airborne, not standing on the ground."
+        "description_en": "Hovering in place high in the air. Frame 1: the long serpentine body forms a shallow horizontal S-curve with the head slightly raised and the small legs tucked tightly against the body. Frame 2: the body wave shifts so the chest rises and the tail dips, fin-wings rippling downward. Frame 3: the body wave shifts again so the chest dips and the tail rises, legs still folded close or hidden by the torso. Frame 4: the wave returns toward frame 1 with fin-wings lifting. The lowest silhouette is the smooth belly and tail; there is clear empty transparent space beneath the body. Never standing on four legs, never walking, never touching ground."
       },
       {
         "id": "fly",
         "frames": 30,
         "loop": true,
-        "description_en": "Flying forward through the air. Frame 1: body fully airborne, undulating in a wave, legs tucked. Frame 2: mid sine-wave undulation, fin-wings rippling upward. Frame 3: diving swoop with fins spread. Frame 4: swooping back up. The dragon must be clearly airborne with no ground contact posture; legs tucked, body horizontal and floating."
+        "description_en": "Swimming forward through the air in a smooth airborne sine motion. Frame 1: body extended in a shallow horizontal wave, fin-wings raised, small legs tucked tightly beneath the torso. Frame 2: head and chest rise while the tail sweeps low, fin-wings pressing down. Frame 3: body coils into a deeper airborne S-curve with legs hidden against the belly. Frame 4: the wave uncoils forward as the fin-wings rise, connecting smoothly back to frame 1. The dragon must look weightless and airborne with clear empty transparent space beneath it; never a standing quadruped pose, never vertical weight-bearing legs, never ground contact."
       },
       {
         "id": "attack_nebula_mist",

@@ -42,6 +42,7 @@ FX_OVERRIDES = {
 	("G43", "giant_barrier_dome"): {"kind": "aura", "scale_mult": 1.2},
 	("G45", "scepter_dark_charge"): {"kind": "aura", "scale_mult": 1.5},
 	("G46", "revived_ally_glow"): {"kind": "heal", "scale_mult": 1.2},
+	("G47", "siege_impact_explosion"): {"kind": "shock"},
 	("G47", "burning_debris_linger"): {"kind": "aura"},
 	("G48", "slowed_stardust_debuff"): {"kind": "aura"},
 	("G48", "stardust_fog_field"): {"kind": "aura", "scale_mult": 1.2},

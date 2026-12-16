@@ -1226,7 +1226,7 @@
 |`walk`|24|○||Unhurried noble stride, sabre resting on his shoulder, coat flowing.|
 |`attack_crimson_slash`|40||22|Spins the sabre into a ready stance (0-12), slashes diagonally upward at 22, ruby glints stream from the target into him (24-34), brushes back his hair (35-40).|
 |`hurt`|12|||Recoils, covers his face with the coat sleeve dramatically, recovers.|
-|`death`|30|||Drops to one knee using the sabre as support, then dissolves into a swirl of tiny ruby-red bat silhouettes that fly off.|
+|`death`|30|||Frame 1: he drops to one knee using the sabre as support, weakened. Frame 2: his body begins dissolving into small ruby-red bat silhouettes, lower half already scattered. Frame 3: only his head and shoulders remain, the rest a swirling cloud of bats. Frame 4: only a swirl of tiny ruby bats flying away, no human body parts remaining at all.|
 |`spawn`|30|||A swirl of small ruby bat silhouettes gathers and forms him, coat flaring, sabre drawn (0-30).|
 
 **演出（4）**
@@ -1258,11 +1258,11 @@
 |---|---:|:-:|---|---|
 |`idle`|24|○||A small idol dance loop: side step, penlight sway, hip-free cute bounce, wink at frame 18.|
 |`walk`|24|○||Skippy dance-walk with penlight waving, hair bouncing.|
-|`attack_prism_beam`|36||20|Step and spin (0-12), points the penlight forward firing a thin rainbow beam that hits at 20, winks and poses (21-36).|
-|`buff_spotlight`|48|||Twirls (0-20), points the penlight up to the sky at 24 calling rainbow spotlights down on allies (28-44), finishing pose with a heart-shaped hand gesture (44-48).|
+|`attack_prism_beam`|36||20|Frame 1: she spins once and raises the penlight. Frame 2: she points the penlight forward, a wide rainbow beam blast erupting from its tip toward the right, beam edges soft and glowing, fading gently into transparency with no hard edges. Frame 3: the rainbow beam at full power, a bright cone of soft light streaming rightward, she braces with both hands on the penlight. Frame 4: beam gone, she winks and strikes a cute ending pose. The beam is always soft-edged glowing light, never a solid opaque shape.|
+|`buff_spotlight`|48|||Frame 1: she twirls and points the penlight to the sky. Frame 2: a soft cone of golden-white light shines down on her from above like a stage spotlight, its edges faint and diffuse, blending smoothly into the background, sparkling dust motes inside the light. Frame 3: she poses happily inside the gentle spotlight glow, light soft and semi-transparent, no hard edges, no panel shape. Frame 4: the light fades out completely, she finishes with a heart-shaped hand gesture. The spotlight is always a faint diffuse glow, never an opaque trapezoid panel.|
 |`hurt`|12|||Stumbles mid-dance, tiara slips, she fixes it with a determined pout.|
-|`death`|30|||Waves goodbye to the audience, then bursts softly into rainbow sparkles.|
-|`spawn`|36|||A prism flash splits into rainbow beams and she pops out in a jumping pose (0-36).|
+|`death`|30|||Idol's final curtain. Frame 1: waving goodbye to the audience. Frame 2: body beginning to sparkle and dissolve at the edges. Frame 3: half dissolved into rainbow sparkles, torso fragmenting. Frame 4: only a cloud of rainbow sparkles remaining, no standing figure. The sequence must end fully dispersed; never return to a normal standing pose in frame 4.|
+|`spawn`|36|||Frame 1: a burst of rainbow sparkles with no character yet. Frame 2: she materializes inside the sparkles in a crouched compact pose, semi-transparent. Frame 3: she stands fully formed at normal size, sparkles dissipating around her. Frame 4: she hops once in place at the same normal size, landing in her idol pose. Her body size stays consistent across all frames, no jumping scale changes.|
 
 **演出（5）**
 
@@ -1472,7 +1472,7 @@
 |`walk`|24|○||Drifts forward with slow, measured steps hidden under the robe, orbiting planets following.|
 |`attack_star_fall`|60||46|Raises the staff and the armillary spins, drawing a constellation circle in the sky (0-24), points the staff down at the enemy at 30, a meteor falls (30-44) and strikes at 46, lowers the staff (47-60).|
 |`hurt`|12|||Orbiting planets scatter wide then return, robe recoils.|
-|`death`|40|||The mask cracks down the middle, the robe collapses empty to the ground and starlight streams out of it, dispersing upward.|
+|`death`|40|||Stardust dissolution in four gradual stages with clearly shrinking silhouette height. Frame 1: she stands at full height, dimming, small cracks of starlight appearing across her body. Frame 2: her upper body begins dissolving into drifting stardust particles, she slumps forward to a clearly lower bowing pose, edges turning translucent. Frame 3: only her lower half remains solid at half height, the torso fully scattered into a cloud of stardust above it. Frame 4: only her empty robe and a few faint star sparks lie flat on the ground, no standing figure at all. Each frame must be visibly shorter and more dissolved than the previous one: full height, bowing, half-dissolved, empty robe. Never jump directly from standing to the robe pile.|
 |`spawn`|45|||Lines of light connect stars in the air into a constellation of a figure (0-30), which fills in to become the mage (30-45).|
 
 **演出（5）**
@@ -1505,8 +1505,8 @@
 |`idle`|24|○||Stands still with a hand resting on the sheathed hilt, coat hem and hair tail flutter, gold eye glints.|
 |`walk`|24|○||Calm, unhurried walk, coat flowing, never breaking posture.|
 |`attack_eclipse_iai`|60||40|Lowers into an iai stance gripping the hilt as a black eclipse ring appears in the sky behind him and the area dims (0-30), vanishes at 34, a single golden flash cuts through the target at 40, he reappears behind it and slowly resheathes the sword (41-60) as the light returns.|
-|`attack_slash`|30||14|Quick horizontal violet draw-slash hitting at 14, resheathes.|
-|`hurt`|12|||Barely moves, coat whips, eye narrows.|
+|`attack_slash`|30||14|Iai draw-slash. Frame 1: crouched low iai stance, hand gripping the hilt, sword sheathed. Frame 2: the blade half-drawn, torso twisting into the draw. Frame 3: the blade fully extended in a wide horizontal slash, body rotated forward with the arm stretched, the long sword clearly visible. Frame 4: standing recovered, blade resheathed. Every frame must have a clearly different silhouette showing the drawing and swinging of the sword.|
+|`hurt`|12|||Sharp hit reaction. Frame 1: neutral stance. Frame 2: jerked sideways by the impact, coat whipping violently, body twisted. Frame 3: maximum recoil bent away, one foot sliding back. Frame 4: recovering upright, narrowing eyes. The recoil must be a large unmistakable motion, not a subtle shift.|
 |`death`|40|||Plants the sheathed sword and kneels, closes his eyes, and fades into an eclipse shadow that dissolves.|
 |`spawn`|48|||An eclipse ring appears high in the sky (0-16), he falls through it as a dark streak (16-32) and lands silently in iai stance (32-48).|
 
@@ -1580,9 +1580,9 @@
 |`idle`|24|○||Checks the pocket watch, the gear halo turns steadily, the second hand ticks; she closes the watch with a click at frame 20.|
 |`walk`|24|○||Precise, perfectly timed steps, gear halo turning with each step.|
 |`attack_clockhand_throw`|40||24|Produces three clock-hand blades between her fingers (0-14), turns and throws them at 24, glances at her pocket watch (25-40).|
-|`buff_time_accel`|60|||Raises the pocket watch and turns its crown (0-20), a giant clock face appears behind her and its hands spin rapidly (24-44), she snaps the watch shut at 40 and curtsies (44-60).|
+|`buff_time_accel`|60|||Frame 1: she raises her pocket watch high, standing at normal size. Frame 2: she turns the watch crown at the same normal body size, a faint glowing clock face shimmering behind her. Frame 3: clock hands spin rapidly behind her, she stands at the same normal size. Frame 4: she snaps the watch shut and curtsies, still the same size. Her body size and scale must stay identical in all four frames; never shrink or grow between frames.|
 |`hurt`|12|||The gear halo jitters and skips a tick, she steadies herself.|
-|`death`|40|||Time freezes around her (she stops mid-motion, colors desaturate), then her figure crumbles into small gears and glittering sand that falls like an hourglass.|
+|`death`|40|||Time-stop dissolution in four gradual stages with clearly shrinking silhouette height. Frame 1: she stands frozen mid-motion at full height, colors desaturating, small cracks appearing on her arms. Frame 2: cracks spread across her whole body, pieces flaking off, she slumps down to a kneeling pose, clearly lower than frame 1. Frame 3: her torso half-collapsed into floating gears and clock parts at half height, head bowed to the ground, only her lower body still standing. Frame 4: only a three-dimensional scattered pile of chunky brass gears, curved springs, clock hands and broken porcelain pieces on the ground, with overlapping parts at different heights, warm gold rim highlights and a faint cyan time-magic glow in the cracks; it must read as solid voluminous rubble, not a thin flat stain or smear, and no standing figure at all. Each frame must be visibly shorter and more collapsed than the previous one: full height, kneeling, half-collapsed, voluminous rubble pile. Never jump directly from standing to rubble.|
 |`spawn`|48|||A giant clock face appears on the lane, its hands spin to twelve (0-30), and she steps out from its center with a curtsy (30-48).|
 
 **演出（6）**
@@ -1615,8 +1615,8 @@
 |---|---:|:-:|---|---|
 |`idle`|30|○||Stands regally, mantle sways like smoke, scepter orb swirls, wings fold and stretch slightly, a slow smug blink.|
 |`walk`|30|○||Slow stately hover-walk, mantle trailing, each step leaving a wisp of shadow.|
-|`attack_abyss_gate`|66||44|Raises the scepter high, darkness gathering into the orb while wings spread (0-28), brings it down at 36 opening an abyss gate under the enemies, miasma erupts at 44, shadow chains bind them (44-56), throws his head back in a triumphant laugh (57-66).|
-|`hurt`|14|||Mantle bursts into shadow wisps, he scowls, wings flare.|
+|`attack_abyss_gate`|66||44|Abyss gate summon. Frame 1: raising the scepter high overhead, wings folded. Frame 2: wings spread wide, a dark orb gathering at the scepter tip. Frame 3: slamming the scepter downward, body leaning into the strike. Frame 4: standing recovered, scepter held upright in hand. The scepter must remain visibly in his hand in all four frames and the body scale must stay consistent across frames.|
+|`hurt`|14|||A heavy recoil reaction in four frames with one continuous backward stagger. Frame 1: neutral battle stance. Frame 2: thrown visibly backward by the hit, torso and head tilted farther back, one leg stepping back, wings beginning to flare, face scowling in pain. Frame 3: the maximum backward bend and largest wing flare, almost losing balance, mantle whipping, staff still gripped; the pose must be clearly more recoiled than frame 2, never suddenly upright. Frame 4: recovering halfway upright but still settling into his stance. The wing membranes, especially the wing roots where they join the torso, must be completely solid opaque dark purple membrane in every frame: no holes, tears, gaps, negative-space crescents, missing patches, white patches or uncolored white areas between the wings and body. Armor pieces remain firmly attached. The staff keeps the same length and remains in his hand through all frames. The motion must read as a strong continuous backward stagger, not four unrelated standing poses.|
 |`death`|48|||Laughs defiantly, then his body dissolves into abyss smoke that is sucked down into a shrinking portal on the ground.|
 |`spawn`|60|||A violet abyss portal opens on the ground (0-16), the demon lord rises from it (16-44), spreads his wings and raises the scepter (44-60).|
 
@@ -1650,8 +1650,8 @@
 |---|---:|:-:|---|---|
 |`hover_idle`|24|○||Floats a little above the ground, six wings flutter in a staggered rhythm, the star halo rotates, ribbons drift; gentle smile.|
 |`fly`|24|○||Glides forward on light wing beats, skirts and ribbons flowing, feathers trailing.|
-|`heal_hymn`|45||28|Sings with the staff-mic held up (0-18), a light note descends onto an ally at 28 with feathers raining, she spins gently (29-45).|
-|`resurrection_aria`|90||64|Spreads all six wings fully and rises higher (0-30), sings a soaring note calling a pillar of light down onto the fallen ally (36), the halo ring spreads (48), the ally re-forms in the light (64), she lowers with a relieved smile (65-90).|
+|`heal_hymn`|45||28|Frame 1: she holds the staff-mic up and begins singing, standing at full normal size facing three-quarter right. Frame 2: she sings with the mic raised high, same body size and same facing as frame 1. Frame 3: feathers rain gently as she sings, same size, same facing. Frame 4: she spins gently and finishes, same size throughout. Her body size and facing direction must stay consistent in all four frames; never shrink in the first frame.|
+|`resurrection_aria`|90||64|Frame 1: she spreads her six wings wide, facing three-quarter right. Frame 2: she rises slightly, wings fully open in the same three-quarter right facing. Frame 3: she sings a soaring note facing the same direction, wings in the same spread position, same body size as frame 1. Frame 4: she lowers gently with a relieved smile, same facing and size. Her facing direction and body size must stay consistent in all four frames; never turn her back to the viewer; wings never flip to a rear view.|
 |`hurt`|12|||Wings flinch inward, halo stars scatter briefly, she recovers with a brave smile.|
 |`death`|45|||Folds her wings around herself and ascends slowly in a column of light, leaving falling feathers.|
 |`spawn`|60|||A choir of light opens in the sky (0-20), she descends with all six wings spread (20-48) and strikes an idol pose (48-60).|
@@ -1688,7 +1688,7 @@
 |`idle`|30|○||Greatsword resting on his shoulder, flames on the crown flicker, cloak billows, magma lines pulse.|
 |`walk`|30|○||Heavy, unstoppable march, each step leaving embers, cloak dragging.|
 |`attack_twilight_cleave`|48||28|Swings the greatsword up from his shoulder (0-18), cleaves down in a flaming arc hitting at 28, the blade bites the ground, lifts it back (29-48).|
-|`attack_ragnarok_siege`|84||60|Against the enemy fortress: raises the greatsword to the sky as the sky turns to twilight (0-24), leaps high while the blade extends into a giant sword of flame (30-44), brings it down vertically onto the fortress at 60, lands amid explosions and burning debris (61-84).|
+|`attack_ragnarok_siege`|84||60|Fortress-breaking ragnarok strike in four clear key poses. Frame 1: front three-quarter view, standing at full height while raising the scarlet greatsword overhead as its edge ignites. Frame 2: leaping upward with knees bent, body still large and readable, the greatsword extended into a giant vertical blade of scarlet flame. Frame 3: at the downward impact, front three-quarter view, both hands driving the huge flaming sword vertically downward, cloak swept back. Frame 4: after landing, upright at the same full height and scale as frame 1, front three-quarter view with the visor and flame crown visible, feet planted apart, shoulders squared, holding the still-flaming greatsword low in a clear follow-through pose. Frame 4 must not be a small crouch, not a back view, not a collapsed silhouette, and the greatsword must remain visible.|
 |`hurt`|14|||Grunts, armor sparks, flames on the crown flare.|
 |`death`|48|||Drives the greatsword into the ground and kneels against it, flames die down, and he burns out into ash carried away on the wind.|
 |`spawn`|60|||A crack of twilight splits the sky (0-20), he plummets down and lands sword-first, creating a burning crater (20-44), rises and shoulders the sword (44-60).|
@@ -1722,8 +1722,8 @@
 
 |ID|f|ループ|命中|内容|
 |---|---:|:-:|---|---|
-|`fly_idle`|30|○||Floats in the air, the long body undulating in a slow wave from head to tail, nebula inside drifting, whiskers flowing.|
-|`fly`|30|○||Swims forward through the air in a smooth sine motion, fin-wings rippling.|
+|`fly_idle`|30|○||Hovering in place high in the air. Frame 1: the long serpentine body forms a shallow horizontal S-curve with the head slightly raised and the small legs tucked tightly against the body. Frame 2: the body wave shifts so the chest rises and the tail dips, fin-wings rippling downward. Frame 3: the body wave shifts again so the chest dips and the tail rises, legs still folded close or hidden by the torso. Frame 4: the wave returns toward frame 1 with fin-wings lifting. The lowest silhouette is the smooth belly and tail; there is clear empty transparent space beneath the body. Never standing on four legs, never walking, never touching ground.|
+|`fly`|30|○||Swimming forward through the air in a smooth airborne sine motion. Frame 1: body extended in a shallow horizontal wave, fin-wings raised, small legs tucked tightly beneath the torso. Frame 2: head and chest rise while the tail sweeps low, fin-wings pressing down. Frame 3: body coils into a deeper airborne S-curve with legs hidden against the belly. Frame 4: the wave uncoils forward as the fin-wings rise, connecting smoothly back to frame 1. The dragon must look weightless and airborne with clear empty transparent space beneath it; never a standing quadruped pose, never vertical weight-bearing legs, never ground contact.|
 |`attack_nebula_mist`|66||42|Coils its body and draws in nebula light (0-26), opens its jaws and exhales a glittering stardust mist down onto the battlefield (30-60) reaching the ground at 42, uncoils (61-66).|
 |`hurt`|14|||Body ripples sharply, nebula inside flashes, a low echoing cry.|
 |`death`|48|||The body loosens and dissolves from tail to head into a drifting nebula cloud that disperses into stars.|

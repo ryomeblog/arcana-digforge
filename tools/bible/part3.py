@@ -217,7 +217,7 @@ G.append(dict(
 		M("walk", 24, "Unhurried noble stride, sabre resting on his shoulder, coat flowing.", loop=True),
 		M("attack_crimson_slash", 40, "Spins the sabre into a ready stance (0-12), slashes diagonally upward at 22, ruby glints stream from the target into him (24-34), brushes back his hair (35-40).", hit=22),
 		M("hurt", 12, "Recoils, covers his face with the coat sleeve dramatically, recovers."),
-		M("death", 30, "Drops to one knee using the sabre as support, then dissolves into a swirl of tiny ruby-red bat silhouettes that fly off."),
+		M("death", 30, "Frame 1: he drops to one knee using the sabre as support, weakened. Frame 2: his body begins dissolving into small ruby-red bat silhouettes, lower half already scattered. Frame 3: only his head and shoulders remain, the rest a swirling cloud of bats. Frame 4: only a swirl of tiny ruby bats flying away, no human body parts remaining at all."),
 		M("spawn", 30, "A swirl of small ruby bat silhouettes gathers and forms him, coat flaring, sabre drawn (0-30)."),
 	],
 	effects=[
@@ -245,11 +245,11 @@ G.append(dict(
 	motions=[
 		M("idle", 24, "A small idol dance loop: side step, penlight sway, hip-free cute bounce, wink at frame 18.", loop=True),
 		M("walk", 24, "Skippy dance-walk with penlight waving, hair bouncing.", loop=True),
-		M("attack_prism_beam", 36, "Step and spin (0-12), points the penlight forward firing a thin rainbow beam that hits at 20, winks and poses (21-36).", hit=20),
-		M("buff_spotlight", 48, "Twirls (0-20), points the penlight up to the sky at 24 calling rainbow spotlights down on allies (28-44), finishing pose with a heart-shaped hand gesture (44-48)."),
+		M("attack_prism_beam", 36, "Frame 1: she spins once and raises the penlight. Frame 2: she points the penlight forward, a wide rainbow beam blast erupting from its tip toward the right, beam edges soft and glowing, fading gently into transparency with no hard edges. Frame 3: the rainbow beam at full power, a bright cone of soft light streaming rightward, she braces with both hands on the penlight. Frame 4: beam gone, she winks and strikes a cute ending pose. The beam is always soft-edged glowing light, never a solid opaque shape.", hit=20),
+		M("buff_spotlight", 48, "Frame 1: she twirls and points the penlight to the sky. Frame 2: a soft cone of golden-white light shines down on her from above like a stage spotlight, its edges faint and diffuse, blending smoothly into the background, sparkling dust motes inside the light. Frame 3: she poses happily inside the gentle spotlight glow, light soft and semi-transparent, no hard edges, no panel shape. Frame 4: the light fades out completely, she finishes with a heart-shaped hand gesture. The spotlight is always a faint diffuse glow, never an opaque trapezoid panel."),
 		M("hurt", 12, "Stumbles mid-dance, tiara slips, she fixes it with a determined pout."),
-		M("death", 30, "Waves goodbye to the audience, then bursts softly into rainbow sparkles."),
-		M("spawn", 36, "A prism flash splits into rainbow beams and she pops out in a jumping pose (0-36)."),
+		M("death", 30, "Idol's final curtain. Frame 1: waving goodbye to the audience. Frame 2: body beginning to sparkle and dissolve at the edges. Frame 3: half dissolved into rainbow sparkles, torso fragmenting. Frame 4: only a cloud of rainbow sparkles remaining, no standing figure. The sequence must end fully dispersed; never return to a normal standing pose in frame 4."),
+		M("spawn", 36, "Frame 1: a burst of rainbow sparkles with no character yet. Frame 2: she materializes inside the sparkles in a crouched compact pose, semi-transparent. Frame 3: she stands fully formed at normal size, sparkles dissipating around her. Frame 4: she hops once in place at the same normal size, landing in her idol pose. Her body size stays consistent across all frames, no jumping scale changes."),
 	],
 	effects=[
 		E("prism_beam", 16, "main", "front", "weapon", "attack_prism_beam@18",

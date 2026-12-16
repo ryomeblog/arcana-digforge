@@ -310,7 +310,7 @@ G.append(dict(
 		M("walk", 24, "Drifts forward with slow, measured steps hidden under the robe, orbiting planets following.", loop=True),
 		M("attack_star_fall", 60, "Raises the staff and the armillary spins, drawing a constellation circle in the sky (0-24), points the staff down at the enemy at 30, a meteor falls (30-44) and strikes at 46, lowers the staff (47-60).", hit=46),
 		M("hurt", 12, "Orbiting planets scatter wide then return, robe recoils."),
-		M("death", 40, "The mask cracks down the middle, the robe collapses empty to the ground and starlight streams out of it, dispersing upward."),
+		M("death", 40, "Stardust dissolution in four gradual stages with clearly shrinking silhouette height. Frame 1: she stands at full height, dimming, small cracks of starlight appearing across her body. Frame 2: her upper body begins dissolving into drifting stardust particles, she slumps forward to a clearly lower bowing pose, edges turning translucent. Frame 3: only her lower half remains solid at half height, the torso fully scattered into a cloud of stardust above it. Frame 4: only her empty robe and a few faint star sparks lie flat on the ground, no standing figure at all. Each frame must be visibly shorter and more dissolved than the previous one: full height, bowing, half-dissolved, empty robe. Never jump directly from standing to the robe pile."),
 		M("spawn", 45, "Lines of light connect stars in the air into a constellation of a figure (0-30), which fills in to become the mage (30-45)."),
 	],
 	effects=[
