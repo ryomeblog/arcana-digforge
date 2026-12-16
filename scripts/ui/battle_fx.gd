@@ -146,12 +146,18 @@ func _try_sheet(rig: GolemRig, e: Dictionary) -> void:
 		kind_scale = 2.2  # 必殺演出として読める太さ・大きさに（ブレス・落下・爆発・飛び道具）
 	var sc := size_px * kind_scale / _cell * SheetDisplay.scale_factor(meta)  # ユニットの大きさに合わせ、シート占有率を正規化する
 	_alpha_scale = SheetDisplay.alpha_factor(meta)
+	var scx := sc
+	var scy := sc
+	if kind == "beam":
+		var reach := maxf(from_p.distance_to(to_p), size_px * 2.0)
+		scx = reach / (_cell * 0.55)  # ビーム・ブレスは術者から対象まで伸ばす（シートの光束は幅の55%程度を占有）
+		scy = maxf(sc, scx * 0.22)  # 太さも射程に比例させ、必殺技として読める光束にする
 	for i in 2:
 		var sp := Sprite2D.new()
 		sp.texture = _sheet
 		sp.hframes = _cols
 		sp.vframes = int(ceil(float(_count) / _cols))
-		sp.scale = Vector2(sc, sc)
+		sp.scale = Vector2(scx, scy)
 		sp.flip_h = dir > 0.0 and kind in ["slash", "beam", "projectile"]
 		add_child(sp)
 		if i == 0:
