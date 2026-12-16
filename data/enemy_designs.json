@@ -1196,13 +1196,13 @@
         "id": "fly_idle",
         "frames": 36,
         "loop": true,
-        "description_en": "Hovering in place. Frame 1: airborne with wings raised. Frame 2: wings mid-downstroke. Frame 3: wings fully down. Frame 4: wings rising. Never standing on legs; wing flap positions must differ in every frame."
+        "description_en": "Hovering in place in a fully airborne posture. Frame 1: body horizontal with wings raised, all four legs folded tightly beneath the belly, feet and claws pulled upward close to the body. Frame 2: wings mid-downstroke, body suspended with empty air below the belly. Frame 3: wings fully down, legs still folded up and partly hidden by the torso. Frame 4: wings rising. The lowest silhouette is the smooth belly and tail, never vertical weight-bearing legs; never standing, walking or touching ground. Wing flap positions must differ in every frame."
       },
       {
         "id": "fly",
         "frames": 30,
         "loop": true,
-        "description_en": "Flying forward through the air. Frame 1: fully airborne, wings raised, legs tucked. Frame 2: wings sweeping down in a flap. Frame 3: gliding with wings spread, body horizontal. Frame 4: wings rising again. The dragon must be clearly airborne with no standing posture; wing positions must differ clearly in every frame."
+        "description_en": "Flying forward through the air. Frame 1: fully airborne in a horizontal posture, wings raised high, all four legs folded tightly beneath the belly with feet and claws pulled upward. Frame 2: wings sweeping down in a powerful flap while the tucked legs stay close to the torso. Frame 3: gliding with wings spread, body horizontal, legs folded under the smooth belly. Frame 4: wings rising again. The dragon must be clearly airborne with no standing posture, no walking legs, no vertical legs reaching downward and no ground contact; wing positions must differ clearly in every frame."
       },
       {
         "id": "hurt",

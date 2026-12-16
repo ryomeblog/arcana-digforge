@@ -263,15 +263,30 @@ def make_motion(unit_id: str, motion_id: str, *, force: bool = False, seed: int 
         print(f"skip {output}")
         return output
     reference = ROOT / "assets" / "images" / folder / f"{unit_id}_portrait.png"
+    if motion_id.startswith(("fly", "hover")):
+        pose_reference = ROOT / "tools" / "assets" / "references" / f"{unit_id}_flight_reference.png"
+        work_pose_reference = ROOT / "_work" / "unit_action_refs" / f"{unit_id}_flight_reference.png"
+        if pose_reference.exists():
+            reference = pose_reference
+        elif work_pose_reference.exists():
+            reference = work_pose_reference
     prefix = f"unit_{unit_id}_{motion_id}"
     grid_path = RAW / f"{prefix}_grid.png"
     prompt = PROMPT.format(appearance=design.get("appearance_en", ""), motion_id=motion_id,
                            description=motion.get("description_en", ""))
+    if motion_id.startswith(("fly", "hover", "float")):
+        prompt = prompt.replace(
+            "Each cell has the full body centered at the same scale with its ground contact point on the same baseline, on a fully transparent background.",
+            "Each cell has the full body centered at the same scale and at a consistent airborne height, with clear empty transparent space beneath the body, on a fully transparent background.",
+        )
+    negative = NEG
+    if motion_id.startswith(("fly", "hover", "float")):
+        negative += ", standing, walking, running, feet touching ground, ground contact pose, vertical weight-bearing legs, extended dangling legs"
     last_error: Exception | None = None
     for attempt in range(max(1, attempts)):
         try:
             print(f"[{time.strftime('%H:%M:%S')}] {unit_id} {motion_id} attempt {attempt + 1}", flush=True)
-            generate(BASE, prompt, grid_path, negative=NEG, seed=seed + int(unit_id[1:]) * 181 + attempt * 107,
+            generate(BASE, prompt, grid_path, negative=negative, seed=seed + int(unit_id[1:]) * 181 + attempt * 107,
                      steps=8, reference_paths=[reference], resolution=resolution, force=True, use_lora=True,
                      lora_strength=0.7, cfg=1.0, timeout=7200, width=1024, height=1024)
             grid = Image.open(grid_path).convert("RGBA")

@@ -17,10 +17,10 @@ STYLE_R = (" Original monster design. Hand-drawn 2D cartoon game art, polished c
 
 
 def base(idle=30, walk=24, walk_id="walk", walk_desc="Steady march to the right with a 2-step bob.", hurt=14, death=30,
-         death_desc="Flashes, staggers back and collapses into dust that drifts away."):
+         death_desc="Flashes, staggers back and collapses into dust that drifts away.", hurt_desc="Recoils away from the hit with a squint."):
 	return [M("idle", idle, "Breathing idle with a small sway.", loop=True),
 	        M(walk_id, walk, walk_desc, loop=True),
-	        M("hurt", hurt, "Recoils away from the hit with a squint."),
+	        M("hurt", hurt, hurt_desc),
 	        M("death", death, death_desc)]
 
 
@@ -52,7 +52,7 @@ D = [
 	      base(idle=36, walk_desc="Heavy slow slide with a wobbling body and dripping slime.", death=40,
 	           death_desc="Wobbles violently, the crown pops off, then melts into a puddle.") + [
 	          M("roar", 36, "Boss entrance: puffs up huge and roars, crown wobbling.", hit=20),
-	          M("attack_royal_press", 40, "Stretches tall (0-18), leaps, crashes down at 24 spreading outward, wobbles (25-40).", hit=24),
+	          M("attack_royal_press", 40, "Royal body slam. Frame 1: the slime stretches tall and upward like a rising tower, crown steady on top, body narrow and vertical. Frame 2: crouched compression gathering power, wide and low. Frame 3: mid-leap airborne with the body rounded. Frame 4: crashed down splat wide and flat, spreading outward with the impact, crown tilted but attached. Every frame must be a clearly different silhouette. The crown must stay attached to the body in all frames; no detached fragments.", hit=24),
 	          M("attack_slime_rain", 44, "Puffs cheeks (0-11), spits a spray of slime globs upward at 12, they fall on the targets around 30.", hit=30)],
 	      [E("press_shockwave", 16, "impact", "ground", "ground_target", "attack_royal_press@24", "Green slime shockwave ring spreading on the ground with splashes."),
 	       E("slime_glob_fall", 18, "impact", "front", "sky_above_target", "attack_slime_rain@24", "Several green slime globs falling from above and splatting."),
@@ -68,7 +68,7 @@ D = [
 	      "赤い頭巾のゴブリンの弓兵。後ろから矢を放ってくる。",
 	      "A green goblin archer with a red pointed hood, leather armor and a short bow with a quiver of arrows.",
 	      A("projectile", "single", "weapon", "遠距離（約140px）", "弓を引き絞って矢を放つ。", "0〜16f 引き絞る／18f 矢を放つ／命中は飛翔後"),
-	      base() + [M("attack_bow_shot", 32, "Nocks an arrow and draws the bow (0-16), releases at 18 with string recoil, lowers the bow (19-32).", hit=18)],
+	      base() + [M("attack_bow_shot", 32, "Bow shot. Frame 1: reaching back for an arrow. Frame 2: bow raised and string drawn fully back, aiming forward. Frame 3: the moment of release, string snapped forward, arms extended with the bow. Frame 4: recovering, bow lowered. Exactly one complete goblin fully inside each cell; never any second partial head or body fragment.", hit=18)],
 	      [E("arrow_flight", 12, "main", "front", "projectile", "attack_bow_shot@18", "A wooden arrow with a small motion trail flying straight."),
 	       E("arrow_hit", 10, "impact", "front", "target", "attack_bow_shot@26", "Small splinter burst where the arrow hits.")]),
 	enemy("E06", "オーク隊長", "large", ["#7aa040", "#8a2418", "#c8a060", "#ffffff"],
@@ -87,8 +87,8 @@ D = [
 	      "墓地から起き上がった骸骨兵。ぼろ布をまとい、骨の腕で殴りかかる。",
 	      "A cartoon skeleton warrior with a big skull, tattered purple cape and a belt, grinning.",
 	      A("melee", "single", "weapon", "密着（約25px）", "骨の腕を大きく振って叩く。", "0〜14f 振りかぶり／18f 命中"),
-	      base(walk_desc="Clacking jerky march, skull bobbing.", death_desc="Bones fall apart into a pile with the skull rolling.") + [
-	          M("attack_bone_swipe", 32, "Rattles and pulls an arm back (0-14), swipes at 18, bones clatter (19-32).", hit=18)],
+	      base(walk_desc="Clacking jerky march, skull bobbing.", death_desc="Bones fall apart into a pile with the skull rolling.", hurt_desc="Violent hit reaction. Frame 1: neutral stance. Frame 2: the skeleton is jerked backward by the impact, skull tilted far back, both arms flailing upward, cape swinging. Frame 3: maximum recoil, body bent far backward nearly toppling, ribs wide, one foot lifting off the ground. Frame 4: recovering upright. The recoil must be a large unmistakable backward jerk, not a subtle lean.") + [
+	          M("attack_bone_swipe", 32, "Dramatic wide swinging attack. Frame 1: the skeleton raises its bone arm high overhead in a huge windup, torso twisted backward, skull looking up at the raised hand. Frame 2: the arm sweeps horizontally forward in a wide arc, the whole torso rotating into the swing, cape flaring behind. Frame 3: maximum extension, arm stretched far forward at the end of the swipe, body lurched forward, nearly losing balance. Frame 4: recovering back to upright stance. Every frame must have a clearly different silhouette; the raised arm and the follow-through must be unmistakable.", hit=18)],
 	      [E("bone_swipe_arc", 10, "main", "front", "weapon", "attack_bone_swipe@16", "Pale bone-white swipe arc with tiny bone chips.")]),
 	enemy("E08", "ゴースト", "medium", ["#e8c8f0", "#9a6ac0", "#ffffff", "#ffffff"],
 	      "ふわふわ漂う紫の幽霊。すり抜けるように近づき、冷たい手で触れる。攻撃をかわすことがある。",
@@ -104,10 +104,10 @@ D = [
 	      A("aoe", "area", "weapon", "範囲（約100px）", "杖を掲げて敵陣の地面に呪いの魔法陣を描き、緑の魂火を噴き上げる。3回目は空から魂の流星を降らせる。", "curse: 0〜20f 詠唱／24f 魔法陣／30f 噴き上げ命中。meteor: 0〜22f 詠唱／34f 着弾"),
 	      [M("idle", 36, "Floats slightly with robe swaying and staff flame flickering.", loop=True),
 	       M("float_move", 30, "Glides forward, robe trailing.", loop=True), M("hurt", 16, "Robe flutters back, eyes flare."),
-	       M("death", 44, "Bones collapse inside the robe, the crown falls, soul flame drifts away."),
+	       M("death", 44, "Frame 1: he staggers, robe flaring, crown tilting. Frame 2: his skeletal body collapsing inside the robe, knees hitting the ground. Frame 3: the robe crumpling into a heap, crown rolling off, soul flame weakening. Frame 4: only the empty robe heap, fallen crown and a faint wisp of soul flame on the ground, no upright figure. The collapse must progress gradually; the full figure stays inside the cell with margins at the top edge in every frame."),
 	       M("roar", 40, "Boss entrance: raises the staff and cackles, green flames flare.", hit=24),
 	       M("attack_curse_circle", 44, "Raises the staff and chants (0-20), a cursed circle appears under the targets at 24, green soul fire erupts at 30.", hit=30),
-	       M("attack_soul_meteor", 50, "Lifts both arms (0-22), green soul meteors fall onto the targets at 34.", hit=34)],
+	       M("attack_soul_meteor", 50, "Frame 1: he lifts both arms, robe sleeves rising, fully inside the cell with feet visible. Frame 2: arms raised high, green soul flames gathering above his staff. Frame 3: he swings both arms downward hurling the soul fire forward. Frame 4: recovering his stance, staff lowered, feet fully visible inside the cell. His whole body including feet must stay inside the cell with empty margins in all frames; never crop his feet at the bottom edge.", hit=34)],
 	      [E("curse_circle", 20, "main", "ground", "ground_target", "attack_curse_circle@24", "A sickly green rune circle with skull glyphs on the ground."),
 	       E("soul_fire_eruption", 16, "impact", "front", "target", "attack_curse_circle@30", "Green ghostly flames erupting upward."),
 	       E("soul_meteor", 28, "impact", "front", "sky_above_target", "attack_soul_meteor@26",
@@ -142,7 +142,7 @@ D = [
 	      "溶岩要塞の門番。黒い岩の体の割れ目から溶岩が光る巨人。拳で地面を割り、溶岩を噴き出させる。",
 	      "A towering lava giant with a body of black volcanic rock plates, glowing orange lava in the cracks, molten fists and burning eyes.",
 	      A("aoe", "area", "weapon", "範囲（約80px）", "両拳を振り上げて地面を叩き割り、割れ目から溶岩を噴き上げる。3回目は溶岩の塊を投げつける。", "slam: 0〜22f 振り上げ／28f 叩き割り命中。boulder: 0〜20f 持ち上げ／22f 投擲／34f 着弾"),
-	      base(idle=36, walk_desc="Slow earth-shaking stride, lava dripping.", death=44, death_desc="Cools to grey, cracks and crumbles into rubble.") + [
+	      base(idle=36, walk_desc="Slow earth-shaking stride, lava dripping.", death=44, death_desc="Death by cooling and collapse. Frame 1: alive and upright, lava glowing. Frame 2: lava veins dimming to grey, body slumping forward, one knee dropping. Frame 3: torso breaking apart, arms crumbling, body falling to the ground in pieces. Frame 4: only a low pile of grey-black rubble with faint embers on the ground, no upright body at all; never a standing or small full body in frame 4.") + [
 	          M("roar", 40, "Boss entrance: rises up, lava bursting from its cracks.", hit=22),
 	          M("attack_magma_slam", 44, "Raises both fists (0-22), slams the ground at 28 splitting it, lava geysers, recovers (29-44).", hit=28),
 	          M("attack_lava_boulder", 46, "Rips up a glowing lava boulder (0-20), hurls it at 22, it crashes at 34.", hit=34)],
@@ -169,8 +169,8 @@ D = [
 	      "氷結山脈の頂に棲む白い竜。翼から吹雪を巻き起こし、氷のブレスで一帯を凍てつかせる。",
 	      "A majestic ice dragon with pale blue-white scales, frosted crystal horns, translucent icy wings and a long tail with ice spikes.",
 	      A("breath", "area", "weapon", "範囲（約120px）・前方を扇状に", "首をのけぞらせて冷気を溜め、氷のブレスを吹きつけて一帯を凍らせる。3回目は翼で吹雪を起こし、氷柱を降らせる。", "breath: 0〜22f 溜め／26f 吐き始め／32f 命中・鈍足。blizzard: 0〜24f 羽ばたき／36f 氷柱着弾"),
-	      [M("fly_idle", 36, "Hovers with slow wingbeats, breathing frost mist.", loop=True), M("fly", 30, "Flies low over the ground with slow powerful wingbeats, tail trailing.", loop=True),
-	       M("hurt", 16, "Rears back with a hiss."), M("death", 48, "Crashes down and shatters into ice shards."),
+	      [M("fly_idle", 36, "Hovering in place in a fully airborne posture. Frame 1: body horizontal with wings raised, all four legs folded tightly beneath the belly, feet and claws pulled upward close to the body. Frame 2: wings mid-downstroke, body suspended with empty air below the belly. Frame 3: wings fully down, legs still folded up and partly hidden by the torso. Frame 4: wings rising. The lowest silhouette is the smooth belly and tail, never vertical weight-bearing legs; never standing, walking or touching ground. Wing flap positions must differ in every frame.", loop=True), M("fly", 30, "Flying forward through the air. Frame 1: fully airborne in a horizontal posture, wings raised high, all four legs folded tightly beneath the belly with feet and claws pulled upward. Frame 2: wings sweeping down in a powerful flap while the tucked legs stay close to the torso. Frame 3: gliding with wings spread, body horizontal, legs folded under the smooth belly. Frame 4: wings rising again. The dragon must be clearly airborne with no standing posture, no walking legs, no vertical legs reaching downward and no ground contact; wing positions must differ clearly in every frame.", loop=True),
+	       M("hurt", 16, "Rears back with a hiss."), M("death", 48, "Frozen shattering. Frame 1: rearing in pain as frost covers the body. Frame 2: ice crystals growing over the torso. Frame 3: the frozen body cracking and breaking apart. Frame 4: only scattered ice shards and frost mist on the ground, no standing figure. The sequence must end destroyed; never return to a standing pose in frame 4."),
 	       M("roar", 40, "Boss entrance: spreads its wings and roars, snow swirling.", hit=24),
 	       M("attack_frost_breath", 48, "Rears its head and inhales (0-22), breathes a cone of ice at 26, hits at 32, closes its jaws (33-48).", hit=32),
 	       M("attack_blizzard", 52, "Beats its wings (0-24), a blizzard brings icicles crashing down at 36.", hit=36)],
@@ -213,8 +213,8 @@ D = [
 	      "古代都市を守る真鍮の機械兵。腕のピストンで連続パンチを繰り出す。",
 	      "A brass clockwork soldier robot with riveted plates, a round head with a single cyan eye lens, piston arms and gear joints.",
 	      A("melee", "single", "weapon", "密着（約25px）", "ピストンの腕で2連続のパンチ。", "0〜12f 蒸気を溜める／16f・22f 連撃命中"),
-	      base(walk_desc="Mechanical stomping march with puffs of steam.", death_desc="Sparks, gears pop out and it topples over.") + [
-	          M("attack_piston_combo", 36, "Vents steam (0-12), punches at 16 and again at 22, pistons reset (23-36).", hit=22, hits=[16, 22])],
+	      base(walk_desc="Clanking heavy walk. Frame 1: mid-stride with left leg forward, body leaning ahead. Frame 2: both feet passing under the body, wind-up key spinning. Frame 3: right leg forward mid-stride. Frame 4: feet passing again. Exactly one complete robot fully inside each cell; never any second partial robot or detached body parts in the frame.", death_desc="Sparks, gears pop out and it topples over.") + [
+	          M("attack_piston_combo", 36, "Piston punch combo. Frame 1: right arm pulled back coiled, steam building. Frame 2: right fist punching far forward with the arm piston-extended, body rotating into the blow. Frame 3: left fist punching forward, right arm retracted. Frame 4: both arms back, steam venting. Exactly one complete robot fully inside each cell; never any second partial robot or detached parts.", hit=22, hits=[16, 22])],
 	      [E("piston_punch_spark", 8, "impact", "front", "target", "attack_piston_combo@16", "Brass spark burst with a small steam puff."),
 	       E("piston_punch_spark2", 8, "impact", "front", "target", "attack_piston_combo@22", "Second brass spark burst.")]),
 	enemy("E20", "砲撃機", "medium", ["#a88040", "#4a4030", "#ffb03a", "#ffffff"],
@@ -286,9 +286,9 @@ D = [
 	      "虚空神殿に巣くう、星の闇をまとった竜。虚空のブレスで一帯を消し飛ばす。",
 	      "A void dragon with a pitch-black body full of tiny stars like the night sky, glowing cyan cracks, nebula-colored wings and a crown of crystal horns.",
 	      A("breath", "area", "weapon", "範囲（約130px）", "翼を広げて星の光を溜め、虚空のブレスで前方一帯を薙ぎ払う。3回目は空に虚空の裂け目を開き、星を降らせる。", "breath: 0〜24f 溜め／28f 吐き始め／34f 命中。starfall: 0〜24f 裂け目／38f 着弾"),
-	      [M("fly_idle", 36, "Hovers with slow wingbeats, stars twinkling inside its body.", loop=True), M("fly", 30, "Glides forward on shimmering nebula wings.", loop=True),
-	       M("hurt", 16, "Roars and recoils, stars scattering."), M("death", 48, "Collapses into a swirl of stars that fades."),
-	       M("roar", 40, "Boss entrance: unfolds nebula wings and roars.", hit=24),
+	      [M("fly_idle", 36, "Hovering in place. Frame 1: airborne with wings raised. Frame 2: wings mid-downstroke. Frame 3: wings fully down, body slightly lifted. Frame 4: wings rising. The dragon must look airborne with folded legs, never standing on legs; wing flap positions must differ in every frame.", loop=True), M("fly", 30, "Flying forward through the air. Frame 1: fully airborne, wings raised high above the body, legs tucked. Frame 2: wings sweeping downward in a powerful flap. Frame 3: gliding with wings spread wide, body horizontal. Frame 4: wings rising again. The dragon must be clearly flying with legs tucked and no ground-contact standing posture; the wing positions must differ clearly in every frame.", loop=True),
+	       M("hurt", 16, "Roars and recoils, stars scattering."), M("death", 48, "Death by dispersing into stardust in four strictly progressive stages. Frame 1: alive and fully solid, wings spread. Frame 2: body convulsing and slumping lower, only the wing tips and tail tip dissolving into glowing star particles, body still mostly solid. Frame 3: more than half of the body dissolved into a swirling cloud of stars, only the chest and head still partly solid, visibly smaller and lower than frame 2. Frame 4: only a fading swirl of star particles and a faint outline of stardust low on the ground, no solid body parts at all. The dissolution must only ever increase: once a body part dissolves it never becomes solid again, and each frame is smaller and less solid than the one before."),
+	       M("roar", 40, "Mighty void roar. Frame 1: inhaling, chest swelling, wings spreading. Frame 2: head rearing back. Frame 3: head thrust forward and up, jaws wide open in a full roar, wings spread at maximum. Frame 4: settling back with wings partially folded, mouth closing. The dragon must keep the same size and wings in every frame; never shrink, never lose the wings.", hit=24),
 	       M("attack_void_breath", 50, "Inhales starlight (0-24), breathes a void stream at 28, hits at 34, closes (35-50).", hit=34),
 	       M("attack_starfall", 54, "Opens a rift in the sky (0-24), stars fall onto the targets at 38.", hit=38)],
 	      [E("void_breath", 24, "main", "front", "weapon", "attack_void_breath@28",

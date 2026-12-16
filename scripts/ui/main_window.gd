@@ -225,6 +225,7 @@ func _shot_mode() -> void:
 	var fx_spec := ""
 	var sheet_fx := ""
 	var enemy_spec := ""
+	var spawn_interval := 2.0
 	var clash_distance := 0.0
 	var clash_big := false
 	for a in OS.get_cmdline_user_args():
@@ -283,6 +284,9 @@ func _shot_mode() -> void:
 		elif a.begins_with("--enemy="):
 			# 確認用：通常敵の湧きを指定敵だけにする
 			enemy_spec = a.substr(8)
+		elif a.begins_with("--spawn-interval="):
+			# 確認用：--enemy 指定時の湧き間隔を長くし、単体モーションを撮りやすくする
+			spawn_interval = float(a.substr(17))
 		elif a.begins_with("--clash="):
 			# 確認用：最初のゴーレムと敵を指定距離へ近接させ、実戦闘の攻撃演出を即座に撮る
 			clash_distance = float(a.substr(8))
@@ -297,9 +301,10 @@ func _shot_mode() -> void:
 		if not enemies.is_empty():
 			var st: Dictionary = Game.battle.stage(Game.state)
 			st["normal_enemies"] = enemies
-			st["spawn_interval"] = 2.0
+			st["spawn_interval"] = spawn_interval
 			st["boss_threshold"] = -1.0
 			Game.battle.start_round(Game.state)
+			Game.battle.spawn_timer = 0.1
 	if shot == "":
 		return
 	if fx_spec == "":
