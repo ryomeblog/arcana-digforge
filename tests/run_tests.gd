@@ -216,7 +216,7 @@ func test_battle_fx_classification() -> void:
 	check(not sweep_explosions.is_empty() and FxClassification.classify(sweep_explosions, "beam") == "burst", "beam sweep の地面爆発は術者へ戻さず着弾扱い")
 	var crystal_charge: Dictionary = find_effect.call(golem_designs, "G09", "crystal_orb_charge")
 	var spawn_column: Dictionary = find_effect.call(golem_designs, "G50", "spawn_descend_column")
-	check(FxClassification.effective_kind(crystal_charge, "projectile") == "aura" and is_equal_approx(float(crystal_charge.get("scale_mult", 1.0)), 1.5) and int(crystal_charge.get("frames", 0)) >= 32, "G09 charge は明示 aura・拡大倍率・持続時間を持つ")
+	check(FxClassification.effective_kind(crystal_charge, "projectile") == "aura" and is_equal_approx(float(crystal_charge.get("scale_mult", 1.0)), 1.8) and int(crystal_charge.get("frames", 0)) >= 32, "G09 charge は明示 aura・拡大倍率・持続時間を持つ")
 	check(FxClassification.effective_kind(spawn_column, "beam") == "aura" and is_equal_approx(float(spawn_column.get("scale_mult", 1.0)), 1.35) and float(spawn_column.get("scale_x_mult", 1.0)) > 1.0, "G50 spawn column は明示 aura と太さ補正を持つ")
 
 

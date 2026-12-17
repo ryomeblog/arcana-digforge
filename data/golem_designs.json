@@ -1253,8 +1253,8 @@
         "sync": "attack_crystal_rain@0",
         "description_en": "Faceted crystal orb spinning with pale-blue light gathering into it, small snowflake sparkles drawn inward.",
         "kind": "aura",
-        "scale_mult": 1.5,
-        "alpha_mult": 1.15
+        "scale_mult": 1.8,
+        "alpha_mult": 1.25
       },
       {
         "id": "crystal_shard_volley",
@@ -8094,7 +8094,7 @@
         "description_en": "Column of white-gold light from the sky with a machine silhouette descending.",
         "kind": "aura",
         "scale_mult": 1.35,
-        "scale_x_mult": 1.55
+        "scale_x_mult": 1.8
       }
     ],
     "sfx": [

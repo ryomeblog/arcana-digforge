@@ -12,12 +12,12 @@
   "display": {
     "version": 1,
     "kind": "aura",
-    "measured_max_occupancy": 0.1541,
-    "measured_mean_alpha": 216.56,
+    "measured_max_occupancy": 0.33357,
+    "measured_mean_alpha": 138.93,
     "target_max_occupancy": 0.115,
-    "scale": 0.8639,
-    "alpha_scale": 0.92,
+    "scale": 0.68,
+    "alpha_scale": 1.18,
     "edge_cap": 0.95,
-    "occupancy_cv": 0.3873
+    "occupancy_cv": 0.2546
   }
 }
