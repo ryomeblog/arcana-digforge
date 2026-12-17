@@ -277,7 +277,7 @@ def make_motion(unit_id: str, motion_id: str, *, force: bool = False, seed: int 
     if motion_id.startswith(("fly", "hover", "float")):
         prompt = prompt.replace(
             "Each cell has the full body centered at the same scale with its ground contact point on the same baseline, on a fully transparent background.",
-            "Each cell has the full body centered at the same scale and at a consistent airborne height, with clear empty transparent space beneath the body, on a fully transparent background.",
+            "Each cell has the full body centered at the same scale and at a consistent airborne height, with clear empty transparent space beneath the body, on a fully transparent background. The character is actively flying in every frame: torso horizontal and wings spread wide when wings are present; any legs are folded and tucked tightly beneath the belly, feet no lower than the belly silhouette, and there are no vertical or weight-bearing limbs.",
         )
     negative = NEG
     if motion_id.startswith(("fly", "hover", "float")):

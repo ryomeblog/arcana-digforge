@@ -129,7 +129,7 @@ func _load_motions() -> void:
 				_motions["idle"] = _motions[id]
 				break
 		var floaty := not (arche in ["dragon", "phoenix"] or _motions.has("fly"))
-		_hover = _h * (0.18 if floaty else 0.42)  # 浮遊はすこし、飛行は高く
+		_hover = _h * (0.18 if floaty else 0.56)  # 浮遊はすこし、飛行は地面影と分かる高さに
 	if not _motions.has("walk"):
 		for id: String in _motions:
 			if id.begins_with("dash"):
