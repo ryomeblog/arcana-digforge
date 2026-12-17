@@ -187,6 +187,8 @@ func _play_sheet() -> void:
 
 
 func _draw() -> void:
+	if _sheet:
+		return  # シート再生時は手続き演出を重ねない（初回drawで円環が残るのを防ぐ）
 	var p := clampf(_t / dur, 0.0, 1.0)
 	var a := 1.0 - _ease_in(p)
 	var c0: Color = cols[0]

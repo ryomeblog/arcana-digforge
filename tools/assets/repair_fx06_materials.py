@@ -67,47 +67,58 @@ def orb():
 def sun_disk():
     frames = []
     cx = cy = 128
+    yy, xx = np.indices((C, C))
+    dist = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2)
     for i, base in enumerate(ref_frames('G27_sun_disk_backdrop_base_sheet.png')):
-        out = base.copy()
+        # Re-fill the disk interior with an opaque radial gradient. This removes tiny
+        # transparent/generated slits that otherwise read as green or cyan foreign lines.
+        gradient = np.zeros((C, C, 4), dtype=np.uint8)
+        inside = dist <= 59.0
+        radial = np.clip(dist / 59.0, 0.0, 1.0)
+        vertical = np.clip((yy - (cy - 59.0)) / 118.0, 0.0, 1.0)
+        rr = 255.0 - 28.0 * radial - 10.0 * vertical
+        gg = 219.0 - 78.0 * radial - 31.0 * vertical
+        bb = 78.0 - 42.0 * radial - 20.0 * vertical
+        gradient[:, :, 0] = np.clip(rr, 0, 255).astype(np.uint8)
+        gradient[:, :, 1] = np.clip(gg, 0, 255).astype(np.uint8)
+        gradient[:, :, 2] = np.clip(bb, 0, 255).astype(np.uint8)
+        gradient[:, :, 3] = np.where(inside, 255, 0).astype(np.uint8)
+        out = Image.fromarray(gradient, 'RGBA')
+        out.alpha_composite(base)
+
+        # Broad curved light/shade bands rotate over the surface. They are deliberately
+        # thick enough to remain visible at normal battle zoom.
         overlay = blank()
         d = ImageDraw.Draw(overlay)
-        rot = i * 18
-        # Broad rotating wedges read as light moving across the face, without forming letter-like arc fragments.
-        for band in range(3):
-            start = rot + band * 120
-            d.pieslice((cx - 59, cy - 59, cx + 59, cy + 59), start=start, end=start + 42, fill=(255, 250, 175, 54))
-            d.pieslice((cx - 59, cy - 59, cx + 59, cy + 59), start=start + 170, end=start + 205, fill=(151, 67, 5, 48))
-        # One continuous spiral-like highlight and a lower-right shade restore volume.
-        for rr, wd, aa in [(23, 6, 70), (40, 7, 82), (54, 6, 88)]:
-            d.arc((cx - rr, cy - rr, cx + rr, cy + rr), start=rot + 18, end=rot + 116, fill=(255, 246, 165, aa), width=wd)
-        d.arc((cx - 56, cy - 56, cx + 56, cy + 56), start=18, end=108, fill=(128, 48, 0, 72), width=14)
-        d.ellipse((cx - 28, cy - 39, cx + 17, cy + 1), fill=(255, 255, 210, 34))
-        soft = overlay.filter(ImageFilter.GaussianBlur(2.2))
+        rot = i * 28.0
+        for band, (radius, width, alpha) in enumerate([(22, 6, 78), (39, 8, 84), (53, 7, 76)]):
+            start_angle = rot + band * 97.0
+            d.arc((cx - radius, cy - radius, cx + radius, cy + radius),
+                  start=start_angle, end=start_angle + 64.0,
+                  fill=(255, 249, 174, alpha), width=width)
+            d.arc((cx - radius, cy - radius, cx + radius, cy + radius),
+                  start=start_angle + 151.0, end=start_angle + 198.0,
+                  fill=(143, 53, 0, alpha - 16), width=width)
+        # Permanent volume: upper-left gloss and lower-right crescent shadow.
+        d.arc((cx - 49, cy - 49, cx + 49, cy + 49), start=194, end=294, fill=(255, 255, 214, 92), width=10)
+        d.arc((cx - 51, cy - 51, cx + 51, cy + 51), start=18, end=112, fill=(125, 41, 0, 84), width=10)
+        d.ellipse((cx - 34, cy - 43, cx + 4, cy - 2), fill=(255, 255, 218, 38))
+        soft = overlay.filter(ImageFilter.GaussianBlur(1.15))
         mask = Image.new('L', (C, C), 0)
         md = ImageDraw.Draw(mask)
-        md.ellipse((cx - 61, cy - 61, cx + 61, cy + 61), fill=235)
-        mask = mask.filter(ImageFilter.GaussianBlur(2))
+        md.ellipse((cx - 59, cy - 59, cx + 59, cy + 59), fill=255)
         clipped = Image.composite(soft, blank(), mask)
         out.alpha_composite(clipped)
-        bloom = overlay.filter(ImageFilter.GaussianBlur(8))
+
+        # A subtle warm bloom only inside the face; it must not wash the bands away.
+        bloom = clipped.filter(ImageFilter.GaussianBlur(5))
         arr = np.array(bloom)
-        arr[:, :, 3] = (arr[:, :, 3] * 0.20).astype(np.uint8)
-        bloom = Image.fromarray(arr, 'RGBA')
-        out.alpha_composite(bloom)
-        # Crisp outer ray tips rotate faster than the surface shading, making the motion readable even in a still frame sequence.
-        rd = ImageDraw.Draw(out)
-        for band in range(6):
-            a = math.radians(rot * 2.0 + band * 60.0)
-            x0 = cx + math.cos(a) * 61.0
-            y0 = cy + math.sin(a) * 61.0
-            x1 = cx + math.cos(a) * 78.0
-            y1 = cy + math.sin(a) * 78.0
-            rd.line((x0, y0, x1, y1), fill=(255, 244, 145, 118), width=5)
-            x2 = cx + math.cos(a) * 82.0
-            y2 = cy + math.sin(a) * 82.0
-            rd.line((x1, y1, x2, y2), fill=(255, 255, 210, 72), width=2)
+        arr[:, :, 3] = (arr[:, :, 3] * 0.16).astype(np.uint8)
+        out.alpha_composite(Image.fromarray(arr, 'RGBA'))
+
         frames.append(out)
     save(FX / 'G27_sun_disk_backdrop_sheet.png', frames)
+
 
 def extract_machine(base):
     arr = np.array(base)
@@ -166,48 +177,117 @@ def beam_layer(progress, fade, seed):
     soft.alpha_composite(layer)
     return soft
 
+def machine_sprite():
+    """Canonical G50 machine cutout, scaled for use inside the descent pillar."""
+    portrait = Image.open(ROOT / 'assets/images/golems/G50_portrait.png').convert('RGBA')
+    arr = np.array(portrait)
+    alpha = arr[:, :, 3]
+    ys, xs = np.where(alpha > 24)
+    if len(xs) == 0:
+        return None
+    # Keep the spear and armored body, but crop the rear blade-wing fan.
+    # At effect size the fan otherwise merges into a circular dragon-like silhouette instead of a machine.
+    cut = portrait.crop((10, 48, 310, 462))
+    arr = np.array(cut)
+    alpha = arr[:, :, 3]
+    ys, xs = np.where(alpha > 24)
+    x0, x1 = max(0, int(xs.min()) - 3), min(cut.width, int(xs.max()) + 4)
+    y0, y1 = max(0, int(ys.min()) - 3), min(cut.height, int(ys.max()) + 4)
+    cut = cut.crop((x0, y0, x1, y1))
+    target_h = 112
+    target_w = max(1, round(cut.width * target_h / cut.height))
+    return cut.resize((target_w, target_h), Image.Resampling.LANCZOS)
+
+
+def tinted_machine(machine, fade):
+    """High-contrast warm machine with a dark outline, readable inside white light."""
+    mach = machine.copy()
+    mach = ImageEnhance.Contrast(mach).enhance(1.30)
+    mach = ImageEnhance.Color(mach).enhance(1.12)
+    arr = np.array(mach).astype(np.float32)
+    visible = arr[:, :, 3] > 0
+    # Keep the white/gold/cyan machine materials recognizable, only dimming them enough
+    # to sit inside the beam instead of pasted over it.
+    arr[:, :, 0:3][visible] = np.clip(arr[:, :, 0:3][visible] * 0.88, 0, 255)
+    arr[:, :, 3][visible] *= 0.95 * fade
+    mach = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), 'RGBA')
+
+    alpha = mach.getchannel('A')
+    outline_alpha = alpha.filter(ImageFilter.MaxFilter(7)).point(lambda v: int(v * 0.72 * fade))
+    outline = Image.new('RGBA', mach.size, (38, 20, 10, 0))
+    outline.putalpha(outline_alpha)
+    out = Image.new('RGBA', mach.size, (0, 0, 0, 0))
+    out.alpha_composite(outline)
+    out.alpha_composite(mach)
+    return out
+
+
+def descent_beam_layer(progress, fade, seed):
+    layer = blank()
+    d = ImageDraw.Draw(layer)
+    top = -8
+    bottom = 116 + progress * 106
+    cx = 128
+    # Straight-edged continuous pillar. No capsule outline or transparent dome ring.
+    for y in range(top, int(bottom) + 1):
+        t = clamp((y - top) / max(1.0, bottom - top), 0.0, 1.0)
+        outer = 57 + 1.4 * math.sin(y * 0.055 + seed)
+        middle = outer * 0.76
+        core = outer * 0.49
+        edge_fade = min(1.0, (bottom - y) / 20.0 + 0.45)
+        d.line((cx - outer, y, cx + outer, y), fill=(255, 184, 64, int(58 * fade * edge_fade)))
+        d.line((cx - middle, y, cx + middle, y), fill=(255, 220, 126, int(112 * fade * edge_fade)))
+        d.line((cx - core, y, cx + core, y), fill=(255, 255, 245, int(196 * fade * edge_fade)))
+    # Short horizontal energy bands stay inside the pillar, so they read as downward flow
+    # rather than as the rim of a transparent bubble.
+    for n in range(7):
+        y = 8 + ((n * 37 + seed * 23) % max(1, int(bottom - 8)))
+        if y > bottom - 8:
+            continue
+        t = clamp(y / max(1.0, bottom), 0.0, 1.0)
+        half = 31 + 15 * t
+        width = 2 if n % 2 else 3
+        d.line((cx - half, y, cx + half, y), fill=(255, 255, 229, int(90 * fade)), width=width)
+        d.line((cx - half * 0.62, y + 4, cx + half * 0.62, y + 4), fill=(255, 205, 92, int(64 * fade)), width=1)
+    soft = layer.filter(ImageFilter.GaussianBlur(4))
+    soft.alpha_composite(layer)
+    return soft
+
+
 def spawn_column():
-    refs = ref_frames('G50_spawn_descend_column_base_sheet.png')
     frames = []
-    ys = [68, 88, 112, 139, 166, 166]
-    scales = [1.08, 1.14, 1.22, 1.30, 1.36, 1.28]
-    for i, ref in enumerate(refs):
+    machine = machine_sprite()
+    ys = [58, 82, 110, 142, 177, 177]
+    scales = [0.82, 0.88, 0.95, 1.02, 1.08, 1.08]
+    for i in range(6):
         progress = [0.34, 0.50, 0.68, 0.86, 1.0, 1.0][i]
-        fade = [0.88, 0.96, 1.0, 1.0, 0.92, 0.42][i]
-        out = beam_layer(progress, fade, i + 3)
-        extracted = extract_machine(ref)
-        d = ImageDraw.Draw(out)
-        if extracted:
-            mach, _mx, _my = extracted
-            sc = scales[i]
-            nw = max(4, int(mach.width * sc))
-            nh = max(4, int(mach.height * sc))
-            mach = mach.resize((nw, nh), Image.Resampling.LANCZOS)
-            if i == 5:
-                mach.putalpha(mach.getchannel('A').point(lambda v: v * 52 // 100))
-            # Dark rim first, then the extracted machine itself; this keeps the silhouette readable inside white light.
-            rim = mach.filter(ImageFilter.GaussianBlur(1.4))
-            arr = np.array(rim)
-            arr[:, :, 0:3] = np.array([35, 22, 14], dtype=np.uint8)
-            arr[:, :, 3] = (arr[:, :, 3] * 0.45).astype(np.uint8)
-            rim = Image.fromarray(arr, 'RGBA')
+        fade = [0.90, 0.96, 1.0, 1.0, 0.94, 0.36][i]
+        out = descent_beam_layer(progress, fade, i + 3)
+        if machine:
+            scale = scales[i]
+            nw = max(4, int(machine.width * scale))
+            nh = max(4, int(machine.height * scale))
+            mach = machine.resize((nw, nh), Image.Resampling.LANCZOS)
+            mach = tinted_machine(mach, 1.0 if i < 5 else 0.38)
             x = int(128 - nw / 2)
             y = int(ys[i] - nh / 2)
-            out.alpha_composite(rim, (x, y))
             out.alpha_composite(mach, (x, y))
-            # Bright halo behind the descending silhouette.
-            halo = blank()
-            hd = ImageDraw.Draw(halo)
-            hd.ellipse((128 - nw * 0.62, ys[i] - nh * 0.46, 128 + nw * 0.62, ys[i] + nh * 0.46), outline=(255, 244, 190, int(115 * fade)), width=3)
-            halo = halo.filter(ImageFilter.GaussianBlur(1.2))
-            out.alpha_composite(halo)
-        if i >= 3:
+        if i >= 4:
+            # Grounded landing ring and shock light appears only as the machine lands. It is anchored to the bottom of the pillar,
+            # wide enough to remain legible at normal zoom.
             impact = blank()
             idr = ImageDraw.Draw(impact)
-            p = (i - 2) / 3.0
-            idr.ellipse((128 - 48 - 34 * p, 215 - 8 - 5 * p, 128 + 48 + 34 * p, 215 + 8 + 5 * p), fill=(255, 220, 130, int(55 * fade)))
-            idr.ellipse((128 - 64 - 42 * p, 221 - 7 - 4 * p, 128 + 64 + 42 * p, 221 + 7 + 4 * p), outline=(255, 245, 190, int(115 * fade)), width=3)
-            impact = impact.filter(ImageFilter.GaussianBlur(3))
+            p = clamp((i - 1) / 4.0, 0.0, 1.0)
+            ground_y = 222
+            rw = 48 + 55 * p
+            rh = 7 + 6 * p
+            idr.ellipse((128 - rw, ground_y - rh, 128 + rw, ground_y + rh), fill=(255, 190, 70, int(86 * fade)))
+            idr.ellipse((128 - rw * 1.12, ground_y - rh * 0.9, 128 + rw * 1.12, ground_y + rh * 0.9), outline=(255, 255, 232, int(205 * fade)), width=4)
+            idr.line((128 - rw * 0.72, ground_y, 128 + rw * 0.72, ground_y), fill=(255, 255, 244, int(205 * fade)), width=3)
+            idr.line((128 - rw * 0.32, ground_y - 3, 128 + rw * 0.32, ground_y - 3), fill=(255, 255, 255, int(180 * fade)), width=2)
+            for side in (-1, 1):
+                idr.line((128 + side * rw * 0.42, ground_y - 2, 128 + side * (rw * 0.42 + 12), ground_y - 14 - 7 * p), fill=(255, 235, 150, int(92 * fade)), width=2)
+            impact = impact.filter(ImageFilter.GaussianBlur(0.6))
             out.alpha_composite(impact)
         frames.append(out)
     save(FX / 'G50_spawn_descend_column_sheet.png', frames)

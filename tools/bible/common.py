@@ -51,7 +51,7 @@ FX_OVERRIDES = {
 	("G49", "crystal_tree_glow"): {"kind": "aura", "scale_mult": 1.5},
 	("G50", "heat_vent"): {"kind": "aura"},
 	("G50", "overdrive_aura"): {"kind": "aura"},
-	("G50", "spawn_descend_column"): {"kind": "aura", "scale_mult": 1.35, "scale_x_mult": 1.8},
+	("G50", "spawn_descend_column"): {"kind": "aura", "scale_mult": 1.35, "scale_x_mult": 1.2},
 }
 
 
