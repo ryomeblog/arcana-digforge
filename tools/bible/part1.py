@@ -250,7 +250,7 @@ G.append(dict(
 		M("death", 30, "Hairline cracks spread, crystal shoulders fall off one by one, body breaks apart into sparkling crystal fragments, orb drops and fades."),
 	],
 	effects=[
-		E("crystal_orb_charge", 20, "charge", "front", "weapon", "attack_crystal_rain@0", "Faceted crystal orb spinning with pale-blue light gathering into it, small snowflake sparkles drawn inward."),
+		E("crystal_orb_charge", 32, "charge", "front", "weapon", "attack_crystal_rain@0", "Faceted crystal orb spinning with pale-blue light gathering into it, small snowflake sparkles drawn inward."),
 		E("crystal_shard_volley", 8, "main", "front", "projectile", "attack_crystal_rain@24", "Three pointed pale-blue crystal shards flying in a downward arc with frosty trails."),
 		E("shard_impact_burst", 16, "impact", "front", "ground_target", "attack_crystal_rain@30", "Crystal shards stabbing into the ground with an icy burst, frost puffs and small ice chips."),
 		E("frost_slow_field", 48, "linger", "ground", "ground_target", "attack_crystal_rain@30", "A flat hexagonal frost-crystal pattern spreading on the ground (ellipse), pale-blue mist creeping over it, slowly fading.", loop=True),

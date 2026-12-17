@@ -375,7 +375,7 @@
 
 |ID|段階|f|レイヤー|アンカー|同期|内容|
 |---|---|---:|---|---|---|---|
-|`crystal_orb_charge`|charge|20|front|weapon|attack_crystal_rain@0|Faceted crystal orb spinning with pale-blue light gathering into it, small snowflake sparkles drawn inward.|
+|`crystal_orb_charge`|charge|32|front|weapon|attack_crystal_rain@0|Faceted crystal orb spinning with pale-blue light gathering into it, small snowflake sparkles drawn inward.|
 |`crystal_shard_volley`|main|8|front|projectile|attack_crystal_rain@24|Three pointed pale-blue crystal shards flying in a downward arc with frosty trails.|
 |`shard_impact_burst`|impact|16|front|ground_target|attack_crystal_rain@30|Crystal shards stabbing into the ground with an icy burst, frost puffs and small ice chips.|
 |`frost_slow_field`|linger（ループ）|48|ground|ground_target|attack_crystal_rain@30|A flat hexagonal frost-crystal pattern spreading on the ground (ellipse), pale-blue mist creeping over it, slowly fading.|

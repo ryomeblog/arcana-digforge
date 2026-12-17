@@ -15,6 +15,9 @@ var cols: Array = []
 var dur := 0.5
 var size_px := 84.0
 var scale_mult := 1.0
+var scale_x_mult := 1.0
+var scale_y_mult := 1.0
+var alpha_mult := 1.0
 var elevate_px := 0.0
 var _t := 0.0
 var _seed := 0
@@ -40,6 +43,9 @@ static func spawn(layer: Node, rig: GolemRig, e: Dictionary) -> void:
 	fx.dir = rig.dir
 	fx.size_px = rig.height()
 	fx.scale_mult = float(e.get("scale_mult", 1.0))
+	fx.scale_x_mult = float(e.get("scale_x_mult", 1.0))
+	fx.scale_y_mult = float(e.get("scale_y_mult", 1.0))
+	fx.alpha_mult = float(e.get("alpha_mult", 1.0))
 	fx.elevate_px = float(e.get("elevate_px", 0.0))
 	fx.dur = maxf(0.25, float(e.get("frames", 14)) / 30.0)
 	fx._seed = randi()
@@ -120,9 +126,9 @@ func _try_sheet(rig: GolemRig, e: Dictionary) -> void:
 	elif kind in ["beam", "fall", "burst", "projectile"]:
 		kind_scale = 2.2  # 必殺演出として読める太さ・大きさに（ブレス・落下・爆発・飛び道具）
 	var sc := size_px * kind_scale / _cell * SheetDisplay.scale_factor(meta) * scale_mult  # ユニットの大きさに合わせ、シート占有率を正規化する
-	_alpha_scale = SheetDisplay.alpha_factor(meta)
-	var scx := sc
-	var scy := sc
+	_alpha_scale = SheetDisplay.alpha_factor(meta) * alpha_mult
+	var scx := sc * scale_x_mult
+	var scy := sc * scale_y_mult
 	if kind == "beam":
 		var reach := maxf(from_p.distance_to(to_p), size_px * 2.0)
 		var width_ratio := SheetDisplay.beam_width_factor(meta)

@@ -1245,7 +1245,7 @@
     "effects": [
       {
         "id": "crystal_orb_charge",
-        "frames": 20,
+        "frames": 32,
         "loop": false,
         "phase": "charge",
         "layer": "front",
@@ -1253,7 +1253,8 @@
         "sync": "attack_crystal_rain@0",
         "description_en": "Faceted crystal orb spinning with pale-blue light gathering into it, small snowflake sparkles drawn inward.",
         "kind": "aura",
-        "scale_mult": 1.5
+        "scale_mult": 1.5,
+        "alpha_mult": 1.15
       },
       {
         "id": "crystal_shard_volley",
@@ -4007,7 +4008,8 @@
         "sync": "buff_anthem@20",
         "description_en": "A large radiant sun disk with rotating rays rising behind a performer, glowing gold edges.",
         "kind": "aura",
-        "scale_mult": 1.8
+        "scale_mult": 1.8,
+        "elevate_px": 58.0
       },
       {
         "id": "sunbeam_flood",
@@ -8091,7 +8093,8 @@
         "sync": "spawn@0",
         "description_en": "Column of white-gold light from the sky with a machine silhouette descending.",
         "kind": "aura",
-        "scale_mult": 1.8
+        "scale_mult": 1.35,
+        "scale_x_mult": 1.55
       }
     ],
     "sfx": [

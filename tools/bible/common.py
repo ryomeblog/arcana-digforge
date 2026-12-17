@@ -22,14 +22,14 @@ FX_OVERRIDES = {
 	("E21", "core_charge"): {"kind": "aura", "scale_mult": 1.25},
 	("E23", "hex_orbs"): {"kind": "aura", "scale_mult": 1.5},
 	("G02", "uppercut_heat_charge"): {"kind": "aura", "scale_mult": 1.3},
-	("G09", "crystal_orb_charge"): {"kind": "aura", "scale_mult": 1.5},
+	("G09", "crystal_orb_charge"): {"kind": "aura", "scale_mult": 1.5, "alpha_mult": 1.15},
 	("G11", "urn_water_spiral"): {"kind": "aura", "scale_mult": 1.2},
 	("G13", "rune_bolt_impact"): {"kind": "burst"},
 	("G18", "siege_steam_charge"): {"kind": "aura", "scale_mult": 1.45},
 	("G20", "genesis_breath_charge"): {"kind": "aura", "scale_mult": 1.5},
 	("G20", "genesis_light_crystals"): {"kind": "aura", "scale_mult": 1.3},
 	("G26", "regen_moon_aura"): {"kind": "aura"},
-	("G27", "sun_disk_backdrop"): {"kind": "aura", "scale_mult": 1.8},
+	("G27", "sun_disk_backdrop"): {"kind": "aura", "scale_mult": 1.8, "elevate_px": 58.0},
 	("G29", "void_orb_charge"): {"kind": "aura", "scale_mult": 1.5},
 	("G30", "breath_charge_glow"): {"kind": "aura", "scale_mult": 1.5},
 	("G30", "ground_fire_spread"): {"kind": "aura"},
@@ -49,7 +49,7 @@ FX_OVERRIDES = {
 	("G49", "crystal_tree_glow"): {"kind": "aura", "scale_mult": 1.5},
 	("G50", "heat_vent"): {"kind": "aura"},
 	("G50", "overdrive_aura"): {"kind": "aura"},
-	("G50", "spawn_descend_column"): {"kind": "aura", "scale_mult": 1.8},
+	("G50", "spawn_descend_column"): {"kind": "aura", "scale_mult": 1.35, "scale_x_mult": 1.55},
 }
 
 
