@@ -131,13 +131,14 @@ func _try_sheet(rig: GolemRig, e: Dictionary) -> void:
 	var scx := sc * scale_x_mult
 	var scy := sc * scale_y_mult
 	if kind == "beam":
-		var reach := maxf(from_p.distance_to(to_p), size_px * 2.0)
+		var overlap := size_px * 0.14
+		var reach := maxf(from_p.distance_to(to_p) + overlap * 2.0, size_px * 2.0)
 		var width_ratio := SheetDisplay.beam_width_factor(meta)
 		scx = reach / (_cell * width_ratio)  # ビーム・ブレスは術者から対象まで伸ばす（実測の光束幅を端点に合わせる）
 		scy = maxf(sc, scx * 0.22) * scale_y_mult  # 太さも射程に比例させつつ、演出ごとの扁平補正を効かせる
 		var center_ratio := SheetDisplay.beam_center_factor(meta)
 		var flip_sign := -1.0 if dir < 0.0 and kind in ["slash", "beam", "projectile"] else 1.0
-		_beam_pos_adjust = -(center_ratio - 0.5) * _cell * scx * flip_sign
+		_beam_pos_adjust = -(center_ratio - 0.5) * _cell * scx * flip_sign - dir * overlap  # 発生源側へ少し食い込ませ、口元・杖先との隙間を消す
 	for i in 2:
 		var sp := Sprite2D.new()
 		sp.texture = _sheet

@@ -2343,7 +2343,7 @@
         ],
         "scale_mult": 1.5,
         "kind": "beam",
-        "scale_y_mult": 0.55
+        "scale_y_mult": 1.1
       },
       {
         "id": "void_burst",

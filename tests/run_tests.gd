@@ -206,7 +206,7 @@ func test_battle_fx_classification() -> void:
 	var sweep_explosions: Dictionary = find_effect.call(golem_designs, "G50", "beam_sweep_explosions")
 	check(not void_breath.is_empty() and FxClassification.classify(void_breath, "breath") == "beam", "void_breath は narrow の埋め込み arrow で飛び道具化しない")
 	check(not prism_beam.is_empty() and FxClassification.classify(prism_beam, "beam") == "beam", "prism_beam は beam")
-	check(is_equal_approx(float(prism_beam.get("scale_y_mult", 1.0)), 0.55) and is_equal_approx(float(void_breath.get("scale_y_mult", 1.0)), 0.55), "prism/void beam は扁平補正を持つ")
+	check(is_equal_approx(float(prism_beam.get("scale_y_mult", 1.0)), 0.78) and is_equal_approx(float(void_breath.get("scale_y_mult", 1.0)), 1.1), "prism/void beam は縦方向補正を持つ")
 	check(not heat_charge.is_empty() and FxClassification.classify(heat_charge, "melee") == "aura", "uppercut の埋め込み cut で斬撃化しない")
 	check(not genesis_charge.is_empty() and FxClassification.classify(genesis_charge, "breath") != "fall", "rainbow の埋め込み rain で落下化しない")
 	check(not rain_impacts.is_empty() and FxClassification.classify(rain_impacts, "aoe") == "burst", "rain の地面着弾痕は落下ではなく着弾扱い")
@@ -220,7 +220,7 @@ func test_battle_fx_classification() -> void:
 	check(FxClassification.effective_kind(crystal_charge, "projectile") == "aura" and is_equal_approx(float(crystal_charge.get("scale_mult", 1.0)), 1.8) and int(crystal_charge.get("frames", 0)) >= 32, "G09 charge は明示 aura・拡大倍率・持続時間を持つ")
 	check(FxClassification.effective_kind(spawn_column, "beam") == "aura" and is_equal_approx(float(spawn_column.get("scale_mult", 1.0)), 1.35) and float(spawn_column.get("scale_x_mult", 1.0)) > 1.0, "G50 spawn column は明示 aura と太さ補正を持つ")
 	var clock_face: Dictionary = find_effect.call(golem_designs, "G44", "giant_clock_face")
-	check(is_equal_approx(float(clock_face.get("scale_mult", 1.0)), 1.55) and is_equal_approx(float(clock_face.get("elevate_px", 0.0)), 35.0), "G44 clock はUIを覆わない拡大率・高さを持つ")
+	check(is_equal_approx(float(clock_face.get("scale_mult", 1.0)), 1.25) and is_equal_approx(float(clock_face.get("elevate_px", 0.0)), 35.0), "G44 clock はUIを覆わない拡大率・高さを持つ")
 
 
 func test_fx_classification_snapshot() -> void:

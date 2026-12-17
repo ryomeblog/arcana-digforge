@@ -12,14 +12,14 @@
   "display": {
     "version": 1,
     "kind": "beam",
-    "measured_max_occupancy": 0.15343,
-    "measured_mean_alpha": 119.37,
+    "measured_max_occupancy": 0.16156,
+    "measured_mean_alpha": 140.15,
     "target_max_occupancy": 0.12,
-    "scale": 0.8844,
+    "scale": 0.8618,
     "alpha_scale": 1.18,
-    "edge_cap": 1.0667,
-    "occupancy_cv": 0.6342,
-    "beam_width_ratio": 0.8828,
-    "beam_center_ratio": 0.4961
+    "edge_cap": 1.0574,
+    "occupancy_cv": 0.6213,
+    "beam_width_ratio": 0.8867,
+    "beam_center_ratio": 0.4941
   }
 }
