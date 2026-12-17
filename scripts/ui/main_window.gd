@@ -227,7 +227,9 @@ func _shot_mode() -> void:
 	var enemy_spec := ""
 	var spawn_interval := 2.0
 	var clash_distance := 0.0
+	var clash_center := 500.0
 	var clash_big := false
+	var clash_fatal := false
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--shot="):
 			shot = a.substr(7)
@@ -290,6 +292,12 @@ func _shot_mode() -> void:
 		elif a.begins_with("--clash="):
 			# 確認用：最初のゴーレムと敵を指定距離へ近接させ、実戦闘の攻撃演出を即座に撮る
 			clash_distance = float(a.substr(8))
+		elif a.begins_with("--clash-center="):
+			# 確認用：近接位置をずらし、編成カードの下でモーションが隠れるのを避ける
+			clash_center = float(a.substr(15))
+		elif a == "--fatal":
+			# 確認用：近接後の初撃でゴーレムが倒れる体力にする
+			clash_fatal = true
 		elif a == "--clashbig":
 			# 確認用：近接後の初撃を大技側（3回目扱い）にする
 			clash_big = true
@@ -322,8 +330,10 @@ func _shot_mode() -> void:
 			if first_e.is_empty() and String(u.get("side", "")) == "e":
 				first_e = u
 		if not first_g.is_empty() and not first_e.is_empty():
-			first_g["x"] = 500.0 + clash_distance * 0.5
-			first_e["x"] = 500.0 - clash_distance * 0.5
+			first_g["x"] = clash_center + clash_distance * 0.5
+			first_e["x"] = clash_center - clash_distance * 0.5
+			if clash_fatal:
+				first_g["hp"] = minf(float(first_g["hp"]), 1.0)
 			for u: Dictionary in Game.battle.units:
 				u["timer"] = 0.0
 			if clash_big:

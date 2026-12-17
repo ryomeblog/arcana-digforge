@@ -63,14 +63,14 @@
       "start": 16,
       "frames": 4,
       "fps": 30,
-      "logical_frames": 30,
+      "logical_frames": 40,
       "hit_frame": 18,
       "loop": false,
       "times": [
         0,
-        10,
-        18,
-        29
+        8,
+        20,
+        30
       ]
     },
     "spawn": {
