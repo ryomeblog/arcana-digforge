@@ -19,6 +19,7 @@
     "alpha_scale": 1.18,
     "edge_cap": 1.9934,
     "occupancy_cv": 0.4554,
-    "beam_width_ratio": 0.4258
+    "beam_width_ratio": 0.4258,
+    "beam_center_ratio": 0.5254
   }
 }

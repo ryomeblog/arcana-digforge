@@ -5374,7 +5374,9 @@
           "at full strength, the core flaring brighter with prismatic sparkles scattering",
           "dissipating into soft white mist, chromatic edge glints and sparse sparkles"
         ],
-        "scale_mult": 1.8
+        "scale_mult": 1.8,
+        "kind": "beam",
+        "scale_y_mult": 0.55
       },
       {
         "id": "prism_beam_hit",
@@ -6954,8 +6956,8 @@
           "the minute hand at 8 and the hour hand at 4, the clock face beginning to fade translucent",
           "the clock face almost dissolved, faint outline with hands at 10 and 2"
         ],
-        "scale_mult": 2.2,
-        "elevate_px": 55.0
+        "scale_mult": 1.55,
+        "elevate_px": 35.0
       },
       {
         "id": "time_accel_aura",

@@ -141,7 +141,7 @@ G.append(dict(
 				"the minute hand at 6 and the hour hand at 6, hands spinning fast with slight motion blur",
 				"the minute hand at 8 and the hour hand at 4, the clock face beginning to fade translucent",
 				"the clock face almost dissolved, faint outline with hands at 10 and 2",
-			], scale_mult=2.2, elevate_px=55.0),
+			], scale_mult=1.55, elevate_px=35.0),
 		E("time_accel_aura", 24, "linger", "ground", "target", "buff_time_accel@40", "Cyan clock-dial ring with tick marks rotating quickly at an ally's feet.", loop=True),
 		E("gear_particles", 24, "linger", "front", "self", "idle@0", "Small brass gears floating and turning around a figure.", loop=True),
 		E("spawn_clock_gate", 30, "main", "front", "self", "spawn@0", "Clock face hands spinning to the top and the dial opening like a door."),

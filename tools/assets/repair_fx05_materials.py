@@ -19,29 +19,43 @@ def line_glow(draw,pts,fill,w): draw.line(pts,fill=fill,width=w,joint='curve')
 
 def prism():
  frames=[]
- for i,(ln,amp,fade) in enumerate([(95,.65,1),(170,.9,1),(225,1,1),(180,.55,.62)]):
-  layer=blank(); d=ImageDraw.Draw(layer); x0=20; x1=x0+ln; cy=128
-  taper=1.0 if i else .72
-  for width,alpha in [(34,24),(24,52),(15,150),(8,225)]:
+ # A coherent directional beam: narrow rounded ignition at the left, broad white core, and saturated
+ # broken chromatic fringes at the edges. The old wide low-alpha mist is deliberately small so it does
+ # not collapse into a rectangular fog bank at battle scale.
+ for i,(ln,power,fade) in enumerate([(105,.72,1),(185,.92,1),(232,1,1),(196,.68,.58)]):
+  layer=blank(); d=ImageDraw.Draw(layer); x0=22; x1=x0+ln; cy=128
+  for width,col in [(25,(175,220,255,42)),(17,(255,255,255,78)),(10,(255,255,250,178)),(5,(255,255,255,242))]:
    top=[];bot=[]
-   for x in range(x0,x1+1,7):
-    t=(x-x0)/max(1,x1-x0); half=(3+width*(.28+.72*t))*taper
-    if t>.82: half*=max(0.0,(1.0-t)/.18)
-    wave=math.sin(x*.045+i)*2
+   for x in range(x0,x1+1,5):
+    t=(x-x0)/max(1,x1-x0)
+    half=(1.5+width*(.35+.65*t))*power
+    if t>.90: half*=max(0.0,(1.0-t)/.10)
+    wave=math.sin(x*.045+i)*1.4
     top.append((x,cy+wave-half));bot.append((x,cy+wave+half))
-   d.polygon(top+list(reversed(bot)),fill=(255,255,246,alpha))
-  colors=[(255,55,110,105),(255,190,45,95),(90,230,255,110),(145,105,255,95)]
+   d.polygon(top+list(reversed(bot)),fill=col)
+  colors=[(255,55,125,210),(255,190,35,200),(90,235,255,215),(150,95,255,205)]
   for side in (-1,1):
-   for n,x in enumerate(range(x0+8,x1-8,17)):
-    t=(x-x0)/max(1,x1-x0); half=(3+28*(.28+.72*t))*taper
-    if t>.82: half*=max(0.0,(1.0-t)/.18)
-    y=cy+math.sin(x*.045+i)*2+side*(half+1+(n%2))
+   for n,x in enumerate(range(x0+11,x1-12,15)):
+    t=(x-x0)/max(1,x1-x0)
+    half=(1.5+16*(.35+.65*t))*power
+    if t>.90: half*=max(0.0,(1.0-t)/.10)
+    y=cy+math.sin(x*.045+i)*1.4+side*(half+2)
     col=colors[(n+(0 if side<0 else 2))%len(colors)]
-    d.line((x,y,x+10,y+side*math.sin(x*.08)*1.5),fill=col,width=2)
-  soft=glow_layer(layer,4); soft.alpha_composite(layer)
+    seg=8+(n%2)*4
+    d.line((x,y,x+seg,y+side*math.sin(x*.08)*1.2),fill=col,width=5)
+  src_r=int((8+5*power)*fade)
+  d.ellipse((x0-src_r,cy-src_r,x0+src_r*1.6,cy+src_r),fill=(255,255,255,int(185*power*fade)))
+  d.ellipse((x0-src_r//2,cy-src_r//2,x0+src_r,cy+src_r//2),fill=(160,235,255,int(150*power*fade)))
+  rnd=random.Random(310+i)
+  for k in range(12):
+   x=rnd.randint(x0+15,min(C-8,x1-4)); y=cy+rnd.randint(-25,25)
+   col=colors[k%len(colors)]; a=int((110+rnd.randint(0,90))*power*fade)
+   d.line((x-3,y,x+3,y),fill=(*col[:3],a),width=1)
+   d.line((x,y-3,x,y+3),fill=(*col[:3],a),width=1)
+  soft=glow_layer(layer,3); soft.alpha_composite(layer)
   arr=np.array(soft)
   xx=np.arange(C,dtype=np.float32)
-  ramp=np.clip((float(x1)-xx)/max(1.0,float(ln)*.18),0.0,1.0)
+  ramp=np.clip((float(x1)-xx)/max(1.0,float(ln)*.12),0.25,1.0)
   arr[:,:,3]=(arr[:,:,3]*ramp[None,:]).astype(np.uint8)
   soft=Image.fromarray(arr,"RGBA")
   if fade<1:
@@ -51,25 +65,55 @@ def prism():
 
 def void_breath():
  frames=[]
- specs=[(65,.45),(140,.8),(215,1),(190,.75),(90,.35)]
- for i,(ln,amp) in enumerate(specs):
+ specs=[(70,.48),(145,.78),(220,1),(190,.78),(100,.38)]
+ for i,(ln,power) in enumerate(specs):
   layer=blank(); d=ImageDraw.Draw(layer); x0=18;x1=x0+ln;cy=132
-  for widen,col in [(48,(55,0,145,70)),(34,(120,20,235,105)),(18,(30,180,255,72))]:
-   top=[];bot=[]
-   for x in range(x0,x1+1,7):
-    t=(x-x0)/max(1,x1-x0); half=(4+widen*(t**.72))*amp
-    if t>.82: half*=max(0.0,(1.0-t)/.18)
-    wave=math.sin(x*.075+i*1.4)*4+math.sin(x*.19+i)*2
-    top.append((x,cy+wave-half));bot.append((x,cy+wave+half))
-   d.polygon(top+list(reversed(bot)),fill=col)
-  pts=[]
-  for x in range(x0,x1+1,5):
-   t=(x-x0)/max(1,x1-x0);pts.append((x,cy+math.sin(x*.08+i)*5*(1-t*.25)))
-  line_glow(d,pts,(255,105,255,int(170*amp)),5);line_glow(d,pts,(160,240,255,int(190*amp)),2)
-  soft=glow_layer(layer,6);soft.alpha_composite(layer)
+  top=[];bot=[]
+  for x in range(x0,x1+1,7):
+   t=(x-x0)/max(1,x1-x0); half=(3+34*(t**.8))*power
+   if t>.86: half*=max(0.0,(1.0-t)/.14)
+   wave=math.sin(x*.065+i)*4
+   top.append((x,cy+wave-half));bot.append((x,cy+wave+half))
+  d.polygon(top+list(reversed(bot)),fill=(35,0,105,int(34*power)))
+  filament_cols=[(118,28,235),(68,160,255),(178,65,255),(42,225,255),(92,20,190),(210,90,255)]
+  for fi in range(5):
+   pts=[]
+   phase=i*.9+fi*1.37
+   for x in range(x0,x1+1,5):
+    t=(x-x0)/max(1,x1-x0)
+    spread=(fi-2)*12.5*(t**.85)*power
+    wav=(math.sin(x*.085+phase)*4.2+math.sin(x*.19+phase*.7)*1.8)*min(1,t*1.7+.15)
+    taper=1.0 if t<.86 else max(0.0,(1.0-t)/.14)
+    pts.append((x,cy+spread+wav*taper))
+   col=filament_cols[(fi+i)%len(filament_cols)]
+   wid=max(2,int((5+(fi%2)*2)*power))
+   line_glow(d,pts,(*col,int((118+fi%2*35)*power)),wid+3)
+   line_glow(d,pts,(*col,int((190-fi%2*25)*power)),wid)
+  core=[]
+  for x in range(x0,x1+1,4):
+   t=(x-x0)/max(1,x1-x0)
+   core.append((x,cy+math.sin(x*.075+i)*3.0*(1-t*.18)))
+  line_glow(d,core,(255,105,255,int(185*power)),5)
+  line_glow(d,core,(175,245,255,int(205*power)),2)
+  rnd=random.Random(510+i)
+  for k in range(11):
+   x=rnd.randint(x0+18,max(x0+19,x1-5)); t=(x-x0)/max(1,x1-x0)
+   y=cy+rnd.uniform(-30,30)*(t**.7)*power+math.sin(x*.1+i)*3
+   a=int((105+rnd.randint(0,100))*power)
+   if k%3==0:
+    d.line((x-3,y,x+3,y),fill=(160,245,255,a),width=1)
+    d.line((x,y-3,x,y+3),fill=(160,245,255,a),width=1)
+   else:
+    d.ellipse((x-2,y-2,x+2,y+2),fill=(130,60,235,a))
+  if i>=3:
+   for k in range(5):
+    x=x1-8-k*13; y=cy+(k-2)*10+math.sin(i+k)*5
+    r=6+2*(k%2)
+    d.arc((x-r,y-r,x+r,y+r),start=20+k*28,end=230+k*20,fill=(115,35,225,int(115*power)),width=3)
+  soft=glow_layer(layer,4);soft.alpha_composite(layer)
   arr=np.array(soft)
   xx=np.arange(C,dtype=np.float32)
-  ramp=np.clip((float(x1)-xx)/max(1.0,float(ln)*.18),0.0,1.0)
+  ramp=np.clip((float(x1)-xx)/max(1.0,float(ln)*.14),0.22,1.0)
   arr[:,:,3]=(arr[:,:,3]*ramp[None,:]).astype(np.uint8)
   soft=Image.fromarray(arr,"RGBA")
   frames.append(soft)
@@ -125,9 +169,23 @@ def clock():
   visible=arr[:,:,3]>0; arr[:,:,3][visible]*=.88
   arr[:,:,0][visible]=np.clip(arr[:,:,0][visible]*.92,0,255)
   arr[:,:,1][visible]=np.clip(arr[:,:,1][visible]*.82,0,255)
-  f=Image.fromarray(arr.astype(np.uint8),'RGBA'); d=ImageDraw.Draw(f)
-  cx=128;cy=128
-  d.ellipse((28,28,228,228),outline=(115,65,10,190),width=5)
+  f=Image.fromarray(arr.astype(np.uint8),'RGBA')
+  src=np.array(f)
+  rgb=src[:,:,:3]; alpha=src[:,:,3]
+  mask=(alpha>40)&(rgb[:,:,0]>145)&(rgb[:,:,1]>65)&(rgb[:,:,0]>rgb[:,:,2]*1.25)
+  ys,xs=np.where(mask)
+  cx=float(xs.mean()) if len(xs) else 128.0
+  cy=float(ys.mean()) if len(ys) else 128.0
+  ov=blank(); od=ImageDraw.Draw(ov); rot=i*24
+  od.pieslice((cx-91,cy-91,cx+91,cy+91),start=rot,end=rot+58,fill=(255,248,170,45))
+  od.pieslice((cx-91,cy-91,cx+91,cy+91),start=rot+178,end=rot+238,fill=(104,42,0,48))
+  od.arc((cx-72,cy-72,cx+72,cy+72),start=rot+15,end=rot+112,fill=(255,246,170,76),width=8)
+  od.arc((cx-82,cy-82,cx+82,cy+82),start=28,end=112,fill=(115,48,0,58),width=11)
+  ov=ov.filter(ImageFilter.GaussianBlur(2.0))
+  cmask=Image.new('L',(C,C),0); md=ImageDraw.Draw(cmask); md.ellipse((cx-92,cy-92,cx+92,cy+92),fill=235); cmask=cmask.filter(ImageFilter.GaussianBlur(1.5))
+  f.alpha_composite(Image.composite(ov,blank(),cmask))
+  d=ImageDraw.Draw(f)
+  d.ellipse((cx-92,cy-92,cx+92,cy+92),outline=(115,65,10,168),width=4)
   ang=-math.pi/2+i*.72
   d.line((cx,cy,cx+math.cos(ang)*65,cy+math.sin(ang)*65),fill=(105,48,0,230),width=7)
   d.line((cx,cy,cx+math.cos(ang*2.4)*45,cy+math.sin(ang*2.4)*45),fill=(80,35,0,230),width=4)

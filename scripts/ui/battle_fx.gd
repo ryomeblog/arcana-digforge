@@ -27,6 +27,7 @@ var _cols := 1
 var _count := 0
 var _cell := 256.0
 var _alpha_scale := 1.0
+var _beam_pos_adjust := 0.0
 var _a: Sprite2D
 var _b: Sprite2D
 
@@ -133,14 +134,17 @@ func _try_sheet(rig: GolemRig, e: Dictionary) -> void:
 		var reach := maxf(from_p.distance_to(to_p), size_px * 2.0)
 		var width_ratio := SheetDisplay.beam_width_factor(meta)
 		scx = reach / (_cell * width_ratio)  # ビーム・ブレスは術者から対象まで伸ばす（実測の光束幅を端点に合わせる）
-		scy = maxf(sc, scx * 0.22)  # 太さも射程に比例させ、必殺技として読める光束にする
+		scy = maxf(sc, scx * 0.22) * scale_y_mult  # 太さも射程に比例させつつ、演出ごとの扁平補正を効かせる
+		var center_ratio := SheetDisplay.beam_center_factor(meta)
+		var flip_sign := -1.0 if dir < 0.0 and kind in ["slash", "beam", "projectile"] else 1.0
+		_beam_pos_adjust = -(center_ratio - 0.5) * _cell * scx * flip_sign
 	for i in 2:
 		var sp := Sprite2D.new()
 		sp.texture = _sheet
 		sp.hframes = _cols
 		sp.vframes = int(ceil(float(_count) / _cols))
 		sp.scale = Vector2(scx, scy)
-		sp.flip_h = dir > 0.0 and kind in ["slash", "beam", "projectile"]
+		sp.flip_h = dir < 0.0 and kind in ["slash", "beam", "projectile"]  # 生成FXシートは右向き。左向きユニットだけ反転する
 		add_child(sp)
 		if i == 0:
 			_a = sp
@@ -177,7 +181,7 @@ func _play_sheet() -> void:
 	elif kind == "fall":
 		pos = from_p.lerp(to_p, _ease_in(minf(p * 1.6, 1.0)))
 	elif kind in ["slash", "beam"]:
-		pos = from_p.lerp(to_p, 0.5) if kind == "beam" else from_p
+		pos = (from_p.lerp(to_p, 0.5) + Vector2(_beam_pos_adjust, 0.0)) if kind == "beam" else from_p
 	_a.position = pos + Vector2(0, -elevate_px)
 	_b.position = pos + Vector2(0, -elevate_px)
 

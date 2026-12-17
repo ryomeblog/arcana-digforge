@@ -2341,7 +2341,9 @@
           "beginning to dissipate, the far end breaking into separate curling wisps",
           "almost dissipated, only sparse faint violet mist and a few star sparkles drifting"
         ],
-        "scale_mult": 1.5
+        "scale_mult": 1.5,
+        "kind": "beam",
+        "scale_y_mult": 0.55
       },
       {
         "id": "void_burst",

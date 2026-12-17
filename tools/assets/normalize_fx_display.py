@@ -184,14 +184,20 @@ def edge_cap(scan: dict[str, Any], cell_w: int, cell_h: int) -> float:
     return EDGE_LIMIT / max_ratio
 
 
-def beam_width_ratio(scan: dict[str, Any], cell_w: int) -> float:
-    """beamシート内で実際に光線が占有する幅比率。術者→対象への伸長量を実幅基準にする。"""
+def beam_width_metrics(scan: dict[str, Any], cell_w: int) -> tuple[float, float]:
+    """beamシート内で実際に光線が占有する幅比率と、bbox中心の横位置比率。"""
     max_width = 0.0
+    center_x = cell_w * 0.5
     for animation in scan.get("animations", {}).values():
         for metric in animation.get("frame_metrics", []):
             x0, _y0, x1, _y1 = metric.get("bbox", [0, 0, 0, 0])
-            max_width = max(max_width, float(x1 - x0))
-    return min(max(max_width / max(1.0, float(cell_w)), 0.25), 1.0)
+            width = float(x1 - x0)
+            if width > max_width:
+                max_width = width
+                center_x = (float(x0) + float(x1)) * 0.5
+    width_ratio = min(max(max_width / max(1.0, float(cell_w)), 0.25), 1.0)
+    center_ratio = min(max(center_x / max(1.0, float(cell_w)), 0.0), 1.0)
+    return width_ratio, center_ratio
 
 
 def normalization_for(path: Path, scan: dict[str, Any], kind: str) -> dict[str, Any] | None:
@@ -225,7 +231,9 @@ def normalization_for(path: Path, scan: dict[str, Any], kind: str) -> dict[str, 
         "occupancy_cv": round(float(animation.get("occupancy_cv", 0.0)), 4),
     }
     if kind == "beam":
-        display["beam_width_ratio"] = round(beam_width_ratio(scan, cell_w), 4)
+        width_ratio, center_ratio = beam_width_metrics(scan, cell_w)
+        display["beam_width_ratio"] = round(width_ratio, 4)
+        display["beam_center_ratio"] = round(center_ratio, 4)
     return display
 
 
