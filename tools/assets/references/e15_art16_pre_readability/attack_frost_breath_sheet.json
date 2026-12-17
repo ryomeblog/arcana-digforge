@@ -1,0 +1,25 @@
+{
+  "cell_width": 384,
+  "cell_height": 384,
+  "columns": 4,
+  "animations": {
+    "default": {
+      "start": 0,
+      "frames": 4,
+      "fps": 30
+    }
+  },
+  "ground": [
+    200.58,
+    289.0
+  ],
+  "logical_frames": 48,
+  "hit_frame": 32,
+  "loop": false,
+  "times": [
+    0,
+    18,
+    32,
+    47
+  ]
+}

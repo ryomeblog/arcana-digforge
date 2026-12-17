@@ -285,8 +285,16 @@ func _make_sprite(u: Dictionary) -> GolemRig:
 	else:
 		Sfx.play_throttled("enemy_spawn", 0.3, 1.0, 0.3)
 	if bool(u.get("boss", false)):
-		var aura := SpriteSheetFx.spawn(sp, "boss_aura", Vector2(0, -h * 0.52), h * 1.8, -1.0, true)
+		var aura_pos := Vector2(0, -h * 0.52)
+		var aura_size := h * 1.8
+		var flying := sp.is_flying()
+		if flying:
+			aura_pos = Vector2(0, -h * 0.5 - sp.hover_height())
+			aura_size = h * 1.15
+		var aura := SpriteSheetFx.spawn(sp, "boss_aura", aura_pos, aura_size, -1.0, true)
 		if aura:
+			if flying:
+				aura.set_alpha_multiplier(0.42)  # 飛行ボスの高度感を地面リングで壊さない
 			sp.move_child(aura, 0)
 	return sp
 

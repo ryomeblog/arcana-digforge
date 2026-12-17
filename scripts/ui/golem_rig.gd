@@ -76,6 +76,14 @@ func set_speed(sp: float) -> void:
 	_speed = sp
 
 
+func is_flying() -> bool:
+	return _flyer
+
+
+func hover_height() -> float:
+	return _hover
+
+
 func setup(tex: Texture2D, height: float, golem: bool, unit_id: String, unit_role: String, interval: float) -> void:
 	is_golem = golem
 	gid = unit_id

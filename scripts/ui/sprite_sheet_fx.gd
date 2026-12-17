@@ -68,6 +68,10 @@ func setup(base: String, meta: Dictionary, size_px: float, duration: float) -> b
 	return true
 
 
+func set_alpha_multiplier(multiplier: float) -> void:
+	_alpha_scale *= clampf(multiplier, 0.0, 1.0)
+
+
 func _process(delta: float) -> void:
 	_t += delta
 	if _t >= dur and (not looping or life_limited):
