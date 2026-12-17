@@ -245,7 +245,7 @@ G.append(dict(
 	motions=[
 		M("idle", 24, "A small idol dance loop: side step, penlight sway, hip-free cute bounce, wink at frame 18.", loop=True),
 		M("walk", 24, "Skippy dance-walk with penlight waving, hair bouncing.", loop=True),
-		M("attack_prism_beam", 36, "Frame 1: she spins once and raises the penlight. Frame 2: she points the penlight forward, a wide rainbow beam blast erupting from its tip toward the right, beam edges soft and glowing, fading gently into transparency with no hard edges. Frame 3: the rainbow beam at full power, a bright cone of soft light streaming rightward, she braces with both hands on the penlight. Frame 4: beam gone, she winks and strikes a cute ending pose. The beam is always soft-edged glowing light, never a solid opaque shape.", hit=20),
+		M("attack_prism_beam", 36, "Frame 1: she spins once and raises the penlight. Frame 2: she points the penlight forward, a thick white prismatic beam blast erupting from its tip toward the right, beam edges soft and glowing, fading gently into transparency with no hard edges. Frame 3: the white prismatic beam at full power, a bright cone of coherent light streaming rightward, she braces with both hands on the penlight. Frame 4: beam gone, she winks and strikes a cute ending pose. The beam is always soft-edged glowing light, never a solid opaque shape.", hit=20),
 		M("buff_spotlight", 48, "Frame 1: she twirls and points the penlight to the sky. Frame 2: a soft cone of golden-white light shines down on her from above like a stage spotlight, its edges faint and diffuse, blending smoothly into the background, sparkling dust motes inside the light. Frame 3: she poses happily inside the gentle spotlight glow, light soft and semi-transparent, no hard edges, no panel shape. Frame 4: the light fades out completely, she finishes with a heart-shaped hand gesture. The spotlight is always a faint diffuse glow, never an opaque trapezoid panel."),
 		M("hurt", 12, "Stumbles mid-dance, tiara slips, she fixes it with a determined pout."),
 		M("death", 30, "Idol's final curtain. Frame 1: waving goodbye to the audience. Frame 2: body beginning to sparkle and dissolve at the edges. Frame 3: half dissolved into rainbow sparkles, torso fragmenting. Frame 4: only a cloud of rainbow sparkles remaining, no standing figure. The sequence must end fully dispersed; never return to a normal standing pose in frame 4."),
@@ -253,12 +253,12 @@ G.append(dict(
 	],
 	effects=[
 		E("prism_beam", 16, "main", "front", "weapon", "attack_prism_beam@18",
-			"A thick powerful horizontal beam of light with clearly separated parallel rainbow bands (red, orange, yellow, green, blue, violet stripes visibly layered along the beam) around a brilliant white-hot core, prismatic sparkles and luminous mist trailing around it. The rainbow stripes must be visibly distinct, never a uniform pink-white mass.",
+			"A thick powerful horizontal beam of coherent white-hot light with a subtle broken prismatic fringe along its edges, prismatic sparkles and luminous mist trailing around it. The body must read as white energy rather than solid horizontal rainbow paint bands.",
 			frame_labels_en=[
 				"at ignition, the beam already formed at about 60 percent length",
-				"at full length and full brightness, rainbow bands clearly separated",
+				"at full length and full brightness, white core dominant with a subtle prismatic edge fringe",
 				"at full strength, the core flaring brighter with prismatic sparkles scattering",
-				"dissipating into breaking bands of colored light and sparse glints",
+				"dissipating into soft white mist, chromatic edge glints and sparse sparkles",
 			], scale_mult=1.8),
 		E("prism_beam_hit", 12, "impact", "front", "target", "attack_prism_beam@20", "Small rainbow starburst with prism shards."),
 		E("rainbow_spotlight", 24, "main", "sky", "sky_above_target", "buff_spotlight@28", "A cone of rainbow stage spotlight shining down from above onto an ally, sparkles floating in the light."),

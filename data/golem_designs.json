@@ -5331,7 +5331,7 @@
         "frames": 36,
         "loop": false,
         "hit_frame": 20,
-        "description_en": "Frame 1: she spins once and raises the penlight. Frame 2: she points the penlight forward, a wide rainbow beam blast erupting from its tip toward the right, beam edges soft and glowing, fading gently into transparency with no hard edges. Frame 3: the rainbow beam at full power, a bright cone of soft light streaming rightward, she braces with both hands on the penlight. Frame 4: beam gone, she winks and strikes a cute ending pose. The beam is always soft-edged glowing light, never a solid opaque shape."
+        "description_en": "Frame 1: she spins once and raises the penlight. Frame 2: she points the penlight forward, a thick white prismatic beam blast erupting from its tip toward the right, beam edges soft and glowing, fading gently into transparency with no hard edges. Frame 3: the white prismatic beam at full power, a bright cone of coherent light streaming rightward, she braces with both hands on the penlight. Frame 4: beam gone, she winks and strikes a cute ending pose. The beam is always soft-edged glowing light, never a solid opaque shape."
       },
       {
         "id": "buff_spotlight",
@@ -5367,12 +5367,12 @@
         "layer": "front",
         "anchor": "weapon",
         "sync": "attack_prism_beam@18",
-        "description_en": "A thick powerful horizontal beam of light with clearly separated parallel rainbow bands (red, orange, yellow, green, blue, violet stripes visibly layered along the beam) around a brilliant white-hot core, prismatic sparkles and luminous mist trailing around it. The rainbow stripes must be visibly distinct, never a uniform pink-white mass.",
+        "description_en": "A thick powerful horizontal beam of coherent white-hot light with a subtle broken prismatic fringe along its edges, prismatic sparkles and luminous mist trailing around it. The body must read as white energy rather than solid horizontal rainbow paint bands.",
         "frame_labels_en": [
           "at ignition, the beam already formed at about 60 percent length",
-          "at full length and full brightness, rainbow bands clearly separated",
+          "at full length and full brightness, white core dominant with a subtle prismatic edge fringe",
           "at full strength, the core flaring brighter with prismatic sparkles scattering",
-          "dissipating into breaking bands of colored light and sparse glints"
+          "dissipating into soft white mist, chromatic edge glints and sparse sparkles"
         ],
         "scale_mult": 1.8
       },
