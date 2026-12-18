@@ -7,7 +7,7 @@
 
 ![画面下端に常駐する帯。左で戦闘、右で採掘が同時に進む](docs/readme/hero.gif)
 
-> 開発中のプロジェクトです。数値や名称の多くは暫定で、モーションは ComfyUI（Qwen Image）で生成したキーフレームをエンジン側で補間再生しています。欠陥モーションの再生成・修復を継続中です。
+> 開発中のプロジェクトです。数値や名称の多くは暫定です。現在は v0.0.2 を公開中で、ゲーム全体は遊べる状態です。残る見た目・快適性の磨き込みを続けています。
 
 ---
 
@@ -162,7 +162,7 @@ Godot エディタでプロジェクトを開いて実行（F5）しても構い
 ### テスト
 
 ```sh
-"$G" --headless --path . -s res://tests/run_tests.gd    # マスター参照・受け入れ・シート構造の検証（400 チェック）
+"$G" --headless --path . -s res://tests/run_tests.gd    # マスター参照・受け入れ・シート構造の検証（442 チェック）
 "$G" --headless --path . -s res://tests/sim_opening.gd  # 序盤 60 分の自動周回シミュレーション
 python tools/assets/sheet_quality.py --out _work/qa/sheet_quality.json  # 存在・占有率・alpha・フレーム差分の詳細レポート
 python tools/assets/normalize_fx_display.py --out _work/qa/fx_scale_normalization.json  # FX表示スケール正規化メタデータの再生成
@@ -187,7 +187,7 @@ python tools/gen_masters.py
 - **効果音**：効果音合成用の MCP ツールで作成。ゴーレムの固有技ごとの効果音もあります。
 - 資材の一覧と進み具合は `docs/ASSET_LIST.csv`、ゴーレムのデザインバイブルは `docs/GOLEM_BIBLE.md` と `data/golem_designs.json`、画面のデザインカンプは `docs/design/` にあります。
 
-**モーションについて**：いまのモーションは、立ち絵 1 枚をメッシュで変形させる仮のリグ（`scripts/ui/golem_rig.gd`）で動かしています。パーツを分割したカットアウト方式のアニメーションに順次差し替える予定です（作業状況は `docs/TASKS.md`）。
+**モーションについて**：ゴーレム 50 体・敵 30 体は統合スプライトシート化済みで、ComfyUI（Qwen Image）で生成したキーフレームをエンジン側で補間再生しています。シート再生にリグ全体の傾き・伸縮・浮遊・被弾演出を重ね、シートがない場合だけ従来のメッシュ変形へフォールバックします（`scripts/ui/unit_sheet_sprite.gd`・`scripts/ui/golem_rig.gd`）。
 
 ### フォルダ構成
 
