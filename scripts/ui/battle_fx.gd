@@ -19,6 +19,7 @@ var scale_x_mult := 1.0
 var scale_y_mult := 1.0
 var alpha_mult := 1.0
 var elevate_px := 0.0
+var anchor := "self"
 var _t := 0.0
 var _seed := 0
 ## キーフレーム画像（codex 製）があれば、それを再生する（なければ手続き描画）
@@ -55,6 +56,7 @@ static func spawn(layer: Node, rig: GolemRig, e: Dictionary) -> void:
 	while fx.cols.size() < 4:
 		fx.cols.append(Color.WHITE)
 	var anchor := String(e.get("anchor", "self"))
+	fx.anchor = anchor
 	fx.from_p = rig.anchor_point("weapon")
 	fx.to_p = rig.anchor_point(anchor)
 	if fx.kind in ["projectile", "beam"]:
@@ -182,7 +184,10 @@ func _play_sheet() -> void:
 	elif kind == "fall":
 		pos = from_p.lerp(to_p, _ease_in(minf(p * 1.6, 1.0)))
 	elif kind in ["slash", "beam"]:
-		pos = (from_p.lerp(to_p, 0.5) + Vector2(_beam_pos_adjust, 0.0)) if kind == "beam" else from_p
+		if kind == "beam":
+			pos = from_p.lerp(to_p, 0.5) + Vector2(_beam_pos_adjust, 0.0)
+		else:
+			pos = to_p if anchor in ["target", "ground_target", "sky_above_target"] else from_p
 	_a.position = pos + Vector2(0, -elevate_px)
 	_b.position = pos + Vector2(0, -elevate_px)
 

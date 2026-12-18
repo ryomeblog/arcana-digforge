@@ -13,7 +13,7 @@ func _initialize() -> void:
 		"test_master_loads", "test_master_counts", "test_all_ores_minable",
 		"test_gacha_rates", "test_golem_acquisition", "test_fusion_acyclic", "test_game_clock",
 		"test_rules_mining", "test_rules_stamina", "test_special_pickaxe", "test_mole_limits", "test_atomic_spend", "test_rest_stage",
-		"test_battle_aoe_event", "test_battle_fx_classification", "test_fx_classification_snapshot", "test_golem_sfx",
+		"test_battle_aoe_event", "test_battle_hit_fx_target", "test_battle_fx_classification", "test_fx_classification_snapshot", "test_golem_sfx",
 		"test_crossfade_keeps_unit_sprites_opaque",
 	]
 	for t in tests:
@@ -180,6 +180,59 @@ func test_battle_aoe_event() -> void:
 			has_aoe = true
 	check(has_aoe, "範囲攻撃はUI演出用のaoeイベントを出す")
 	check(float(b.units[1]["hp"]) == 80.0 and float(b.units[2]["hp"]) == 80.0, "範囲内の両方にダメージ")
+
+
+func test_battle_hit_fx_target() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 1
+	var b := BattleSystem.new(repo, rng)
+	b.units = [
+		{"uid": 1, "side": "g", "id": "G02", "role": "戦士", "hp": 100.0, "max": 100.0, "atk": 20.0, "speed": 0.0, "range": 30.0, "interval": 1.0, "timer": 0.0, "x": 500.0, "boss": false, "hit_t": -9.0},
+		{"uid": 2, "side": "e", "id": "E01", "role": "小型", "hp": 100.0, "max": 100.0, "atk": 5.0, "speed": 0.0, "range": 10.0, "interval": 1.0, "timer": 1.0, "x": 490.0, "boss": false, "hit_t": -9.0},
+	]
+	b._tick_units(0.1)
+	var attacker: Dictionary = b.units[0]
+	check(is_equal_approx(float(attacker.get("hit_x", -1.0)), 490.0), "命中位置は実際の対象座標として記録される")
+	check(String(attacker.get("hit_target_kind", "")) == "unit" and int(attacker.get("hit_target_uid", 0)) == 2, "命中対象の種別とuidが記録される")
+	b.units[1]["hp"] = 1.0
+	attacker["timer"] = 0.0
+	b._tick_units(0.1)
+	check(b.units.size() == 1, "倒された対象は戦線から消える")
+	check(is_equal_approx(float(attacker.get("hit_x", -1.0)), 490.0), "対象消滅後も実命中座標を保持し、拠点前面へ飛ばない")
+
+	b.units = [
+		{"uid": 3, "side": "g", "id": "G02", "role": "戦士", "hp": 100.0, "max": 100.0, "atk": 20.0, "speed": 0.0, "range": 30.0, "interval": 1.0, "timer": 0.0, "x": 100.0, "boss": false, "hit_t": -9.0},
+	]
+	b.enemy_hp = 100.0
+	b.enemy_max = 100.0
+	b._tick_units(0.1)
+	var base_attacker: Dictionary = b.units[0]
+	check(is_equal_approx(float(base_attacker.get("hit_x", -1.0)), BattleSystem.ENEMY_FRONT), "拠点攻撃時だけ命中位置が拠点になる")
+	check(String(base_attacker.get("hit_target_kind", "")) == "base" and is_equal_approx(b.enemy_hp, 80.0), "拠点攻撃の種別とダメージが記録される")
+
+	var fx := BattleFx.new()
+	var sprite_a := Sprite2D.new()
+	var sprite_b := Sprite2D.new()
+	fx.set("_a", sprite_a)
+	fx.set("_b", sprite_b)
+	fx.set("_count", 4)
+	sprite_a.hframes = 2
+	sprite_a.vframes = 2
+	sprite_b.hframes = 2
+	sprite_b.vframes = 2
+	fx.dur = 1.0
+	fx.kind = "slash"
+	fx.from_p = Vector2(100.0, 0.0)
+	fx.to_p = Vector2(300.0, 0.0)
+	fx.anchor = "target"
+	fx.call("_play_sheet")
+	check(is_equal_approx(sprite_a.position.x, 300.0), "target指定のslashシートは対象位置に出る")
+	fx.anchor = "weapon"
+	fx.call("_play_sheet")
+	check(is_equal_approx(sprite_a.position.x, 100.0), "weapon指定のslashシートは武器位置に残る")
+	sprite_a.free()
+	sprite_b.free()
+	fx.free()
 
 
 func test_battle_fx_classification() -> void:

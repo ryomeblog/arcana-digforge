@@ -237,7 +237,9 @@ func _sync() -> void:
 
 
 func _target_of(u: Dictionary, units: Array) -> Vector2:
-	## 攻撃先：前方の最も近い相手。いなければ相手の拠点の前面。ヒーラーは最も弱っている味方
+	## 攻撃先：直近に実際に命中した対象を優先する。未命中の初回だけ、前方の最も近い相手を推定する
+	if u.has("hit_x"):
+		return Vector2(lane_to_px(float(u["hit_x"])), size.y - GROUND)
 	var g: bool = u["side"] == "g"
 	var dirx := -1.0 if g else 1.0
 	var best := -1.0

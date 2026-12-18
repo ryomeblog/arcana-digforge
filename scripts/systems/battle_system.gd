@@ -151,6 +151,14 @@ func _front_target(u: Dictionary) -> Dictionary:
 	return best
 
 
+func _record_hit(u: Dictionary, x: float, target_kind: String, target_uid := 0) -> void:
+	u["hit_t"] = Time.get_ticks_msec() / 1000.0
+	u["hit_seq"] = int(u.get("hit_seq", 0)) + 1
+	u["hit_x"] = x
+	u["hit_target_kind"] = target_kind
+	u["hit_target_uid"] = target_uid
+
+
 func _tick_units(dt: float) -> void:
 	var damage: Dictionary = {}  # uid -> dmg（同tickのダメージを集計して適用）
 	var heal: Dictionary = {}
@@ -164,14 +172,14 @@ func _tick_units(dt: float) -> void:
 				if float(u["timer"]) == 0.0:
 					heal[ally["uid"]] = float(heal.get(ally["uid"], 0.0)) + float(u["atk"])
 					u["timer"] = float(u["interval"])
-					u["hit_t"] = Time.get_ticks_msec() / 1000.0
+					_record_hit(u, float(ally["x"]), "ally", int(ally["uid"]))
 				continue
 		var t := _front_target(u)
 		var base_x := ENEMY_FRONT if u["side"] == "g" else HOME_FRONT
 		if not t.is_empty() and absf(float(t["x"]) - float(u["x"])) <= float(u["range"]):
 			if float(u["timer"]) == 0.0 and u["role"] != "ヒーラー":
 				u["timer"] = float(u["interval"])
-				u["hit_t"] = Time.get_ticks_msec() / 1000.0
+				_record_hit(u, float(t["x"]), "unit", int(t["uid"]))
 				if u["role"] == "メイジ" or u["boss"]:
 					for o: Dictionary in units:
 						if o["side"] != u["side"] and absf(float(o["x"]) - float(t["x"])) <= AOE_RADIUS:
@@ -182,7 +190,7 @@ func _tick_units(dt: float) -> void:
 		elif absf(base_x - float(u["x"])) <= float(u["range"]):
 			if float(u["timer"]) == 0.0 and u["role"] != "ヒーラー":
 				u["timer"] = float(u["interval"])
-				u["hit_t"] = Time.get_ticks_msec() / 1000.0
+				_record_hit(u, base_x, "base")
 				base_dmg[u["side"]] = float(base_dmg[u["side"]]) + float(u["atk"])
 		else:
 			u["x"] = clampf(float(u["x"]) + dir * float(u["speed"]) * dt, ENEMY_FRONT, HOME_FRONT)
