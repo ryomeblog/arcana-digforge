@@ -110,5 +110,5 @@ func _process(delta: float) -> void:
 	var w := pos - float(i0)
 	_a.frame = _start + i0
 	_b.frame = _start + i1
-	_a.modulate.a = 1.0 - w
+	_a.modulate.a = 1.0
 	_b.modulate.a = w

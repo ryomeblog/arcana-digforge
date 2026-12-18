@@ -14,6 +14,7 @@ func _initialize() -> void:
 		"test_gacha_rates", "test_golem_acquisition", "test_fusion_acyclic", "test_game_clock",
 		"test_rules_mining", "test_rules_stamina", "test_special_pickaxe", "test_mole_limits", "test_atomic_spend", "test_rest_stage",
 		"test_battle_aoe_event", "test_battle_fx_classification", "test_fx_classification_snapshot", "test_golem_sfx",
+		"test_crossfade_keeps_unit_sprites_opaque",
 	]
 	for t in tests:
 		var before: int = _failures
@@ -306,6 +307,34 @@ func test_rest_stage() -> void:
 		mining.step(s, 0.1)
 		rest.step(s, 0.1)
 	check(float(s.moles[1]["stamina"]) > hmax * 0.3, "鉱石不足でも自然回復する")
+
+
+func test_crossfade_keeps_unit_sprites_opaque() -> void:
+	var sprite := UnitSheetSprite.create("E01", 84.0)
+	check(sprite != null, "E01の統合シートを再生できる")
+	if sprite != null:
+		for f in [0.0, 1.5, 3.0, 4.5, 6.0]:
+			sprite.set_motion_frame("walk", f)
+			var back := sprite.get_child(0) as Sprite2D
+			var front := sprite.get_child(1) as Sprite2D
+			check(back != null and front != null, "補間用の2枚がある")
+			if back == null or front == null:
+				continue
+			check(is_equal_approx(back.modulate.a, 1.0), "walk %.1f では前フレームが不透明" % f)
+			check(front.modulate.a >= -0.001 and front.modulate.a <= 1.001, "walk %.1f では次フレームalphaが範囲内" % f)
+		for child: Node in sprite.get_children():
+			child.free()
+		sprite.free()
+	var mole := MoleActionSprite.create(0, "idle", 84.0)
+	check(mole != null, "モグラ待機シートを再生できる")
+	if mole != null:
+		mole.set("_t", 0.125)
+		mole.call("_process", 0.0)
+		var mole_back := mole.get_child(0) as Sprite2D
+		check(mole_back != null and is_equal_approx(mole_back.modulate.a, 1.0), "モグラ補間でも前フレームが不透明")
+		for child: Node in mole.get_children():
+			child.free()
+		mole.free()
 
 
 func test_golem_sfx() -> void:
