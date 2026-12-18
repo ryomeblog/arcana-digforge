@@ -27,10 +27,17 @@ UR=G47,G42,G45,G46,G48,G38,G28,G26,G43,G49
 "$G" --path . -- --fresh --gold=500000 --seed=7 --pull=10 --menu=gacha --shot="$W/g10" --wait=2
 "$G" --path . -- --fresh --gold=500000 --seed=6 --pull=1 --menu=gacha --shot="$W/g1" --wait=2
 
-# GIF（burst は約 0.17 秒間隔 → 170ms で実時間再生）
+# GIF（burst は約 0.12 秒間隔。170ms 再生なので実時間より少しゆっくり見せる）
+# 帯の幅は実行マシンの画面幅に依存する。戦線:境界:採掘所は 70%:4px:30% なので、
+# 1920px 固定の座標ではなく実際の撮影幅から切り出し範囲を計算する。
+FRAME_W="$(python -c 'import sys; from PIL import Image; print(Image.open(sys.argv[1]).width)' "$W/hero/burst_00.png")"
+BATTLE_X1=$(( (FRAME_W - 4) * 7 / 10 ))
+MINING_X0=$(( BATTLE_X1 + 4 ))
+BATTLE_CROP="0,34,${BATTLE_X1},232"
+MINING_CROP="${MINING_X0},34,${FRAME_W},232"
 python "$HERE/mkgif.py" "$OUT/hero.gif" "$W/hero/burst_*.png" 12 141 1 none 1200 170 255
-python "$HERE/mkgif.py" "$OUT/mining.gif" "$W/hero/burst_*.png" 0 70 1 1345,34,1920,232 0 170 255
-python "$HERE/mkgif.py" "$OUT/battle_ur.gif" "$W/ur/burst_*.png" 0 86 1 0,34,1340,232 1000 170 255
+python "$HERE/mkgif.py" "$OUT/mining.gif" "$W/hero/burst_*.png" 0 70 1 "$MINING_CROP" 0 170 255
+python "$HERE/mkgif.py" "$OUT/battle_ur.gif" "$W/ur/burst_*.png" 0 86 1 "$BATTLE_CROP" 1000 170 255
 python "$HERE/mkgif.py" "$OUT/rest.gif" "$W/rest/burst_*.png" 0 66 1 0,34,900,232 0 170 255
 python "$HERE/gachagif.py" "$W/g10" "$OUT/gacha_10.gif" 720
 python "$HERE/gachagif.py" "$W/g1" "$OUT/gacha_1.gif" 720
